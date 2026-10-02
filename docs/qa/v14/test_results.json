@@ -1,0 +1,65 @@
+{
+  "version": "14.0.0-test1",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "save_profiles": "isolated temporary XDG directories",
+  "checks": [
+    {
+      "suite": "animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 726
+    },
+    {
+      "suite": "reaction_animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 83
+    },
+    {
+      "suite": "reaction_ui_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 35
+    },
+    {
+      "suite": "reaction_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 32
+    },
+    {
+      "suite": "campaign_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 44
+    },
+    {
+      "suite": "gameplay_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 45
+    },
+    {
+      "suite": "crystal_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 67
+    },
+    {
+      "suite": "travel_response_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 77
+    }
+  ],
+  "assertions": 1109,
+  "passed": true,
+  "version_at_initial_execution": "13.0.0-test1",
+  "tested_controller_sha256": {
+    "battle.gd": "e79b9d4297d571779c25fecfb72e8af960b5999a96b243b4d0acde782aa3a990",
+    "reaction_battle.gd": "bcdd1abf07292f5182240128d3373726cac7703abcd89822bb8d800253fe7b74",
+    "reaction_rules.gd": "b37323aabff4c5d7a130c027d94bf447cb8a81d2e59827664fc9f97b6d43a799",
+    "fighter.gd": "a78e57ec7221d4680d0ab9c0c69c32e6587f397f608c7e80dfc5bd0b6d060332"
+  },
+  "evidence_note": "All eight suites ran on the final modified controllers before release-only version/documentation updates. Seven suites used run_checks.py; the added travel suite ran independently."
+}

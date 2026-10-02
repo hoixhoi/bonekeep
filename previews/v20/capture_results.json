@@ -1,0 +1,131 @@
+{
+	"captures": [
+		{
+			"clock": 0.0,
+			"name": "boss_arrival",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.35,
+				"duration": 1.25,
+				"id": 100,
+				"kind": "intro"
+			}
+		},
+		{
+			"clock": 0.0,
+			"name": "arrival_paused",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.35,
+				"duration": 1.25,
+				"id": 100,
+				"kind": "intro"
+			}
+		},
+		{
+			"clock": 0.0166666666666667,
+			"name": "boss_enrage",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.283333333333333,
+				"duration": 0.85,
+				"id": 100,
+				"kind": "enrage"
+			}
+		},
+		{
+			"clock": 0.0,
+			"name": "boss_windup_slam",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {}
+		},
+		{
+			"clock": 0.0,
+			"name": "boss_windup_howl",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {}
+		},
+		{
+			"clock": 0.0,
+			"name": "boss_windup_pounce",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {}
+		},
+		{
+			"clock": 0.0,
+			"name": "boss_windup_rend",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {}
+		},
+		{
+			"clock": 0.166666666666667,
+			"name": "perfect_guard_hold",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 3.1692402822502,
+			"shot": {}
+		},
+		{
+			"clock": 0.42,
+			"name": "boss_defeated",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.42,
+				"duration": 0.95,
+				"id": 100,
+				"kind": "defeat"
+			}
+		},
+		{
+			"clock": 1.37,
+			"name": "stage_result",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {}
+		},
+		{
+			"clock": 0.0,
+			"name": "reduced_motion_arrival",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.35,
+				"duration": 1.25,
+				"id": 100,
+				"kind": "intro"
+			}
+		},
+		{
+			"clock": 0.0166666666666667,
+			"name": "reduced_motion_enrage",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.283333333333333,
+				"duration": 0.85,
+				"id": 100,
+				"kind": "enrage"
+			}
+		}
+	],
+	"passed": true
+}

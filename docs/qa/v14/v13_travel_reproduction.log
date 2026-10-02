@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: res://scenes/reaction_test.tscn ahead hero 0 advances with the route
+FAIL: res://scenes/reaction_test.tscn ahead hero 0 uses walking state
+FAIL: res://scenes/reaction_test.tscn ahead hero 1 advances with the route
+FAIL: res://scenes/reaction_test.tscn ahead hero 1 uses walking state
+FAIL: res://scenes/reaction_test.tscn ahead hero 2 advances with the route
+FAIL: res://scenes/reaction_test.tscn ahead hero 2 uses walking state
+FAIL: res://scenes/reaction_test.tscn ahead hero 3 advances with the route
+FAIL: res://scenes/reaction_test.tscn ahead hero 3 uses walking state
+FAIL: res://scenes/reaction_test.tscn hero 0 advances leg poses
+FAIL: res://scenes/reaction_test.tscn hero 1 advances leg poses
+FAIL: res://scenes/reaction_test.tscn hero 2 advances leg poses
+FAIL: res://scenes/reaction_test.tscn hero 3 advances leg poses
+FAIL: res://scenes/reaction_test.tscn x2 doubles travel movement
+FAIL: res://scenes/reaction_test.tscn walking resumes after root expires
+FAIL: res://scenes/reaction_test.tscn all heroes march once the rest ends
+FAIL: res://scenes/main.tscn ahead hero 0 advances with the route
+FAIL: res://scenes/main.tscn ahead hero 0 uses walking state
+FAIL: res://scenes/main.tscn ahead hero 1 advances with the route
+FAIL: res://scenes/main.tscn ahead hero 1 uses walking state
+FAIL: res://scenes/main.tscn ahead hero 2 advances with the route
+FAIL: res://scenes/main.tscn ahead hero 2 uses walking state
+FAIL: res://scenes/main.tscn ahead hero 3 advances with the route
+FAIL: res://scenes/main.tscn ahead hero 3 uses walking state
+FAIL: res://scenes/main.tscn hero 0 advances leg poses
+FAIL: res://scenes/main.tscn hero 1 advances leg poses
+FAIL: res://scenes/main.tscn hero 2 advances leg poses
+FAIL: res://scenes/main.tscn hero 3 advances leg poses
+FAIL: res://scenes/main.tscn x2 doubles travel movement
+FAIL: res://scenes/main.tscn walking resumes after root expires
+FAIL: res://scenes/main.tscn all heroes march once the rest ends
+FAIL: restored four ahead hero 0 advances with the route
+FAIL: restored four ahead hero 0 uses walking state
+FAIL: restored four ahead hero 1 advances with the route
+FAIL: restored four ahead hero 1 uses walking state
+FAIL: restored four ahead hero 2 advances with the route
+FAIL: restored four ahead hero 2 uses walking state
+FAIL: restored four ahead hero 3 advances with the route
+FAIL: restored four ahead hero 3 uses walking state
+FAIL: restored four x2 doubles travel movement
+FAIL: restored four walking resumes after root expires
+FAIL: restored four all heroes march once the rest ends
+FAIL: warrior successful evade distance is exactly doubled
+FAIL: wizard successful evade distance is exactly doubled
+FAIL: cleric successful evade distance is exactly doubled
+FAIL: ranger successful evade distance is exactly doubled
+FAIL: failed hero recoil distance is exactly doubled
+FAIL: interrupted monster recoil distance is exactly doubled
+FAIL: no unblocked living ally freezes while the route advances
+NATURAL TRAVEL: samples=2796 frozen=2388 walked_waves=[1, 2, 3] state=won
+TRAVEL RESPONSE TEST: FAIL (76 assertions)

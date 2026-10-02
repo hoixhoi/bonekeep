@@ -1,0 +1,20 @@
+extends RefCounted
+## Generated from assets/catalog.json by tools/build_assets.py. Do not edit.
+const WINDRIDGE = {
+    "castle": preload("res://assets/environments/windridge/castle.png"),
+    "foreground": preload("res://assets/environments/windridge/foreground.png"),
+    "mountains": preload("res://assets/environments/windridge/mountains.png"),
+    "road": preload("res://assets/environments/windridge/road.png"),
+    "sky": preload("res://assets/environments/windridge/sky.png"),
+    "woodland": preload("res://assets/environments/windridge/woodland.png")
+}
+const CRYSTAL_CAVERNS = {
+    "cavern": preload("res://assets/environments/crystal_caverns/cavern.png"),
+    "chasm": preload("res://assets/environments/crystal_caverns/chasm.png"),
+    "floor": preload("res://assets/environments/crystal_caverns/floor.png"),
+    "fungal": preload("res://assets/environments/crystal_caverns/fungal.png"),
+    "heart": preload("res://assets/environments/crystal_caverns/heart.png"),
+    "near": preload("res://assets/environments/crystal_caverns/near.png"),
+    "ruins": preload("res://assets/environments/crystal_caverns/ruins.png"),
+    "sanctum": preload("res://assets/environments/crystal_caverns/sanctum.png")
+}

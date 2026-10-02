@@ -1,0 +1,12 @@
+# Preserve the delivered source bytes; do not normalize line endings.
+* -text
+
+# Treat game art and archives as binary for diffs and merges.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.zip binary

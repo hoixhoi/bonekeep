@@ -1,0 +1,51 @@
+{
+  "version": "13.0.0-test1",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "save_profiles": "isolated temporary XDG directories",
+  "checks": [
+    {
+      "suite": "animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 726
+    },
+    {
+      "suite": "reaction_animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 83
+    },
+    {
+      "suite": "reaction_ui_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 35
+    },
+    {
+      "suite": "reaction_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 32
+    },
+    {
+      "suite": "campaign_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 44
+    },
+    {
+      "suite": "gameplay_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 45
+    },
+    {
+      "suite": "crystal_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 67
+    }
+  ],
+  "assertions": 1032,
+  "passed": true
+}

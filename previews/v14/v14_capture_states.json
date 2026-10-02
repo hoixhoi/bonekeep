@@ -1,0 +1,496 @@
+[
+	{
+		"camera_x": 280.0,
+		"cleared": 0,
+		"clock": 0.0,
+		"heroes": [
+			{
+				"frame": 0,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 590.0
+			},
+			{
+				"frame": 0,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 450.0
+			},
+			{
+				"frame": 0,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 372.0
+			},
+			{
+				"frame": 0,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 452.0
+			}
+		],
+		"name": "v14_enemy_before",
+		"phase": "encounter",
+		"route_distance": 280.0
+	},
+	{
+		"camera_x": 280.0,
+		"cleared": 0,
+		"clock": 0.4,
+		"heroes": [
+			{
+				"frame": 0,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 590.0
+			},
+			{
+				"frame": 6,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "cast",
+				"world_x": 450.0
+			},
+			{
+				"frame": 0,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 372.0
+			},
+			{
+				"frame": 0,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 452.0
+			}
+		],
+		"name": "v14_enemy_retreat",
+		"phase": "encounter",
+		"route_distance": 280.0
+	},
+	{
+		"camera_x": 280.0,
+		"cleared": 0,
+		"clock": 0.0,
+		"heroes": [
+			{
+				"frame": 0,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 590.0
+			},
+			{
+				"frame": 0,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 450.0
+			},
+			{
+				"frame": 0,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 372.0
+			},
+			{
+				"frame": 0,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 452.0
+			}
+		],
+		"name": "v14_hero_before",
+		"phase": "encounter",
+		"route_distance": 280.0
+	},
+	{
+		"camera_x": 280.0,
+		"cleared": 0,
+		"clock": 0.3,
+		"heroes": [
+			{
+				"frame": 8,
+				"kind": "warrior",
+				"retreat_x": -82.9400024414062,
+				"state": "stun",
+				"world_x": 590.0
+			},
+			{
+				"frame": 0,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 450.0
+			},
+			{
+				"frame": 0,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 372.0
+			},
+			{
+				"frame": 0,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 452.0
+			}
+		],
+		"name": "v14_hero_failed_retreat",
+		"phase": "encounter",
+		"route_distance": 280.0
+	},
+	{
+		"camera_x": 280.0,
+		"cleared": 0,
+		"clock": 0.0,
+		"heroes": [
+			{
+				"frame": 0,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 730.0
+			},
+			{
+				"frame": 0,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 590.0
+			},
+			{
+				"frame": 0,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 512.0
+			},
+			{
+				"frame": 0,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "idle",
+				"world_x": 592.0
+			}
+		],
+		"name": "v14_party_before",
+		"phase": "encounter",
+		"route_distance": 280.0
+	},
+	{
+		"camera_x": 280.0,
+		"cleared": 0,
+		"clock": 0.28,
+		"heroes": [
+			{
+				"frame": 3,
+				"kind": "warrior",
+				"retreat_x": -82.9400024414062,
+				"state": "idle",
+				"world_x": 730.0
+			},
+			{
+				"frame": 3,
+				"kind": "wizard",
+				"retreat_x": -84.0999984741211,
+				"state": "idle",
+				"world_x": 590.0
+			},
+			{
+				"frame": 3,
+				"kind": "cleric",
+				"retreat_x": -89.9000015258789,
+				"state": "idle",
+				"world_x": 512.0
+			},
+			{
+				"frame": 3,
+				"kind": "ranger",
+				"retreat_x": -79.4599990844727,
+				"state": "idle",
+				"world_x": 592.0
+			}
+		],
+		"name": "v14_party_evade_retreat",
+		"phase": "encounter",
+		"route_distance": 280.0
+	},
+	{
+		"camera_x": 503.676513671875,
+		"cleared": 1,
+		"clock": 12.0500000000002,
+		"heroes": [
+			{
+				"frame": 1,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 985.276489257812
+			},
+			{
+				"frame": 1,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 767.151428222656
+			},
+			{
+				"frame": 1,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 793.611083984375
+			},
+			{
+				"frame": 1,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 747.569458007812
+			}
+		],
+		"name": "v14_wave1_march_start",
+		"phase": "travel",
+		"route_distance": 281.6
+	},
+	{
+		"camera_x": 503.676513671875,
+		"cleared": 1,
+		"clock": 12.0500000000002,
+		"heroes": [
+			{
+				"frame": 1,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 985.276489257812
+			},
+			{
+				"frame": 1,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 767.151428222656
+			},
+			{
+				"frame": 1,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 793.611083984375
+			},
+			{
+				"frame": 1,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 747.569458007812
+			}
+		],
+		"name": "v14_wave1_march_full",
+		"phase": "travel",
+		"route_distance": 281.6
+	},
+	{
+		"camera_x": 521.142936197917,
+		"cleared": 1,
+		"clock": 12.2300000000002,
+		"heroes": [
+			{
+				"frame": 2,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1002.55627441406
+			},
+			{
+				"frame": 2,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 784.431213378906
+			},
+			{
+				"frame": 2,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 810.967102050781
+			},
+			{
+				"frame": 2,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 764.773010253906
+			}
+		],
+		"name": "v14_wave1_march_a",
+		"phase": "travel",
+		"route_distance": 298.88
+	},
+	{
+		"camera_x": 538.422721354167,
+		"cleared": 1,
+		"clock": 12.4100000000002,
+		"heroes": [
+			{
+				"frame": 4,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1019.83605957031
+			},
+			{
+				"frame": 4,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 801.710998535156
+			},
+			{
+				"frame": 4,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 828.283569335938
+			},
+			{
+				"frame": 4,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 782.01611328125
+			}
+		],
+		"name": "v14_wave1_march_b",
+		"phase": "travel",
+		"route_distance": 316.16
+	},
+	{
+		"camera_x": 1160.01867675781,
+		"cleared": 2,
+		"clock": 22.1433333333334,
+		"heroes": [
+			{
+				"frame": 1,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1641.61865234375
+			},
+			{
+				"frame": 1,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1391.16540527344
+			},
+			{
+				"frame": 1,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1444.81689453125
+			},
+			{
+				"frame": 1,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1345.29516601562
+			}
+		],
+		"name": "v14_wave2_march_start",
+		"phase": "travel",
+		"route_distance": 651.6
+	},
+	{
+		"camera_x": 1177.48509928385,
+		"cleared": 2,
+		"clock": 22.3233333333333,
+		"heroes": [
+			{
+				"frame": 2,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1658.8984375
+			},
+			{
+				"frame": 2,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1408.44519042969
+			},
+			{
+				"frame": 2,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1462.0966796875
+			},
+			{
+				"frame": 2,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1362.57495117188
+			}
+		],
+		"name": "v14_wave2_march_a",
+		"phase": "travel",
+		"route_distance": 668.88
+	},
+	{
+		"camera_x": 1194.7648844401,
+		"cleared": 2,
+		"clock": 22.5033333333333,
+		"heroes": [
+			{
+				"frame": 4,
+				"kind": "warrior",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1676.17822265625
+			},
+			{
+				"frame": 4,
+				"kind": "wizard",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1425.72497558594
+			},
+			{
+				"frame": 4,
+				"kind": "cleric",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1479.37646484375
+			},
+			{
+				"frame": 4,
+				"kind": "ranger",
+				"retreat_x": 0.0,
+				"state": "walk",
+				"world_x": 1379.85473632812
+			}
+		],
+		"name": "v14_wave2_march_b",
+		"phase": "travel",
+		"route_distance": 686.16
+	}
+]

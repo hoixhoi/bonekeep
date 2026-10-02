@@ -1,0 +1,37 @@
+; Small Heroes - Windridge Pass, reference-matched portrait battler.
+
+config_version=5
+
+[application]
+
+config/name="Small Heroes - Crystal Caverns"
+config/version="20.0.0-test1"
+run/main_scene="res://scenes/game.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/description="v20: Stage 1 Boss arrival, enrage and defeat presentation; restrained world camera shake and Perfect hitstop. Original artwork, response effects and combat values preserved."
+
+[autoload]
+
+Progress="*res://scripts/progress.gd"
+
+[display]
+
+window/size/viewport_width=864
+window/size/viewport_height=1536
+window/size/window_width_override=432
+window/size/window_height_override=768
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.043, 0.075, 0.106, 1)

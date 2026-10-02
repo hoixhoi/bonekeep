@@ -1,0 +1,37 @@
+{
+  "baseline": "BONEKEEP_Response_Effects_Godot_4.7.2_v19.0.0-test1.zip",
+  "baseline_sha256": "564240fedf1d2174f8206f78e044204782fdc00bc908272fcccced5f668c31db",
+  "baseline_files": 377,
+  "missing_paths": [],
+  "artwork_files_verified": 100,
+  "artwork_changes": [],
+  "protected_code_unchanged": [
+    "scripts/battle.gd",
+    "scripts/fighter.gd",
+    "scripts/reaction_rules.gd",
+    "scripts/reaction_motion.gd",
+    "scripts/reaction_effects_2d.gd",
+    "scripts/reaction_effects_3d.gd",
+    "scripts/road_stage.gd",
+    "scripts/menus.gd",
+    "assets/catalog.json"
+  ],
+  "changed_baseline_paths": [
+    "CHANGELOG.md",
+    "CROSS_AI_HANDOFF.md",
+    "README.md",
+    "VALIDATION.md",
+    "VERSION.txt",
+    "project.godot",
+    "scripts/progress.gd",
+    "scripts/reaction_battle.gd",
+    "tools/reaction_animation_check.gd",
+    "tools/reaction_check.gd",
+    "tools/reaction_presentation_check.gd",
+    "tools/reaction_ui_check.gd",
+    "tools/response_effects_v19_check.gd",
+    "tools/run_checks.py",
+    "tools/travel_response_check.gd"
+  ],
+  "passed": true
+}

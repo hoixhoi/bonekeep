@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.2 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+CAPTURE v13_briefing result=0
+CAPTURE v13_prepare_right_buttons result=0
+CAPTURE v13_now_right_guard result=0
+CAPTURE v13_guard_stun result=0
+CAPTURE v13_guard_recovered result=0
+CAPTURE v13_disrupt_before result=0
+CAPTURE v13_disrupt_hit result=0
+CAPTURE v13_disrupt_down result=0
+CAPTURE v13_disrupt_standing_up result=0
+CAPTURE v13_disrupt_recovered result=0
+CAPTURE v13_evade_before result=0
+CAPTURE v13_evade_step_back result=0
+CAPTURE v13_evade_return result=0
+CAPTURE v13_fail_before result=0
+CAPTURE v13_fail_hit result=0
+CAPTURE v13_fail_down result=0
+CAPTURE v13_fail_standing_up result=0
+CAPTURE v13_fail_recovered result=0
+CAPTURE v13_wrong_response_party_down result=0
+CAPTURE v13_right_edge_disrupt result=0
+CAPTURE v13_evade_preserves_recover result=0
+CAPTURE v13_fatal_fail_body result=0
+CAPTURE v13_revive_body_position result=0
+CAPTURE v13_revive_return result=0
+CAPTURE v13_revive_complete result=0
+CAPTURE v13_death_during_stun result=0
+CAPTURE v13_death_during_evade result=0
+CAPTURE v13_boss_disrupt_down result=0
+CAPTURE v13_boss_disrupt_recovered result=0
+CAPTURE v13_pause_during_evade result=0
+CAPTURE v13_x2_disrupt result=0

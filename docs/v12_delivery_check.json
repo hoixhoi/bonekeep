@@ -1,0 +1,27 @@
+{
+  "version": "12.0.0-test1",
+  "source_v11_file_count": 211,
+  "original_manifest_files_retained": 210,
+  "missing_original_files": [],
+  "changed_original_files": [
+    "CHANGELOG.md",
+    "CROSS_AI_HANDOFF.md",
+    "README.md",
+    "VALIDATION.md",
+    "VERSION.txt",
+    "project.godot",
+    "scripts/progress.gd",
+    "scripts/reaction_battle.gd",
+    "scripts/reaction_rules.gd",
+    "tools/package_project.py"
+  ],
+  "unchanged_original_files": 200,
+  "unchanged_asset_source_preview_files": 135,
+  "static_resource_references": 74,
+  "missing_resource_references": [],
+  "version_consistent": true,
+  "modified_script_delimiters_and_function_names": "PASS (static only; not Godot compilation)",
+  "gameplay_tests": "NOT RUN — user deferred to next step",
+  "godot_import_and_execution": "NOT RUN — engine download permission rejected",
+  "historical_v11_results": "docs/art/history/validation_v11.md"
+}

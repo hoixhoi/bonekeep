@@ -1,0 +1,13 @@
+# BONEKEEP v14 handoff
+
+Authoritative complete project: v14.0.0-test1, based on v13.0.0-test1; Godot 4.7.2. User requested doubled hero/monster retreat and correction of heroes appearing stationary on the way to the next wave. Eight suites, 1,109 assertions pass; docs/qa/v14 contains logs and exact controller hashes. No gameplay video.
+
+reaction_rules.gd adds RETREAT_DISTANCE_SCALE=2.0. reaction_battle.gd multiplies the original clamped height-based full retreat distance by this value. Interrupt knockdown, failed hero knockdown and successful party evasion now use 68–96 canvas pixels. Render offsets do not modify combat coordinates; edge visibility limits still apply.
+
+Both battle.gd and reaction_battle.gd measure actual route advance for each simulation step and call the shared _travel_hero. It moves from each hero's current position rather than waiting for an old absolute formation destination. Horizontal march uses actual road distance, vertical regrouping uses the remaining movement-speed budget, and walk state does not reset its animation clock every frame. Rooted/zero-speed heroes remain immobile. Existing busy/dead/reaction gates are preserved. Camera party-bound tracking now applies during travel too. This movement correction applies to all twelve stages and eight hero kinds.
+
+The original v13 travel logic froze 2,388 of 2,796 eligible hero samples in a real Auto stage. v14 has zero frozen samples across the same three wave transitions and boss approach, and wins the stage. The new 77-assertion travel_response_check verifies ahead-of-formation motion, actual leg-frame changes, pause/x2, recovery rests, root, death, zero speed, next-wave markers and doubled recoil. run_checks.py now runs eight suites, isolating save profiles.
+
+Preserve v13's paid-heal-during-evade, death-pose priority, smooth revival and viewport visibility fixes. Response UI remains right aligned with keys 2/4/6/8 and Rules.RESPONSE_SLOT=[1,1,0,0]; Auto uses logical IDs. No manual targeting. Character/environment textures, catalog, source artwork and shared Fighter remain byte-identical to v13; v7 restoration is retained. Only RELEASE_VERSION changes in progress.gd. Damage values, charges, Perfect windows, progression and save format are unchanged.
+
+Read docs/reaction_trial_v14.md and VALIDATION.md for current behavior. Historical validation and screenshots are preserved. tools/capture_travel_and_retreat.gd generates PNGs and state JSON for actual v13/v14 comparison runs; the baseline comparison uses the original v13 archive. tools/package_project.py includes all project/source/QA files, preserving earlier paths, and verifies unique entries, CRC, lengths and SHA-256. No music integration or mobile/Windows export in this revision.

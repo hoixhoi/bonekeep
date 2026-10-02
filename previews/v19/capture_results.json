@@ -1,0 +1,61 @@
+{
+	"captures": [
+		{
+			"clock": 0.25,
+			"effects_2d": 5,
+			"effects_3d": 0,
+			"name": "sidestep_wind_whiff",
+			"png_result": 0
+		},
+		{
+			"clock": 0.46,
+			"effects_2d": 0,
+			"effects_3d": 1,
+			"name": "recover_seal",
+			"png_result": 0
+		},
+		{
+			"clock": 0.730000000000001,
+			"effects_2d": 0,
+			"effects_3d": 1,
+			"name": "revive_rising",
+			"png_result": 0
+		},
+		{
+			"clock": 1.08,
+			"effects_2d": 0,
+			"effects_3d": 1,
+			"name": "revive_standing",
+			"png_result": 0
+		},
+		{
+			"clock": 0.34,
+			"effects_2d": 1,
+			"effects_3d": 0,
+			"name": "failed_landing_dust",
+			"png_result": 0
+		},
+		{
+			"clock": 0.41,
+			"effects_2d": 1,
+			"effects_3d": 1,
+			"name": "disrupt_monster_landing",
+			"png_result": 0
+		},
+		{
+			"clock": 0.45,
+			"effects_2d": 5,
+			"effects_3d": 1,
+			"name": "recover_and_sidestep",
+			"png_result": 0
+		},
+		{
+			"clock": 0.4,
+			"effects_2d": 0,
+			"effects_3d": 1,
+			"name": "reduce_motion_recover",
+			"png_result": 0
+		}
+	],
+	"passed": true
+}

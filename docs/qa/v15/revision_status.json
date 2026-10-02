@@ -1,0 +1,17 @@
+{
+  "version": "15.0.0-test1",
+  "baseline": "14.0.0-test1",
+  "scope": "Stage 1 failed/disrupt knockdown landing position and stand-up continuation",
+  "gameplay_files_changed": [
+    "scripts/reaction_battle.gd"
+  ],
+  "tests_requested": false,
+  "tests_executed": false,
+  "tests_added_or_modified": false,
+  "godot_executed": false,
+  "new_capture_files": 0,
+  "new_video_files": 0,
+  "historical_qa": "docs/qa/v14 belongs to v14; not rerun on v15",
+  "historical_assertions_need_update": "old return-to-anchor and visual-only knockdown-offset expectations",
+  "file_delivery_verification": "The packager checks complete project inventory, CRC, byte lengths and SHA-256; these are archive checks, not gameplay tests."
+}

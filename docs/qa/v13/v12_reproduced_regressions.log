@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: successful party evade preserves an ally's in-flight Recover
+FAIL: fallen ally wizard stays completely inside the viewport
+FAIL: fallen ally cleric stays completely inside the viewport
+FAIL: interrupted enemy beside the right edge stays visible
+FAIL: enemy killed during guard stun displays death pose
+FAIL: dead stunned enemy never returns to hurt pose
+FAIL: hero killed during evade displays death pose
+FAIL: dead evading hero does not keep walking
+FAIL: revival starts where the fallen body lies without teleporting
+REACTION ANIMATION TEST: FAIL (83 assertions)

@@ -1,0 +1,51 @@
+{
+  "version": "20.0.0-test1",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "save_profiles": "isolated temporary XDG directories",
+  "checks": [
+    {
+      "suite": "boss_presentation_v20_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 60
+    },
+    {
+      "suite": "response_effects_v19_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 53
+    },
+    {
+      "suite": "reaction_presentation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 36
+    },
+    {
+      "suite": "reaction_animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 83
+    },
+    {
+      "suite": "reaction_ui_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 35
+    },
+    {
+      "suite": "reaction_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 32
+    },
+    {
+      "suite": "travel_response_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 77
+    }
+  ],
+  "assertions": 376,
+  "passed": true
+}

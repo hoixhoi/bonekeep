@@ -1,0 +1,21 @@
+{
+  "baseline": "BONEKEEP_Motion_3D_Responses_Godot_4.7.2_v18.0.0-test1.zip",
+  "baseline_sha256": "69acbd73a404e094db0cb58f44f7f6a19e9d17b5283f6b8c6e25e2304d8be503",
+  "baseline_files": 348,
+  "missing_paths": [],
+  "artwork_files_verified": 100,
+  "artwork_changes": [],
+  "changed_baseline_paths": [
+    "CHANGELOG.md",
+    "CROSS_AI_HANDOFF.md",
+    "README.md",
+    "VALIDATION.md",
+    "VERSION.txt",
+    "project.godot",
+    "scripts/progress.gd",
+    "scripts/reaction_battle.gd",
+    "scripts/reaction_effects_3d.gd",
+    "tools/run_checks.py"
+  ],
+  "passed": true
+}

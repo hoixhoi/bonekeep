@@ -1,0 +1,33 @@
+{
+  "restored_v7_sheets_byte_identical": [
+    "paladin",
+    "rogue",
+    "druid",
+    "gunner",
+    "golem",
+    "bat",
+    "mushroom",
+    "wraith",
+    "shardbreaker",
+    "spore_matriarch",
+    "drowned_oracle",
+    "echo_queen",
+    "lantern_warden",
+    "crystal_regent"
+  ],
+  "legacy_sheets_pixels_identical": [
+    "warrior",
+    "wizard",
+    "cleric",
+    "ranger",
+    "orc",
+    "goblin",
+    "skeleton",
+    "wolf",
+    "necromancer",
+    "slime",
+    "bone_king"
+  ],
+  "restored_animation_metadata_exact": true,
+  "runtime_references_resolved": true
+}

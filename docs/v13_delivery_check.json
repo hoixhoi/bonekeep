@@ -1,0 +1,30 @@
+{
+  "version": "13.0.0-test1",
+  "base_zip": "BONEKEEP_Reaction_Animations_Godot_4.7.2_v12.0.0-test1.zip",
+  "all_base_project_paths_retained": true,
+  "base_file_count": 214,
+  "unchanged_base_files": 205,
+  "modified_base_files": [
+    "CHANGELOG.md",
+    "CROSS_AI_HANDOFF.md",
+    "MANIFEST.json",
+    "README.md",
+    "VALIDATION.md",
+    "VERSION.txt",
+    "project.godot",
+    "scripts/progress.gd",
+    "scripts/reaction_battle.gd"
+  ],
+  "unchanged_production_and_preserved_art_files": 100,
+  "production_catalog_unchanged": true,
+  "shared_Fighter_and_battle_unchanged": true,
+  "resolved_script_scene_resource_references": 77,
+  "unresolved_references": [],
+  "version_consistent": true,
+  "cold_import_and_main_scene_smoke_passed": true,
+  "automated_assertions": 1032,
+  "fresh_engine_still_captures": 31,
+  "contact_sheets": 2,
+  "gameplay_video": false,
+  "manifest_note": "MANIFEST.json is regenerated for v13 by the verified packager."
+}

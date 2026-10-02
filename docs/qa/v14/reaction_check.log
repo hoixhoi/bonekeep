@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NATURAL AUTO: won seconds=92.099999999999 responses={ "guard": 2, "disrupt": 3, "evade": 2, "heal": 2, "perfect": 4, "missed": 2 } cycle=["slam", "howl", "pounce", "slam", "howl", "pounce", "rend", "slam", "howl"]
+RUN manual: won HP=1364 seconds=116.149999999996 response={ "guard": 3, "disrupt": 3, "evade": 3, "heal": 1, "perfect": 9, "missed": 1 }
+RUN idle: lost HP=0 seconds=109.399999999996 response={ "guard": 0, "disrupt": 0, "evade": 0, "heal": 0, "perfect": 0, "missed": 9 }
+REACTION TEST: PASS (32 assertions)

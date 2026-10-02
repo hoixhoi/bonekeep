@@ -1,0 +1,24 @@
+# Godot generated import cache and local editor state
+.godot/
+
+# Local builds and recordings
+/build/
+/builds/
+/exports/
+/recordings/
+*.avi
+*.mp4
+*.mov
+
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Machine-specific files and secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example

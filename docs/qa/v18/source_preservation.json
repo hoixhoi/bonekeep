@@ -1,0 +1,22 @@
+{
+  "baseline": "BONEKEEP_Landing_Position_Godot_4.7.2_v15.0.0-test1.zip",
+  "baseline_sha256": "697f690b5f4dcff422dcd5a7b4277dbbfb425094cb52fc5952a63fc3836c4acd",
+  "baseline_files": 323,
+  "missing_paths": [],
+  "artwork_files_verified": 100,
+  "artwork_changes": [],
+  "changed_baseline_paths": [
+    "CHANGELOG.md",
+    "CROSS_AI_HANDOFF.md",
+    "README.md",
+    "VALIDATION.md",
+    "VERSION.txt",
+    "project.godot",
+    "scripts/progress.gd",
+    "scripts/reaction_battle.gd",
+    "tools/reaction_animation_check.gd",
+    "tools/run_checks.py",
+    "tools/travel_response_check.gd"
+  ],
+  "passed": true
+}

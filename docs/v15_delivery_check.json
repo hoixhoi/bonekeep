@@ -1,0 +1,30 @@
+{
+  "version": "15.0.0-test1",
+  "baseline_version": "14.0.0-test1",
+  "baseline_zip_sha256": "a499bbfb465b7b490df0fc9350ff49011133fdd0e9fcc75cf1bdb46b6b9aeb77",
+  "baseline_project_paths": 318,
+  "retained_baseline_project_paths": 318,
+  "removed_baseline_project_paths": [],
+  "changed_baseline_paths": [
+    "CHANGELOG.md",
+    "CROSS_AI_HANDOFF.md",
+    "MANIFEST.json",
+    "README.md",
+    "VALIDATION.md",
+    "VERSION.txt",
+    "project.godot",
+    "scripts/progress.gd",
+    "scripts/reaction_battle.gd"
+  ],
+  "unchanged_baseline_files_after_manifest_regeneration": 309,
+  "unchanged_production_assets": 58,
+  "unchanged_preserved_source_art_files": 42,
+  "shared_battle_and_fighter_unchanged": true,
+  "old_test_and_capture_tools_unchanged": true,
+  "gameplay_tests_executed": false,
+  "godot_or_import_executed": false,
+  "new_tests": 0,
+  "new_captures": 0,
+  "new_video_files": 0,
+  "archive_scope_note": "Inventory and artwork byte comparisons only. The packager regenerates and checks the complete archive CRC/size/hash inventory. No gameplay test results are claimed."
+}
