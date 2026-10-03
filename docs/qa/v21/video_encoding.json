@@ -1,0 +1,27 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 864,
+      "height": 1664,
+      "pix_fmt": "yuv420p",
+      "color_range": "tv",
+      "r_frame_rate": "30/1",
+      "duration": "17.100000",
+      "nb_read_frames": "513"
+    }
+  ],
+  "format": {
+    "duration": "17.100000",
+    "size": "4748455"
+  },
+  "passed": true,
+  "full_decode_passed": true,
+  "faststart": true,
+  "sha256": "3d777846a4f896249fa7b0dba8771491213d3f5ad4e5bf63d914c29c18f99d8f",
+  "output": "recordings/bonekeep-v21-boss-effects-demo.mp4",
+  "slow_motion_replay_rate": 0.4166666666666667,
+  "showcase_setup": true
+}

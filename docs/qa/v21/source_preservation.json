@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "fe4d35aa3acf45617a514f41e649086c3c36827b",
+  "baseline_files": 417,
+  "missing_paths": [],
+  "artwork_files_verified": 100,
+  "artwork_changes": [],
+  "protected_gameplay_and_generated_source_changes": [],
+  "changed_baseline_paths": [
+    "CROSS_AI_HANDOFF.md",
+    "README.md",
+    "VALIDATION.md",
+    "VERSION.txt",
+    "project.godot",
+    "scripts/progress.gd",
+    "scripts/reaction_battle.gd",
+    "scripts/reaction_effects_2d.gd",
+    "scripts/reaction_effects_3d.gd",
+    "tools/run_checks.py"
+  ],
+  "passed": true
+}
