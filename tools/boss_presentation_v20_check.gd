@@ -145,7 +145,7 @@ func run() -> void:
 	b._hurt(e,99999,Color.WHITE)
 	verify(b.coins==coins and b.presentation.shot.age==age,"repeated damage cannot repeat death rewards or presentation")
 	frames(16)
-	verify(b._reaction_frame(e)==Fighter.atlas.wolf.poses.down and e.death_landing_fx,"Boss death retains actual down pose and one landing effect")
+	verify(b._reaction_frame(e)==Fighter.atlas[e.get("skin",e.kind)].poses.down and e.death_landing_fx,"Boss death retains actual down pose and one landing effect")
 	frames(65)
 	verify(b.state=="won" and b.road.boss_defeated and b.presentation.shot.is_empty(),"defeat cue yields to the normal one-time result screen")
 	b.reset_game()

@@ -1,35 +1,43 @@
-# v20.0.0-test1 validation
+# v22.0.0-test1 validation
 
-Godot **4.7.2.stable.official.ed1daf0bf**, isolated save profiles, exact complete v19 baseline.
+Godot **4.7.2.stable.official.ed1daf0bf**, Compatibility renderer, isolated temporary save profiles. The v20 validation is preserved at `docs/history/VALIDATION_v20.md`.
 
-## Automated checks — 376 assertions PASS
+## Automated checks — 1,498 assertions PASS
 
 | Suite | Assertions | Coverage |
 |---|---:|---|
-| boss_presentation_v20_check | 60 | Safe arrival/enrage, actual Perfect, pause/x2/Reduce Motion, input buffer/revalidation, capped shake/motion, death/rewards/reset, full Auto/manual presentation-on/off comparisons. |
-| response_effects_v19_check | 53 | Actual Sidestep snapshots/whiff, one-shot landings, recovery/Revive meshes, recipients, lifecycle/caps/clocks. |
-| reaction_presentation_check | 36 | Guard/Disrupt meshes/anchors, retained motion/landing behavior. |
-| reaction_animation_check | 83 | Input, recoil, death/revive, viewport boundaries. |
-| reaction_ui_check | 35 | Existing warning/NOW/success prompts. |
-| reaction_check | 32 | Damage/charges, Boss cycle, complete Auto/manual/idle outcomes. |
-| travel_response_check | 77 | Doubled recoil, original/restored hero travel and wave transitions. |
+| animation_check | 726 | All original 25 actors/334 frames, source bounds, legacy pose maps, release timing, visual skins, portraits. |
+| fenfang_sprite_v22_check | 240 | New 20-frame atlas/sequence content and bounds, release/state timing, ordinary wolf isolation, actual Perfect/ordinary Guard effects, clocks/lifetimes/caps/reset, original edge retreat/landing/recoil/death positions. |
+| boss_presentation_v20_check | 60 | Arrival/enrage/Perfect holds, buffering, pause/×2/Reduce Motion, death/rewards, natural Auto/manual comparisons. |
+| response_effects_v19_check | 53 | Sidestep snapshots/whiff, one-shot landings, recovery/revival, recipients and effect lifecycle. |
+| reaction_presentation_check | 36 | Guard/Disrupt meshes/anchors and retained landing behavior. |
+| reaction_animation_check | 83 | Recoil, input, death/revival and viewport boundaries. |
+| reaction_ui_check | 35 | Existing warning/NOW/success feedback and response controls. |
+| reaction_check | 32 | Damage/charges, fixed move cycle and complete battle outcomes. |
+| travel_response_check | 77 | Doubled retreat, landing/stand/walk and wave transitions. |
+| campaign_check | 44 | Campaign progression and stage behavior. |
+| gameplay_check | 45 | Walking, melee/projectile release, revival, route/Boss victory and restart. |
+| crystal_check | 67 | Existing cave actors/stages/skills. |
 
-The six legacy suites use original simulation-second fixtures with the new presentation clock disabled. The separate v20 suite exercises live holds and full presentation-on/off pairs at 60 Hz. Both Auto and manual clear with identical final HP, response counts, Boss move history, stars and simulated duration between each pair. Auto: 1,379 HP, 89.4167 simulated battle seconds, 146 held playback frames. Manual: 1,364 HP, 115.9333 seconds, 171 held frames. The added playback frames equal intentional holds exactly.
+Every suite was executed. Relevant suites were rerun after the logical-boundary fix and the new edge regressions; the machine-readable report consolidates their latest passing runs. Logs are under `docs/qa/v22`. Legacy asset-count assertions now account for the new dedicated actor while retaining their original 25-actor pose checks.
 
-Existing travel regression: 2,796 eligible movement samples, zero frozen. Logs and machine-readable results are under docs/qa/v20.
+Natural Auto/manual old-skin/new-skin comparisons preserve frame-by-frame Boss positions, HP, party HP, responses, move history, duration and win. Auto retains 1,379 party HP and 89.4167 simulated seconds; manual retains 1,364 HP and 115.9333 seconds. A separate edge fixture found a 4.74-pixel Disrupt difference when new sprite widths fed into landing bounds. The fix retains the original wolf envelope; regression coverage compares old/new positions and displayed feet during Disrupt, Guard recoil and death at screen x=650 and x=750.
 
-## Rendered evidence
+`python3 tools/build_assets.py --check` passes: **26 actors / 354 source frames / 16 skills / 8 portraits / 14 environment layers**, plus catalog-backed four-frame enrage VFX. Accepted generated sheets pass strict source/output containment QC with no empty or paste-clamped frames. All existing production image files remain byte-identical to the imported baseline. New body art reassembles byte-for-byte from the preserved processed frames.
 
-Twelve 864×1536 PNGs in previews/v20, successfully rendered with desktop OpenGL Compatibility on Mesa llvmpipe: arrival, paused arrival, enrage, four windups, Perfect Guard hold, Boss defeat/results and reduced-motion cues. Each draw preserves the logical camera and actual unit positions. HUD and controls remain fixed.
+## Real rendered evidence
 
-Still fixtures use known positions and trigger outcomes solely for QA; natural full-stage checks use the actual travel/combat flow. The virtual display emits only an unsupported-VSync warning, with no remaining script/render errors. No new gameplay video.
+Twelve **864×1536** desktop OpenGL Compatibility PNGs in `previews/v22` cover arrival, idle, all four windups, Perfect Guard/contact debris, enrage, enraged warning, defeat and Reduce Motion. Every draw preserves logical camera and actual unit positions. The renderer is Mesa llvmpipe OpenGL 4.5 on a temporary dummy Xorg display; no script/render errors, only an unsupported virtual-display VSync warning. The temporary display was stopped after capture.
 
-## Source and package integrity
+`fenfang_v22_comparison.png` shows warning, Perfect Guard and enrage together; `fenfang_v22_battle_detail.png` provides a closer battlefield view. These are real game captures with deterministic QA fixtures, not generated mockups. Captures establish appearance and draw-state preservation; they do not measure hardware performance.
 
-build_assets.py --check validates 25 actors, 334 frames, 16 skills, 8 portraits and 14 environment layers. All 100 production/source asset files are byte-identical to v19. Catalog, shared battle/Fighter/rules and v19 effect implementations are unchanged. All 377 baseline project paths remain; v19 handoff/validation are also preserved under history.
+## Reproduce
 
-MANIFEST.json inventories every deliverable project file. The ZIP packager verifies complete entry set, duplicate paths, CRC, sizes and SHA-256. Only regenerable editor/import/Python caches are excluded; original/source art, tools, historical QA and current stills are included.
+Open `project.godot` with Godot 4.7.2 once to import assets, or run `godot --headless --editor --path . --import`. Then run:
 
-## Limits
+```sh
+python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v22
+python3 tools/build_assets.py --check
+```
 
-This is targeted Stage 1 verification, not a new twelve-stage regression. Phone/tablet hardware profiling, mobile/Web exports and prolonged-device performance remain unmeasured. Software-rendered stills do not establish device performance.
+PNG capture uses `tools/capture_fenfang_v22.gd` and needs a graphical display. No gameplay video was requested or created. Mobile/Web exports and phone/tablet performance remain unmeasured. `MANIFEST.json` still describes the original delivered v20 ZIP; this release is a Git branch update.

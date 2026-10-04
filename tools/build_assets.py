@@ -26,7 +26,15 @@ def validate(catalog):
         with Image.open(p) as im:
             if im.mode != 'RGBA' or im.getextrema()[3][0] != 0:
                 raise ValueError(f'{kind}: character sheet must have real transparency')
-            expected = 16 if actor['layout'] == 'actions16' else 10
+            if actor['layout'] == 'sequence':
+                expected = len(actor['frames'])
+                animations = actor.get('animations', {})
+                if not animations or any(not indices or any(type(n) is not int or not 0 <= n < expected for n in indices) for indices in animations.values()):
+                    raise ValueError(f'{kind}: invalid authored animation sequence')
+            elif actor['layout'] in ('actions16', 'legacy10'):
+                expected = 16 if actor['layout'] == 'actions16' else 10
+            else:
+                raise ValueError(f'{kind}: unknown animation layout')
             if len(actor['frames']) != expected or len(actor['pivots']) != expected:
                 raise ValueError(f'{kind}: inconsistent frame/pivot count')
             if len({tuple(b) for b in actor['frames']}) != expected:
@@ -45,6 +53,16 @@ def validate(catalog):
             if actor['base_height'] <= 0: raise ValueError(f'{kind}: invalid scale')
     for theme, images in catalog['environments'].items():
         for value in images.values(): path(value)
+    for name, effect in catalog.get('vfx', {}).items():
+        p = path(effect['path'])
+        if hashlib.sha256(p.read_bytes()).hexdigest() != effect['source']['sha256']:
+            raise ValueError(f'{name}: effect differs from its recorded source')
+        with Image.open(p) as im:
+            if im.mode != 'RGBA' or im.getextrema()[3][0] != 0:
+                raise ValueError(f'{name}: effect requires transparency')
+            for x, y, w, h in effect['frames']:
+                if any(type(n) is not int for n in (x,y,w,h)) or min(x,y)<0 or min(w,h)<=0 or x+w>im.width or y+h>im.height:
+                    raise ValueError(f'{name}: invalid VFX frame bounds')
     if sorted(p['id'] for p in catalog['ui']['skills']) != list(range(16)):
         raise ValueError('Expected all sixteen skill IDs')
     if len(catalog['ui']['portraits']) != 8: raise ValueError('Expected eight portraits')
@@ -70,7 +88,11 @@ def generated_text(catalog):
     env_text = header
     for theme,images in catalog['environments'].items():
         env_text += 'const '+theme.upper()+' = '+gd_dict_preloads(images)+'\n'
-    return {'scripts/animation_data.gd':animations, 'scripts/ui_assets.gd':ui_text,'scripts/environment_assets.gd':env_text}
+    effects = catalog.get('vfx', {})
+    vfx_text = header + 'const TEXTURES = '+gd_dict_preloads({k:v['path'] for k,v in effects.items()})+'\n'
+    vfx_text += 'const DATA = '+json.dumps(effects,indent=2)+'\n'
+    return {'scripts/animation_data.gd':animations, 'scripts/ui_assets.gd':ui_text,
+            'scripts/environment_assets.gd':env_text, 'scripts/vfx_assets.gd':vfx_text}
 
 def crop(item):
     with Image.open(path(item['source'])) as source:
@@ -111,7 +133,8 @@ def run(check=False):
         if check:
             if target.read_text() != text: raise ValueError('Stale generated file: '+relative)
         else: target.write_text(text)
-    print(('CHECK' if check else 'BUILD')+' OK: 25 actors / 334 source frames / 16 skills / 8 portraits / 14 environment layers')
+    frame_count = sum(len(actor['frames']) for actor in catalog['actors'].values())
+    print(f"{'CHECK' if check else 'BUILD'} OK: {len(catalog['actors'])} actors / {frame_count} source frames / 16 skills / 8 portraits / 14 environment layers")
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

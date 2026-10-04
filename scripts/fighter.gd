@@ -66,10 +66,33 @@ static func tick(unit: Dictionary, dt: float) -> bool:
 static func busy(unit: Dictionary) -> bool:
 	return unit["state"] in ["attack", "cast", "special", "revive", "stun", "down", "dead", "victory"]
 
+static func sequence_frame(unit: Dictionary, action: String, phase: float) -> int:
+	# Authored visual sequences sample simulation time without owning any events.
+	var data: Dictionary = atlas[unit.get("skin",unit["kind"])]
+	var sequence: Array = data.get("animations",{}).get(action,[])
+	if sequence.is_empty(): return data["poses"]["idle"][0]
+	return sequence[clampi(int(clampf(phase,0.0,1.0)*sequence.size()),0,sequence.size()-1)]
+
 static func frame(unit: Dictionary, reduced_idle: bool = false) -> int:
 	# Boss AI kind and visual skin are independent; use the skin's pose map.
 	var data: Dictionary = atlas[unit.get("skin",unit["kind"])]
 	var poses: Dictionary = data["poses"]
+	if data.has("animations"):
+		match unit["state"]:
+			"down", "dead": return sequence_frame(unit,"down",float(unit["dead_time"])/0.32)
+			"attack", "cast", "special":
+				var magic: bool = unit["state"] == "cast" and unit["skill"] >= 0 and unit["skill"] not in [8,10,14]
+				var phase: float = 0.5*clampf(float(unit["anim"])/maxf(0.001,float(unit["windup"])),0.0,1.0)
+				if unit["released"]:
+					phase=0.5+0.5*clampf((float(unit["anim"])-float(unit["windup"]))/maxf(0.001,float(unit["duration"])-float(unit["windup"])),0.0,1.0)
+				return sequence_frame(unit,"cast" if magic else "attack",phase)
+			"walk":
+				return poses["walk"][int(unit["anim"]*8.5)%poses["walk"].size()]
+			"stun": return poses["hurt"]
+			"victory": return poses["victory"]
+			"revive": return poses["idle"][0]
+		if unit["hurt"]>0: return poses["hurt"]
+		return poses["idle"][0 if reduced_idle else int(unit["anim"]*6.0)%poses["idle"].size()]
 	match unit["state"]:
 		"down", "dead": return poses["falling"] if unit["anim"] < 0.20 else poses["down"]
 		"revive": return poses["down"] if unit["anim"] < 0.18 else (poses["falling"] if unit["anim"] < 0.40 else poses["idle"][0])

@@ -5,7 +5,9 @@ const Motion = preload("res://scripts/reaction_motion.gd")
 const ResponseEffects3D = preload("res://scripts/reaction_effects_3d.gd")
 const ResponseEffects2D = preload("res://scripts/reaction_effects_2d.gd")
 const BossPresentation = preload("res://scripts/boss_presentation.gd")
+const FenfangEffects = preload("res://scripts/fenfang_effects.gd")
 var presentation := BossPresentation.new()
+var fenfang_fx := FenfangEffects.new()
 var buffered_skills: Dictionary = {}
 var drawing_world := false
 var logical_camera := 0.0
@@ -48,6 +50,8 @@ func reset_game() -> void:
 	buffered_skills.clear()
 	stepping_combat=false
 	response_particles.clear()
+	fenfang_fx.clear()
+	fenfang_fx.reduced_motion=Progress.reduce_motion
 	if not is_instance_valid(response_fx):
 		response_fx=ResponseEffects3D.new()
 		response_fx.name="ResponseEffects3D"
@@ -206,7 +210,13 @@ func _reaction_foot(u: Dictionary) -> Vector2:
 	# Keep an on-screen reacting actor visible. Knockdown ticks commit this
 	# bounded foot to the combat position so standing up cannot reveal an old anchor.
 	if (u.hp<=0 or not _reaction_animation(u).is_empty()) and anchor.x>=0 and anchor.x<=864:
-		var data: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))
+		# This bound is committed to combat positions during knockdown. Fenfang's
+		# new body art must retain the original wolf's logical retreat envelope.
+		var boundary_unit := u
+		if u.get("skin",u.kind)=="fenfang":
+			boundary_unit=u.duplicate()
+			boundary_unit.skin="wolf"
+		var data: Dictionary=Fighter.sprite(boundary_unit.get("skin",boundary_unit.kind),_reaction_frame(boundary_unit))
 		var scale_factor: float=u.height/data.base_height
 		var left: float=data.pivot.x*scale_factor
 		var right: float=(data.region.size.x-data.pivot.x)*scale_factor
@@ -279,6 +289,7 @@ func _spawn_encounter() -> void:
 
 func _spawn_boss() -> void:
 	super._spawn_boss()
+	if stage_id==0: boss.skin="fenfang"
 	boss.merge({"hp":4200,"max_hp":4200,"damage":18,"special_cd":1.1,"cycle":0,"move_key":"slam","vulnerable":0.0,"threat_id":-1,"rate":2.8},true)
 	wave_max_hp=boss.max_hp
 	threat_gap=1.2
@@ -488,6 +499,7 @@ func _resolve_threat(e: Dictionary) -> void:
 		heroes[0].guard_impact=0.26
 		for target in targets:
 			response_fx.spawn("guard",_guard_anchor(target),target.id,perfect)
+			if perfect: fenfang_fx.guard_impact(e,_guard_anchor(target),_reaction_foot(e)+Vector2(camera_x,0))
 		_sync_response_fx(0.0)
 		_response_success("Guard",perfect,"Damage stopped • enemy exposed" if perfect else "Damage reduced by 75%")
 	threat_gap=1.3
@@ -597,6 +609,8 @@ func _step(dt: float) -> void:
 	_sync_response_fx(dt)
 	response_particles.reduced_motion=Progress.reduce_motion
 	response_particles.tick(dt)
+	fenfang_fx.reduced_motion=Progress.reduce_motion
+	fenfang_fx.tick(dt)
 	# Presentation time stays readable at x2; the same pause gate freezes it.
 	response_feedback_left=maxf(0,response_feedback_left-dt/float(speed))
 	notice_time = maxf(0,notice_time - dt)
@@ -777,7 +791,15 @@ func _draw_reaction_prompts() -> void:
 func _reaction_frame(u: Dictionary) -> int:
 	var poses: Dictionary=Fighter.atlas[u.get("skin",u.kind)].poses
 	# Death always takes priority over temporary walking or stun animations.
-	if u.hp<=0: return poses.falling if u.dead_time<0.20 else poses.down
+	if u.hp<=0:
+		if u.get("skin",u.kind)=="fenfang": return Fighter.frame(u,Progress.reduce_motion)
+		return poses.falling if u.dead_time<0.20 else poses.down
+	if u.boss and u.get("skin",u.kind)=="fenfang" and presentation.shot.get("kind","")=="enrage" and presentation.shot.get("id",-1)==u.id:
+		# The phase-change howl is visual only; the suspended threat keeps its live timer.
+		var enrage_age: float=clampf(float(presentation.shot.age)/maxf(0.01,float(presentation.shot.duration)),0.0,1.0)
+		var enrage_phase := 0.55 if Progress.reduce_motion else minf(enrage_age*1.8,0.70)
+		if not Progress.reduce_motion and enrage_age>=0.80: enrage_phase=0.90
+		return Fighter.sequence_frame(u,"cast",enrage_phase)
 	var animation: Dictionary=_reaction_animation(u)
 	if not animation.is_empty():
 		var elapsed: float=animation.elapsed
@@ -808,11 +830,16 @@ func _reaction_frame(u: Dictionary) -> int:
 			if u.released: return poses.special_impact if u.anim<u.windup+0.16 else poses.recovery
 			if u.move_key=="pounce": return poses.walk[1%poses.walk.size()]
 			return poses.cast_windup if u.move_key=="howl" else poses.special_windup
-		if u.released: return 6
-		if u.move_key=="howl": return 9
-		if u.move_key=="pounce": return 2
-		if u.move_key=="rend": return 7
-		return 5
+		if u.get("skin",u.kind)=="fenfang":
+			# The visual impact lands at the existing release, regardless of enrage speed.
+			var phase: float=0.5*clampf(float(u.anim)/maxf(0.01,float(u.windup)),0.0,1.0)
+			if u.released: phase=0.5+0.5*clampf((float(u.anim)-float(u.windup))/maxf(0.01,float(u.duration)-float(u.windup)),0.0,1.0)
+			return Fighter.sequence_frame(u,"cast" if u.move_key=="howl" else "attack",phase)
+		if u.released: return poses.special_impact
+		if u.move_key=="howl": return poses.special_windup
+		if u.move_key=="pounce": return poses.walk[1%poses.walk.size()]
+		if u.move_key=="rend": return poses.hurt
+		return poses.attack_windup
 	return Fighter.frame(u,Progress.reduce_motion)
 
 func _sprite_rect(u: Dictionary) -> Rect2:
@@ -870,6 +897,9 @@ func _draw_weapon_trail(u: Dictionary, foot: Vector2) -> void:
 func _draw_actors() -> void:
 	# The rear rune sectors sit behind the sprites; the shield and near shards overlap.
 	response_particles.reduced_motion=Progress.reduce_motion
+	fenfang_fx.reduced_motion=Progress.reduce_motion
+	if not boss.is_empty(): fenfang_fx.draw_boss(self,boss,_reaction_foot(boss),clock,presentation.shot,false)
+	fenfang_fx.draw_pass(self,camera_x,false)
 	_sync_response_fx(0.0)
 	response_fx.draw_pass(self,false)
 	response_particles.draw_pass(self,camera_x,false)
@@ -889,7 +919,7 @@ func _draw_actors() -> void:
 		if u.hero and guard_left>0 and u.hp>0:
 			_draw_shield(pos+Vector2(35,-u.height*0.45),53,Color(0.75,0.88,1,0.8))
 		if not u.hero and u.hp>0:
-			if u.enraged: draw_circle(pos+Vector2(0,-u.height*0.75),7,Color("#ff754f"))
+			if u.enraged and not FenfangEffects.is_fenfang(u): draw_circle(pos+Vector2(0,-u.height*0.75),7,Color("#ff754f"))
 			if u.state=="special" and not u.released:
 				var wind: float=clampf(u.anim/maxf(0.01,u.windup-u.hold),0,1)
 				var source := pos+Vector2(-25,-u.height*0.67)
@@ -904,6 +934,8 @@ func _draw_actors() -> void:
 		if u.hp>0 and not u.boss: _bar(Rect2(pos.x-35,pos.y-u.height-19,70,11),u.hp,u.max_hp,Color("#63e969") if u.hero else Color("#ed6170"))
 	response_fx.draw_pass(self,true)
 	response_particles.draw_pass(self,camera_x,true)
+	if not boss.is_empty(): fenfang_fx.draw_boss(self,boss,_reaction_foot(boss),clock,presentation.shot,true)
+	fenfang_fx.draw_pass(self,camera_x,true)
 
 func _draw() -> void:
 	super._draw()

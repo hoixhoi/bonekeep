@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STAGE 1: won encounters=3 boss=true stars=3 seconds=94.7
+STAGE 2: won encounters=2 boss=true stars=3 seconds=41.2
+STAGE 3: won encounters=3 boss=true stars=3 seconds=56.2
+STAGE 4: won encounters=3 boss=true stars=3 seconds=76.9
+STAGE 5: won encounters=3 boss=true stars=3 seconds=88.6
+STAGE 6: won encounters=4 boss=true stars=3 seconds=120.0
+CAMPAIGN_CHECK: PASS (44 assertions)

@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE fenfang_arrival png=0 world_restore=true
+CAPTURE fenfang_idle png=0 world_restore=true
+CAPTURE fenfang_warning_slam png=0 world_restore=true
+CAPTURE fenfang_warning_howl png=0 world_restore=true
+CAPTURE fenfang_warning_pounce png=0 world_restore=true
+CAPTURE fenfang_warning_rend png=0 world_restore=true
+CAPTURE fenfang_perfect_guard png=0 world_restore=true
+CAPTURE fenfang_guard_debris png=0 world_restore=true
+CAPTURE fenfang_enrage png=0 world_restore=true
+CAPTURE fenfang_enraged_warning png=0 world_restore=true
+CAPTURE fenfang_defeated png=0 world_restore=true
+CAPTURE fenfang_reduced_motion_enrage png=0 world_restore=true

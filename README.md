@@ -1,4 +1,8 @@
-# BONEKEEP — v20.0.0-test1（Boss 演出與命中回饋）
+# BONEKEEP — v22.0.0-test1（Fenfang 新圖集與特效）
+
+Stage 1 Fenfang now uses a dedicated reference-inspired charcoal wolf sprite with a spiked mane, red eyes and twenty authored frames across idle, walking, attack, howl and defeat. Its warning runes, gold Perfect Guard contact burst and crimson enrage aura follow actual combat events. Ordinary wolves and other bosses retain their existing art. Combat values, release timing, controls, response windows, save schema and the v20 presentation clock are preserved.
+
+Use Godot 4.7.2 with the Compatibility renderer. Reduce Motion keeps static readable cues and disables the animated aura. Details and reproducible artwork provenance are in `docs/fenfang_v22.md` and `art_source/fenfang`; rendered previews are in `previews/v22`. The v20 baseline description below remains for context.
 
 以完整 v19 專案為基礎，加入第一關 Fenfang 的登場字卡、狂暴提示、四種招式的身體重心，以及倒地後的擊敗提示。Boss 攻擊有輕微戰場震動；真正 Perfect 成功有約 0.07 秒定格，期間的技能按鍵會暫存並在恢復後重新檢查。
 

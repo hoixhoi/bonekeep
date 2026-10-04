@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "fenfang",
+  "processing": {
+    "cell_size": 384,
+    "fit_scale": 0.84,
+    "trim_border": 4,
+    "edge_clean_depth": 3,
+    "align": "feet",
+    "shared_scale": true,
+    "scale_strategy": "preserve",
+    "component_mode": "largest",
+    "component_padding": 0,
+    "min_component_area": 1,
+    "edge_touch_margin": 0
+  },
+  "output_origin": [
+    192.0,
+    354
+  ],
+  "reference": {
+    "target": "creature",
+    "mode": "idle",
+    "rows": 2,
+    "cols": 2,
+    "body_scale_mean": 0.5256013284932655,
+    "body_scale_cv": 0.00542300772868939,
+    "anchor_y_mean": 0.8199404761904762
+  },
+  "qc": {
+    "max_body_scale_drift": 0.1
+  }
+}

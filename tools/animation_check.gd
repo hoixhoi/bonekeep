@@ -10,9 +10,11 @@ func check(ok: bool, message: String) -> void:
   failed = true
   printerr("FAIL: ",message)
 func _initialize() -> void:
- check(Fighter.atlas.size()==25,"all 25 visual actors available")
+ check(Fighter.atlas.size()==26,"all 26 visual actors available")
  var total := 0
  for kind in Fighter.atlas:
+  # New variable-length sequences have their own release/pose coverage in v22.
+  if Fighter.atlas[kind].layout=="sequence": continue
   var authored16: bool = Fighter.atlas[kind].layout=="actions16"
   var count := 16 if authored16 else 10
   var unit = Fighter.make(0,kind,true,Vector2.ZERO,100,10,100,50,1,140)

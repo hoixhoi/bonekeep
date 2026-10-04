@@ -5,10 +5,10 @@ config_version=5
 [application]
 
 config/name="Small Heroes - Crystal Caverns"
-config/version="20.0.0-test1"
+config/version="22.0.0-test1"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/description="v20: Stage 1 Boss arrival, enrage and defeat presentation; restrained world camera shake and Perfect hitstop. Original artwork, response effects and combat values preserved."
+config/description="v22: Reference-inspired Fenfang wolf sprite, authored body animation, runic attack warnings, gold Perfect Guard impact and crimson enrage aura. Existing combat and controls preserved."
 
 [autoload]
 

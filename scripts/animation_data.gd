@@ -5,6 +5,7 @@ const SHEETS = {
     "assets/characters/bosses/crystal_regent.png": preload("res://assets/characters/bosses/crystal_regent.png"),
     "assets/characters/bosses/drowned_oracle.png": preload("res://assets/characters/bosses/drowned_oracle.png"),
     "assets/characters/bosses/echo_queen.png": preload("res://assets/characters/bosses/echo_queen.png"),
+    "assets/characters/bosses/fenfang.png": preload("res://assets/characters/bosses/fenfang.png"),
     "assets/characters/bosses/lantern_warden.png": preload("res://assets/characters/bosses/lantern_warden.png"),
     "assets/characters/bosses/shardbreaker.png": preload("res://assets/characters/bosses/shardbreaker.png"),
     "assets/characters/bosses/spore_matriarch.png": preload("res://assets/characters/bosses/spore_matriarch.png"),
@@ -4336,6 +4337,278 @@ const DATA = {
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
       "path": "bonekeep/assets/animations/v7/crystal_regent.png",
       "sha256": "28401f3b339d89679a4fd64eaf35d28e8a89822c72c0b186f7a37cd809c7f3bb"
+    }
+  },
+  "fenfang": {
+    "sheet": "assets/characters/bosses/fenfang.png",
+    "layout": "sequence",
+    "category": "bosses",
+    "frames": [
+      [
+        66,
+        208,
+        246,
+        155
+      ],
+      [
+        432,
+        205,
+        250,
+        158
+      ],
+      [
+        834,
+        203,
+        247,
+        160
+      ],
+      [
+        1200,
+        207,
+        249,
+        156
+      ],
+      [
+        63,
+        593,
+        257,
+        155
+      ],
+      [
+        447,
+        589,
+        253,
+        158
+      ],
+      [
+        839,
+        590,
+        254,
+        158
+      ],
+      [
+        1211,
+        591,
+        251,
+        157
+      ],
+      [
+        74,
+        984,
+        244,
+        146
+      ],
+      [
+        438,
+        985,
+        255,
+        146
+      ],
+      [
+        794,
+        975,
+        275,
+        157
+      ],
+      [
+        1200,
+        974,
+        249,
+        157
+      ],
+      [
+        65,
+        1361,
+        247,
+        154
+      ],
+      [
+        435,
+        1360,
+        245,
+        155
+      ],
+      [
+        839,
+        1349,
+        241,
+        166
+      ],
+      [
+        1200,
+        1360,
+        248,
+        155
+      ],
+      [
+        72,
+        1739,
+        243,
+        160
+      ],
+      [
+        444,
+        1765,
+        268,
+        134
+      ],
+      [
+        834,
+        1775,
+        273,
+        123
+      ],
+      [
+        1195,
+        1783,
+        287,
+        114
+      ]
+    ],
+    "pivots": [
+      [
+        126.0,
+        146
+      ],
+      [
+        144.0,
+        149
+      ],
+      [
+        126.0,
+        151
+      ],
+      [
+        144.0,
+        147
+      ],
+      [
+        129.0,
+        145
+      ],
+      [
+        129.0,
+        149
+      ],
+      [
+        121.0,
+        148
+      ],
+      [
+        133.0,
+        147
+      ],
+      [
+        118.0,
+        138
+      ],
+      [
+        138.0,
+        137
+      ],
+      [
+        166.0,
+        147
+      ],
+      [
+        144.0,
+        148
+      ],
+      [
+        127.0,
+        145
+      ],
+      [
+        141.0,
+        146
+      ],
+      [
+        121.0,
+        157
+      ],
+      [
+        144.0,
+        146
+      ],
+      [
+        120.0,
+        151
+      ],
+      [
+        132.0,
+        125
+      ],
+      [
+        126.0,
+        115
+      ],
+      [
+        149.0,
+        107
+      ]
+    ],
+    "base_height": 157.25,
+    "poses": {
+      "idle": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "walk": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack_windup": 8,
+      "attack_impact": 10,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 14,
+      "hurt": 16,
+      "falling": 17,
+      "down": 19,
+      "victory": 14,
+      "special_windup": 12,
+      "special_impact": 10
+    },
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "walk": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "cast": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "down": [
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "source": {
+      "release": "22.0.0-test1",
+      "path": "art_source/fenfang",
+      "sha256": "54796cdfb14adb763c750438a22cbc210d6916946300d19e12a733f0212ae215"
     }
   }
 }

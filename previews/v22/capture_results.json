@@ -1,0 +1,145 @@
+{
+	"captures": [
+		{
+			"clock": 0.0,
+			"frame": 0,
+			"name": "fenfang_arrival",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.35,
+				"duration": 1.25,
+				"id": 100,
+				"kind": "intro"
+			},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0,
+			"frame": 0,
+			"name": "fenfang_idle",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0,
+			"frame": 9,
+			"name": "fenfang_warning_slam",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0,
+			"frame": 13,
+			"name": "fenfang_warning_howl",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0,
+			"frame": 9,
+			"name": "fenfang_warning_pounce",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0,
+			"frame": 9,
+			"name": "fenfang_warning_rend",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.166666666666667,
+			"frame": 16,
+			"name": "fenfang_perfect_guard",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 3.1692402822502,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.3,
+			"frame": 16,
+			"name": "fenfang_guard_debris",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.11218286406587,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0166666666666667,
+			"frame": 14,
+			"name": "fenfang_enrage",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.283333333333333,
+				"duration": 0.85,
+				"id": 100,
+				"kind": "enrage"
+			},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0166666666666667,
+			"frame": 9,
+			"name": "fenfang_enraged_warning",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.42,
+			"frame": 19,
+			"name": "fenfang_defeated",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.42,
+				"duration": 0.95,
+				"id": 100,
+				"kind": "defeat"
+			},
+			"skin": "fenfang"
+		},
+		{
+			"clock": 0.0166666666666667,
+			"frame": 14,
+			"name": "fenfang_reduced_motion_enrage",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"shake": 0.0,
+			"shot": {
+				"age": 0.283333333333333,
+				"duration": 0.85,
+				"id": 100,
+				"kind": "enrage"
+			},
+			"skin": "fenfang"
+		}
+	],
+	"passed": true
+}
