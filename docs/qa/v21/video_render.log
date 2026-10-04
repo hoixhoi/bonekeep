@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 864×1536 @ 30 FPS...
+VIDEO intro frame=0
+VIDEO attack_warning frame=47
+VIDEO FRAME 60 / 420
+VIDEO guard_input frame=95
+VIDEO perfect_contact frame=100
+VIDEO FRAME 120 / 420
+VIDEO enrage_threshold_damage frame=153
+VIDEO enrage_awakening frame=153
+VIDEO FRAME 180 / 420
+VIDEO enraged_attack_warning frame=192
+VIDEO enraged_guard_input frame=233
+VIDEO FRAME 240 / 420
+VIDEO FRAME 300 / 420
+VIDEO boss_defeat frame=300
+VIDEO FRAME 360 / 420
+VIDEO FRAME 420 / 420
+VIDEO DEMO: PASS
+--------------------------------------------------------------------------------
+Done recording movie at path: /tmp/bonekeep-v21-video/raw.avi
+420 frames at 30 FPS (movie length: 00:00:14:00), recorded in 00:00:46 (30% of real-time speed).
+CPU render time: 3.80 seconds (average: 9.04 ms/frame)
+GPU render time: 17.45 seconds (average: 41.55 ms/frame)
+Encoding time: 8.97 seconds (average: 21.36 ms/frame)
+--------------------------------------------------------------------------------

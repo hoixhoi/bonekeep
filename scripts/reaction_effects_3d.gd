@@ -13,6 +13,9 @@ var back_world: Node3D
 var front_world: Node3D
 var events: Array[Dictionary]=[]
 var reduced_motion := false
+var warning: Dictionary = {}
+var warning_meshes: Dictionary = {}
+var hex_mesh: ArrayMesh
 
 func _ready() -> void:
 	back_view=_viewport("BehindActors")
@@ -57,9 +60,102 @@ func clear() -> void:
 	for event in events:
 		event.back.free(); event.front.free()
 	events.clear()
+	clear_warning()
 	if is_instance_valid(back_view):
 		back_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		front_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
+
+func clear_warning() -> void:
+	if not warning.is_empty():
+		warning.back.free(); warning.front.free()
+		warning.clear()
+	_update_viewports()
+
+func _update_viewports() -> void:
+	if not is_instance_valid(back_view): return
+	# Pixel-art telegraphs need only half resolution, with no multisampling.
+	# Restore original shield/recovery quality as soon as a response event exists.
+	var warning_only := events.is_empty() and not warning.is_empty()
+	var size := SIZE/2 if warning_only else SIZE
+	var msaa := Viewport.MSAA_DISABLED if warning_only else Viewport.MSAA_2X
+	for view in [back_view,front_view]:
+		if view.size!=size: view.size=size
+		if view.msaa_3d!=msaa: view.msaa_3d=msaa
+	var mode := SubViewport.UPDATE_DISABLED if events.is_empty() and warning.is_empty() else SubViewport.UPDATE_ALWAYS
+	back_view.render_target_update_mode=mode
+	front_view.render_target_update_mode=mode
+
+func _warning_mesh(front: bool, glow: bool) -> ArrayMesh:
+	var key := "%s:%s" % [front,glow]
+	if warning_meshes.has(key): return warning_meshes[key]
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Perspective rings and short raised rails, split around the actors.
+	var start := PI if front else 0.0
+	var thickness := 7.0 if glow else 2.4
+	for radius in [132.0,100.0,65.0]:
+		for i in range(32):
+			var points: Array[Vector3]=[]
+			for corner in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,1)]:
+				var angle: float=start+(i+corner.x)*PI/32.0
+				var r: float=radius+lerpf(-thickness,thickness,corner.y)
+				points.append(Vector3(cos(angle)*r,sin(angle)*r*0.25,0))
+			for index in [0,1,2,0,2,3]: surface.add_vertex(points[index])
+	if not glow:
+		for i in range(9):
+			var angle := start+(i+0.5)*PI/9.0
+			var base := Vector3(cos(angle)*132,sin(angle)*33,0)
+			var points := [base+Vector3(-1.1,0,0),base+Vector3(1.1,0,0),base+Vector3(1.1,24,0),base+Vector3(-1.1,24,0)]
+			for index in [0,1,2,0,2,3]: surface.add_vertex(points[index])
+	surface.generate_normals()
+	var mesh := surface.commit()
+	warning_meshes[key]=mesh
+	return mesh
+
+func sync_warning(state: Dictionary, camera_x: float, reduced: bool) -> void:
+	if state.is_empty():
+		clear_warning()
+		return
+	if warning.is_empty():
+		var back := Node3D.new(); var front := Node3D.new()
+		back_world.add_child(back); front_world.add_child(front)
+		warning={"back":back,"front":front,"state":{},"meshes":[]}
+		for near in [false,true]:
+			var parent: Node3D=front if near else back
+			warning.meshes.append(_mesh(parent,_warning_mesh(near,true),Color("#ff492c"),0.17))
+			warning.meshes.append(_mesh(parent,_warning_mesh(near,false),Color("#ffad4a"),0.8))
+	warning.state=state
+	var point: Vector2=state.anchor-Vector2(camera_x,0)
+	warning.back.position=Vector3(point.x,-point.y,0)
+	warning.front.position=Vector3(point.x,-point.y,0)
+	var energy: float=state.energy
+	for i in range(warning.meshes.size()):
+		var node: MeshInstance3D=warning.meshes[i]
+		var material: StandardMaterial3D=node.material_override
+		material.albedo_color=Color("#ff492c" if i%2==0 else "#ffad48",energy*(0.32 if i%2==0 else 0.98))
+	# Progress changes brightness; the footprint never suggests a changing hitbox.
+	_update_viewports()
+
+func _shield_hex_mesh() -> ArrayMesh:
+	if hex_mesh!=null: return hex_mesh
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for column in range(-2,3):
+		for row in range(-4,5):
+			var center := Vector2(column*13.5,row*15.6+(7.8 if absi(column)%2 else 0.0))
+			for i in range(6):
+				var a := center+Vector2.from_angle(i*TAU/6.0)*9.0
+				var b := center+Vector2.from_angle((i+1)*TAU/6.0)*9.0
+				if Vector2(a.x/34.0,a.y/66.0).length()>0.94 or Vector2(b.x/34.0,b.y/66.0).length()>0.94: continue
+				var normal := (b-a).orthogonal().normalized()*0.55
+				var points: Array[Vector3]=[]
+				for p in [a-normal,a+normal,b+normal,b-normal]:
+					var radius: float=Vector2(p.x/34.0,p.y/66.0).length_squared()
+					points.append(Vector3(p.x,p.y,29.0-28.0*radius))
+				for index in [0,1,2,0,2,3]: surface.add_vertex(points[index])
+	surface.generate_normals()
+	hex_mesh=surface.commit()
+	return hex_mesh
 
 func _material(color: Color, alpha: float=1.0, lit: bool=false) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
@@ -82,12 +178,12 @@ func _mesh(parent: Node3D, mesh: Mesh, color: Color, alpha: float=1.0, lit: bool
 	parent.add_child(node)
 	return node
 
-func _ring(parent: Node3D, radius: float, thickness: float, color: Color) -> MeshInstance3D:
+func _ring(parent: Node3D, radius: float, thickness: float, color: Color, alpha: float=1.0) -> MeshInstance3D:
 	var torus := TorusMesh.new()
 	torus.inner_radius=radius-thickness
 	torus.outer_radius=radius+thickness
 	torus.rings=40; torus.ring_segments=8
-	var node := _mesh(parent,torus,color)
+	var node := _mesh(parent,torus,color,alpha)
 	node.rotation.x=PI*0.5
 	return node
 
@@ -118,7 +214,7 @@ func _arc_mesh(start: float, length: float, radius: float) -> ArrayMesh:
 	surface.generate_normals()
 	return surface.commit()
 
-func spawn(kind: String, world_anchor: Vector2, follow_id: int=-1, perfect: bool=false, actor_height: float=145.0) -> void:
+func spawn(kind: String, world_anchor: Vector2, follow_id: int=-1, perfect: bool=false, actor_height: float=145.0, enhanced: bool=false) -> void:
 	if not is_instance_valid(front_view) or kind not in ["guard","disrupt","recover","revive"]: return
 	if events.size()>=MAX_EVENTS:
 		var oldest: Dictionary=events.pop_front()
@@ -128,13 +224,19 @@ func spawn(kind: String, world_anchor: Vector2, follow_id: int=-1, perfect: bool
 	back_world.add_child(back); front_world.add_child(front)
 	var event := {"kind":kind,"anchor":world_anchor,"follow_id":follow_id,"age":0.0,
 		"duration":{"guard":0.62,"disrupt":0.72,"recover":0.85,"revive":1.05}[kind],
-		"back":back,"front":front,"pieces":[],"perfect":perfect,"height":actor_height}
+		"back":back,"front":front,"pieces":[],"perfect":perfect,"height":actor_height,"enhanced":enhanced and perfect}
 	if kind in ["recover","revive"]:
 		_build_recovery(event)
 	elif kind=="guard":
-		var shell := _mesh(front,_shield_mesh(),GOLD,0.34,true)
+		var shell := _mesh(front,_shield_mesh(),GOLD,0.46 if event.enhanced else 0.34,true)
 		shell.rotation.y=-0.25
-		var rim := _ring(front,48,1.6,GOLD)
+		if event.enhanced:
+			var hex := _mesh(front,_shield_hex_mesh(),Color("#fff0aa"),0.92)
+			hex.rotation.y=shell.rotation.y
+			event.hex=hex
+			var glow := _ring(front,50,4.5,GOLD,0.22)
+			glow.scale=Vector3(0.71,1,1.375)
+		var rim := _ring(front,48,2.4 if event.enhanced else 1.6,GOLD)
 		rim.scale=Vector3(0.71,1,1.375)
 		var halo := _ring(back,49,2.1,Color("#ca913a"))
 		halo.scale=Vector3(0.80,1,1.45)
@@ -160,8 +262,7 @@ func spawn(kind: String, world_anchor: Vector2, follow_id: int=-1, perfect: bool
 		core.radius=7; core.height=14; core.radial_segments=12; core.rings=6
 		event.core=_mesh(front,core,Color("#e5f9ff"))
 	events.append(event)
-	back_view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
-	front_view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	_update_viewports()
 	_animate(event)
 
 func _build_recovery(event: Dictionary) -> void:
@@ -226,16 +327,18 @@ func _animate(event: Dictionary) -> void:
 	var t: float=event.age/event.duration
 	var fade := clampf((1.0-t)/0.35,0,1)
 	_fade(event.back,fade); _fade(event.front,fade)
-	var appear := 0.78+0.22*clampf(t/0.12,0,1)
+	var appear := 1.0 if reduced_motion and event.enhanced else 0.78+0.22*clampf(t/0.12,0,1)
 	event.back.scale=Vector3.ONE*appear; event.front.scale=Vector3.ONE*appear
 	if event.kind in ["recover","revive"]:
 		_animate_recovery(event,t)
 		return
 	var pulse: MeshInstance3D=event.pulse
 	pulse.scale=Vector3.ONE*(1.0+(0.5 if reduced_motion else 1.7)*t)
+	if reduced_motion and event.enhanced: pulse.scale=Vector3.ONE
 	if event.has("core"):
 		event.core.scale=Vector3.ONE*maxf(0.01,1.0-t*3.0)
 	for piece in event.pieces:
+		piece.node.visible=not (reduced_motion and event.enhanced)
 		var distance := (10.0 if reduced_motion else 44.0)*maxf(0,t-0.12)
 		piece.node.position=piece.direction*distance
 		if event.kind=="guard": piece.node.position+=Vector3(17,0,32)
@@ -259,11 +362,9 @@ func tick(dt: float, camera_x: float, actor_anchors: Dictionary) -> void:
 		event.back.position=Vector3(point.x,-point.y,0)
 		event.front.position=Vector3(point.x,-point.y,0)
 		_animate(event)
-	if events.is_empty():
-		back_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
-		front_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	_update_viewports()
 
 func draw_pass(canvas: CanvasItem, front: bool) -> void:
-	if events.is_empty(): return
+	if events.is_empty() and warning.is_empty(): return
 	var view: SubViewport=front_view if front else back_view
 	canvas.draw_texture_rect(view.get_texture(),Rect2(Vector2.ZERO,Vector2(SIZE)),false)

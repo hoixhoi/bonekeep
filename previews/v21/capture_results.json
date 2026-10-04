@@ -1,0 +1,194 @@
+{
+	"captures": [
+		{
+			"burst": -1.0,
+			"clock": 0.0,
+			"enraged": false,
+			"name": "warning_prepare",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": true
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.0,
+			"enraged": false,
+			"name": "warning_now",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": true
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.0,
+			"enraged": false,
+			"name": "guard_unavailable",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": true
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.0,
+			"enraged": false,
+			"name": "warning_paused",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": true
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.166666666666667,
+			"enraged": false,
+			"name": "perfect_guard_contact",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 1,
+			"response_3d_events": 1,
+			"warning": false
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.28,
+			"enraged": false,
+			"name": "perfect_guard_shockwave",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 1,
+			"response_3d_events": 1,
+			"warning": false
+		},
+		{
+			"burst": 0.333333333333333,
+			"clock": 0.0166666666666667,
+			"enraged": true,
+			"name": "enrage_awakening",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": false
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.15,
+			"enraged": true,
+			"name": "enrage_persistent",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": true
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.55,
+			"enraged": false,
+			"name": "boss_death_clear",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 1,
+			"response_3d_events": 0,
+			"warning": false
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.0,
+			"enraged": false,
+			"name": "reduced_motion_warning",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": true
+		},
+		{
+			"burst": -1.0,
+			"clock": 0.17,
+			"enraged": false,
+			"name": "reduced_motion_perfect",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 1,
+			"response_3d_events": 1,
+			"warning": false
+		},
+		{
+			"burst": 0.333333333333333,
+			"clock": 0.0166666666666667,
+			"enraged": true,
+			"name": "reduced_motion_enrage",
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"warning": false
+		}
+	],
+	"desktop_frame_observations": [
+		{
+			"crack_cache": 1,
+			"median_frame_ms": 64.641,
+			"p95_frame_ms": 79.332,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"samples": 30,
+			"v21_enabled": false,
+			"viewport_count": 2,
+			"world_nodes": 6
+		},
+		{
+			"crack_cache": 1,
+			"median_frame_ms": 74.063,
+			"p95_frame_ms": 87.007,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"samples": 30,
+			"v21_enabled": true,
+			"viewport_count": 2,
+			"world_nodes": 8
+		},
+		{
+			"crack_cache": 1,
+			"median_frame_ms": 54.269,
+			"p95_frame_ms": 70.786,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"samples": 30,
+			"v21_enabled": false,
+			"viewport_count": 2,
+			"world_nodes": 6
+		},
+		{
+			"crack_cache": 2,
+			"median_frame_ms": 59.692,
+			"p95_frame_ms": 73.112,
+			"response_2d_events": 0,
+			"response_3d_events": 0,
+			"samples": 30,
+			"v21_enabled": true,
+			"viewport_count": 2,
+			"world_nodes": 6
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"passed": true
+}

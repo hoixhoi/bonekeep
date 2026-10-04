@@ -1,25 +1,26 @@
-# BONEKEEP v20.0.0-test1 handoff
+# BONEKEEP v21.0.0-test1 handoff
 
-User selected **Do v20**. Baseline: complete v19 ZIP, SHA-256 `564240fedf1d2174f8206f78e044204782fdc00bc908272fcccced5f668c31db`. Prior version records identify v20 as Boss/camera/Perfect presentation. Only Stage 1 Fenfang and the original four heroes are affected.
+User selected **Ok, do** after the V21 Boss VFX implementation plan. Baseline: the existing complete V20 Git import (`fe4d35a`). Scope: Stage 1 Fenfang warning, Perfect Guard contact, enrage aura/cracks/HUD. The three mockup columns are states within the existing portrait battle, not a new layout.
 
 ## Implementation
 
-- `boss_presentation.gd`: one bounded intro/enrage/defeat shot, one 70 ms Perfect hold, capped deterministic horizontal shake, once-per-Boss event keys and foot-anchored Boss motion. It never owns damage, RNG, positions or rewards.
-- `reaction_battle.gd` starts effects from actual spawn/enrage/success/death. Its new _process finishes the current original simulation frame before holding whole subsequent frames, with no catch-up. The stepping_combat guard preserves Auto and other releases in that same frame.
-- Intro 1.25 s and enrage 0.85 s freeze complete combat. Defeat 0.95 s is nonblocking and coexists with the original 1.15 s finishing. Presentation timers use real playback time, unaffected by x2 and frozen by pause.
-- Perfect input buffer: last slot per hero, normal revalidation/cost on resume; reject pause/cutscene presses; clear on reset, Boss death, loss/results.
-- Render-only shake: _draw_world saves logical camera and applies the offset for world/actors/projectiles/FX; _draw_top restores it before HUD. Do not use that temporary render camera in asynchronous gameplay callbacks. Captures assert logical camera and unit-position restoration.
-- Reduce Motion removes shake, hitstop, body transforms and intro slide, retaining safe static title cues. Existing v19 Reduce Motion behavior remains.
-- Shared battle.gd, Fighter, rules, catalog, original art and v19 FX files are unchanged. Progress only advances RELEASE_VERSION; save schema is unchanged.
+- `reaction_battle.gd` snapshots the existing combat hint once before world drawing. Warning geometry, Guard readiness/NOW and prompts share that state. Only slam/rend receive the Guard warning. Existing unavailability/active states remain authoritative.
+- `reaction_effects_3d.gd` has one persistent front/rear warning slot outside the four response-event slots. Four cached meshes form perspective rings and raised rails. The same two existing SubViewports use half resolution/no MSAA for warning-only rendering, restoring original quality for response events and stopping when empty.
+- Boss Perfect Guard alone enables the cached curved-shield hex pattern. `reaction_effects_2d.gd` adds one threat-keyed 0.48 s contact/shockwave event, with sparks ending at 0.27 s; the original shield lifetime remains 0.62 s. Pressing Guard alone never creates success VFX.
+- `boss_effects.gd` is a presentation-only RefCounted controller: world-foot charge arcs, deterministic low-density enrage aura/ground cracks, real-time burst sampled from the existing enrage shot, and fixed HUD accents. Body cracks are cached per-pose textures clipped to the original sprite alpha and drawn with the exact sprite transform; source PNGs are untouched.
+- Simulation VFX follow Pause/x2/Perfect hold. Awakening uses V20's 0.85 s real-time shot while combat is frozen. Reduce Motion keeps static readable cues, removes flowing arcs/aura, flying sparks/debris and shockwave expansion.
+- Warning clears on release/cancellation/death. Boss death/reset/loss/results clear persistent/contact VFX. Caches are bounded by Fenfang's original ten poses and four warning meshes. No added damage/RNG/positions/rewards, viewport, HDR bloom, audio or save fields.
 
 ## Verification
 
-**376 assertions PASS** across seven selected suites. Legacy fixtures disable the new presentation clock because their fixed durations measure simulation seconds. The new 60-check suite covers live holds and full Auto/manual runs with presentation on/off: same HP, responses, move history, stars and simulated duration; only intentional held frames extend playback.
+**435 assertions PASS** across eight suites on Godot 4.7.2; 59 new checks cover V21. Natural full Stage 1 Auto/manual pairs with V21 on/off and V20 on in both match HP, responses, cycle, timing, stars and earned coins exactly. Original 376 checks still pass.
 
-Twelve real OpenGL Compatibility PNGs cover arrival/pause, enrage, four windups, Perfect, defeat/results and Reduce Motion, with render-state restoration checks. Asset/source preservation evidence is under docs/qa/v20. Previous QA is historical.
+Twelve real OpenGL Compatibility PNGs in `previews/v21` cover warning/readiness, contact/shockwave, enrage/death and reduced motion. All confirm camera/position restoration. Same-scene 30-frame software-rendering observations are recorded in capture JSON and `VALIDATION.md`; warning-only resolution was reduced after the first observation showed high cost. Hardware/mobile/Web behavior remains unmeasured.
 
-Phone/tablet hardware FPS and mobile/Web exports remain unmeasured. No v20 video was requested. The prior v19 video is separate; its Drive upload was blocked pending explicit video-upload approval, so do not upload it silently.
+Assets/generated source consistency passes; baseline preservation evidence is under `docs/qa/v21`. V20 handoff and validation are archived under `docs/art/history`. No new ZIP; `MANIFEST.json` still inventories the original V20 package. The user subsequently requested a video demo: `tools/record_boss_effects_v21.gd` records real battle effects from a scripted showcase with two actual Perfects, enrage and death; `recordings/bonekeep-v21-boss-effects-demo.mp4` adds chapter labels and a slow-motion replay. Video event/encoding evidence lives under `docs/qa/v21`. Recordings remain untracked.
 
-## Preserve
+## Preserve and rerun
 
-Keep 2x actual knockdown retreat and v15 rise/walk-from-landing behavior. Sidestep must preserve paid ally casts. Responses stay on the right, targeting stays automatic, warnings and success remain visible. Preserve original art, v19 effect layering/caps, fixed Boss cycle and enrage values. Do not add sound/music, v16 UI or tutorial waves without selection.
+Preserve combat values, fixed Boss cycles and 40% enrage, right-side responses, automatic targeting, visible warnings/success, doubled real retreat and walking from actual landing positions. Retain V20 intro/enrage/defeat, camera restoration, Perfect whole-frame holds and input revalidation. Stages 2–12 use the unmodified shared battle controller.
+
+Run the eight suites listed in `VALIDATION.md` with `tools/run_checks.py`, plus `tools/build_assets.py --check`. `tools/capture_boss_effects_v21.gd` needs a graphical display and Compatibility renderer; it writes PNGs and desktop frame observations. Record/upload video only if requested. When a ZIP is requested, regenerate package metadata through the packaging tool.

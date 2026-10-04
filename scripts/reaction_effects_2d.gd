@@ -6,9 +6,22 @@ const MAX_GHOSTS := 3
 const WIND := Color("#b9eef0")
 var events: Array[Dictionary]=[]
 var reduced_motion := false
+var last_guard_key := ""
 
 func clear() -> void:
 	events.clear()
+	last_guard_key=""
+
+func perfect_guard(boss_id: int, threat_id: int, contact: Vector2, foot: Vector2) -> void:
+	var key := "%d:%d" % [boss_id,threat_id]
+	if key==last_guard_key: return
+	last_guard_key=key
+	_push({"kind":"perfect_guard","anchor":contact,"foot":foot,"age":0.0,"duration":0.48})
+
+func clear_boss_guard() -> void:
+	for i in range(events.size()-1,-1,-1):
+		if events[i].kind=="perfect_guard": events.remove_at(i)
+	last_guard_key=""
 
 func _push(event: Dictionary) -> void:
 	if events.size()>=MAX_EVENTS: events.pop_front()
@@ -121,6 +134,35 @@ func _landing(canvas: CanvasItem, event: Dictionary, camera_x: float, front: boo
 			var size := 2.0+float(i%2)
 			canvas.draw_colored_polygon(PackedVector2Array([point+Vector2(-size,0),point+Vector2(0,-size*0.8),point+Vector2(size,1),point+Vector2(0,size)]),Color("#b8ada0",fade*0.7))
 
+func _perfect_guard(canvas: CanvasItem, event: Dictionary, camera_x: float, front: bool) -> void:
+	var t: float=event.age/event.duration
+	var foot: Vector2=event.foot-Vector2(camera_x,0)
+	var contact: Vector2=event.anchor-Vector2(camera_x,0)
+	var fade := 1.0-t
+	var expansion := 72.0 if reduced_motion else 30.0+130.0*sqrt(t)
+	_ellipse(canvas,foot+Vector2(0,-2),Vector2(expansion,expansion*0.22),Color("#ffc45c",fade*0.18),9.0,0.0 if front else PI,PI if front else TAU)
+	_ellipse(canvas,foot+Vector2(0,-2),Vector2(expansion,expansion*0.22),Color("#ffdc86",fade*0.8),2.4,0.0 if front else PI,PI if front else TAU)
+	if not front: return
+	if reduced_motion:
+		canvas.draw_circle(contact,5,Color("#fff0b9",fade*0.65))
+		return
+	var spark_fade := maxf(0.0,1.0-event.age/0.27)
+	canvas.draw_circle(contact,27*spark_fade,Color("#ffcd64",0.22*spark_fade))
+	canvas.draw_circle(contact,12*spark_fade,Color("#ffe89a",0.6*spark_fade))
+	canvas.draw_circle(contact,7*spark_fade,Color("#fffbe1",spark_fade))
+	for i in range(12):
+		var angle := float(i)*TAU/12.0-0.12
+		var direction := Vector2.from_angle(angle)
+		var distance: float=event.age*(160.0+i%3*28.0)
+		var a: Vector2=contact+direction*(4+distance)
+		var end: Vector2=a+direction*(19.0+i%3*7.0)*spark_fade
+		canvas.draw_line(a,end,Color("#ffc95c",spark_fade*0.25),6,false)
+		canvas.draw_line(a,end,Color("#fff0bd",spark_fade),2,false)
+	for i in range(5):
+		var side := -1.0 if i%2==0 else 1.0
+		var point := foot+Vector2(side*(22.0+i*15.0+t*38.0),-sin(t*PI)*(14+i%3*7))
+		canvas.draw_rect(Rect2(point,Vector2(3+i%2,3)),Color("#cfb998",fade*0.65))
+
 func draw_pass(canvas: CanvasItem, camera_x: float, front: bool) -> void:
 	for event in events:
 		match event.kind:
@@ -129,3 +171,4 @@ func draw_pass(canvas: CanvasItem, camera_x: float, front: bool) -> void:
 			"miss":
 				if not front: _miss(canvas,event,camera_x)
 			"landing": _landing(canvas,event,camera_x,front)
+			"perfect_guard": _perfect_guard(canvas,event,camera_x,front)

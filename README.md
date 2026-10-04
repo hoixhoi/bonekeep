@@ -1,10 +1,10 @@
-# BONEKEEP — v20.0.0-test1（Boss 演出與命中回饋）
+# BONEKEEP — v21.0.0-test1（Boss 戰特效）
 
-以完整 v19 專案為基礎，加入第一關 Fenfang 的登場字卡、狂暴提示、四種招式的身體重心，以及倒地後的擊敗提示。Boss 攻擊有輕微戰場震動；真正 Perfect 成功有約 0.07 秒定格，期間的技能按鍵會暫存並在恢復後重新檢查。
+以 v20 專案為基礎，為第一關 Fenfang 加入立體地面預警、蓄力光弧與同步 Guard 亮框；真正 Perfect Guard 有六角盾、白金接觸火花與地面衝擊波。狂暴有一次覺醒爆發、持續紅色氣場、地面／身體裂紋及強化血條提示。原人物 PNG 與戰鬥數值不變。
 
-登場與狂暴演出安全凍結戰鬥。HUD、技能按鈕及預警固定；Pause、×2、Reduce Motion 均支援。保留 v17–v19 動作與特效、兩倍退步及從落地處起身前進、原角色素材與戰鬥數值。
+沿用 v20 的登場／狂暴安全凍結、70 ms Perfect 定格、技能暫存與輕微鏡頭回饋。HUD、技能按鈕及預警固定；Pause、×2、Reduce Motion 均支援。保留 v17–v19 動作與特效、兩倍退步及從落地處起身前進。
 
-只加入已選擇的 v20；v16 UI 重設、音效、音樂和教學波次仍待後續。本輪沒有新影片，先前的 v19 完整遊玩影片獨立保留。
+只處理第一關特效；v16 UI 重設、音效、音樂和教學波次仍待後續。V21 有實際遊戲 PNG，並依後續要求錄製特效示範 MP4，見 `recordings/bonekeep-v21-boss-effects-demo.mp4`。沒有新 ZIP；先前的 v19 完整遊玩影片獨立保留。
 
 用 Godot 4.7.2 開啟 `project.godot`，按 F5。主頁按 TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第一關固定 Warrior、Wizard、Cleric、Ranger；其他關卡沿用你保存的隊伍。
 
@@ -53,7 +53,7 @@
 - PREPARE → NOW 提示建議回應及剩餘時間；實際判定成功才顯示 SUCCESS。
 - 成功提示保留 1.3 秒實際時間，×2 下仍可閱讀；暫停凍結提示。
 
-本次 Boss 演出、時間與輸入規則見 `docs/reaction_trial_v20.md`。既有特效見 `docs/reaction_trial_v18.md` 及 `docs/reaction_trial_v19.md`。十二關、八位英雄、十六個技能、升級及存檔格式保留。
+本次特效與渲染預算見 `docs/reaction_trial_v21.md`；Boss 演出、時間與輸入規則見 `docs/reaction_trial_v20.md`。既有特效見 `docs/reaction_trial_v18.md` 及 `docs/reaction_trial_v19.md`。十二關、八位英雄、十六個技能、升級及存檔格式保留。
 
 ## 素材維護
 
@@ -66,15 +66,15 @@ python3 tools/build_assets.py --check
 
 工具驗證原圖雜湊、所有幀與語意姿勢、整數裁切及 UI 像素；由 catalog 產生 `scripts/animation_data.gd`、`scripts/ui_assets.gd`、`scripts/environment_assets.gd`。角色原圖及角色裁切不會被重新辨識或覆寫。兩個舊 build 指令現在導向同一流程，原版舊工具已封存。
 
-本版 376 項針對性檢查及範圍見 `VALIDATION.md` 與 `docs/qa/v20`，十二張靜態畫面見 `previews/v20`。早期日誌及畫面均保留為歷史資料。完整專案、原始／停用素材、工具及逐檔雜湊清單均包含於 ZIP。Godot 首次開啟會重建匯入快取。
+本版 435 項針對性檢查及範圍見 `VALIDATION.md` 與 `docs/qa/v21`，十二張實際渲染畫面見 `previews/v21`。早期日誌及畫面均保留為歷史資料。`MANIFEST.json` 保留原 v20 ZIP 的清單；本次為工作區更新，沒有產生新 ZIP。Godot 首次開啟會重建匯入快取。
 
 ## 重跑本版針對性檢查
 
 ```sh
-python3 tools/run_checks.py --godot /path/to/godot --suite boss_presentation_v20_check --suite response_effects_v19_check --suite reaction_presentation_check --suite reaction_animation_check --suite reaction_ui_check --suite reaction_check --suite travel_response_check
+python3 tools/run_checks.py --godot /path/to/godot --suite boss_effects_v21_check --suite boss_presentation_v20_check --suite response_effects_v19_check --suite reaction_presentation_check --suite reaction_animation_check --suite reaction_ui_check --suite reaction_check --suite travel_response_check
 python3 tools/build_assets.py --check
 ```
 
-檢查工具使用隔離的暫存存檔，不改動玩家進度。新的 `tools/capture_boss_presentation_v20.gd` 需要圖形顯示環境，只產生 PNG。3D 特效已在桌面 OpenGL Compatibility 軟體渲染環境檢查；手機實機效能尚未量測。
+檢查工具使用隔離的暫存存檔，不改動玩家進度。新的 `tools/capture_boss_effects_v21.gd` 需要圖形顯示環境，產生 PNG 與桌面 frame-time 觀察。3D 特效已在桌面 OpenGL Compatibility 軟體渲染環境檢查；手機實機效能尚未量測。
 
-既有六組固定時間 fixture 以模擬秒數檢查核心行為，關閉新增的演出時計；v20 新增的 60 項檢查另以完整演出開啟測試時間、輸入及全關卡 Auto／手動對照，避免將演出停格誤當作角色停止前進。
+既有六組固定時間 fixture 以模擬秒數檢查核心行為，關閉演出時計；v20 的 60 項檢查另以完整演出開啟測試時間、輸入及第一關 Auto／手動對照。V21 的 59 項檢查保留 v20 演出，驗證特效開關不改變完整第一關的判定與結果。
