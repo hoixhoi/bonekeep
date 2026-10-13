@@ -4,11 +4,13 @@
 
 新增環繞火柱、低矮地面火焰與暖光，以及四招專屬的 3D 出手效果：Slam 火焰衝擊環與餘燼、Howl 螺旋火柱、Pounce 前衝火尾、Rend 三道火爪。所有新效果共用原本的 3D 渲染層及戰鬥時計。
 
+整合 v21 的 Fenfang 立體地面預警、同步 Guard 亮框、Perfect Guard 六角盾與接觸衝擊波，以及狂暴覺醒、持續氣場、地面／身體裂紋及血條提示。狼怪火焰與這些效果共用原有兩個 3D SubViewport，保留原有戰鬥與回應判定。
+
 以 Godot **4.7.2** Compatibility 開啟根目錄 `project.godot`，按 F5 → TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第三波狼怪與最後 Fenfang 均有新演出。四招維持原有回應時機；影片六秒演出按每招實際蓄力長度調整。
 
 實作與重跑指令見 [docs/wolf_presentation_v23.md](docs/wolf_presentation_v23.md)，測試結果見 [VALIDATION.md](VALIDATION.md)，實際渲染 PNG 見 `previews/v23/`。角色原始圖集完整保留，以姿勢切換及局部變形產生新動作；環繞特效為真正 3D 網格。
 
-以下為初始 v20 專案的內容與操作說明；歷史 v20 驗證見 `docs/art/history/validation_v20.md`。`MANIFEST.json` 仍描述原始 v20 ZIP，本次為 v23 Git 工作分支，沒有重新打包 ZIP。
+以下保留初始 v20 專案的內容與操作說明；歷史 v20／v21 驗證見 `docs/art/history/validation_v20.md` 及 `docs/art/history/validation_v21.md`。v21 效果說明見 [docs/reaction_trial_v21.md](docs/reaction_trial_v21.md)。`MANIFEST.json` 仍描述原始 v20 ZIP，本次為 v23 Git 工作分支，沒有重新打包 ZIP。
 
 ## v20 基礎 — v20.0.0-test1（Boss 演出與命中回饋）
 
@@ -16,7 +18,7 @@
 
 登場與狂暴演出安全凍結戰鬥。HUD、技能按鈕及預警固定；Pause、×2、Reduce Motion 均支援。保留 v17–v19 動作與特效、兩倍退步及從落地處起身前進、原角色素材與戰鬥數值。
 
-只加入已選擇的 v20；v16 UI 重設、音效、音樂和教學波次仍待後續。本輪沒有新影片，先前的 v19 完整遊玩影片獨立保留。
+以上為 v20 基礎演出；本版另整合 v21 Boss 特效及 v23 狼怪動畫與火焰。v16 UI 重設、音效、音樂和教學波次仍待後續。v23 沒有錄製新影片；v21 影片製作紀錄保留在歷史驗證報告，遊戲錄影不納入 Git。
 
 用 Godot 4.7.2 開啟 `project.godot`，按 F5。主頁按 TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第一關固定 Warrior、Wizard、Cleric、Ranger；其他關卡沿用你保存的隊伍。
 
@@ -65,7 +67,7 @@
 - PREPARE → NOW 提示建議回應及剩餘時間；實際判定成功才顯示 SUCCESS。
 - 成功提示保留 1.3 秒實際時間，×2 下仍可閱讀；暫停凍結提示。
 
-本次 Boss 演出、時間與輸入規則見 `docs/reaction_trial_v20.md`。既有特效見 `docs/reaction_trial_v18.md` 及 `docs/reaction_trial_v19.md`。十二關、八位英雄、十六個技能、升級及存檔格式保留。
+Boss 演出、時間與輸入規則見 `docs/reaction_trial_v20.md`，預警／Perfect Guard／狂暴特效見 `docs/reaction_trial_v21.md`，狼怪火焰見 `docs/wolf_presentation_v23.md`。既有特效見 `docs/reaction_trial_v18.md` 及 `docs/reaction_trial_v19.md`。十二關、八位英雄、十六個技能、升級及存檔格式保留。
 
 ## 素材維護
 
@@ -78,15 +80,15 @@ python3 tools/build_assets.py --check
 
 工具驗證原圖雜湊、所有幀與語意姿勢、整數裁切及 UI 像素；由 catalog 產生 `scripts/animation_data.gd`、`scripts/ui_assets.gd`、`scripts/environment_assets.gd`。角色原圖及角色裁切不會被重新辨識或覆寫。兩個舊 build 指令現在導向同一流程，原版舊工具已封存。
 
-本版 376 項針對性檢查及範圍見 `VALIDATION.md` 與 `docs/qa/v20`，十二張靜態畫面見 `previews/v20`。早期日誌及畫面均保留為歷史資料。完整專案、原始／停用素材、工具及逐檔雜湊清單均包含於 ZIP。Godot 首次開啟會重建匯入快取。
+目前驗證狀態與範圍見 `VALIDATION.md`；v23 日誌與靜態畫面見 `docs/qa/v23` 及 `previews/v23`。v20／v21 日誌與畫面均保留為歷史資料。原始 ZIP 的逐檔雜湊清單保留於 `MANIFEST.json`，本次沒有新 ZIP。Godot 首次開啟會重建匯入快取。
 
 ## 重跑本版針對性檢查
 
 ```sh
-python3 tools/run_checks.py --godot /path/to/godot --suite boss_presentation_v20_check --suite response_effects_v19_check --suite reaction_presentation_check --suite reaction_animation_check --suite reaction_ui_check --suite reaction_check --suite travel_response_check
+python3 tools/run_checks.py --godot /path/to/godot --suite wolf_presentation_v23_check --suite boss_effects_v21_check --suite boss_presentation_v20_check --suite response_effects_v19_check --suite reaction_presentation_check --suite reaction_animation_check --suite reaction_ui_check --suite reaction_check --suite travel_response_check
 python3 tools/build_assets.py --check
 ```
 
-檢查工具使用隔離的暫存存檔，不改動玩家進度。新的 `tools/capture_boss_presentation_v20.gd` 需要圖形顯示環境，只產生 PNG。3D 特效已在桌面 OpenGL Compatibility 軟體渲染環境檢查；手機實機效能尚未量測。
+檢查工具使用隔離的暫存存檔，不改動玩家進度。`tools/capture_wolf_presentation_v23.gd` 及 `tools/capture_boss_effects_v21.gd` 需要圖形顯示環境，只產生 PNG。3D 特效已在桌面 OpenGL Compatibility 軟體渲染環境檢查；手機實機效能尚未量測。
 
-既有六組固定時間 fixture 以模擬秒數檢查核心行為，關閉新增的演出時計；v20 新增的 60 項檢查另以完整演出開啟測試時間、輸入及全關卡 Auto／手動對照，避免將演出停格誤當作角色停止前進。
+既有六組固定時間 fixture 以模擬秒數檢查核心行為，關閉新增的演出時計；v20／v21 專用檢查另以完整演出開啟測試時間、輸入及全關卡 Auto／手動對照，避免將演出停格誤當作角色停止前進。

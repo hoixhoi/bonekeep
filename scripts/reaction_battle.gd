@@ -7,8 +7,12 @@ const ResponseEffects2D = preload("res://scripts/reaction_effects_2d.gd")
 const BossPresentation = preload("res://scripts/boss_presentation.gd")
 const WolfMotion = preload("res://scripts/wolf_motion.gd")
 const WolfEffects3D = preload("res://scripts/wolf_effects_3d.gd")
+const BossEffects = preload("res://scripts/boss_effects.gd")
 var presentation := BossPresentation.new()
 var wolf_fx := WolfEffects3D.new()
+var boss_effects := BossEffects.new()
+var boss_vfx_hint: Dictionary = {}
+var boss_vfx_warning: Dictionary = {}
 var buffered_skills: Dictionary = {}
 var drawing_world := false
 var logical_camera := 0.0
@@ -47,6 +51,8 @@ func reset_game() -> void:
 	threat_history.clear()
 	reaction_animations.clear()
 	presentation.clear()
+	boss_effects.clear()
+	boss_vfx_hint.clear(); boss_vfx_warning.clear()
 	presentation.reduced_motion=Progress.reduce_motion
 	buffered_skills.clear()
 	stepping_combat=false
@@ -71,6 +77,7 @@ func _process(delta: float) -> void:
 	presentation.tick(minf(delta,0.25),Progress.reduce_motion)
 	if held:
 		# Hold whole frames: no catch-up burst or changes to the combat timestep.
+		_sync_boss_effects()
 		queue_redraw()
 		return
 	if not buffered_skills.is_empty():
@@ -78,8 +85,11 @@ func _process(delta: float) -> void:
 		buffered_skills.clear()
 		for hero in pending: use_skill(hero,pending[hero],false)
 	stepping_combat=true
+	var before_clock := clock
 	super._process(delta)
 	stepping_combat=false
+	boss_effects.tick(clock-before_clock)
+	_sync_boss_effects()
 	if state in ["won","lost"]:
 		buffered_skills.clear()
 		presentation.hitstop_left=0.0
@@ -496,7 +506,10 @@ func _resolve_threat(e: Dictionary) -> void:
 		_break_threat(e,perfect,"guard")
 		heroes[0].guard_impact=0.26
 		for target in targets:
-			response_fx.spawn("guard",_guard_anchor(target),target.id,perfect)
+			response_fx.spawn("guard",_guard_anchor(target),target.id,perfect,target.height,e.boss and boss_effects.enabled)
+		if perfect and e.boss and boss_effects.enabled and not targets.is_empty():
+			var recipient: Dictionary=targets[0]
+			response_particles.perfect_guard(e.id,e.threat_id,_guard_anchor(recipient)+Vector2(17,0),_reaction_foot(recipient)+Vector2(camera_x,0))
 		_sync_response_fx(0.0)
 		_response_success("Guard",perfect,"Damage stopped • enemy exposed" if perfect else "Damage reduced by 75%")
 	threat_gap=1.3
@@ -517,6 +530,9 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 	if u.boss and alive and u.hp<=0:
 		presentation.begin("defeat",u.id)
 		buffered_skills.clear()
+		boss_effects.clear(); boss_vfx_warning.clear()
+		response_fx.clear_warning()
+		response_particles.clear_boss_guard()
 
 func _float(pos: Vector2, value: String, color: Color) -> void:
 	if value in ["BLOCK","DODGE"]: return
@@ -551,6 +567,25 @@ func _sync_wolf_fx(dt: float) -> void:
 				wolf=e
 				break
 	wolf_fx.sync(wolf,Vector2.ZERO if wolf.is_empty() else _wolf_visual_foot(wolf),Progress.reduce_motion)
+
+func _sync_boss_effects() -> void:
+	# Called before world drawing, while camera_x is still the logical camera.
+	# One hint snapshot drives warning geometry, response button and prompt.
+	boss_vfx_hint=_combat_hint()
+	boss_vfx_warning={}
+	var active: bool=state=="battle" and not boss.is_empty() and boss.hp>0
+	if active and boss_effects.enabled and not presentation.cutscene_locked() and boss.state=="special" and not boss.released and boss.move_key in ["slam","rend"]:
+		var remaining: float=maxf(0,boss.windup-boss.anim)
+		boss_vfx_warning={"boss_id":boss.id,"threat_id":boss.threat_id,"move":boss.move_key,
+			"anchor":_reaction_foot(boss)+Vector2(camera_x,0),"remaining":remaining,"duration":boss.windup,
+			"progress":clampf(boss.anim/maxf(0.01,boss.windup),0,1),"now":boss_vfx_hint.get("now",false),
+			"highlight":boss_vfx_hint.get("highlight",false),"available":boss_vfx_hint.get("available",false)}
+		boss_vfx_warning.energy=BossEffects.warning_energy(boss_vfx_warning,Progress.reduce_motion)
+	var world_foot := Vector2.ZERO if boss.is_empty() else _reaction_foot(boss)+Vector2(camera_x,0)
+	boss_effects.sync(boss,world_foot,boss_vfx_warning,presentation.shot,active,Progress.reduce_motion)
+	if not active or not boss_effects.enabled:
+		response_particles.clear_boss_guard()
+	if is_instance_valid(response_fx): response_fx.sync_warning(boss_vfx_warning,camera_x,Progress.reduce_motion)
 
 func _tick_reactions(dt: float) -> void:
 	guard_left=maxf(0,guard_left-dt); guard_age+=dt
@@ -770,16 +805,20 @@ func _draw_response_card(hero: int, slot: int) -> void:
 		_center("DOWN" if h.hp<=0 else str(ceili(h.recharge)),Rect2(r.position+Vector2(0,20),Vector2(89,40)),25,PALE)
 	_center(Rules.NAMES[hero],Rect2(r.position.x-3,1336,96,28),21,PALE)
 	_center("%d / 2" % h.charges,Rect2(r.position.x,1362,89,24),18,color)
-	var hint := _combat_hint()
+	var hint := boss_vfx_hint
 	if not paused and not hint.is_empty() and hint.hero==hero and hint.highlight:
-		draw_rect(r.grow(3),GOLD,false,4)
+		if hero==0 and not boss_vfx_warning.is_empty():
+			var energy: float=boss_vfx_warning.energy
+			draw_rect(r.grow(6),Color("#ffb64e",energy*0.18),false,10)
+			draw_rect(r.grow(3),Color("#ffde86",energy),false,4)
+		else: draw_rect(r.grow(3),GOLD,false,4)
 		if hint.now:
 			draw_rect(Rect2(r.position+Vector2(9,3),Vector2(71,24)),NAVY)
 			_center("NOW",Rect2(r.position+Vector2(9,3),Vector2(71,24)),19,GOLD)
 
 func _draw_reaction_prompts() -> void:
 	if paused or state not in ["battle","finishing"] or presentation.cutscene_locked(): return
-	var hint := _combat_hint()
+	var hint := boss_vfx_hint
 	if not hint.is_empty():
 		var color: Color = Color("#9aff80") if hint.recovery else Color("#ffd087")
 		_frame(Rect2(66,282,732,122),color,Color("#091828"))
@@ -862,6 +901,7 @@ func _draw_actor_sprite(u: Dictionary, data: Dictionary, foot: Vector2, tint: Co
 		WolfMotion.draw_body(self,data,u.height,tint,float(motion.get("bend",0.0)))
 	else:
 		draw_texture_rect_region(data.texture,Rect2(-data.pivot*scale_factor,data.region.size*scale_factor),data.region,tint)
+	if u.boss and u.hp>0: boss_effects.draw_body(self,data,scale_factor,float(motion.get("bend",0.0)))
 	draw_set_transform(Vector2.ZERO)
 
 func _actor_motion(u: Dictionary) -> Dictionary:
@@ -883,11 +923,12 @@ func _draw_top() -> void:
 		drawing_world=false
 	super._draw_top()
 	if not boss.is_empty() and boss.hp>0:
+		boss_effects.draw_hud(self,Rect2(130,190,604,74))
 		var threshold := 154.0+556.0*0.4
 		draw_line(Vector2(threshold,233),Vector2(threshold,252),Color("#ffd18c"),2.0)
 		if boss.enraged:
-			draw_rect(Rect2(620,196,99,26),Color("#642634"))
-			_center("ENRAGED",Rect2(620,198,99,22),16,Color("#ffb398"))
+			draw_rect(Rect2(620,196,99,26),Color("#a22d3b") if boss_effects.enabled else Color("#642634"))
+			_center("ENRAGED",Rect2(620,198,99,22),16,Color("#ffe2ba") if boss_effects.enabled else Color("#ffb398"))
 
 func _draw_weapon_trail(u: Dictionary, foot: Vector2) -> void:
 	# A short directional accent follows the existing release, never triggers a hit.
@@ -906,6 +947,8 @@ func _draw_actors() -> void:
 	# The rear rune sectors sit behind the sprites; the shield and near shards overlap.
 	response_particles.reduced_motion=Progress.reduce_motion
 	_sync_response_fx(0.0)
+	response_fx.sync_warning(boss_vfx_warning,camera_x,Progress.reduce_motion)
+	boss_effects.draw_pass(self,camera_x,false)
 	response_fx.draw_pass(self,false)
 	response_particles.draw_pass(self,camera_x,false)
 	var units := heroes+enemies
@@ -924,7 +967,7 @@ func _draw_actors() -> void:
 		if u.hero and guard_left>0 and u.hp>0:
 			_draw_shield(pos+Vector2(35,-u.height*0.45),53,Color(0.75,0.88,1,0.8))
 		if not u.hero and u.hp>0:
-			if u.enraged: draw_circle(pos+Vector2(0,-u.height*0.75),7,Color("#ff754f"))
+			if u.enraged and not (u.boss and boss_effects.enabled): draw_circle(pos+Vector2(0,-u.height*0.75),7,Color("#ff754f"))
 			if u.state=="special" and not u.released:
 				var wind: float=clampf(u.anim/maxf(0.01,u.windup-u.hold),0,1)
 				var source := pos+Vector2(-25,-u.height*0.67)
@@ -939,8 +982,10 @@ func _draw_actors() -> void:
 		if u.hp>0 and not u.boss: _bar(Rect2(pos.x-35,pos.y-u.height-19,70,11),u.hp,u.max_hp,Color("#63e969") if u.hero else Color("#ed6170"))
 	response_fx.draw_pass(self,true)
 	response_particles.draw_pass(self,camera_x,true)
+	boss_effects.draw_pass(self,camera_x,true)
 
 func _draw() -> void:
+	_sync_boss_effects()
 	super._draw()
 	_draw_boss_cinematic()
 	_draw_reaction_prompts()

@@ -5,6 +5,9 @@ working on branch `v23` created from the imported v20 project. Visual reference:
 orange/gold ground seals, growing fire vortex, embers, crouch/snarl and outward
 release. Scope is Fenfang and the ordinary Stage 1 wolf. See
 `docs/wolf_presentation_v23.md` for reference provenance, timing and architecture.
+The branch also integrates the v21 Boss effects from `main`; their original
+handoff and validation are preserved verbatim in `docs/art/history/handoff_v21.md`
+and `docs/art/history/validation_v21.md`.
 
 ## Implementation
 
@@ -24,23 +27,42 @@ release. Scope is Fenfang and the ordinary Stage 1 wolf. See
 - Pause, Perfect hold and x2 use the existing clocks. Reduce Motion retains a
   static ground cue and neutral body transforms. VFX clips to the battlefield.
 - `reaction_effects_3d.gd` now keeps shared views active while wolf fire is visible.
-  The old restart check recognises the hidden fixed-size wolf mesh cache.
-- Version markers advance to 23.0.0-test1. Save schema remains unchanged.
+  Warning-only rendering retains its reduced resolution; wolf fire and response
+  events keep the original full resolution/MSAA. Reset retains the hidden, bounded
+  wolf mesh cache while clearing warnings and transient response events.
+- Integrated v21: the shared combat hint drives Fenfang Slam/Rend ground
+  warnings and Guard readiness/NOW. Boss Perfect Guard adds the cached hex shield
+  plus contact sparks/shockwave only after an actual success. `boss_effects.gd`
+  retains the enrage burst/aura, ground cracks, sprite-alpha-clipped body cracks
+  and HUD accents. Warning, response and wolf layers share the existing two
+  SubViewports and respect cancellation, cleanup, clocks and Reduce Motion.
+  Enrage body cracks use the same wolf bend/lattice as the sprite, keeping the
+  alpha-clipped overlay aligned throughout the new motion.
+- Version markers remain 23.0.0-test1. Save schema remains unchanged.
 
 ## Verification and artifacts
 
 See current `VALIDATION.md`, `docs/qa/v23`, and actual OpenGL stills under
 `previews/v23`. New checks cover lifecycle, clocks, four attack moves, geometry
 bounds, ordinary wolves, visual-skin scope and enabled/disabled combat outcomes.
-Prior v20 handoff and validation are retained in `docs/art/history/`.
+**558 assertions pass across all nine suites** on the integrated branch,
+including 123 wolf checks and all 59 v21 Boss-effect checks. The current
+validation report records integration evidence and its remaining limits. Prior
+v20/v21 handoff and validation are retained in `docs/art/history/`.
 
-No new source sprites, catalog changes, audio, gameplay recordings, exported
-builds or ZIP package were produced. `MANIFEST.json` still inventories the v20
-ZIP; regenerate with the project packager only when producing a new ZIP.
+The v23 work produced no new source sprites, catalog changes, audio, gameplay
+recordings, exported builds or ZIP package. The historical v21 report records
+its separately requested video demo; recordings remain untracked. `MANIFEST.json`
+still inventories the v20 ZIP; regenerate with the project packager only when
+producing a new ZIP.
 
 ## Preserve
 
-Keep the existing combat values and Boss cycle, right-side responses, automatic
-targeting, warnings/success cues, doubled recoil and movement from the landing
-point. Shared battle.gd/Fighter/rules and the other campaign stages are unchanged.
+Keep the existing combat values, fixed Boss cycle and 40% enrage, right-side
+responses, automatic targeting, warnings/success cues, doubled recoil and movement
+from the landing point. Shared battle.gd/Fighter/rules and the other campaign stages are unchanged.
 Use Godot 4.7.2 Compatibility. Mobile/Web performance and exports are not validated.
+
+Run all nine suites listed in `README.md`, plus `tools/build_assets.py --check`.
+The v23 wolf and v21 Boss capture tools require a graphical display and the
+Compatibility renderer. Record/upload video only when requested.

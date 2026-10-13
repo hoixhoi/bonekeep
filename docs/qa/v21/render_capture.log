@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE warning_prepare png=0 world_restore=true
+CAPTURE warning_now png=0 world_restore=true
+CAPTURE guard_unavailable png=0 world_restore=true
+CAPTURE warning_paused png=0 world_restore=true
+CAPTURE perfect_guard_contact png=0 world_restore=true
+CAPTURE perfect_guard_shockwave png=0 world_restore=true
+CAPTURE enrage_awakening png=0 world_restore=true
+CAPTURE enrage_persistent png=0 world_restore=true
+CAPTURE boss_death_clear png=0 world_restore=true
+CAPTURE reduced_motion_warning png=0 world_restore=true
+CAPTURE reduced_motion_perfect png=0 world_restore=true
+CAPTURE reduced_motion_enrage png=0 world_restore=true

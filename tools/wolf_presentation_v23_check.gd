@@ -28,6 +28,10 @@ func descendants(node: Node, kind: String="") -> int:
 	var result := 1 if kind.is_empty() or node.is_class(kind) else 0
 	for child in node.get_children(): result+=descendants(child,kind)
 	return result
+func render_budget(size: Vector2i, msaa: int, update: int) -> bool:
+	for view in [b.response_fx.back_view,b.response_fx.front_view]:
+		if view.size!=size or view.msaa_3d!=msaa or view.render_target_update_mode!=update: return false
+	return true
 func fire_state(node: Node, state: Dictionary, visible_only: bool=false) -> Dictionary:
 	# Compare actual rendered geometry and explicit shader clocks, including new
 	# layers. Instance IDs remain stable when depth sorting reparents a mesh.
@@ -200,6 +204,22 @@ func run() -> void:
 	verify(descendants(b.response_fx,"SubViewport")==2,"repeated attacks never allocate additional render targets")
 	b.wolf_fx.cancel(); b.response_fx.tick(0.0,b.camera_x,{})
 	verify(not b.wolf_fx.active and b.response_fx.front_view.render_target_update_mode==SubViewport.UPDATE_DISABLED,"cancelled fire leaves idle viewports suspended")
+
+	e=setup("slam",0.6); b._sync_boss_effects()
+	verify(b.wolf_fx.active and not b.response_fx.warning.is_empty() and descendants(b.response_fx,"SubViewport")==2,"wolf fire and the Boss warning coexist in the same two viewports")
+	verify(render_budget(Vector2i(864,960),Viewport.MSAA_2X,SubViewport.UPDATE_ALWAYS),"combined warning and wolf fire retain full resolution and 2X MSAA in both layers")
+	var warning_node: Node=b.response_fx.warning.front
+	b.wolf_fx.cancel()
+	verify(not b.wolf_fx.active and b.response_fx.warning.front==warning_node,"cancelling wolf fire preserves the live Boss warning")
+	verify(render_budget(Vector2i(432,480),Viewport.MSAA_DISABLED,SubViewport.UPDATE_ALWAYS),"warning-only rendering returns both viewports to its half-resolution budget")
+	b.response_fx.clear_warning()
+	verify(render_budget(Vector2i(864,960),Viewport.MSAA_2X,SubViewport.UPDATE_DISABLED),"clearing the final warning suspends both empty viewports")
+	b._sync_wolf_fx(0.0)
+	verify(b.wolf_fx.active and render_budget(Vector2i(864,960),Viewport.MSAA_2X,SubViewport.UPDATE_ALWAYS),"wolf fire alone restores full rendering in both layers")
+	b._sync_boss_effects(); b.response_fx.spawn("recover",Vector2(300,700)); b.response_fx.clear()
+	verify(b.response_fx.events.is_empty() and b.response_fx.warning.is_empty() and b.wolf_fx.active and render_budget(Vector2i(864,960),Viewport.MSAA_2X,SubViewport.UPDATE_ALWAYS),"clearing response events and warning leaves active wolf fire rendering")
+	b.wolf_fx.cancel()
+	verify(render_budget(Vector2i(864,960),Viewport.MSAA_2X,SubViewport.UPDATE_DISABLED),"cancelling the final fire suspends both shared viewports")
 
 	for key in ["slam","howl","pounce","rend"]:
 		for response in [false,true]:

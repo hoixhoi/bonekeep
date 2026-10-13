@@ -51,11 +51,20 @@ sections behind and in front of the actor. `scripts/shaders/wolf_flame.gdshader`
 supplies the flame edges and hot cores with explicit simulation-time uniforms.
 No extra SubViewport, autonomous particle clock or random gameplay calls are used.
 
+The integrated v21 warning rings, Guard readiness cues and Perfect Guard feedback
+share this renderer with the wolf fire. Warning-only rendering can use the lower
+resolution; active wolf fire or response events retain the original full
+resolution and MSAA. Clearing one layer preserves any other active layer.
+Enrage body cracks use the wolf sprite's same bend/lattice, keeping the runtime
+alpha-clipped overlay aligned while the neck and chest move.
+
 `scripts/wolf_fire_layers_3d.gd` and `scripts/shaders/wolf_fire_volume.gdshader`
 add 16 flame plumes built from crossed curved surfaces, eight low crown sectors,
 and two soft ground-glow halves. The complete presentation caches **141 meshes**
 once (86 original + 26 charge layers + 29 attack accents), reusing them across
-attacks and resets. Front flame columns stay low so the wolf remains readable.
+attacks and resets. The shared renderer retains these 141 cached wolf meshes
+alongside v21 warning/Guard resources without adding viewports. Front flame
+columns stay low so the wolf remains readable.
 
 Pause and Perfect hitstop freeze the charge and residue. ×2 uses the existing
 simulation speed. Reduce Motion retains a static ground seal, with neutral body
@@ -68,7 +77,8 @@ boundaries so attack instructions and bottom controls remain readable.
 ```sh
 python3 tools/build_assets.py --check
 python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v23 \
-  --suite wolf_presentation_v23_check --suite boss_presentation_v20_check \
+  --suite wolf_presentation_v23_check --suite boss_effects_v21_check \
+  --suite boss_presentation_v20_check \
   --suite response_effects_v19_check --suite reaction_presentation_check \
   --suite reaction_animation_check --suite reaction_ui_check \
   --suite reaction_check --suite travel_response_check

@@ -330,10 +330,8 @@ func _animate() -> void:
 func _update_renderer() -> void:
 	if not is_instance_valid(renderer): return
 	renderer.external_active = active
-	if is_instance_valid(renderer.back_view):
-		var update := SubViewport.UPDATE_ALWAYS if active or not renderer.events.is_empty() else SubViewport.UPDATE_DISABLED
-		renderer.back_view.render_target_update_mode = update
-		renderer.front_view.render_target_update_mode = update
+	# Warning, response events and wolf fire share one render-quality decision.
+	renderer._update_viewports()
 
 func mesh_count() -> int:
 	return _mesh_total
