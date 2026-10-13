@@ -1,4 +1,14 @@
-# BONEKEEP — v20.0.0-test1（Boss 演出與命中回饋）
+# BONEKEEP — v23.0.0-test1（狼怪動畫與 3D 火焰特效）
+
+依用戶提供的狼王影片，加入 Fenfang 及第一關普通狼怪的蓄力蹲伏、昂首露齒、出手與收招動作，以及地面法陣、環繞身體的立體火焰環、火星及出手爆發。火焰依實際招式的蓄力與 release 事件播放，支援 Pause、×2、Perfect 定格與 Reduce Motion。
+
+以 Godot **4.7.2** Compatibility 開啟根目錄 `project.godot`，按 F5 → TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第三波狼怪與最後 Fenfang 均有新演出。四招維持原有回應時機；影片六秒演出按每招實際蓄力長度調整。
+
+實作與重跑指令見 [docs/wolf_presentation_v23.md](docs/wolf_presentation_v23.md)，測試結果見 [VALIDATION.md](VALIDATION.md)，實際渲染 PNG 見 `previews/v23/`。角色原始圖集完整保留，以姿勢切換及局部變形產生新動作；環繞特效為真正 3D 網格。
+
+以下為初始 v20 專案的內容與操作說明；歷史 v20 驗證見 `docs/art/history/validation_v20.md`。`MANIFEST.json` 仍描述原始 v20 ZIP，本次為 v23 Git 工作分支，沒有重新打包 ZIP。
+
+## v20 基礎 — v20.0.0-test1（Boss 演出與命中回饋）
 
 以完整 v19 專案為基礎，加入第一關 Fenfang 的登場字卡、狂暴提示、四種招式的身體重心，以及倒地後的擊敗提示。Boss 攻擊有輕微戰場震動；真正 Perfect 成功有約 0.07 秒定格，期間的技能按鍵會暫存並在恢復後重新檢查。
 

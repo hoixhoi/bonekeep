@@ -13,6 +13,8 @@ var back_world: Node3D
 var front_world: Node3D
 var events: Array[Dictionary]=[]
 var reduced_motion := false
+# Shared by the cached wolf effects; both layers still use these two viewports.
+var external_active := false
 
 func _ready() -> void:
 	back_view=_viewport("BehindActors")
@@ -57,7 +59,7 @@ func clear() -> void:
 	for event in events:
 		event.back.free(); event.front.free()
 	events.clear()
-	if is_instance_valid(back_view):
+	if is_instance_valid(back_view) and not external_active:
 		back_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		front_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 
@@ -259,11 +261,11 @@ func tick(dt: float, camera_x: float, actor_anchors: Dictionary) -> void:
 		event.back.position=Vector3(point.x,-point.y,0)
 		event.front.position=Vector3(point.x,-point.y,0)
 		_animate(event)
-	if events.is_empty():
+	if events.is_empty() and not external_active:
 		back_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		front_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 
 func draw_pass(canvas: CanvasItem, front: bool) -> void:
-	if events.is_empty(): return
+	if events.is_empty() and not external_active: return
 	var view: SubViewport=front_view if front else back_view
 	canvas.draw_texture_rect(view.get_texture(),Rect2(Vector2.ZERO,Vector2(SIZE)),false)

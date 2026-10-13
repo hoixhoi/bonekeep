@@ -5,7 +5,10 @@ const Motion = preload("res://scripts/reaction_motion.gd")
 const ResponseEffects3D = preload("res://scripts/reaction_effects_3d.gd")
 const ResponseEffects2D = preload("res://scripts/reaction_effects_2d.gd")
 const BossPresentation = preload("res://scripts/boss_presentation.gd")
+const WolfMotion = preload("res://scripts/wolf_motion.gd")
+const WolfEffects3D = preload("res://scripts/wolf_effects_3d.gd")
 var presentation := BossPresentation.new()
+var wolf_fx := WolfEffects3D.new()
 var buffered_skills: Dictionary = {}
 var drawing_world := false
 var logical_camera := 0.0
@@ -48,11 +51,13 @@ func reset_game() -> void:
 	buffered_skills.clear()
 	stepping_combat=false
 	response_particles.clear()
+	wolf_fx.clear()
 	if not is_instance_valid(response_fx):
 		response_fx=ResponseEffects3D.new()
 		response_fx.name="ResponseEffects3D"
 		add_child(response_fx)
 	else: response_fx.clear()
+	wolf_fx.setup(response_fx)
 	response_feedback=""; response_detail=""; response_feedback_left=0; response_feedback_serial=0
 	for k in response_stats: response_stats[k]=0
 	auto_mode=false
@@ -78,6 +83,7 @@ func _process(delta: float) -> void:
 	if state in ["won","lost"]:
 		buffered_skills.clear()
 		presentation.hitstop_left=0.0
+		wolf_fx.cancel()
 
 func _notice(_value: String, _duration: float = 1.0, _priority: bool = false) -> void:
 	# Keep unrelated skill/road announcements out of the reaction prompt area.
@@ -412,6 +418,7 @@ func _release_skill(h: Dictionary, id: int) -> void:
 	super._release_skill(h,id)
 
 func _break_threat(e: Dictionary, perfect: bool, reaction: String = "disrupt") -> void:
+	if WolfMotion.matches(e) and reaction=="disrupt": wolf_fx.cancel()
 	# Capture the displayed windup foot before released=true removes anticipation.
 	var visible_foot: Vector2=_reaction_foot(e)+Vector2(camera_x,0)
 	e.released=true; e.skill=-1; e.timer=1.0
@@ -441,6 +448,8 @@ func _resolve_threat(e: Dictionary) -> void:
 	var move: Dictionary=Rules.MOVES[e.move_key]
 	var guarded: bool = guard_left>0 and move.blockable
 	var dodged: bool = evade_left>0 and move.dodgeable
+	if WolfMotion.matches(e):
+		wolf_fx.release(e.move_key,_wolf_visual_foot(e),e.height,guarded or dodged)
 	var perfect := false
 	var scale_damage := 1.0
 	if dodged:
@@ -504,6 +513,7 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 	var alive: bool=u.hp>0
 	if not u.hero and u.get("vulnerable",0)>0: damage=roundi(damage*1.3)
 	super._hurt(u,damage,color)
+	if WolfMotion.matches(u) and alive and u.hp<=0: wolf_fx.cancel()
 	if u.boss and alive and u.hp<=0:
 		presentation.begin("defeat",u.id)
 		buffered_skills.clear()
@@ -521,11 +531,26 @@ func _guard_anchor(u: Dictionary) -> Vector2:
 
 func _sync_response_fx(dt: float) -> void:
 	if not is_instance_valid(response_fx): return
+	_sync_wolf_fx(dt)
 	var anchors: Dictionary={}
 	for h in heroes:
 		if h.hp>0: anchors[h.id]={"guard":_guard_anchor(h),"foot":_reaction_foot(h)+Vector2(camera_x,0)}
 	response_fx.reduced_motion=Progress.reduce_motion
 	response_fx.tick(dt,camera_x,anchors)
+
+func _wolf_visual_foot(u: Dictionary) -> Vector2:
+	var motion := _actor_motion(u)
+	return _reaction_foot(u)+motion.get("offset",Vector2.ZERO)+Vector2(0,-float(motion.lift))
+
+func _sync_wolf_fx(dt: float) -> void:
+	wolf_fx.tick(dt)
+	var wolf: Dictionary={}
+	if state in ["battle","finishing"]:
+		for e in enemies:
+			if WolfMotion.matches(e) and e.hp>0:
+				wolf=e
+				break
+	wolf_fx.sync(wolf,Vector2.ZERO if wolf.is_empty() else _wolf_visual_foot(wolf),Progress.reduce_motion)
 
 func _tick_reactions(dt: float) -> void:
 	guard_left=maxf(0,guard_left-dt); guard_age+=dt
@@ -804,6 +829,7 @@ func _reaction_frame(u: Dictionary) -> int:
 				if not u.released: return poses.cast_windup
 				return poses.cast_impact if u.anim<u.windup+0.16 else poses.recovery
 	if not u.hero and u.state=="special":
+		if WolfMotion.matches(u): return WolfMotion.frame(u,poses)
 		if not u.boss:
 			if u.released: return poses.special_impact if u.anim<u.windup+0.16 else poses.recovery
 			if u.move_key=="pounce": return poses.walk[1%poses.walk.size()]
@@ -820,17 +846,26 @@ func _sprite_rect(u: Dictionary) -> Rect2:
 	var scale_factor: float=u.height/d.base_height
 	var foot: Vector2=_reaction_foot(u)
 	var motion := _actor_motion(u)
+	foot+=motion.get("offset",Vector2.ZERO)+Vector2(0,-float(motion.lift))
 	var transform := Transform2D(float(motion.angle),motion.scale,0.0,foot)
 	return transform*Rect2(-d.pivot*scale_factor,d.region.size*scale_factor)
 
 func _draw_actor_sprite(u: Dictionary, data: Dictionary, foot: Vector2, tint: Color) -> void:
 	var motion := _actor_motion(u)
 	var scale_factor: float=u.height/data.base_height
+	foot+=motion.get("offset",Vector2.ZERO)+Vector2(0,-float(motion.lift))
 	draw_set_transform(foot,float(motion.angle),motion.scale)
-	draw_texture_rect_region(data.texture,Rect2(-data.pivot*scale_factor,data.region.size*scale_factor),data.region,tint)
+	if WolfMotion.matches(u):
+		if u.hp>0 and u.flash<=0:
+			var heat := WolfMotion.charge(u)
+			tint=tint.lerp(Color(1.22,1.03,0.91,tint.a),heat*0.8)
+		WolfMotion.draw_body(self,data,u.height,tint,float(motion.get("bend",0.0)))
+	else:
+		draw_texture_rect_region(data.texture,Rect2(-data.pivot*scale_factor,data.region.size*scale_factor),data.region,tint)
 	draw_set_transform(Vector2.ZERO)
 
 func _actor_motion(u: Dictionary) -> Dictionary:
+	if WolfMotion.matches(u): return WolfMotion.sample(u,_reaction_animation(u),Progress.reduce_motion)
 	if u.boss: return BossPresentation.sample_motion(u,_reaction_animation(u),Progress.reduce_motion)
 	return Motion.sample(u,_reaction_animation(u),Progress.reduce_motion)
 

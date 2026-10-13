@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE slam_charge_early png=0 world_restore=true wolf=windup
+CAPTURE slam_charge_rising png=0 world_restore=true wolf=windup
+CAPTURE slam_charge_peak png=0 world_restore=true wolf=windup
+CAPTURE slam_release png=0 world_restore=true wolf=release
+CAPTURE howl_charge png=0 world_restore=true wolf=windup
+CAPTURE howl_release png=0 world_restore=true wolf=release
+CAPTURE pounce_charge png=0 world_restore=true wolf=windup
+CAPTURE pounce_release png=0 world_restore=true wolf=release
+CAPTURE rend_charge png=0 world_restore=true wolf=windup
+CAPTURE rend_release png=0 world_restore=true wolf=release
+CAPTURE regular_wolf_charge png=0 world_restore=true wolf=windup
+CAPTURE disrupt_cancels_fire png=0 world_restore=true wolf=off
+CAPTURE perfect_guard_fire png=0 world_restore=true wolf=release
+CAPTURE reduced_motion_ground_warning png=0 world_restore=true wolf=windup
+CAPTURE paused_charge png=0 world_restore=true wolf=windup
