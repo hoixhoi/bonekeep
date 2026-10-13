@@ -23,6 +23,25 @@ static func frame(u: Dictionary, poses: Dictionary) -> int:
 		"rend": return poses.idle[0] if t>0.65 else poses.attack_windup
 		_: return poses.idle[0] if t>0.72 else poses.attack_windup
 
+static func awakening_frame(poses: Dictionary, progress: float, reduced: bool) -> int:
+	if reduced: return poses.idle[0]
+	if progress<0.16: return poses.attack_windup
+	if progress<0.72: return poses.victory
+	return poses.attack_windup if progress<0.93 else poses.idle[0]
+
+static func awakening_sample(progress: float, reduced: bool) -> Dictionary:
+	var result := {"angle":0.0,"scale":Vector2.ONE,"lift":0.0,"offset":Vector2.ZERO,"bend":0.0}
+	if reduced: return result
+	# Compress, lift the neck to roar, then settle as the fire sweeps outward.
+	# Only the existing cinematic clock is sampled; the planted foot never moves.
+	var rise := smoothstep(0.08,0.37,progress)*(1.0-smoothstep(0.64,0.85,progress))
+	var coil := (1.0-smoothstep(0.0,0.18,progress))*0.06
+	var settle := sin(clampf((progress-0.72)/0.28,0.0,1.0)*PI)
+	result.angle=-0.055*rise+0.025*settle
+	result.scale=Vector2(1.0+coil*0.4+0.035*settle,1.0-coil+0.09*rise-0.035*settle)
+	result.bend=-7.0*rise+2.5*settle
+	return result
+
 static func sample(u: Dictionary, reaction: Dictionary, reduced: bool) -> Dictionary:
 	var result: Dictionary=BossMotion.sample_motion(u,reaction,reduced) if u.boss else ReactionMotion.sample(u,reaction,reduced)
 	result.offset=Vector2.ZERO

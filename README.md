@@ -6,6 +6,8 @@
 
 整合 v21 的 Fenfang 立體地面預警、同步 Guard 亮框、Perfect Guard 六角盾與接觸衝擊波，以及狂暴覺醒、持續氣場、地面／身體裂紋及血條提示。狼怪火焰與這些效果共用原有兩個 3D SubViewport，保留原有戰鬥與回應判定。
 
+依第二段覺醒影片，Fenfang 首次低於 40% HP 時新增紅焰昂首嚎叫、熔岩地裂、浮石火星及橫向火焰掃環；原有 0.85 秒覺醒演出結束後保留較小的紅色氣場。Pause、Perfect 定格、×2 與 Reduce Motion 沿用既有時計，狂暴門檻、倍率及出手判定不變。覺醒靜態檢查畫面見 `previews/v23/awakening/`。
+
 以 Godot **4.7.2** Compatibility 開啟根目錄 `project.godot`，按 F5 → TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第三波狼怪與最後 Fenfang 均有新演出。四招維持原有回應時機；影片六秒演出按每招實際蓄力長度調整。
 
 實作與重跑指令見 [docs/wolf_presentation_v23.md](docs/wolf_presentation_v23.md)，測試結果見 [VALIDATION.md](VALIDATION.md)，實際渲染 PNG 見 `previews/v23/`。角色原始圖集完整保留，以姿勢切換及局部變形產生新動作；環繞特效為真正 3D 網格。
@@ -85,7 +87,7 @@ python3 tools/build_assets.py --check
 ## 重跑本版針對性檢查
 
 ```sh
-python3 tools/run_checks.py --godot /path/to/godot --suite wolf_presentation_v23_check --suite boss_effects_v21_check --suite boss_presentation_v20_check --suite response_effects_v19_check --suite reaction_presentation_check --suite reaction_animation_check --suite reaction_ui_check --suite reaction_check --suite travel_response_check
+python3 tools/run_checks.py --godot /path/to/godot --suite wolf_awakening_v23_check --suite wolf_presentation_v23_check --suite boss_effects_v21_check --suite boss_presentation_v20_check --suite response_effects_v19_check --suite reaction_presentation_check --suite reaction_animation_check --suite reaction_ui_check --suite reaction_check --suite travel_response_check
 python3 tools/build_assets.py --check
 ```
 

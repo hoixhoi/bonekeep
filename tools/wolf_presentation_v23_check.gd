@@ -95,7 +95,7 @@ func run() -> void:
 	verify(added_flames_visible()>0,"charging the wolf displays the added fire layers")
 	verify(visible_release_kinds().is_empty(),"attack bursts remain hidden until the real release event")
 	var initial_meshes: int=b.wolf_fx.mesh_count()
-	verify(initial_meshes<=160,"all wolf fire layers fit the bounded 160-mesh presentation budget")
+	verify(initial_meshes<=256,"all wolf fire and awakening layers fit the bounded 256-mesh presentation budget")
 	var initial_nodes: int=descendants(b.response_fx)
 	var phase_time: float=b.wolf_fx.phase_time
 	var clock: float=b.clock
