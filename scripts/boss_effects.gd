@@ -1,5 +1,6 @@
 extends RefCounted
 ## Fenfang VFX only. All clocks/anchors come from the live battle; no combat RNG.
+const WolfMotion = preload("res://scripts/wolf_motion.gd")
 const RED := Color("#ff354c")
 const HOT := Color("#ff9b63")
 const CRACK_PATHS := [
@@ -154,7 +155,11 @@ func _crack_texture(data: Dictionary) -> Texture2D:
 	crack_textures[key]=texture
 	return texture
 
-func draw_body(canvas: CanvasItem, data: Dictionary, scale_factor: float) -> void:
+func draw_body(canvas: CanvasItem, data: Dictionary, scale_factor: float, bend: float=0.0) -> void:
 	if not enabled or not enraged: return
 	var strength := 0.78 if reduced_motion else 0.78+0.12*sin(age*3.0)
-	canvas.draw_texture_rect(_crack_texture(data),Rect2(-data.pivot*scale_factor,data.region.size*scale_factor),false,Color(1,1,1,strength))
+	# Sample the same lattice as the wolf so alpha-clipped cracks follow its neck.
+	var overlay := data.duplicate()
+	overlay.texture=_crack_texture(data)
+	overlay.region=Rect2(Vector2.ZERO,data.region.size)
+	WolfMotion.draw_body(canvas,overlay,float(data.base_height)*scale_factor,Color(1,1,1,strength),bend)

@@ -96,7 +96,7 @@ func run() -> void:
 	for i in range(7): b.response_fx.spawn("disrupt",Vector2(500,650))
 	verify(b.response_fx.events.size()==4,"effect count is capped even under repeated events")
 	b.reset_game()
-	verify(b.response_fx.events.is_empty() and b.response_fx.front_world.get_child_count()==3,"restart releases every event, keeps only camera/environment/light")
+	verify(b.response_fx.events.is_empty() and b.response_fx.front_world.get_child_count()==4 and not b.wolf_fx.front.visible and not b.wolf_fx.active,"restart releases every event and hides the bounded wolf mesh cache beside camera/environment/light")
 	b.queue_free()
 	print("REACTION PRESENTATION CHECK: ","FAIL" if failed else "PASS"," (",count," assertions)")
 	quit(1 if failed else 0)

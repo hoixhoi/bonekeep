@@ -11,7 +11,8 @@ func verify(ok: bool, label: String) -> void:
 func frames(n: int) -> void:
 	for i in range(n): b._process(1.0/60.0)
 func setup(key: String="slam", left: float=0.5) -> Dictionary:
-	b.reset_game(); b.boss_effects.enabled=true; b.start_battle()
+	# Isolate the V21 warning budget; the wolf suite covers shared rendering.
+	b.reset_game(); b.boss_effects.enabled=true; b.wolf_fx.enabled=false; b.start_battle()
 	b.road.phase="boss"; b._spawn_boss(); b.presentation.tick(2,false)
 	for h in b.heroes: h.timer=999; h.move_speed=0
 	var e: Dictionary=b.boss
@@ -24,7 +25,7 @@ func event_of(kind: String) -> Dictionary:
 		if event.kind==kind: return event
 	return {}
 func full_run(enabled: bool, manual: bool) -> Dictionary:
-	b.reset_game(); b.boss_effects.enabled=enabled; b.presentation.enabled=true
+	b.reset_game(); b.boss_effects.enabled=enabled; b.presentation.enabled=true; b.wolf_fx.enabled=true
 	b.start_battle(); b.auto_mode=not manual
 	var coins: int=b.coins
 	var wall_frames := 0
@@ -147,7 +148,7 @@ func run() -> void:
 	verify(b.boss_effects.boss_id==-1 and b.response_fx.warning.is_empty() and event_of("perfect_guard").is_empty(),"Boss death immediately clears persistent and contact VFX")
 	verify(b.presentation.shot.kind=="defeat","V21 death clearing preserves V20 defeat presentation")
 	for i in range(12): setup(); b.reset_game()
-	verify(b.response_fx.front_world.get_child_count()==3 and b.response_fx.back_world.get_child_count()==3,"repeated resets leak no warning or event nodes")
+	verify(b.response_fx.front_world.get_child_count()==4 and b.response_fx.back_world.get_child_count()==4 and not b.wolf_fx.front.visible and not b.wolf_fx.back.visible and not b.wolf_fx.active,"repeated resets release warning and event nodes while retaining only the hidden bounded wolf cache")
 	verify(b.boss_effects.boss_id==-1 and b.response_particles.last_guard_key=="","reset clears all active V21 state and deduplication")
 	verify(b.response_fx.warning_meshes.size()==4 and b.boss_effects.crack_textures.size()==1,"resource caches remain bounded across resets")
 	e=setup(); b.state="lost"; b._sync_boss_effects()
