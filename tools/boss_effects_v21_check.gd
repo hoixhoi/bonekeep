@@ -148,7 +148,7 @@ func run() -> void:
 	verify(b.boss_effects.boss_id==-1 and b.response_fx.warning.is_empty() and event_of("perfect_guard").is_empty(),"Boss death immediately clears persistent and contact VFX")
 	verify(b.presentation.shot.kind=="defeat","V21 death clearing preserves V20 defeat presentation")
 	for i in range(12): setup(); b.reset_game()
-	verify(b.response_fx.front_world.get_child_count()==4 and b.response_fx.back_world.get_child_count()==4 and not b.wolf_fx.front.visible and not b.wolf_fx.back.visible and not b.wolf_fx.active,"repeated resets release warning and event nodes while retaining only the hidden bounded wolf cache")
+	verify(b.response_fx.front_world.get_child_count()==5 and b.response_fx.back_world.get_child_count()==5 and not b.wolf_fx.front.visible and not b.wolf_fx.back.visible and not b.wolf_fx.active and not b.wolf_fx.awakening.front.visible and not b.wolf_fx.awakening.back.visible and not b.wolf_fx.awakening.active,"repeated resets release warning and event nodes while retaining only the hidden bounded wolf and awakening caches")
 	verify(b.boss_effects.boss_id==-1 and b.response_particles.last_guard_key=="","reset clears all active V21 state and deduplication")
 	verify(b.response_fx.warning_meshes.size()==4 and b.boss_effects.crack_textures.size()==1,"resource caches remain bounded across resets")
 	e=setup(); b.state="lost"; b._sync_boss_effects()

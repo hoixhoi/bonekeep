@@ -4,6 +4,12 @@
   "save_profiles": "isolated temporary XDG directories",
   "checks": [
     {
+      "suite": "wolf_awakening_v23_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 47
+    },
+    {
       "suite": "wolf_presentation_v23_check",
       "exit_code": 0,
       "passed": true,
@@ -58,6 +64,6 @@
       "assertions": 77
     }
   ],
-  "assertions": 558,
+  "assertions": 605,
   "passed": true
 }

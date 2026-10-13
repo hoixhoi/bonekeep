@@ -7,7 +7,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.12,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 0.216
 		},
@@ -18,7 +18,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.62,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.116
 		},
@@ -29,7 +29,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.94,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.692
 		},
@@ -40,7 +40,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.897849462365591,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 1.85433333333333
 		},
@@ -51,7 +51,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.623655913978495,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 2.02433333333333
 		},
@@ -62,7 +62,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.9,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.935
 		},
@@ -73,7 +73,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.865591397849462,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 2.22258333333333
 		},
@@ -84,7 +84,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.623655913978495,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 2.37258333333333
 		},
@@ -95,7 +95,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.9,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.485
 		},
@@ -106,7 +106,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.865591397849462,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 1.72508333333333
 		},
@@ -117,7 +117,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.623655913978495,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 1.87508333333333
 		},
@@ -128,7 +128,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.9,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.62
 		},
@@ -139,7 +139,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.865591397849462,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 1.87433333333333
 		},
@@ -150,7 +150,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.623655913978495,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 2.02433333333333
 		},
@@ -161,7 +161,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.94,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 2.021
 		},
@@ -172,7 +172,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.9,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.485
 		},
@@ -183,7 +183,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": false,
 			"wolf_intensity": 0.0,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "off",
 			"wolf_phase_time": 1.5475
 		},
@@ -194,7 +194,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 1.0,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 1.8
 		},
@@ -205,7 +205,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.9,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.935
 		},
@@ -216,7 +216,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.623655913978495,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "release",
 			"wolf_phase_time": 2.02433333333333
 		},
@@ -227,7 +227,7 @@
 			"render_preserves_camera_and_positions": true,
 			"wolf_active": true,
 			"wolf_intensity": 0.8,
-			"wolf_meshes": 141,
+			"wolf_meshes": 209,
 			"wolf_phase": "windup",
 			"wolf_phase_time": 1.44
 		}

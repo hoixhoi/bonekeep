@@ -9,6 +9,11 @@ The branch also integrates the v21 Boss effects from `main`; their original
 handoff and validation are preserved verbatim in `docs/art/history/handoff_v21.md`
 and `docs/art/history/validation_v21.md`.
 
+Follow-up reference `grok-video-c8d68814-07e5-4081-a95c-78e0b4cea108.mp4` requests
+the same red 3D fire during awakening: a howl, molten fissures, floating rocks and
+an outward sweep. This update follows merged PR #2 on `v23`; the source video
+remains outside Git. Reference dimensions/hash are in the wolf presentation doc.
+
 ## Implementation
 
 - `wolf_motion.gd`: render-only pose progression, foot-relative body weight,
@@ -20,7 +25,7 @@ and `docs/art/history/validation_v21.md`.
 - Additional fire: `wolf_fire_layers_3d.gd` / `wolf_fire_volume.gdshader` add
   curved rising plumes, a ground fire crown and floor glow. The main wolf renderer
   now adds Slam shockwaves/cinders, a Howl helix, Pounce trails and Rend claws on
-  the actual release event. All 141 meshes are cached; no new viewport is created.
+  the actual release event. All 141 attack meshes are cached; no new viewport is created.
 - `reaction_battle.gd`: syncs fire from the current wolf's real special state,
   releases on the actual attack event, cancels on Disrupt/death/reset/results.
   The short release residue coexists with Guard/Sidestep feedback.
@@ -39,14 +44,22 @@ and `docs/art/history/validation_v21.md`.
   Enrage body cracks use the same wolf bend/lattice as the sprite, keeping the
   alpha-clipped overlay aligned throughout the new motion.
 - Version markers remain 23.0.0-test1. Save schema remains unchanged.
+- `wolf_awakening_3d.gd` adds a separate cached crimson layer for the existing
+  below-40% enrage transition. The burst samples the unchanged 0.85-second
+  cinematic; the persistent aura samples battle-clock elapsed time from its
+  activation. Attack cancellation preserves the aura, while death/reset/results
+  clear it. Pause and Perfect freeze it; Reduce Motion retains a static ground
+  cue. Adds 68 meshes, for 209 cached wolf meshes total. Crouch/howl/settle poses use the same original atlas and neck lattice.
 
 ## Verification and artifacts
 
 See current `VALIDATION.md`, `docs/qa/v23`, and actual OpenGL stills under
 `previews/v23`. New checks cover lifecycle, clocks, four attack moves, geometry
 bounds, ordinary wolves, visual-skin scope and enabled/disabled combat outcomes.
-**558 assertions pass across all nine suites** on the integrated branch,
-including 123 wolf checks and all 59 v21 Boss-effect checks. The current
+**605 assertions pass across all ten suites** on the integrated branch,
+including 47 awakening checks, 123 wolf-attack checks and all 59 v21 Boss-effect
+checks. Eight additional awakening PNGs verify visible stages, reduced motion,
+cleanup and alignment with camera shake. The current
 validation report records integration evidence and its remaining limits. Prior
 v20/v21 handoff and validation are retained in `docs/art/history/`.
 
@@ -63,6 +76,6 @@ responses, automatic targeting, warnings/success cues, doubled recoil and moveme
 from the landing point. Shared battle.gd/Fighter/rules and the other campaign stages are unchanged.
 Use Godot 4.7.2 Compatibility. Mobile/Web performance and exports are not validated.
 
-Run all nine suites listed in `README.md`, plus `tools/build_assets.py --check`.
+Run all ten suites listed in `README.md`, plus `tools/build_assets.py --check`.
 The v23 wolf and v21 Boss capture tools require a graphical display and the
 Compatibility renderer. Record/upload video only when requested.

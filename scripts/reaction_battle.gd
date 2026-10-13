@@ -94,6 +94,7 @@ func _process(delta: float) -> void:
 		buffered_skills.clear()
 		presentation.hitstop_left=0.0
 		wolf_fx.cancel()
+		wolf_fx.awakening.clear()
 
 func _notice(_value: String, _duration: float = 1.0, _priority: bool = false) -> void:
 	# Keep unrelated skill/road announcements out of the reaction prompt area.
@@ -528,6 +529,7 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 	super._hurt(u,damage,color)
 	if WolfMotion.matches(u) and alive and u.hp<=0: wolf_fx.cancel()
 	if u.boss and alive and u.hp<=0:
+		wolf_fx.awakening.clear()
 		presentation.begin("defeat",u.id)
 		buffered_skills.clear()
 		boss_effects.clear(); boss_vfx_warning.clear()
@@ -583,9 +585,17 @@ func _sync_boss_effects() -> void:
 		boss_vfx_warning.energy=BossEffects.warning_energy(boss_vfx_warning,Progress.reduce_motion)
 	var world_foot := Vector2.ZERO if boss.is_empty() else _reaction_foot(boss)+Vector2(camera_x,0)
 	boss_effects.sync(boss,world_foot,boss_vfx_warning,presentation.shot,active,Progress.reduce_motion)
+	# Awakening has its own persistent layer: attack cancellation does not extinguish
+	# enrage. The cinematic clock drives the burst while combat is safely held.
+	_sync_wolf_awakening()
 	if not active or not boss_effects.enabled:
 		response_particles.clear_boss_guard()
 	if is_instance_valid(response_fx): response_fx.sync_warning(boss_vfx_warning,camera_x,Progress.reduce_motion)
+
+func _sync_wolf_awakening() -> void:
+	var active: bool=state=="battle" and not boss.is_empty() and boss.hp>0
+	var foot := Vector2.ZERO if boss.is_empty() else _reaction_foot(boss)
+	wolf_fx.awakening.sync(boss,foot,presentation.shot,clock,active,Progress.reduce_motion)
 
 func _tick_reactions(dt: float) -> void:
 	guard_left=maxf(0,guard_left-dt); guard_age+=dt
@@ -842,6 +852,8 @@ func _reaction_frame(u: Dictionary) -> int:
 	var poses: Dictionary=Fighter.atlas[u.get("skin",u.kind)].poses
 	# Death always takes priority over temporary walking or stun animations.
 	if u.hp<=0: return poses.falling if u.dead_time<0.20 else poses.down
+	var awakening := _awakening_progress(u)
+	if awakening>=0.0: return WolfMotion.awakening_frame(poses,awakening,Progress.reduce_motion)
 	var animation: Dictionary=_reaction_animation(u)
 	if not animation.is_empty():
 		var elapsed: float=animation.elapsed
@@ -898,13 +910,23 @@ func _draw_actor_sprite(u: Dictionary, data: Dictionary, foot: Vector2, tint: Co
 		if u.hp>0 and u.flash<=0:
 			var heat := WolfMotion.charge(u)
 			tint=tint.lerp(Color(1.22,1.03,0.91,tint.a),heat*0.8)
+			if u.boss and wolf_fx.awakening.active:
+				tint=tint.lerp(Color(1.24,0.79,0.70,tint.a),0.35 if _awakening_progress(u)>=0.0 else 0.19)
 		WolfMotion.draw_body(self,data,u.height,tint,float(motion.get("bend",0.0)))
 	else:
 		draw_texture_rect_region(data.texture,Rect2(-data.pivot*scale_factor,data.region.size*scale_factor),data.region,tint)
 	if u.boss and u.hp>0: boss_effects.draw_body(self,data,scale_factor,float(motion.get("bend",0.0)))
 	draw_set_transform(Vector2.ZERO)
 
+func _awakening_progress(u: Dictionary) -> float:
+	var shot: Dictionary=presentation.shot
+	if not wolf_fx.enabled or not u.boss or u.hp<=0 or not WolfMotion.matches(u): return -1.0
+	if shot.is_empty() or shot.kind!="enrage" or shot.id!=u.id: return -1.0
+	return clampf(float(shot.age)/float(shot.duration),0.0,1.0)
+
 func _actor_motion(u: Dictionary) -> Dictionary:
+	var awakening := _awakening_progress(u)
+	if awakening>=0.0: return WolfMotion.awakening_sample(awakening,Progress.reduce_motion)
 	if WolfMotion.matches(u): return WolfMotion.sample(u,_reaction_animation(u),Progress.reduce_motion)
 	if u.boss: return BossPresentation.sample_motion(u,_reaction_animation(u),Progress.reduce_motion)
 	return Motion.sample(u,_reaction_animation(u),Progress.reduce_motion)
@@ -947,6 +969,7 @@ func _draw_actors() -> void:
 	# The rear rune sectors sit behind the sprites; the shield and near shards overlap.
 	response_particles.reduced_motion=Progress.reduce_motion
 	_sync_response_fx(0.0)
+	_sync_wolf_awakening()
 	response_fx.sync_warning(boss_vfx_warning,camera_x,Progress.reduce_motion)
 	boss_effects.draw_pass(self,camera_x,false)
 	response_fx.draw_pass(self,false)

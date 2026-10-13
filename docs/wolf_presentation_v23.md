@@ -7,6 +7,15 @@ wolf inside orange/gold ground seals, growing tilted fire rings, rising embers,
 and an outward fire burst. The reference is visual input, not gameplay instructions.
 The source video is not included in Git.
 
+The awakening update uses the separately supplied
+`grok-video-c8d68814-07e5-4081-a95c-78e0b4cea108.mp4`
+(384×768, 24 fps, 6.04 seconds; SHA-256
+`2a29b540fc2db1380d0105750f173ecfeb1401234774de7a0385081bf6fec4da`).
+Its reference sequence has a crouch-to-howl awakening, crimson flame mane,
+glowing ground fissures, floating rocks/embers and a sweeping fire ring. Its
+overlaid UI is a visual reference, not a request to change combat or health values.
+The source video remains outside Git.
+
 ## In-game sequence
 
 Both Fenfang and the ordinary Stage 1 wolf use this presentation. The six-second
@@ -38,6 +47,26 @@ Each actual attack release also has its own 3D accent:
 These accents share the existing 0.62-second residue lifetime. A successful
 Guard/Sidestep reduces their intensity. They create no additional damage events.
 
+## Awakening at the existing enrage threshold
+
+Fenfang's first transition below 40% HP starts the existing 0.85-second awakening
+cinematic. The reference's buildup, raised-head howl and outward fire sweep fit
+inside that unchanged hold. The original wolf atlas supplies the crouch and howl;
+render-only neck/chest deformation keeps its planted foot and combat state intact.
+
+`wolf_awakening_3d.gd` adds curved crimson plumes behind the silhouette, low flames
+at the paws, branching molten ground fissures, faceted floating rocks, embers and
+a late horizontal fire sweep. After the cinematic, the burst settles into a
+smaller persistent red aura for the remainder of enrage. Attack fire and response
+effects can still play alongside it. Disrupt cancels attack fire while the
+enrage aura remains; death, reset and results clear both.
+
+The burst samples the existing real-time cinematic age, so ×2 does not shorten
+it. The persistent aura uses elapsed combat time, including ×2, and freezes during
+Pause and Perfect holds. Reduce Motion shows a fixed ground cue with the neutral
+wolf pose, hiding moving flames, rocks, embers and sweep geometry. It adds no
+damage, timing windows, combat holds, audio or source sprite changes.
+
 ## Rendering and clocks
 
 `scripts/wolf_motion.gd` samples existing semantic sprite poses, foot-relative
@@ -60,9 +89,11 @@ alpha-clipped overlay aligned while the neck and chest move.
 
 `scripts/wolf_fire_layers_3d.gd` and `scripts/shaders/wolf_fire_volume.gdshader`
 add 16 flame plumes built from crossed curved surfaces, eight low crown sectors,
-and two soft ground-glow halves. The complete presentation caches **141 meshes**
-once (86 original + 26 charge layers + 29 attack accents), reusing them across
-attacks and resets. The shared renderer retains these 141 cached wolf meshes
+and two soft ground-glow halves. The attack presentation caches **141 meshes**
+once (86 original + 26 charge layers + 29 attack accents). Awakening adds 68
+meshes (16 plumes, 10 fissures, 10 rocks, 18 embers, 12 sweep sectors and two
+glow halves), for **209 cached wolf meshes** reused across attacks and resets.
+The shared renderer retains these cached wolf meshes
 alongside v21 warning/Guard resources without adding viewports. Front flame
 columns stay low so the wolf remains readable.
 
@@ -77,6 +108,7 @@ boundaries so attack instructions and bottom controls remain readable.
 ```sh
 python3 tools/build_assets.py --check
 python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v23 \
+  --suite wolf_awakening_v23_check \
   --suite wolf_presentation_v23_check --suite boss_effects_v21_check \
   --suite boss_presentation_v20_check \
   --suite response_effects_v19_check --suite reaction_presentation_check \
@@ -88,4 +120,6 @@ The runner isolates saves. For still previews, use a graphical display and a
 temporary XDG profile, then run Godot with
 `--path . --rendering-method gl_compatibility --audio-driver Dummy --script res://tools/capture_wolf_presentation_v23.gd`.
 That tool saves actual renderer images and camera/position checks to `previews/v23`.
+`tools/capture_wolf_awakening_v23.gd` captures awakening stages and lifecycle
+states under `previews/v23/awakening` using the same graphical setup.
 See `VALIDATION.md` for executed checks and current limits.

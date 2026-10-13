@@ -3,6 +3,7 @@ extends RefCounted
 ## supplies every animated parameter; no particles, wall clock or extra viewports.
 const FLAME = preload("res://scripts/shaders/wolf_flame.gdshader")
 const FireLayers = preload("res://scripts/wolf_fire_layers_3d.gd")
+const Awakening = preload("res://scripts/wolf_awakening_3d.gd")
 const RELEASE_DURATION := 0.62
 const ORBIT_SECTIONS := 8
 const EMBER_COUNT := 28
@@ -29,6 +30,7 @@ var release_age := -1.0
 var release_guarded := false
 var _mesh_total := 0
 var layers := FireLayers.new()
+var awakening := Awakening.new()
 var release_nodes: Array[Dictionary] = []
 var release_materials: Array[ShaderMaterial] = []
 
@@ -53,6 +55,7 @@ func setup(shared_renderer: Node) -> void:
 		embers.append(_mesh(back, spark_mesh, ember_material))
 	layers.setup(self)
 	_build_release()
+	awakening.setup(self)
 	clear()
 
 func _material(style: float, seed: float = 0.0) -> ShaderMaterial:
@@ -207,6 +210,7 @@ func _animate_release(size: float, fade: float) -> void:
 				node.scale=Vector3(size*(1.0+t*0.2),size*(0.65+t*0.65),size)
 
 func clear() -> void:
+	awakening.clear()
 	cancel()
 	phase_time = 0.0
 	anchor = Vector2.ZERO
@@ -329,7 +333,7 @@ func _animate() -> void:
 
 func _update_renderer() -> void:
 	if not is_instance_valid(renderer): return
-	renderer.external_active = active
+	renderer.external_active = active or awakening.active
 	# Warning, response events and wolf fire share one render-quality decision.
 	renderer._update_viewports()
 
