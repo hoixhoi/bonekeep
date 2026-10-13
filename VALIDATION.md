@@ -2,11 +2,11 @@
 
 Godot **4.7.2.stable.official.ed1daf0bf**, isolated temporary save profiles.
 
-## Automated checks — 462 assertions PASS
+## Automated checks — 491 assertions PASS
 
 | Suite | Assertions | Coverage |
 |---|---:|---|
-| wolf_presentation_v23_check | 86 | Four wolf windups/releases, regular wolf, visual-skin scope, pause/x2/Perfect, Disrupt/death/reset cleanup, fixed mesh allocation, shared viewports, eight enabled/disabled combat comparisons. |
+| wolf_presentation_v23_check | 115 | Four wolf windups/releases, per-move fire bursts, moving plume geometry, full mesh/shader pause and Perfect snapshots, reduced-motion hiding, visual-skin scope, cleanup, fixed 141-mesh allocation, shared viewports, eight enabled/disabled combat comparisons. |
 | boss_presentation_v20_check | 60 | Existing cinematics, live holds, input buffers, full Auto/manual comparisons, camera/motion bounds. |
 | response_effects_v19_check | 53 | Existing response effects, anchors, caps and clocks. |
 | reaction_presentation_check | 36 | Guard/Disrupt geometry and motion; reset clears transient events and hides cached wolf geometry. |
@@ -24,9 +24,9 @@ logical positions.
 
 ## Rendered evidence
 
-Fifteen actual 864×1536 OpenGL Compatibility PNGs under `previews/v23/` cover
-charge growth, four attack releases, ordinary wolf, successful Disrupt, Perfect
-Guard, Reduce Motion and pause. `capture_results.json` records the camera and
+Twenty-one actual 864×1536 OpenGL Compatibility PNGs under `previews/v23/` cover
+charge growth, four attack releases and later fire accents, enraged flame plumes,
+ordinary wolf, successful Disrupt, Perfect Guard, Reduce Motion and pause. `capture_results.json` records the camera and
 unit-position restoration checks. Renderer: Mesa 25.0.7 llvmpipe (LLVM 19.1.7).
 The capture fixture uses known positions to inspect the presentation independently
 of battle progression. No gameplay video was recorded.

@@ -2,6 +2,7 @@ extends RefCounted
 ## Reference-inspired fire vortex. Geometry is cached once and the combat clock
 ## supplies every animated parameter; no particles, wall clock or extra viewports.
 const FLAME = preload("res://scripts/shaders/wolf_flame.gdshader")
+const FireLayers = preload("res://scripts/wolf_fire_layers_3d.gd")
 const RELEASE_DURATION := 0.62
 const ORBIT_SECTIONS := 8
 const EMBER_COUNT := 28
@@ -27,12 +28,16 @@ var enraged := false
 var release_age := -1.0
 var release_guarded := false
 var _mesh_total := 0
+var layers := FireLayers.new()
+var release_nodes: Array[Dictionary] = []
+var release_materials: Array[ShaderMaterial] = []
 
 func setup(shared_renderer: Node) -> void:
 	if renderer == shared_renderer and is_instance_valid(back): return
 	if is_instance_valid(back): back.free()
 	if is_instance_valid(front): front.free()
 	ground.clear(); orbits.clear(); embers.clear(); flame_materials.clear()
+	release_nodes.clear(); release_materials.clear()
 	_mesh_total = 0
 	renderer = shared_renderer
 	back = Node3D.new(); back.name = "WolfFireBehind"
@@ -46,6 +51,8 @@ func setup(shared_renderer: Node) -> void:
 	spark_mesh.size = Vector2(8, 19)
 	for i in range(EMBER_COUNT):
 		embers.append(_mesh(back, spark_mesh, ember_material))
+	layers.setup(self)
+	_build_release()
 	clear()
 
 func _material(style: float, seed: float = 0.0) -> ShaderMaterial:
@@ -103,6 +110,101 @@ func _build_orbits() -> void:
 			var width: float = [72.0, 55.0, 48.0][ring]
 			var node := _mesh(back, _ribbon(angle, TAU / float(ORBIT_SECTIONS), radius, width), material)
 			orbits.append({"node":node, "ring":ring, "angle":angle + PI / float(ORBIT_SECTIONS)})
+
+func _stroke(points: Array[Vector3], width: float, cap_ends: bool=true) -> ArrayMesh:
+	# A swept strip with real Z curvature. Shared edges keep the fire continuous.
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(points.size()-1):
+		for corner in [Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,0),Vector2(1,1),Vector2(0,1)]:
+			var index: int=i+int(corner.x)
+			var t := float(index)/float(points.size()-1)
+			var tangent := (points[mini(index+1,points.size()-1)]-points[maxi(index-1,0)]).normalized()
+			var side := Vector3(-tangent.y,tangent.x,0.3*sin(t*PI)).normalized()
+			var taper := pow(sin(t*PI),0.65)*0.86+0.025 if cap_ends else 1.0
+			surface.set_uv(Vector2(t,corner.y))
+			surface.add_vertex(points[index]+side*(corner.y-0.5)*width*taper)
+	surface.generate_normals()
+	return surface.commit()
+
+func _release_piece(kind: String, index: int, mesh: Mesh, material: Material, near: bool=false) -> void:
+	var node := _mesh(front if near else back,mesh,material)
+	node.visible=false
+	release_nodes.append({"node":node,"kind":kind,"index":index})
+
+func _build_release() -> void:
+	var wave := _material(5.0,4.3)
+	var streak := _material(3.0,1.7)
+	var coal := _material(4.0,0.0)
+	var helix := _material(6.0,2.1)
+	release_materials.assign([wave,streak,coal,helix])
+	for i in range(8):
+		_release_piece("shockwave",i,_ribbon(i*TAU/8.0,TAU/8.0,92,52),wave,i>=4)
+	var sphere := SphereMesh.new()
+	sphere.radius=4.0; sphere.height=8.0; sphere.radial_segments=8; sphere.rings=4
+	for i in range(6): _release_piece("cinder",i,sphere,coal)
+	for i in range(4):
+		var points: Array[Vector3]=[]
+		for j in range(25):
+			var t := float(j)/24.0
+			points.append(Vector3(125.0-t*325.0,35.0+sin(t*PI)*55.0+i*28.0,sin(t*PI)*28.0))
+		_release_piece("pounce",i,_stroke(points,18.0 if i%2==0 else 12.0),streak,i%2==0)
+	for i in range(3):
+		var points: Array[Vector3]=[]
+		for j in range(25):
+			var t := float(j)/24.0
+			points.append(Vector3(-70.0+i*31.0-62.0*sin(t*PI),210.0-t*200.0,-5.0+24.0*sin(t*PI)))
+		_release_piece("rend",i,_stroke(points,21.0),streak,true)
+	for i in range(8):
+		var points: Array[Vector3]=[]
+		for j in range(17):
+			var t := (float(i)+float(j)/16.0)/8.0
+			var angle := t*TAU*1.5
+			points.append(Vector3(cos(angle)*112.0,24.0+t*240.0,sin(angle)*75.0))
+		_release_piece("howl",i,_stroke(points,36.0,false),helix)
+
+func _animate_release(size: float, fade: float) -> void:
+	var live := active and phase=="release" and not reduced_motion
+	var t := clampf(maxf(release_age,0.0)/RELEASE_DURATION,0.0,1.0)
+	var response_scale := 0.62 if release_guarded else 1.0
+	for material in release_materials:
+		material.set_shader_parameter("phase_time",phase_time)
+		material.set_shader_parameter("opacity",fade*response_scale)
+		material.set_shader_parameter("power",1.0)
+	for item in release_nodes:
+		var node: MeshInstance3D=item.node
+		var kind: String=item.kind
+		var index: int=item.index
+		var selected := kind==move_key or (kind=="shockwave" and move_key=="slam") or (kind=="cinder" and move_key in ["slam","rend"])
+		node.visible=live and selected
+		if not node.visible: continue
+		match kind:
+			"shockwave":
+				node.position=Vector3(0,5,0)
+				node.rotation=Vector3(1.31,0,0)
+				node.scale=Vector3.ONE*size*(0.65+2.1*sqrt(t))*response_scale
+			"cinder":
+				var angle := float(index)*TAU/6.0+0.31
+				var distance := (24.0+t*220.0)*size*response_scale
+				var y := (18.0+sin(t*PI)*(80.0+float(index%3)*35.0))*size
+				var point := Vector3(cos(angle)*distance,y,sin(angle)*distance*0.35)
+				_place(node,point,point.z>=0.0)
+				node.rotation=Vector3(t*6.0+index,t*4.0,-t*3.0)
+				node.scale=Vector3.ONE*size*(1.1+float(index%3)*0.3)*(1.0-t*0.5)
+			"pounce":
+				node.position=Vector3(-t*65.0*response_scale,5.0,float(index%2)*30.0-15.0)
+				node.scale=Vector3(size*(0.55+sin(t*PI)*0.65),size,size)
+			"rend":
+				node.position=Vector3(-20.0-t*35.0,18.0-t*30.0,30.0)
+				node.scale=Vector3.ONE*size*(0.8+0.24*sin(t*PI))
+				node.rotation.z=-0.18+t*0.3
+			"howl":
+				var angle := (float(index)+0.5)/8.0*TAU*1.5
+				var spin := t*2.2
+				var depth := (Basis(Vector3.UP,spin)*Vector3(cos(angle)*112.0,0,sin(angle)*75.0)).z
+				_place(node,Vector3(0,t*65.0,0),depth>=0.0)
+				node.rotation=Vector3(0,spin,0)
+				node.scale=Vector3(size*(1.0+t*0.2),size*(0.65+t*0.65),size)
 
 func clear() -> void:
 	cancel()
@@ -221,6 +323,8 @@ func _animate() -> void:
 		node.rotation = Vector3(0, 0, -angle * 0.25)
 		var spark_size := (0.75 + float(index % 4) * 0.23) * sin(lift * PI)
 		node.scale = Vector3.ONE * maxf(0.06, spark_size)
+	layers.animate(self,size,fade)
+	_animate_release(size,fade)
 	_update_renderer()
 
 func _update_renderer() -> void:

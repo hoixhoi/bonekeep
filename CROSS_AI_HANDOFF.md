@@ -14,6 +14,10 @@ release. Scope is Fenfang and the ordinary Stage 1 wolf. See
 - `wolf_effects_3d.gd` and `shaders/wolf_flame.gdshader`: cached 3D flame ribbons,
   tilted ground seals and embers sharing the two existing response SubViewports.
   Explicit simulation time drives every shader and mesh animation.
+- Additional fire: `wolf_fire_layers_3d.gd` / `wolf_fire_volume.gdshader` add
+  curved rising plumes, a ground fire crown and floor glow. The main wolf renderer
+  now adds Slam shockwaves/cinders, a Howl helix, Pounce trails and Rend claws on
+  the actual release event. All 141 meshes are cached; no new viewport is created.
 - `reaction_battle.gd`: syncs fire from the current wolf's real special state,
   releases on the actual attack event, cancels on Disrupt/death/reset/results.
   The short release residue coexists with Guard/Sidestep feedback.

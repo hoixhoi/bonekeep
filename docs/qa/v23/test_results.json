@@ -7,7 +7,7 @@
       "suite": "wolf_presentation_v23_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 86
+      "assertions": 115
     },
     {
       "suite": "boss_presentation_v20_check",
@@ -52,6 +52,6 @@
       "assertions": 77
     }
   ],
-  "assertions": 462,
+  "assertions": 491,
   "passed": true
 }

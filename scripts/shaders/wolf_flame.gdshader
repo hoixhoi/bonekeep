@@ -5,7 +5,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 uniform float phase_time = 0.0;
 uniform float opacity : hint_range(0.0, 1.0) = 1.0;
 uniform float power : hint_range(0.0, 1.0) = 0.0;
-uniform float style = 0.0; // 0 flame ribbon, 1 seal, 2 ember
+uniform float style = 0.0; // 0 ribbon, 1 seal, 2 ember, 3 stroke, 4 cinder, 5 wave, 6 helix
 uniform float seed = 0.0;
 varying float arena_y;
 
@@ -55,11 +55,31 @@ void fragment() {
 		float line = 1.0 - smoothstep(0.20, 0.50, abs(UV.y - 0.5));
 		color = mix(orange, gold, line);
 		alpha *= line;
-	} else {
+	} else if (style < 2.5) {
 		vec2 center = UV - vec2(0.5);
 		float core = 1.0 - smoothstep(0.16, 0.50, length(center));
 		color = mix(orange, vec3(1.0, 0.93, 0.51), core);
 		alpha *= core;
+	} else if (style < 3.5 || style > 5.5) {
+		float flow = noise(vec2(UV.x * 22.0 - phase_time * 6.0, UV.y * 6.0));
+		float distance = abs(UV.y - 0.5);
+		float body = 1.0 - smoothstep(0.19 + flow * 0.12, 0.47, distance);
+		float core = 1.0 - smoothstep(0.025, 0.13, distance);
+		color = mix(vec3(1.0, 0.13, 0.004), gold, core + flow * 0.18);
+		float ends = style > 5.5 ? 1.0 : smoothstep(0.0, 0.08, UV.x) * (1.0 - smoothstep(0.88, 1.0, UV.x));
+		alpha *= body * ends;
+	} else if (style < 4.5) {
+		// Rotating solid fragments expose dark facets around incandescent cracks.
+		float cracks = noise(UV * 11.0 + seed);
+		float lit = 0.45 + 0.55 * max(0.0, dot(normalize(NORMAL), normalize(vec3(-0.5, 0.8, 1.0))));
+		color = mix(vec3(0.20, 0.028, 0.005), orange, smoothstep(0.24, 0.66, cracks));
+		color = mix(color, gold, smoothstep(0.68, 0.87, cracks)) * lit;
+	} else {
+		float n = noise(vec2(UV.x * 64.0 - phase_time * 2.0, UV.y * 5.0));
+		float core = 1.0 - smoothstep(0.04, 0.17, abs(UV.y - 0.24));
+		float surge = 1.0 - smoothstep(0.4 + n * 0.38, 1.0, UV.y);
+		color = mix(vec3(1.0, 0.14, 0.004), vec3(1.0, 0.9, 0.3), core);
+		alpha *= max(core, surge * 0.78) * smoothstep(0.0, 0.06, UV.y);
 	}
 	// Bright unshaded output also survives the transparent viewport composite.
 	ALBEDO = color * 1.55;

@@ -2,6 +2,8 @@
 
 依用戶提供的狼王影片，加入 Fenfang 及第一關普通狼怪的蓄力蹲伏、昂首露齒、出手與收招動作，以及地面法陣、環繞身體的立體火焰環、火星及出手爆發。火焰依實際招式的蓄力與 release 事件播放，支援 Pause、×2、Perfect 定格與 Reduce Motion。
 
+新增環繞火柱、低矮地面火焰與暖光，以及四招專屬的 3D 出手效果：Slam 火焰衝擊環與餘燼、Howl 螺旋火柱、Pounce 前衝火尾、Rend 三道火爪。所有新效果共用原本的 3D 渲染層及戰鬥時計。
+
 以 Godot **4.7.2** Compatibility 開啟根目錄 `project.godot`，按 F5 → TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第三波狼怪與最後 Fenfang 均有新演出。四招維持原有回應時機；影片六秒演出按每招實際蓄力長度調整。
 
 實作與重跑指令見 [docs/wolf_presentation_v23.md](docs/wolf_presentation_v23.md)，測試結果見 [VALIDATION.md](VALIDATION.md)，實際渲染 PNG 見 `previews/v23/`。角色原始圖集完整保留，以姿勢切換及局部變形產生新動作；環繞特效為真正 3D 網格。

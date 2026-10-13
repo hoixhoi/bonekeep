@@ -17,13 +17,26 @@ additional delay between the warning, player response and damage release.
 - **Anticipation:** the planted wolf lowers its chest and shifts weight back;
   orange ground seals and tilted fire ribbons gather around it.
 - **Charge:** the rings grow, the neck/chest flex locally, and embers climb in
-  depth. Slam rises into a snarl, Howl raises its head, Pounce remains coiled,
-  and Rend leans forward.
+  depth. Curved, crossed flame plumes rise around the paws and behind the body;
+  a low fire crown and warm floor glow build beneath the rings. Slam rises into
+  a snarl, Howl raises its head, Pounce remains coiled, and Rend leans forward.
 - **Release:** the existing damage event starts a brief lunging pose and an
   outward 0.62 s fire burst. Pounce adds a short visual lift. Guard/Sidestep
   soften the outgoing burst; Disrupt cancels the charge immediately.
 - **Recovery:** the wolf returns through the crouch to its standing pose;
   death, reset and results remove any lingering fire.
+
+Each actual attack release also has its own 3D accent:
+
+| Move | Added fire effect |
+|---|---|
+| Slam | Expanding ground shockwave and tumbling incandescent cinders. |
+| Howl | Rising, rotating fire helix that wraps in front of and behind the wolf. |
+| Pounce | Four curved forward fire trails with hot cores. |
+| Rend | Three descending flame claws and scattered cinders. |
+
+These accents share the existing 0.62-second residue lifetime. A successful
+Guard/Sidestep reduces their intensity. They create no additional damage events.
 
 ## Rendering and clocks
 
@@ -38,9 +51,16 @@ sections behind and in front of the actor. `scripts/shaders/wolf_flame.gdshader`
 supplies the flame edges and hot cores with explicit simulation-time uniforms.
 No extra SubViewport, autonomous particle clock or random gameplay calls are used.
 
+`scripts/wolf_fire_layers_3d.gd` and `scripts/shaders/wolf_fire_volume.gdshader`
+add 16 flame plumes built from crossed curved surfaces, eight low crown sectors,
+and two soft ground-glow halves. The complete presentation caches **141 meshes**
+once (86 original + 26 charge layers + 29 attack accents), reusing them across
+attacks and resets. Front flame columns stay low so the wolf remains readable.
+
 Pause and Perfect hitstop freeze the charge and residue. ×2 uses the existing
 simulation speed. Reduce Motion retains a static ground seal, with neutral body
-transforms and no moving fire or embers. The effect shader fades at battlefield
+transforms and no moving fire, plumes, crown, glow, attack accents or embers.
+The effect shaders fade at battlefield
 boundaries so attack instructions and bottom controls remain readable.
 
 ## Verification
