@@ -93,6 +93,7 @@ func run() -> void:
 		var battle: Node = menu.battle
 		battle.set_process(false)
 		battle.auto_mode = true
+		battle.start_battle()
 		verify(battle.heroes[0]["kind"]=="paladin" and battle.heroes[3]["kind"]=="gunner","new party enters stage %d" % (stage+1))
 		verify(battle.road.markers.size()==p.STAGES[stage]["waves"],"stage has its own encounter count")
 		var elapsed := 0.0

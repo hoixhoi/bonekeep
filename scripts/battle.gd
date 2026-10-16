@@ -387,7 +387,7 @@ func _tick_projectiles(dt: float) -> void:
 		if Projectile.step(shot,target,dt):
 			if not target.is_empty() and target["hp"] > 0:
 				stats["projectile_hits"] += 1
-				_hurt(target,shot["damage"],shot["color"])
+				_projectile_hit(shot,target)
 				_fx("impact",target["pos"]+Vector2(0,-60),target["pos"]+Vector2(0,-60),shot["color"],0.3)
 				if shot["skill"] == 2:
 					for other in enemies:
@@ -404,6 +404,9 @@ func _tick_projectiles(dt: float) -> void:
 			projectiles.remove_at(i)
 		elif shot["life"] <= 0:
 			projectiles.remove_at(i)
+
+func _projectile_hit(shot: Dictionary, target: Dictionary) -> void:
+	_hurt(target,shot["damage"],shot["color"])
 
 func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 	if u["hp"] <= 0: return

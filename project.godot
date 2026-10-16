@@ -5,10 +5,10 @@ config_version=5
 [application]
 
 config/name="Small Heroes - Crystal Caverns"
-config/version="23.0.0-test1"
+config/version="24.0.0"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/description="v23: Wolf charge, snarl and release animation with layered 3D flame vortices, ground sigils and embers, synchronized to combat and response timing."
+config/description="v24: Reaction combat, response skills and Boss presentation across all twelve campaign stages, with saved parties and upgrades."
 
 [autoload]
 

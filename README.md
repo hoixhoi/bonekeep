@@ -1,96 +1,57 @@
-# BONEKEEP — v23.0.0-test1（狼怪動畫與 3D 火焰特效）
+# BONEKEEP — v24.0.0（正式關卡採用回應戰鬥）
 
-依用戶提供的狼王影片，加入 Fenfang 及第一關普通狼怪的蓄力蹲伏、昂首露齒、出手與收招動作，以及地面法陣、環繞身體的立體火焰環、火星及出手爆發。火焰依實際招式的蓄力與 release 事件播放，支援 Pause、×2、Perfect 定格與 Reduce Motion。
+TEST STAGE 的回應技能、預警、成功提示、實際落地退步與 Boss 演出，現在套用至全部十二個正式關卡。正式冒險使用玩家保存的四人隊伍、永久升級與選項，保留每關原有道路、波次、怪物組合、Boss 外觀、HP、普攻傷害及通關獎勵。
 
-新增環繞火柱、低矮地面火焰與暖光，以及四招專屬的 3D 出手效果：Slam 火焰衝擊環與餘燼、Howl 螺旋火柱、Pounce 前衝火尾、Rend 三道火爪。所有新效果共用原本的 3D 渲染層及戰鬥時計。
+這次整合改變正式關卡的特殊攻擊與回應玩法：普通怪物新增依種類決定的蓄力招式，Fenfang 使用四招固定循環，後續 Boss 在可回應的預警後釋放各自原有技能。正式關卡的特殊攻擊依關卡數值結算，不使用測試關的固定傷害或 4,200 HP Boss。
 
-整合 v21 的 Fenfang 立體地面預警、同步 Guard 亮框、Perfect Guard 六角盾與接觸衝擊波，以及狂暴覺醒、持續氣場、地面／身體裂紋及血條提示。狼怪火焰與這些效果共用原有兩個 3D SubViewport，保留原有戰鬥與回應判定。
+## 開始遊戲
 
-依第二段覺醒影片，Fenfang 首次低於 40% HP 時新增紅焰昂首嚎叫、熔岩地裂、浮石火星及橫向火焰掃環；原有 0.85 秒覺醒演出結束後保留較小的紅色氣場。Pause、Perfect 定格、×2 與 Reduce Motion 沿用既有時計，狂暴門檻、倍率及出手判定不變。覺醒靜態檢查畫面見 `previews/v23/awakening/`。
+以 Godot **4.7.2** Compatibility 開啟根目錄 `project.godot`，按 F5。在 Camp 按 CONTINUE CAMPAIGN（全通關後為 REPLAY FINAL STAGE），或在 Campaign 選擇已解鎖的關卡，按 ENTER BATTLE → START JOURNEY。主選單已移除 TEST STAGE 路線。Heroes 可選擇八位英雄中的四位並升級；戰鬥按保存的隊伍順序顯示。
 
-以 Godot **4.7.2** Compatibility 開啟根目錄 `project.godot`，按 F5 → TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第三波狼怪與最後 Fenfang 均有新演出。四招維持原有回應時機；影片六秒演出按每招實際蓄力長度調整。
+正式入口為 `scenes/campaign_battle.tscn`，啟用 `campaign_mode`。原有測試場景保留供回歸檢查，詳見 [docs/campaign_reactions_v24.md](docs/campaign_reactions_v24.md)。存檔格式與技能升級 ID 沿用原有結構。
 
-實作與重跑指令見 [docs/wolf_presentation_v23.md](docs/wolf_presentation_v23.md)，測試結果見 [VALIDATION.md](VALIDATION.md)，實際渲染 PNG 見 `previews/v23/`。角色原始圖集完整保留，以姿勢切換及局部變形產生新動作；環繞特效為真正 3D 網格。
+## 操作與隊伍
 
-以下保留初始 v20 專案的內容與操作說明；歷史 v20／v21 驗證見 `docs/art/history/validation_v20.md` 及 `docs/art/history/validation_v21.md`。v21 效果說明見 [docs/reaction_trial_v21.md](docs/reaction_trial_v21.md)。`MANIFEST.json` 仍描述原始 v20 ZIP，本次為 v23 Git 工作分支，沒有重新打包 ZIP。
+角色自動前進、普攻及選敵。每位英雄左側為普通技能，右側為回應技能；鍵盤依隊伍位置分配 1／2、3／4、5／6、7／8，偶數鍵永遠操作右側回應。點敵人不切換目標。
 
-## v20 基礎 — v20.0.0-test1（Boss 演出與命中回饋）
+| 英雄 | 左側普通技能 | 右側回應 |
+|---|---|---|
+| Warrior | Power Slash | Guard |
+| Wizard | Fireball | Disrupt |
+| Cleric | Holy Shield | Recover |
+| Ranger | Multi Shot | Sidestep |
+| Paladin | Holy Smite | Guard |
+| Rogue | Swift Strike | Sidestep |
+| Druid | Nature's Wrath | Recover |
+| Gunner | Buckshot | Disrupt |
 
-以完整 v19 專案為基礎，加入第一關 Fenfang 的登場字卡、狂暴提示、四種招式的身體重心，以及倒地後的擊敗提示。Boss 攻擊有輕微戰場震動；真正 Perfect 成功有約 0.07 秒定格，期間的技能按鍵會暫存並在恢復後重新檢查。
+- 每位英雄最多兩次回應充能；Guard／Disrupt／Recover／Sidestep 每次恢復分別為 11／11／12／10 秒，回應不消耗 MP。普通技能使用原有 MP、冷卻及技能升級。
+- PREPARE → NOW 提示建議的在隊回應英雄及剩餘時間；實際成功才顯示 SUCCESS。缺少對應英雄時，提示會說明回應不可用；可防禦／閃避的攻擊會優先尋找可用替代角色。
+- Guard 可減傷；Perfect Guard 及 Sidestep 可避開對應攻擊傷害。Disrupt 取消可打斷的蓄力。Recover 治療／復活並支援受重傷後的恢復窗口。
+- Auto／A、×2／F、暫停／Space 或 Esc。Auto、預設速度、傷害顯示與 Reduce Motion 沿用保存的選項。
+- 回應成功後保留兩倍退步距離；倒地、起身及後續步行從實際落地位置繼續。成功提示保留 1.3 秒實際時間，×2 下仍可閱讀；暫停凍結提示。
 
-登場與狂暴演出安全凍結戰鬥。HUD、技能按鈕及預警固定；Pause、×2、Reduce Motion 均支援。保留 v17–v19 動作與特效、兩倍退步及從落地處起身前進、原角色素材與戰鬥數值。
+Guard 與 Sidestep 使用固定時機，升級不增加防禦時間或閃避時間。Disrupt 傷害及 Recover 治療使用原有技能 ID 的升級倍率；Heroes 頁面顯示對應效果與充能說明。
 
-以上為 v20 基礎演出；本版另整合 v21 Boss 特效及 v23 狼怪動畫與火焰。v16 UI 重設、音效、音樂和教學波次仍待後續。v23 沒有錄製新影片；v21 影片製作紀錄保留在歷史驗證報告，遊戲錄影不納入 Git。
+## 關卡與演出
 
-用 Godot 4.7.2 開啟 `project.godot`，按 F5。主頁按 TEST STAGE 1 → ENTER BATTLE → START JOURNEY。第一關固定 Warrior、Wizard、Cleric、Ranger；其他關卡沿用你保存的隊伍。
+第一關保留正式道路及原有波次，Fenfang 依 Slam → Howl → Pounce → Rend 循環。特殊攻擊基礎傷害為 `敵人 damage × 招式 damage / 82 × 1.8`，狂暴另乘 1.12；這項公式也適用於普通怪物。後續十一位 Boss 保留原有範圍傷害、投射物、位移、護盾及階段技能，在對應的 Guard／Disrupt／Sidestep 預警後結算。詳細對照與數值範圍見 [v24 實作說明](docs/campaign_reactions_v24.md)。
 
-## 角色與動畫
+沿用既有 Boss 登場、40% HP 狂暴、擊敗提示、Perfect 定格、3D 預警與回應特效。狼形敵人沿用 v23 蓄力／出手火焰及 Fenfang 紅焰覺醒；其他 Boss 保留自己的外觀及動畫。Pause、×2 與 Reduce Motion 使用現有時計。這次沒有新增素材、音效、影片、匯出版本或 ZIP。
 
-- Paladin、Rogue、Druid、Gunner；Golem、Bat、Mushroom、Wraith；六位洞穴 Boss：完整還原原始 v7 ZIP 的 14 張透明 PNG、16 個姿勢、裁切、腳底錨點與基準高度。
-- 新英雄的戰鬥卡片使用 v7 專用頭像裁切。
-- 最初四位英雄、六種 Windridge 怪物及 Bone King：保留原有 10 幀圖集。其解碼像素及動畫裁切、錨點已與 v7 比對一致。
-- 動畫依角色的語意姿勢資料選擇，支援 10／16 幀。Boss 使用 visual skin 的動畫資料，保留既有 AI 類型及招式。
-- 普攻、施法、特殊技、收招、受傷、倒地、復活及勝利姿勢分開；傷害與投射物仍由原來的 release 事件觸發。
-- `Reduce Motion` 固定閒置姿勢，腳底錨點保持各角色原有位置。飛行怪物的錨點可位於裁切身體下方。
+## 素材與歷史文件
 
-## 素材整理
+角色原始圖集、透明像素、裁切、腳底錨點及 10／16 姿勢資料均保留。`assets/catalog.json` 是正式素材對照來源；`assets/characters/`、`assets/ui/` 與 `assets/environments/` 存放遊戲素材，`art_source/` 保留原始與停用版本。共用 UI 使用 nearest 像素取樣及原有技能圖示。
 
-| 路徑 | 用途 |
-|---|---|
-| assets/characters/heroes | 英雄戰鬥圖集 |
-| assets/characters/enemies | 普通敵人圖集 |
-| assets/characters/bosses | Boss 圖集 |
-| assets/characters/shared | 營地與選單共用靜態圖集 |
-| assets/ui/portraits | 八位英雄專用頭像 |
-| assets/ui/skills | 十六個像素技能圖示，整數裁切、共同尺寸 |
-| assets/environments/windridge | 六個 Windridge 視差層 |
-| assets/environments/crystal_caverns | 六張洞穴場景及共用地面、前景 |
-| assets/catalog.json | 唯一正式素材資料來源 |
-| art_source | 原始生成圖、停用版本及舊工具；不參與 Godot 匯入 |
-| docs/art | 樣式規格、來源、路徑遷移及核對紀錄 |
-| previews | 靜態畫面檢查；不參與 Godot 匯入 |
+v23 狼怪演出見 [docs/wolf_presentation_v23.md](docs/wolf_presentation_v23.md)，v21 Boss 特效見 [docs/reaction_trial_v21.md](docs/reaction_trial_v21.md)，v20 時計與輸入見 [docs/reaction_trial_v20.md](docs/reaction_trial_v20.md)。歷史 handoff 與驗證存於 `docs/art/history/`，v23 靜態畫面存於 `previews/v23/`。`MANIFEST.json` 仍記錄原始 v20 ZIP；本次為 Git 版本更新。
 
-正式檔名使用固定角色或用途名稱。來源版本、原始路徑和 SHA-256 記錄於 catalog。舊素材及原始生成圖完整保留。
-
-技能圖示排除各來源不同的外框，在介面使用同一種金色像素邊框。Guard、Disrupt、Recover、Sidestep 共用語意相符的盾、雷電、治療及移動像素圖示；充能、NOW 亮框及成功提示維持原有行為。
-
-背景保留原始像素、比例、視差速度和拼接方式。所有場景與人物沿用 nearest 像素取樣。
-
-## 第一關操作
-
-自動前進、普攻及選敵；點敵人不選取目標。
-
-- Warrior：左側 Power Slash／1；右側 Guard／2。
-- Wizard：左側 Fireball／3；右側 Disrupt／4。
-- Cleric：左側 Holy Shield／5；右側 Recover／6。
-- Ranger：左側 Multi Shot／7；右側 Sidestep／8。
-- Auto／A；×2／F；暫停／Space 或 Esc。
-- 回應技能最多兩次充能，獨立恢復。普通技能沿用 MP 與冷卻。
-- PREPARE → NOW 提示建議回應及剩餘時間；實際判定成功才顯示 SUCCESS。
-- 成功提示保留 1.3 秒實際時間，×2 下仍可閱讀；暫停凍結提示。
-
-Boss 演出、時間與輸入規則見 `docs/reaction_trial_v20.md`，預警／Perfect Guard／狂暴特效見 `docs/reaction_trial_v21.md`，狼怪火焰見 `docs/wolf_presentation_v23.md`。既有特效見 `docs/reaction_trial_v18.md` 及 `docs/reaction_trial_v19.md`。十二關、八位英雄、十六個技能、升級及存檔格式保留。
-
-## 素材維護
-
-安裝 Pillow 後執行：
+## 重跑檢查
 
 ```sh
-python3 tools/build_assets.py
+python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v24
 python3 tools/build_assets.py --check
 ```
 
-工具驗證原圖雜湊、所有幀與語意姿勢、整數裁切及 UI 像素；由 catalog 產生 `scripts/animation_data.gd`、`scripts/ui_assets.gd`、`scripts/environment_assets.gd`。角色原圖及角色裁切不會被重新辨識或覆寫。兩個舊 build 指令現在導向同一流程，原版舊工具已封存。
+不指定 `--suite` 時，runner 執行全部十五組檢查，包括新的正式關卡整合及既有戰鬥、動畫、UI、道路、Boss／狼怪特效回歸。檢查使用隔離的暫存存檔，不改動玩家進度。`build_assets.py --check` 需要 Pillow，驗證素材及產生資料的一致性。
 
-目前驗證狀態與範圍見 `VALIDATION.md`；v23 日誌與靜態畫面見 `docs/qa/v23` 及 `previews/v23`。v20／v21 日誌與畫面均保留為歷史資料。原始 ZIP 的逐檔雜湊清單保留於 `MANIFEST.json`，本次沒有新 ZIP。Godot 首次開啟會重建匯入快取。
-
-## 重跑本版針對性檢查
-
-```sh
-python3 tools/run_checks.py --godot /path/to/godot --suite wolf_awakening_v23_check --suite wolf_presentation_v23_check --suite boss_effects_v21_check --suite boss_presentation_v20_check --suite response_effects_v19_check --suite reaction_presentation_check --suite reaction_animation_check --suite reaction_ui_check --suite reaction_check --suite travel_response_check
-python3 tools/build_assets.py --check
-```
-
-檢查工具使用隔離的暫存存檔，不改動玩家進度。`tools/capture_wolf_presentation_v23.gd` 及 `tools/capture_boss_effects_v21.gd` 需要圖形顯示環境，只產生 PNG。3D 特效已在桌面 OpenGL Compatibility 軟體渲染環境檢查；手機實機效能尚未量測。
-
-既有六組固定時間 fixture 以模擬秒數檢查核心行為，關閉新增的演出時計；v20／v21 專用檢查另以完整演出開啟測試時間、輸入及全關卡 Auto／手動對照，避免將演出停格誤當作角色停止前進。
+實際結果見 [VALIDATION.md](VALIDATION.md) 與 `docs/qa/v24/`。七張本版實際 Compatibility 渲染 PNG 及擷取紀錄見 `previews/v24/`，涵蓋重排隊伍、混合怪物波次、Shardbreaker 預警／Perfect Guard、Regent 登場／狂暴及三星獎勵。這些畫面以固定情境擷取，並非完整通關影片。全關卡 Auto smoke check 使用已升級隊伍，不能代表未升級隊伍的難度或手機實機效能；本次沒有 Web 或手機驗證。

@@ -1,3 +1,12 @@
+# v24.0.0 — reaction combat across the campaign
+
+- All twelve normal stages now use the reaction combat controller through `campaign_battle.tscn`, with the saved four-of-eight party, permanent upgrades and options. Camp/Campaign no longer expose TEST STAGE.
+- Right-side responses follow hero identity and party order: Warrior/Paladin Guard, Wizard/Gunner Disrupt, Cleric/Druid Recover, Ranger/Rogue Sidestep. Ordinary skills retain their MP/cooldown/upgrade IDs; responses use two charges. Heroes training now shows the matching response names and charge/power behavior.
+- Retained authored roads, waves, monster rosters, Boss skins/HP/basic damage, rewards and save schema. Ordinary enemies gain kind-based response specials; Stage 1 Fenfang uses the fixed four-move cycle with campaign-scaled special damage. These changes alter campaign special-attack timing and balance.
+- Stages 2–12 retain their original Boss payloads, projectile/status/ward/dive/phase behavior, 9.5-second special cooldown and campaign enrage rate, with telegraphed Guard/Disrupt/Sidestep responses and protection captured into projectile damage.
+- Existing warning/success UI, actual landing recoil/rise/travel, Boss presentation, 3D responses and wolf fire/awakening now run in normal campaign battles. Added campaign integration coverage to the full check runner and seven native Compatibility PNG fixtures for normal stages; results are in `VALIDATION.md`, `docs/qa/v24/` and `previews/v24/`.
+- No new assets, audio, gameplay recordings, exported builds or ZIP. Historical v23 handoff/validation and presentation artifacts remain available.
+
 # v20.0.0-test1 — Boss presentation and Perfect impact
 
 - Stage 1 Fenfang: original-art arrival cut-in (1.25 s), once-only enrage cue (0.85 s), bounded foot-anchored anticipation for all four moves, and defeat cue (0.95 s) alongside the existing fall/results sequence.

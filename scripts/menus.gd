@@ -4,8 +4,8 @@ const ART = preload("res://scripts/battle.gd")
 const Fighter = preload("res://scripts/fighter.gd")
 const ROAD = preload("res://scripts/road_stage.gd")
 const World = preload("res://scripts/parallax_world.gd")
-const REACTION_SCENE = preload("res://scenes/reaction_test.tscn")
-const BATTLE_SCENE = preload("res://scenes/main.tscn")
+const REACTIONS = preload("res://scripts/reaction_rules.gd")
+const CAMPAIGN_SCENE = preload("res://scenes/campaign_battle.tscn")
 const GOLD = Color("#e8c47c")
 const PALE = Color("#f3edd6")
 const MUTED = Color("#a4b3c6")
@@ -15,6 +15,7 @@ const BLUE = Color("#80dfff")
 const ROLES = ["VANGUARD • MELEE", "ARCANIST • MAGIC", "SUPPORT • HEALING", "MARKSMAN • RANGED", "DEFENDER • MELEE", "ASSASSIN • MELEE", "NATURE • SUPPORT", "MARKSMAN • RANGED"]
 const HERO_NOTES = ["Break their line. Protect your party.", "Turn the tide with fire and lightning.", "Keep hope alive, one spell at a time.", "Every arrow finds its mark.", "Strike with light. Guard the entire party.", "Dash through the dark and strike twice.", "Bind enemies and renew your allies.", "Three shots or one explosive surprise."]
 const SKILL_NOTES = [["Focused hit + splash", "Stun + personal shield"], ["Explosive area damage", "Horde damage + stun"], ["Party heal + revival", "Shield every living ally"], ["Arrows strike the horde", "Hit up to three enemies"], ["Holy damage + small heal", "Shield every living ally"], ["Two rapid strikes", "Blink strike + evasion"], ["Damage + root enemy", "Revive + healing over time"], ["Three ranged pellets", "Blast damage + splash"]]
+const RESPONSE_NOTES = ["Timed party damage reduction", "Interrupt casting + damage", "Heal / revive the weakest ally", "Timed party dodge"]
 const SCREENS = ["home", "stages", "heroes", "options"]
 const LABELS = ["Camp", "Campaign", "Heroes", "Options"]
 
@@ -33,10 +34,18 @@ var toast_time := 0.0
 
 
 func _ready() -> void:
-	selected_stage = 0
+	selected_stage = _home_stage()
 	stage_page = 1 if selected_stage >= 6 else 0
 	Progress.changed.connect(queue_redraw)
 	queue_redraw()
+
+
+func _home_stage() -> int:
+	return clampi(Progress.next_stage(), 0, Progress.STAGES.size() - 1)
+
+
+func _hero_skill_slot(hero: int, display_slot: int) -> int:
+	return REACTIONS.RESPONSE_SLOT[hero] if display_slot == 1 else 1 - REACTIONS.RESPONSE_SLOT[hero]
 
 
 func _process(delta: float) -> void:
@@ -73,13 +82,12 @@ func start_stage(stage: int) -> bool:
 	stage_modal = false
 	party_modal = false
 	screen = "battle"
-	battle = REACTION_SCENE.instantiate() if stage==0 else BATTLE_SCENE.instantiate()
+	battle = CAMPAIGN_SCENE.instantiate()
 	battle.stage_id = stage
 	battle.managed_run = true
 	battle.battle_finished.connect(_on_battle_finished)
 	battle.menu_requested.connect(_return_from_battle)
 	add_child(battle)
-	if stage!=0: battle.start_battle()
 	queue_redraw()
 	return true
 
@@ -163,7 +171,8 @@ func _input(event: InputEvent) -> void:
 	match screen:
 		"home":
 			if Rect2(102, 990, 660, 106).has_point(pos):
-				selected_stage = 0
+				selected_stage = _home_stage()
+				stage_page = 1 if selected_stage >= 6 else 0
 				stage_modal = true
 			elif Rect2(30, 1144, 395, 172).has_point(pos):
 				show_page("stages")
@@ -189,13 +198,14 @@ func _input(event: InputEvent) -> void:
 					_notify("%s reached level %d!" % [ART.HERO_NAMES[selected_hero], Progress.hero_level(selected_hero)])
 				else:
 					_notify("Need more coins? Replay a cleared stage.")
-			for slot in range(2):
-				if Rect2(49 + slot * 414, 1225, 352, 70).has_point(pos):
-					var id := selected_hero * 2 + slot
+			for display_slot in range(2):
+				if Rect2(49 + display_slot * 414, 1225, 352, 70).has_point(pos):
+					var id := selected_hero * 2 + _hero_skill_slot(selected_hero, display_slot)
 					if Progress.skill_ranks[id] >= Progress.MAX_SKILL_RANK:
 						_notify("This skill is fully mastered.")
 					elif Progress.upgrade_skill(id):
-						_notify(ART.SKILL_NAMES[id] + " upgraded!")
+						var name: String = REACTIONS.NAMES[REACTIONS.RESPONSES[selected_hero]] if display_slot == 1 else ART.SKILL_NAMES[id]
+						_notify(name + " upgraded!")
 					else:
 						_notify("Earn gems from first clears and better star scores.")
 			if Rect2(28,1319,808,80).has_point(pos):
@@ -274,12 +284,14 @@ func _draw_home() -> void:
 		_center(value, Rect2(x, 745, 236, 40), 31, GOLD)
 		if i < 2:
 			draw_line(Vector2(x + 250, 717), Vector2(x + 250, 782), Color("#4e4b47"), 1)
-	var stage: Dictionary = Progress.STAGES[0]
+	var home_stage := _home_stage()
+	var stage: Dictionary = Progress.STAGES[home_stage]
+	var campaign_complete := Progress.cleared_stages() == Progress.STAGES.size()
 	_frame(Rect2(30, 831, 804, 281), GOLD, Color(0.025, 0.06, 0.105, 0.97))
-	_center("STAGE 1 • REACTION COMBAT TEST", Rect2(52, 853, 760, 30), 21, MUTED)
-	_center("%02d  %s" % [1, stage["name"]], Rect2(52, 899, 760, 48), 37, PALE)
+	_center("CAMPAIGN COMPLETE • REPLAY" if campaign_complete else "CONTINUE YOUR JOURNEY", Rect2(52, 853, 760, 30), 21, MUTED)
+	_center("%02d  %s" % [home_stage + 1, stage["name"]], Rect2(52, 899, 760, 48), 37, PALE)
 	_center("%d encounters + boss   •   Recommended level %d" % [stage["waves"], stage["level"]], Rect2(52, 952, 760, 25), 21, MUTED)
-	_button(Rect2(102, 990, 660, 106), "TEST STAGE 1  ›", true, true, 30)
+	_button(Rect2(102, 990, 660, 106), "REPLAY FINAL STAGE  ›" if campaign_complete else "CONTINUE CAMPAIGN  ›", true, true, 30)
 	_frame(Rect2(30, 1144, 395, 172), GOLD)
 	_nav_icon(1, Vector2(84, 1197), GOLD)
 	_text("Choose a stage", Vector2(127, 1208), 27, PALE)
@@ -356,10 +368,9 @@ func _draw_stage_detail() -> void:
 	_button(Rect2(104, 1121, 656, 93), "ENTER BATTLE  ›" if unlocked else "STAGE LOCKED", unlocked, true, 31)
 	var hint := "Clear %s first." % Progress.STAGES[maxi(0, selected_stage - 1)]["name"]
 	if unlocked:
-			var names: PackedStringArray = []
-			for id in Progress.party: names.append(ART.HERO_NAMES[id])
-			hint = "Party: %s. Heroes enter fully restored." % ", ".join(names)
-			if selected_stage==0: hint="Test party: Warrior, Wizard, Cleric, Ranger. Fixed stats."
+		var names: PackedStringArray = []
+		for id in Progress.party: names.append(ART.HERO_NAMES[id])
+		hint = "Party: %s • Full HP / MP" % ", ".join(names)
 	_center(hint, Rect2(92, 1231, 680, 27), 21, MUTED)
 
 
@@ -401,20 +412,32 @@ func _draw_heroes() -> void:
 		_coin(Vector2(769, 803), 11)
 	_center(HERO_NOTES[hero], Rect2(55, 841, 755, 27), 21, MUTED)
 	_rule(925, "MASTER YOUR SKILLS")
-	for slot in range(2):
+	for display_slot in range(2):
+		var slot := _hero_skill_slot(hero, display_slot)
 		var id := hero * 2 + slot
-		var x := 28 + slot * 414
+		var response := display_slot == 1
+		var response_role: int = REACTIONS.RESPONSES[hero]
+		var x := 28 + display_slot * 414
 		var skill_capped := Progress.skill_ranks[id] >= Progress.MAX_SKILL_RANK
 		var rank := Progress.skill_ranks[id]
 		_frame(Rect2(x, 959, 394, 354), GOLD)
-		_icon(id, Rect2(x + 22, 983, 105, 106))
-		_text(ART.SKILL_NAMES[id], Vector2(x + 145, 1020), 26, PALE)
+		var icon_rect := Rect2(x + 22, 983, 105, 106)
+		if response:
+			_frame(icon_rect, GOLD)
+			draw_texture_rect(ART.Ui.RESPONSES[response_role], icon_rect.grow(-9), false)
+		else:
+			_icon(id, icon_rect)
+		_text(REACTIONS.NAMES[response_role] if response else ART.SKILL_NAMES[id], Vector2(x + 145, 1020), 26, PALE)
 		_text("RANK %d / %d" % [rank, Progress.MAX_SKILL_RANK], Vector2(x + 145, 1059), 20, GOLD)
 		for j in range(Progress.MAX_SKILL_RANK):
 			draw_rect(Rect2(x + 147 + j * 40, 1076, 29, 7), GOLD if j < rank else Color("#3a4859"))
-		_center(SKILL_NOTES[hero][slot], Rect2(x + 20, 1110, 354, 29), 22, MUTED)
-		_center("Power  %d%%" % roundi(Progress.skill_power(id) * 100) + ("  ›  %d%%" % roundi((Progress.skill_power(id) + 0.2) * 100) if not skill_capped else "  •  MAX"), Rect2(x + 20, 1156, 354, 35), 25, GREEN)
-		_center("%d MP  •  %ds cooldown" % [ART.COST[id], ART.COOLDOWN[id]], Rect2(x + 20, 1192, 354, 26), 18, MUTED)
+		_center(RESPONSE_NOTES[response_role] if response else SKILL_NOTES[hero][slot], Rect2(x + 20, 1110, 354, 29), 22, MUTED)
+		if response and response_role in [0, 3]:
+			_center("No power bonus • fixed timing", Rect2(x + 20, 1156, 354, 35), 20, MUTED)
+		else:
+			var power_name := "Damage" if response and response_role == 1 else ("Healing" if response else "Power")
+			_center("%s  %d%%" % [power_name, roundi(Progress.skill_power(id) * 100)] + ("  ›  %d%%" % roundi((Progress.skill_power(id) + 0.2) * 100) if not skill_capped else "  •  MAX"), Rect2(x + 20, 1156, 354, 35), 25, GREEN)
+		_center("2 charges • %.0fs per charge" % REACTIONS.CHARGE_TIME[response_role] if response else "%d MP  •  %ds cooldown" % [ART.COST[id], ART.COOLDOWN[id]], Rect2(x + 20, 1192, 354, 26), 18, MUTED)
 		_button(Rect2(x + 21, 1225, 352, 70), "UPGRADE  •  %d gems" % Progress.skill_cost(id) if not skill_capped else "MASTERED", not skill_capped and Progress.gems >= Progress.skill_cost(id), false, 24)
 	_button(Rect2(28,1319,808,80),"CHOOSE YOUR PARTY  •  4 OF 8 HEROES",true,true,24)
 
@@ -463,8 +486,8 @@ func _draw_options() -> void:
 	_text("A FIELD GUIDE FOR SMALL HEROES", Vector2(56, 882), 28, GOLD)
 	var guide := [
 		["01", "Lead the charge", "Heroes walk and attack automatically. Defeat the boss."],
-		["02", "Choose the right moment", "Tap enemies to focus; skills need MP, range and cooldown."],
-		["03", "Keep your friends standing", "Heal revives allies. Shields absorb incoming damage."],
+		["02", "Choose the right moment", "Targeting is automatic. Watch PREPARE, then respond at NOW."],
+		["03", "Keep your friends standing", "Right-side responses use charges. Recover revives allies."],
 		["04", "Earn your stars", "Clear, keep all four alive, and finish with at least 70% HP."]
 	]
 	for i in range(4):
