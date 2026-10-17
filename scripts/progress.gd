@@ -8,9 +8,9 @@ const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30]
 const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18]
 const MAX_RANK = 20
 const MAX_SKILL_RANK = 5
-const RELEASE_VERSION = "23.0.0-test1"
+const RELEASE_VERSION = "24.0.0"
 const STAGES = [
-	{"name": "Reaction Trial", "region": "GREENWOOD", "description": "Read enemy movements and time your skills.", "level": 17, "waves": 3, "hp": 0.95, "damage": 0.75, "roster": [2, 5, 3], "coins": 120, "gems": 3, "tint": Color(0.9, 1.0, 0.9)},
+	{"name": "Greenwood Trail", "region": "GREENWOOD", "description": "Follow the woodland road and face Fenfang, the Alpha.", "level": 17, "waves": 3, "hp": 0.95, "damage": 0.75, "roster": [2, 5, 3], "coins": 120, "gems": 3, "tint": Color(0.9, 1.0, 0.9)},
 	{"name": "Ruined Outpost", "region": "THE BORDERLANDS", "description": "Reclaim the outpost from its skeletal guards.", "level": 18, "waves": 2, "hp": 1.05, "damage": 0.85, "roster": [1, 2, 4, 6, 7], "coins": 170, "gems": 4, "tint": Color(1.0, 0.93, 0.85)},
 	{"name": "Windridge Pass", "region": "THE HIGH ROAD", "description": "Hold the pass against the gathered horde.", "level": 20, "waves": 3, "hp": 1.0, "damage": 1.0, "roster": [0, 1, 2, 3, 4, 5, 6, 7], "coins": 230, "gems": 5, "tint": Color.WHITE},
 	{"name": "Moonlit Bridge", "region": "SILVERFALL", "description": "Break the ambush beneath the pale moon.", "level": 22, "waves": 3, "hp": 1.55, "damage": 1.12, "roster": [0, 2, 3, 4, 5], "coins": 300, "gems": 6, "tint": Color(0.78, 0.88, 1.0)},

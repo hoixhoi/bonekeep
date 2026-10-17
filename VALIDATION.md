@@ -1,70 +1,78 @@
-# v23.0.0-test1 validation
+# v24.0.0 validation
 
-Godot **4.7.2.stable.official.ed1daf0bf**, Compatibility renderer, isolated
-temporary save profiles. This v23 branch integrates the v21 Boss effects from
-`main`. Historical v20/v21 reports are retained in `docs/art/history/`.
+Godot **4.7.2.stable.official.ed1daf0bf**, Compatibility renderer, isolated temporary
+XDG save profiles. The complete final runner passed all **1,847 assertions in
+15 suites**. Machine-readable results and per-suite logs are in `docs/qa/v24/`.
 
-## Integrated automated checks — 605 assertions PASS
-
-All ten suites pass on the combined v23 branch with the v21 Boss effects.
-Machine-readable results are recorded in `docs/qa/v23/test_results.json`.
-
-| Suite | Assertions | Coverage |
+| Suite | Assertions | Result |
 |---|---:|---|
-| wolf_awakening_v23_check | 47 | Actual below-40% threshold, cinematic pose purity, cinematic/combat clocks, pause/Perfect/x2, persistent aura, reduced-motion geometry, scope, death/reset/results, shared rendering and natural Auto enabled/disabled parity. |
-| wolf_presentation_v23_check | 123 | Four wolf windups/releases, per-move fire bursts, moving plume geometry, full mesh/shader pause and Perfect snapshots, reduced-motion hiding, visual-skin scope, cleanup, fixed 209-mesh allocation, shared viewport quality/cleanup with v21 warnings and Guard feedback, eight enabled/disabled combat comparisons. |
-| boss_effects_v21_check | 59 | Shared warning/NOW and availability, warning render budget, actual Boss Perfect contact, deduplication, clocks, enrage burst/aura, reduced motion, alpha-clipped crack cache, cleanup, resource bounds and natural Auto/manual on/off equality. |
-| boss_presentation_v20_check | 60 | Existing cinematics, live holds, input buffers, full Auto/manual comparisons, camera/motion bounds. |
-| response_effects_v19_check | 53 | Existing response effects, anchors, caps and clocks. |
-| reaction_presentation_check | 36 | Guard/Disrupt geometry and motion; reset clears transient events and hides cached wolf geometry. |
-| reaction_animation_check | 83 | Recoil, death/revive, original landing and viewport behavior. |
-| reaction_ui_check | 35 | Warning/NOW/success and skill control behavior. |
-| reaction_check | 32 | Damage/charges, Boss cycle and complete trial outcomes. |
-| travel_response_check | 77 | Doubled retreat and continued travel from actual landing positions. |
+| animation_check | 726 | PASS |
+| reaction_animation_check | 83 | PASS |
+| reaction_ui_check | 35 | PASS |
+| reaction_check | 32 | PASS |
+| campaign_check | 44 | PASS |
+| gameplay_check | 45 | PASS |
+| crystal_check | 67 | PASS |
+| travel_response_check | 77 | PASS |
+| reaction_presentation_check | 36 | PASS |
+| response_effects_v19_check | 53 | PASS |
+| boss_presentation_v20_check | 60 | PASS |
+| boss_effects_v21_check | 59 | PASS |
+| wolf_presentation_v23_check | 123 | PASS |
+| wolf_awakening_v23_check | 47 | PASS |
+| campaign_reactions_v24_check | 360 | PASS |
 
-Integrated v23 logs and machine-readable results: `docs/qa/v23/`. Integrated
-reproduction commands are in `README.md`; wolf-specific commands are in
-`docs/wolf_presentation_v23.md`. The existing v20 check verifies full-stage
-Auto/manual outcomes with cinematics enabled/disabled; the new suite compares
-all four wolf moves, both unanswered and correctly answered, with fire enabled
-and disabled. The awakening suite also runs natural Auto battles through the real
-enrage threshold with wolf effects enabled/disabled: both finish in 5,580 frames,
-with 1,379 party HP, three stars and 144 earned coins. These comparisons preserve
-HP, responses, resources, timing and logical positions.
+## Campaign coverage
 
-## Integrated rendered evidence
+The 360 new campaign assertions check all authored routes/waves and original
+enemy/Boss source stats; all eight hero identities and reordered parties;
+right-side keyboard/touch responses; ordinary skill costs and upgraded response
+values; missing or downed providers; reset, pause, options and save persistence.
+All twelve normal stages complete through the real menu, stars, reward and
+unlock flow with a permanently upgraded party. Those Auto runs establish
+integration for the tested configurations, not unupgraded balance.
 
-Eight actual 864×1536 OpenGL Compatibility PNGs under
-`previews/v23/awakening/` cover ignition, howl, outward sweep, persistent aura,
-coexisting Slam warning/fire, pause, Reduce Motion and death. All eight pass
-world-position restoration, expected awakening state and render-camera anchor
-checks, including the existing awakening camera shake. The final wider flames,
-molten fissures and travelling arcs were recaptured; the 47-assertion awakening
-suite also passed again after that visual refinement.
+Later Boss payloads are compared against the legacy controller in normal and
+enraged states: immediate HP, roots, Boss position/wards, and projectile targets,
+damage and positions. Actual Guard/Sidestep/Disrupt tests check mitigation and
+cancellation, including protection surviving projectile flight. Wrong Guard
+retains unguardable spell statuses; actual projectile hits open recovery and
+failed-knockdown windows. Wound ticks do not overwrite the original recovery
+loss. Multi-wolf checks keep fire attached to its owner through release and
+unrelated death/interruption.
 
-Twenty-one actual 864×1536 OpenGL Compatibility PNGs refreshed after integration under `previews/v23/` cover
-charge growth, four attack releases and later fire accents, enraged flame plumes,
-ordinary wolf, successful Disrupt, Perfect Guard, Reduce Motion and pause. `capture_results.json` records the camera and
-unit-position restoration checks. Renderer: Mesa 25.0.7 llvmpipe (LLVM 19.1.7).
-The capture fixture uses known positions to inspect the presentation independently
-of battle progression. No v23 gameplay video was recorded.
+Existing trial/presentation fixtures retain their historical behavior. Menu
+assertions intentionally adopt campaign parties/upgrades/options and every
+normal stage now starts at its response briefing. The shared base projectile
+hit hook defaults to the original damage behavior; legacy gameplay, cave skills,
+assets and movement suites pass.
 
-Twelve v21 PNGs under `previews/v21/` cover warning/readiness, Perfect contact
-and shockwave, enrage/death, and reduced motion. Their original software-rendered
-frame observations and video provenance remain in the archived v21 report.
-The refreshed v23 captures verify simultaneous wolf fire, warning rings, Perfect
-Guard shields and enrage cracks. All 21 camera/unit-position restoration checks
-pass. The historical v21 frame timings do not measure this combined renderer.
+## Rendered evidence
 
-## Asset integrity and limits
+Seven actual 864 × 1536 OpenGL Compatibility PNGs in `previews/v24/` cover the
+reordered new-hero briefing, Stage 2 mixed wave, Shardbreaker warning and actual
+Perfect Guard, Regent intro/enrage, and a three-star victory/menu reward.
+Every camera/unit restoration assertion passes. Captures were inspected at
+native size. `capture_results.json` labels the deterministic fixtures and
+`docs/qa/v24/render_capture.log` records the Mesa llvmpipe rendering session
+with no script/runtime errors. These are rendered fixtures, not full-playthrough
+recordings or hardware performance measurements.
 
-After integration, `python3 tools/build_assets.py --check` passed for 25 actors,
-334 source frames, 16 skills, 8 portraits and 14 environment layers;
-`git diff --check` also passed. Original sprites
-and catalog are preserved; v21 body cracks are runtime alpha-clipped overlays.
+## Asset integrity and reproduction
 
-Targeted Stage 1 desktop checks and software-rendered stills establish behavior
-and appearance; phone/tablet GPU performance, mobile/Web exports and sustained
-device performance have not been measured. The provided video's visual sequence
-is adapted to existing combat windows; it is not frame-for-frame video playback.
-`MANIFEST.json` describes the original v20 ZIP; no v23 ZIP was packaged.
+`python3 tools/build_assets.py --check` passes: 25 actors, 334 source frames,
+16 skills, 8 portraits and 14 environment layers. Original image/catalog data
+is unchanged. `git diff --check` passes. Historical v23 validation and handoff
+are preserved in `docs/art/history/`.
+
+```sh
+python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v24
+python3 tools/build_assets.py --check
+```
+
+Open the project in Godot once to import assets before running CLI checks on a
+fresh checkout. Graphical fixture reproduction is documented in
+`docs/campaign_reactions_v24.md`. No mobile/Web export, device performance test,
+new gameplay video or ZIP was produced. `MANIFEST.json` still describes the
+original v20 ZIP. v24 changes campaign special timing and balance; the source
+HP/basic damage, later Boss payload coefficients and progression remain retained.

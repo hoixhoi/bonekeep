@@ -1,5 +1,5 @@
 extends RefCounted
-## Fenfang VFX only. All clocks/anchors come from the live battle; no combat RNG.
+## Shared Boss warning, Perfect Guard and enrage VFX. All clocks/anchors come from the live battle; no combat RNG.
 const WolfMotion = preload("res://scripts/wolf_motion.gd")
 const RED := Color("#ff354c")
 const HOT := Color("#ff9b63")

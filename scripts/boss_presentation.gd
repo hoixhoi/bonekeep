@@ -1,5 +1,5 @@
 extends RefCounted
-## Stage 1 presentation clock. Never owns damage, positions, RNG or reward logic.
+## Shared Boss presentation clock. Never owns damage, positions, RNG or reward logic.
 const INTRO_TIME := 1.25
 const ENRAGE_TIME := 0.85
 const DEFEAT_TIME := 0.95

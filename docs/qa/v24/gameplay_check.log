@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+JOURNEY: 50.4s; { "melee_hits": 16, "projectile_hits": 43, "projectiles_fired": 50, "boss_specials": 1, "encounters": 3 }
+MOVEMENT_ANIMATION_COMBAT_CHECK: PASS (45 assertions)

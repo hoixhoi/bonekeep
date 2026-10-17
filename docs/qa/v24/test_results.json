@@ -1,0 +1,99 @@
+{
+  "version": "24.0.0",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "save_profiles": "isolated temporary XDG directories",
+  "checks": [
+    {
+      "suite": "animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 726
+    },
+    {
+      "suite": "reaction_animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 83
+    },
+    {
+      "suite": "reaction_ui_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 35
+    },
+    {
+      "suite": "reaction_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 32
+    },
+    {
+      "suite": "campaign_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 44
+    },
+    {
+      "suite": "gameplay_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 45
+    },
+    {
+      "suite": "crystal_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 67
+    },
+    {
+      "suite": "travel_response_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 77
+    },
+    {
+      "suite": "reaction_presentation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 36
+    },
+    {
+      "suite": "response_effects_v19_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 53
+    },
+    {
+      "suite": "boss_presentation_v20_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 60
+    },
+    {
+      "suite": "boss_effects_v21_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 59
+    },
+    {
+      "suite": "wolf_presentation_v23_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 123
+    },
+    {
+      "suite": "wolf_awakening_v23_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 47
+    },
+    {
+      "suite": "campaign_reactions_v24_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 360
+    }
+  ],
+  "assertions": 1847,
+  "passed": true
+}
