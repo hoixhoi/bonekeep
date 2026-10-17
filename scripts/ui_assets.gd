@@ -17,17 +17,32 @@ const SKILLS = [
     preload("res://assets/ui/skills/natures_wrath.png"),
     preload("res://assets/ui/skills/rejuvenate.png"),
     preload("res://assets/ui/skills/buckshot.png"),
-    preload("res://assets/ui/skills/grenade.png")
+    preload("res://assets/ui/skills/grenade.png"),
+    preload("res://assets/ui/skills/blade_storm.png"),
+    preload("res://assets/ui/skills/guard_stance.png"),
+    preload("res://assets/ui/skills/ice_lance.png"),
+    preload("res://assets/ui/skills/blizzard.png"),
+    preload("res://assets/ui/skills/holy_light.png"),
+    preload("res://assets/ui/skills/sanctuary.png"),
+    preload("res://assets/ui/skills/whip_lash.png"),
+    preload("res://assets/ui/skills/summon_fang.png")
 ]
 const PORTRAITS = {
+    "beast_tamer": preload("res://assets/ui/portraits/beast_tamer.png"),
     "cleric": preload("res://assets/ui/portraits/cleric.png"),
     "druid": preload("res://assets/ui/portraits/druid.png"),
+    "frost_mage": preload("res://assets/ui/portraits/frost_mage.png"),
     "gunner": preload("res://assets/ui/portraits/gunner.png"),
     "paladin": preload("res://assets/ui/portraits/paladin.png"),
+    "priest": preload("res://assets/ui/portraits/priest.png"),
     "ranger": preload("res://assets/ui/portraits/ranger.png"),
     "rogue": preload("res://assets/ui/portraits/rogue.png"),
+    "samurai": preload("res://assets/ui/portraits/samurai.png"),
     "warrior": preload("res://assets/ui/portraits/warrior.png"),
     "wizard": preload("res://assets/ui/portraits/wizard.png")
+}
+const EFFECTS = {
+    "spirit_wolf": preload("res://assets/effects/spirit_wolf.png")
 }
 const RESPONSES = [
     SKILLS[1],

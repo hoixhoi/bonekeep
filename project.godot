@@ -5,10 +5,10 @@ config_version=5
 [application]
 
 config/name="Small Heroes - Crystal Caverns"
-config/version="24.0.0"
+config/version="25.0.0"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/description="v24: Reaction combat, response skills and Boss presentation across all twelve campaign stages, with saved parties and upgrades."
+config/description="v25: Inferno Bastion, six new campaign stages and Samurai, Frost Mage, Priest and Beast Tamer. Twelve heroes, eighteen stages, compatible saves and reaction combat."
 
 [autoload]
 

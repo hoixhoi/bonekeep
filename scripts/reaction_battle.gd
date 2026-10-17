@@ -129,6 +129,10 @@ func _response_role(hero: int) -> int:
 func _response_slot(hero: int) -> int:
 	return Rules.RESPONSE_SLOT[heroes[hero].hero_index]
 
+func _response_name(hero: int) -> String:
+	var identity: int = heroes[hero].hero_index
+	return SKILL_NAMES[identity * 2 + _response_slot(hero)] if identity >= 8 else Rules.NAMES[_response_role(hero)]
+
 func _response_hero(role: int) -> int:
 	var fallback := -1
 	for i in range(heroes.size()):
@@ -346,7 +350,7 @@ func _combat_hint() -> Dictionary:
 		if target.is_empty() or (target.hp>0 and target.recent_time<=0): return {}
 		hint={"hero":_response_hero(2),"title":"ALLY DOWN • REVIVE" if target.hp<=0 else "INJURED • RECOVERY WINDOW","remaining":target.recent_time,"duration":3.2,"now":true,"recovery":true}
 	var hero: int = hint.hero
-	var action: String = Rules.NAMES[role]
+	var action: String = _response_name(hero) if hero >= 0 else Rules.NAMES[role]
 	hint.available=false; hint.highlight=false
 	if hero<0:
 		hint.instruction=action+" unavailable"
@@ -479,6 +483,8 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 		3:
 			evade_left=0.65; evade_age=0; evade_provider=hero
 			h.pose="evade"; h.pose_time=0.65
+			if h.hero_index == 11:
+				_fx("fang", h.pos, h.pos + Vector2(115,-20), Color("#6cddff"), 0.65)
 	queue_redraw()
 	return true
 
@@ -499,6 +505,12 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			_sync_response_fx(0.0)
 			_response_success("Disrupt",perfect,"Attack cancelled • enemy exposed" if perfect else "Attack cancelled")
 		_hurt(target,_skill_value(id,45),Color("#88dfff"))
+		if h.hero_index == 9:
+			# Blizzard keeps Disrupt timing, adding a short frost root on release.
+			for e in enemies:
+				if e.hp > 0 and e.pos.distance_to(target.pos) < 165:
+					e.root = maxf(e.root, 0.5 if e.boss else 1.4)
+					_fx("ice_burst", e.pos, e.pos + Vector2(0,-65), Color("#8ae5ff"), 0.7)
 		return
 	if response and role==2:
 		var target := _find_unit(h.target)
@@ -526,6 +538,9 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			response_fx.spawn("revive" if down else "recover",_reaction_foot(target)+Vector2(camera_x,0),target.id,false,target.height)
 			_sync_response_fx(0.0)
 			_response_success("Revive" if down else "Recover",false,"+%d HP%s" % [amount," • wound cleared" if cleared_wound else ""])
+		if h.hero_index == 10:
+			target.shield = mini(_skill_value(id, 160), target.shield + _skill_value(id, 55))
+			_fx("holy_light", target.pos, target.pos + Vector2(0,-70), Color("#ffdf80"), 0.9)
 		return
 	super._release_skill(h,id)
 
@@ -610,6 +625,8 @@ func _resolve_threat(e: Dictionary) -> void:
 		for h in heroes:
 			if h.hp>0: _start_reaction_animation(h,"evade",Rules.HERO_EVADE_TIME)
 		_response_success("Sidestep",perfect,"Damage avoided • enemy exposed" if perfect else "Damage avoided")
+		if evade_provider >= 0 and heroes[evade_provider].hero_index == 11 and heroes[evade_provider].hp > 0 and e.hp > 0:
+			_launch(heroes[evade_provider], e, _skill_value(23, 95), "fang", Color("#71ddff"), 23)
 	elif guarded:
 		_break_threat(e,perfect,"guard")
 		if guard_provider>=0: heroes[guard_provider].guard_impact=0.26
@@ -817,6 +834,7 @@ func _auto_cast() -> void:
 	for hero in range(heroes.size()):
 		# Cleric's remaining skill is a shield, useful when the party is injured.
 		if heroes[hero].hero_index==2 and _party_hp()>=_party_max()*0.75: continue
+		if heroes[hero].hero_index==10 and _party_hp()>=_party_max()*0.82: continue
 		if use_skill(hero,1-_response_slot(hero),false): return
 
 func _toggle_pause() -> void:
@@ -948,7 +966,7 @@ func _draw_cards() -> void:
 		draw_rect(Rect2(x + 8, 1083, 88, 138), Color("#122642"))
 		var portrait: Dictionary = Fighter.portrait(h["kind"])
 		draw_texture_rect_region(portrait["texture"],Rect2(x + 9,1084,85,136),portrait["region"],Color.WHITE if h["hp"] > 0 else Color(0.4,0.4,0.5))
-		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 20, GOLD)
+		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11] else (18 if h.hero_index >= 8 else 20), GOLD)
 		_text("Lv. %d" % hero_levels[i], Vector2(x + 109, 1139), 20, PALE)
 		_bar(Rect2(x + 108, 1150, 89, 18), h["hp"], hero_max_hp[i], Color("#51df3d"), true)
 		_text("HP", Vector2(x + 108, 1194), 17, Color("#b3e8f9"))
@@ -974,8 +992,8 @@ func _draw_cards() -> void:
 				_center("LOW MP", Rect2(rect.position + Vector2(0, 28), Vector2(89, 35)), 18, Color("#83ddff"))
 			draw_rect(Rect2(rect.end - Vector2(40, 21), Vector2(38, 19)), Color(0.01, 0.04, 0.12, 0.9))
 			_center(str(int(COST[id])), Rect2(rect.end - Vector2(40, 24), Vector2(37, 22)), 17, Color("#7de9ff"))
-			_center(SKILL_LINES[id][0], Rect2(rect.position.x - 2, 1336, 94, 28), 20, PALE)
-			_center(SKILL_LINES[id][1], Rect2(rect.position.x - 2, 1362, 94, 24), 21, PALE)
+			_center(SKILL_LINES[id][0], Rect2(rect.position.x - 2, 1336, 94, 28), 18 if h.hero_index >= 8 else 20, PALE)
+			_center(SKILL_LINES[id][1], Rect2(rect.position.x - 2, 1362, 94, 24), 18 if h.hero_index >= 8 else 21, PALE)
 
 func _draw_response_card(hero: int, slot: int) -> void:
 	var h: Dictionary=heroes[hero]
@@ -984,7 +1002,7 @@ func _draw_response_card(hero: int, slot: int) -> void:
 	var color: Color=HERO_COLORS[h.hero_index]
 	_frame(r,color,Color("#163048"))
 	_center("RESPONSE",Rect2(r.position+Vector2(3,1),Vector2(83,18)),12,color)
-	draw_texture_rect(Ui.RESPONSES[role],Rect2(r.position+Vector2(18,20),Vector2(53,53)),false)
+	draw_texture_rect(Ui.SKILLS[h.hero_index*2+slot] if h.hero_index >= 8 else Ui.RESPONSES[role],Rect2(r.position+Vector2(18,20),Vector2(53,53)),false)
 	for i in range(2): draw_circle(r.position+Vector2(31+i*26,77),6,color if h.charges>i else Color("#43516a"))
 	if h.charges<2:
 		var width: float=70*(1.0-h.recharge/Rules.CHARGE_TIME[role])
@@ -992,8 +1010,14 @@ func _draw_response_card(hero: int, slot: int) -> void:
 	if h.hp<=0 or h.charges<=0:
 		draw_rect(r,Color(0,0.02,0.07,0.6))
 		_center("DOWN" if h.hp<=0 else str(ceili(h.recharge)),Rect2(r.position+Vector2(0,20),Vector2(89,40)),25,PALE)
-	_center(Rules.NAMES[role],Rect2(r.position.x-3,1336,96,28),21,PALE)
-	_center("%d / 2" % h.charges,Rect2(r.position.x,1362,89,24),18,color)
+	if h.hero_index >= 8:
+		var lines: Array = SKILL_LINES[h.hero_index*2+slot]
+		_center(lines[0],Rect2(r.position.x-2,1331,94,22),17,PALE)
+		if not lines[1].is_empty(): _center(lines[1],Rect2(r.position.x-2,1350,94,20),17,PALE)
+		_center("%d / 2" % h.charges,Rect2(r.position.x,1370 if not lines[1].is_empty() else 1359,89,19),14,color)
+	else:
+		_center(_response_name(hero),Rect2(r.position.x-3,1336,96,28),21,PALE)
+		_center("%d / 2" % h.charges,Rect2(r.position.x,1362,89,24),18,color)
 	var hint := boss_vfx_hint
 	if not paused and not hint.is_empty() and hint.hero==hero and hint.highlight:
 		if role==0 and not boss_vfx_warning.is_empty():
@@ -1053,8 +1077,8 @@ func _reaction_frame(u: Dictionary) -> int:
 	if u.hp<=0: return poses.down
 	if u.hero and u.get("pose_time",0)>0:
 		match u.pose:
-			"guard": return poses.idle[0]
-			"evade": return poses.walk[2%poses.walk.size()]
+			"guard": return poses.get("guard", poses.idle[0])
+			"evade": return poses.get("evade", poses.walk[2%poses.walk.size()])
 			"heal", "disrupt":
 				if not u.released: return poses.cast_windup
 				return poses.cast_impact if u.anim<u.windup+0.16 else poses.recovery
@@ -1196,7 +1220,7 @@ func _draw() -> void:
 		_center("Your selected party • permanent upgrades apply" if campaign_mode else "Four original heroes • fixed test stats",Rect2(92,374,680,32),22,PALE)
 		var lessons := ["Raised weapon: Warrior / Guard", "Gathering magic: Wizard / Disrupt", "Low crouch: Ranger / Sidestep", "After injury: Cleric / Recover"]
 		if campaign_mode:
-			for i in range(4): lessons[i]="%s / %s • key %d" % [HERO_NAMES[heroes[i].hero_index],Rules.NAMES[_response_role(i)],i*2+2]
+			for i in range(4): lessons[i]="%s / %s • key %d" % [HERO_NAMES[heroes[i].hero_index],_response_name(i),i*2+2]
 		for i in range(4):
 			_center(lessons[i],Rect2(92,446+i*60,680,37),25,PALE)
 		_center("Responses always on the RIGHT • keys 2 / 4 / 6 / 8",Rect2(92,706,680,35),23,GOLD)

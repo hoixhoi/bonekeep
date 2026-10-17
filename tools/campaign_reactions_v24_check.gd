@@ -292,7 +292,7 @@ func check_multiwolf_vfx() -> void:
 	verify(b.wolf_fx_owner == -1 and not b.wolf_fx.active, "reset clears multiwolf ownership and fire")
 
 func check_roster_and_controls() -> void:
-	p.hero_ranks.assign([1, 2, 3, 4, 5, 6, 7, 8])
+	p.hero_ranks.assign(p._validated_list([1, 2, 3, 4, 5, 6, 7, 8], p.BASE_HP.size(), p.MAX_RANK))
 	for i in range(16):
 		p.skill_ranks[i] = i % 3
 	for party in [[3, 0, 2, 1], [7, 4, 6, 5]]:
@@ -548,7 +548,7 @@ func check_menu_campaign() -> void:
 		tap(fight, Vector2(430, 1470))
 		verify(game.battle == null and game.screen == "stages", "stage %d result returns to campaign" % (stage + 1))
 		await process_frame
-	verify(p.cleared_stages() == 12, "all twelve normal stages complete through the real menu lifecycle")
+	verify(p.cleared_stages() == p.STAGES.size(), "all normal stages complete through the real menu lifecycle")
 	var coins_before: int = p.coins
 	var saved_stars: Array = p.stars.duplicate()
 	verify(game.start_stage(11), "completed final stage can restart")
@@ -580,7 +580,7 @@ func run() -> void:
 	p = root.get_node("Progress")
 	p.save_path = SAVE
 	defaults()
-	verify(Rules.RESPONSES == ROLES and Rules.RESPONSE_SLOT == RESPONSE_SLOTS,
+	verify(Rules.RESPONSES.slice(0,8) == ROLES and Rules.RESPONSE_SLOT.slice(0,8) == RESPONSE_SLOTS,
 		"all eight hero identities have explicit response roles and logical slots")
 	b = make_campaign()
 	verify(b.campaign_mode, "normal campaign scene explicitly enables campaign mode")

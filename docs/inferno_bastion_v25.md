@@ -1,96 +1,104 @@
-# v25 — Inferno Bastion expansion brief
+# v25 — Inferno Bastion implementation
 
-Status: branch preparation; gameplay and new artwork are not implemented.
-Branch: `v25`, based on `v24` commit
-`b8ee4835ba980d0d2585927f9e4217eac476d0c4`.
+Branch `v25` starts from v24 commit
+`b8ee4835ba980d0d2585927f9e4217eac476d0c4`. The user confirmed implementation
+of the stages and heroes from the supplied portrait gameplay screenshot.
+The expansion is playable through the normal campaign controller.
 
-The user requested a v25 branch for a new set of stages and heroes using the
-attached portrait gameplay screenshot as the reference. This brief records
-what is visible and proposes an implementation scope. The screenshot remains
-in the task conversation; it has not been imported as a game asset.
+## Content and progression
 
-## Reference content
+`inferno_content.gd` owns the appended stage definitions, wave compositions,
+road lengths, bosses and new base hero stats. `Progress.STAGES` and the road
+catalog append these definitions; stages 1–12 and their IDs remain unchanged.
 
-The screenshot labels the setting **Inferno Bastion**, with the objective
-“Break through the demon guard!” Its battlefield uses a burning gothic fortress,
-lava falls and channels, dark broken rock platforms, chains, banners and braziers.
-The dominant environment colors are charcoal, red, orange and molten yellow.
-Hero effects use distinct red, icy blue, gold and green/blue accents.
+| Stage | Name | Waves | Road | Boss HP | First-clear coins / gems |
+|---|---|---:|---:|---:|---:|
+| 13 | Ashen Approach | 3 | 3000 | 7100 | 1650 / 26 |
+| 14 | Ember Gorge | 3 | 3250 | 7600 | 1800 / 28 |
+| 15 | Cinderbridge | 3 | 3500 | 8200 | 1950 / 30 |
+| 16 | Charred Sanctum | 4 | 3800 | 8900 | 2150 / 32 |
+| 17 | Demon Gate | 4 | 4100 | 9700 | 2400 / 34 |
+| 18 | Inferno Bastion | 5 | 4500 | 11200 | 2800 / 40 |
 
-| Hero | Appearance | Left skill in reference | Right skill in reference |
-|---|---|---|---|
-| Samurai | Black hair, red scarf, dark armor, katana | Blade Storm | Guard Stance |
-| Frost Mage | Pale hair, blue hood and robe, ice staff | Ice Lance | Blizzard |
-| Priest | White and gold hooded robes, radiant staff | Holy Light | Sanctuary |
-| Beast Tamer | Green hood, leather equipment, whip, spectral blue wolf | Whip Lash | Summon Fang |
+The existing campaign unlock and reward rules apply. A completed v24 save opens
+stage 13; a fresh save still begins at stage 1. New heroes are available in the
+roster immediately and can be mixed with earlier heroes. `preview_inferno_v25.gd`
+provides an interactive review profile without overwriting player progress.
 
-The opposing force includes a winged fire dragon, small flame imps, a molten
-slime, a horned lava hound and a large armored, horned demon as the boss.
-These are visual descriptions; the screenshot supplies no individual enemy names.
+## Heroes and abilities
 
-The presentation retains the portrait battlefield, party/enemy HP bars, four
-hero cards, two skill buttons per hero, Auto, pause and ×2 controls. The displayed
-chapter number, levels, wallet and HP/MP values are reference UI values, not
-approved campaign numbering or combat balance.
+New IDs are Samurai 8, Frost Mage 9, Priest 10 and Beast Tamer 11. Their base
+HP/MP/level values follow the screenshot cards. Existing IDs 0–7 and skill IDs
+0–15 are unchanged; new skills use IDs 16–23. Each new hero's ordinary skill
+is logical slot 0 and its response is slot 1, displayed on the right.
 
-## Proposed stage set
-
-Append an Inferno region after the existing twelve stages. Six routes fit the
-current six-stage regional structure; the following names and order are proposals,
-not additional names found in the screenshot.
-
-| Proposed stage | Working name | Environment / encounter focus |
+| Skill ID | Ability | Base behavior before permanent power bonuses |
 |---|---|---|
-| 13 | Ashen Approach | Burned outskirts; flame imps and molten slimes |
-| 14 | Ember Gorge | Lava channels and rock platforms; hound charges |
-| 15 | Cinderbridge | Broken bridges and hanging chains; dragon pressure |
-| 16 | Charred Sanctum | Ruined halls and braziers; mixed demon guards |
-| 17 | Demon Gate | Fortress ramparts; elite mixed waves |
-| 18 | Inferno Bastion | Lava-fall throne approach; armored infernal boss |
+| 16 | Blade Storm | 155 damage to nearby living enemies; 28 MP, 8s cooldown |
+| 17 | Guard Stance | Existing Guard window, charges, mitigation and Perfect rules |
+| 18 | Ice Lance | One 180-damage projectile; root 1.8s, or 0.65s for bosses; 38 MP, 9s |
+| 19 | Blizzard | Existing Disrupt release, 45 base damage, plus nearby frost roots of 1.4s / 0.5s for bosses |
+| 20 | Holy Light | Heal each living ally by up to 105; 40 MP, 12s |
+| 21 | Sanctuary | Existing Recover/revive and recent-loss bonus, plus 55 shield capped at 160 before power bonuses |
+| 22 | Whip Lash | 130 damage and root 1.5s / 0.5s for bosses; 26 MP, 7s |
+| 23 | Summon Fang | Existing party dodge; successful dodge launches a 95-base-damage spirit wolf counter |
 
-Give each route its own authored waves, road length, boss encounter and rewards.
-Keep existing stage IDs 0–11 and their saved stars intact. The screenshot's
-“Ch. 8” does not replace the existing Fungal Depths stage.
+All ordinary damage/healing still occurs at the action release or projectile
+impact. The successful-dodge event owns Fang's counter; its appearance alone
+does not deal damage. Existing exposed-enemy multipliers can increase damage.
+Holy Light heals living allies; Sanctuary owns revival. Guard/dodge timing
+remains fixed. Damage, healing and Sanctuary shields use the saved skill power.
 
-## Implementation work
+Auto uses the assigned response identities and the inherited visible-windup
+rules, including deliberately missed threats. It casts Holy Light only when
+party HP is below 82%. Manual casts retain normal MP/cooldown requirements.
 
-- Add the four heroes as IDs 8–11, with distinct transparent animation sheets,
-  portraits and eight skill icons registered through `assets/catalog.json`.
-  Retain the existing hero IDs 0–7 and skill IDs 0–15; append new skill IDs.
-- Author the Inferno environment layers, enemy sprites and boss artwork with
-  the established nearest sampling, semantic poses and foot anchors. Preserve
-  source images and provenance under `art_source/` and `docs/art/`.
-- Extend stage data, roads, enemy rosters, wave compositions and boss payloads,
-  then expose the new region through Campaign and the four heroes through
-  selection and training.
-- Integrate with the v24 `campaign_battle.tscn` reaction controller. Samurai,
-  Frost Mage, Priest and Beast Tamer should cover Guard, Disrupt, Recover and
-  Sidestep respectively. The screenshot's right-side abilities must be designed
-  around those response roles; especially Blizzard, Sanctuary and Summon Fang
-  need explicit response behavior rather than silently becoming extra ordinary
-  attacks. Their exact effects and balance remain implementation work.
-- Preserve automatic targeting, right-side responses, PREPARE/NOW/SUCCESS
-  feedback, actual-position retreat/rise/travel, pause, ×2 and Reduce Motion.
-  Keep existing boss cycles, enrage rules and earlier campaign content.
-- Generalize fixed eight-hero/sixteen-skill limits and menu pagination. Extend
-  saved arrays with zero defaults while preserving wallet, upgrades, party,
-  options and existing stars. Test both older saves and new-hero parties.
-- Set release metadata and update the README, handoff, changelog and validation
-  report when the playable v25 implementation is ready. This preparatory branch
-  keeps v24 runtime version metadata.
+## Encounters and presentation
 
-## Completion checks for the playable expansion
+Flame imps and fire drakes are ranged casters with interruptible specials;
+lava slimes use Rend and hounds use Pounce. Bosses retain the shared 40% enrage
+threshold and the campaign special clock. New payloads are:
 
-1. A fresh or existing v24 save can enter the campaign, select old/new mixed
-   parties, upgrade all new skills and save/reload without losing progress.
-2. The new region unlocks after the existing final stage; all new stages can be
-   completed through normal travel, waves, boss defeat and reward handling.
-3. New heroes have functional attacks, left skills and right responses. Prompts,
-   input mappings and Auto use the actual party identities.
-4. Each new enemy/boss has readable windup, release, impact, hurt and defeat
-   states; damage and success feedback occur from actual combat events.
-5. Catalog consistency and the existing Godot regression suites pass. Add focused
-   coverage for the expanded roster, save loading, stage routing and new combat.
-6. Capture representative Compatibility screenshots for the new region, hero
-   cards, response effects, boss presentation and results. Record only checks
-   actually run; mobile/Web testing and video capture are separate work.
+- Pyreclaw: party fireball volley, interruptible by Blizzard/Disrupt.
+- Vark: leap toward the farthest living hero, with a dodgeable area impact.
+- Cindervex: stronger party fire breath volley, interruptible before release.
+- Molten Heart: party eruption damage through block/dodge resolution.
+- Kharon: close-range slam with ranged fireballs toward the rear line.
+- Azhgor: larger slam and rear fireballs; enrage increases the rear barrage.
+
+The reaction controller captures protection into projectile damage at launch.
+Real damage records recovery windows and failed recoil. Existing landing/rise/
+travel behavior, right-side responses, warning/success UI, pause, ×2 and reduced
+motion remain active. Wolf-specific v23 fire remains tied to the original wolf
+identity; neither the hound nor the summoned wolf takes ownership of that system.
+
+New characters have sixteen-pose transparent sheets, dedicated portraits and
+eight icons. Six distinct scenery crops share a new scrolling basalt/lava floor.
+The spirit wolf is a separate temporary effect texture. See
+[art provenance](art/inferno_v25.md). The two final bosses share the demon sheet,
+with different tint, height, stats and payload.
+
+## Menus, saves and checks
+
+Campaign and hero training now have three region tabs. Training shows four
+heroes per region; the party picker has an eight-hero legacy page and a four-hero
+Inferno page. Long battle labels use fitted sizes or two lines.
+
+Save schema remains 4 and the application name is unchanged, preserving its
+existing user-data directory. Loading grows the hero/skill/star arrays to
+12/24/18 with zero defaults, retaining wallet, ranks, party, options and old
+stars. Party and upgrade bounds use the current roster size. Tests use isolated
+save profiles; no test writes over player progress.
+
+`inferno_v25_check.gd` covers old-save migration, party persistence, UI routes,
+new ability costs/releases, actual Guard/Disrupt/revive/dodge results, paused
+input and all six complete journeys through the menu's reward handling.
+Existing regressions now accept the expanded asset counts and use full-length
+save fixtures. The original eight response mappings remain explicitly asserted;
+new roles are checked separately. v24 source/payload and full-campaign tests
+also cover the appended stages with an existing-hero party.
+
+Executed results and limitations are in [VALIDATION.md](../VALIDATION.md).
+Controlled Compatibility stills are under `previews/v25`. No gameplay video,
+audio, exported build, ZIP or mobile/Web measurement is included. `MANIFEST.json`
+continues to describe the original v20 archive.

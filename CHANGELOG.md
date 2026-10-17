@@ -1,3 +1,11 @@
+# v25.0.0 — Inferno Bastion
+
+- Added stages 13–18: Ashen Approach, Ember Gorge, Cinderbridge, Charred Sanctum, Demon Gate and Inferno Bastion, with authored waves, six boss encounters, rewards and unlocks.
+- Added Samurai, Frost Mage, Priest and Beast Tamer, their eight skills, sixteen-pose sprite sheets, portraits and icons. Their right responses provide Guard, Disrupt, Recover and Sidestep with themed effects and a spirit-wolf counter.
+- Added four Inferno enemy types, a demon boss sheet, six scenery crops, a lava floor and a spectral wolf effect. Preserved earlier art and source metadata; new raw images and hashes live under art_source/inferno.
+- Expanded menus to three campaign/hero regions and a twelve-hero picker. Save arrays append four ranks, eight skills and six stars while preserving existing values, IDs and schema 4.
+- Added isolated-save Inferno regression, interactive preview and Compatibility capture tools; retained v24 behavior checks and historical artifacts. No audio, recording, export or ZIP is included.
+
 # v24.0.0 — reaction combat across the campaign
 
 - All twelve normal stages now use the reaction combat controller through `campaign_battle.tscn`, with the saved four-of-eight party, permanent upgrades and options. Camp/Campaign no longer expose TEST STAGE.

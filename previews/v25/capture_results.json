@@ -1,0 +1,108 @@
+{
+	"captures": [
+		{
+			"name": "inferno_campaign",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "all six new campaign cards and the third region tab",
+			"stage": -1
+		},
+		{
+			"name": "inferno_heroes",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "four new hero cards and Priest training with both ability names",
+			"stage": -1
+		},
+		{
+			"name": "stage13_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored new environment, new hero portraits and real first-wave roster",
+			"stage": 13
+		},
+		{
+			"name": "stage14_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored new environment, new hero portraits and real first-wave roster",
+			"stage": 14
+		},
+		{
+			"name": "stage15_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored new environment, new hero portraits and real first-wave roster",
+			"stage": 15
+		},
+		{
+			"name": "stage16_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored new environment, new hero portraits and real first-wave roster",
+			"stage": 16
+		},
+		{
+			"name": "stage17_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored new environment, new hero portraits and real first-wave roster",
+			"stage": 17
+		},
+		{
+			"name": "stage18_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored new environment, new hero portraits and real first-wave roster",
+			"stage": 18
+		},
+		{
+			"name": "inferno_tyrant_warning",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "final boss native sprite, Bastion Breaker warning and Guard Stance response",
+			"stage": 18
+		},
+		{
+			"name": "inferno_party_effects",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual Guard result plus deterministic frost, holy light and spirit-wolf renderer fixtures",
+			"stage": 18
+		},
+		{
+			"name": "inferno_tyrant_enraged",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual enrage trigger, final boss cinematic and native fire sprite",
+			"stage": 18
+		},
+		{
+			"name": "inferno_reduce_motion",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "static scene and readable HUD with reduced motion enabled",
+			"stage": 18
+		},
+		{
+			"name": "inferno_victory",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "real final boss defeat, stars and first-clear reward",
+			"stage": 18
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"passed": true,
+	"type": "deterministic Compatibility PNG fixtures; no video"
+}

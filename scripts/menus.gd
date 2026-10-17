@@ -12,9 +12,9 @@ const MUTED = Color("#a4b3c6")
 const NAVY = Color("#081526")
 const GREEN = Color("#a4ebad")
 const BLUE = Color("#80dfff")
-const ROLES = ["VANGUARD • MELEE", "ARCANIST • MAGIC", "SUPPORT • HEALING", "MARKSMAN • RANGED", "DEFENDER • MELEE", "ASSASSIN • MELEE", "NATURE • SUPPORT", "MARKSMAN • RANGED"]
-const HERO_NOTES = ["Break their line. Protect your party.", "Turn the tide with fire and lightning.", "Keep hope alive, one spell at a time.", "Every arrow finds its mark.", "Strike with light. Guard the entire party.", "Dash through the dark and strike twice.", "Bind enemies and renew your allies.", "Three shots or one explosive surprise."]
-const SKILL_NOTES = [["Focused hit + splash", "Stun + personal shield"], ["Explosive area damage", "Horde damage + stun"], ["Party heal + revival", "Shield every living ally"], ["Arrows strike the horde", "Hit up to three enemies"], ["Holy damage + small heal", "Shield every living ally"], ["Two rapid strikes", "Blink strike + evasion"], ["Damage + root enemy", "Revive + healing over time"], ["Three ranged pellets", "Blast damage + splash"]]
+const ROLES = ["VANGUARD • MELEE", "ARCANIST • MAGIC", "SUPPORT • HEALING", "MARKSMAN • RANGED", "DEFENDER • MELEE", "ASSASSIN • MELEE", "NATURE • SUPPORT", "MARKSMAN • RANGED"] + ["VANGUARD • KATANA", "ARCANIST • FROST", "SUPPORT • HOLY LIGHT", "RANGER • SPIRIT BOND"]
+const HERO_NOTES = ["Break their line. Protect your party.", "Turn the tide with fire and lightning.", "Keep hope alive, one spell at a time.", "Every arrow finds its mark.", "Strike with light. Guard the entire party.", "Dash through the dark and strike twice.", "Bind enemies and renew your allies.", "Three shots or one explosive surprise."] + ["A crimson blade. An unbroken guard.", "Pierce the flame. Still the storm.", "Carry the light into the inferno.", "Whip, fang and a faithful spirit."]
+const SKILL_NOTES = [["Focused hit + splash", "Stun + personal shield"], ["Explosive area damage", "Horde damage + stun"], ["Party heal + revival", "Shield every living ally"], ["Arrows strike the horde", "Hit up to three enemies"], ["Holy damage + small heal", "Shield every living ally"], ["Two rapid strikes", "Blink strike + evasion"], ["Damage + root enemy", "Revive + healing over time"], ["Three ranged pellets", "Blast damage + splash"]] + [["Sweep nearby foes with a red arc", "Timed party guard"], ["Ice damage + frost root", "Interrupt + frost root"], ["Heal every living ally", "Heal / revive + protective shield"], ["Whip damage + short root", "Party dodge + spirit wolf counter"]]
 const RESPONSE_NOTES = ["Timed party damage reduction", "Interrupt casting + damage", "Heal / revive the weakest ally", "Timed party dodge"]
 const SCREENS = ["home", "stages", "heroes", "options"]
 const LABELS = ["Camp", "Campaign", "Heroes", "Options"]
@@ -26,6 +26,8 @@ var stage_modal := false
 var party_modal := false
 var selected_slot := 0
 var stage_page := 0
+var hero_page := 0
+var party_page := 0
 var battle: Node2D
 var run_complete_handled := false
 var clock := 0.0
@@ -35,7 +37,7 @@ var toast_time := 0.0
 
 func _ready() -> void:
 	selected_stage = _home_stage()
-	stage_page = 1 if selected_stage >= 6 else 0
+	stage_page = selected_stage / 6
 	Progress.changed.connect(queue_redraw)
 	queue_redraw()
 
@@ -77,7 +79,7 @@ func start_stage(stage: int) -> bool:
 	if is_instance_valid(battle) or not Progress.is_unlocked(stage):
 		return false
 	selected_stage = stage
-	stage_page = 1 if stage >= 6 else 0
+	stage_page = stage / 6
 	run_complete_handled = false
 	stage_modal = false
 	party_modal = false
@@ -149,11 +151,13 @@ func _input(event: InputEvent) -> void:
 			party_modal = false
 		elif Rect2(55,331,754,187).has_point(pos):
 			selected_slot = clampi(floori((pos.x-55)/188.5),0,3)
+		elif Rect2(65,1120,350,60).has_point(pos): party_page = 0
+		elif Rect2(449,1120,350,60).has_point(pos): party_page = 1
 		elif Rect2(43,601,778,505).has_point(pos):
 			var col := floori((pos.x-43)/194.5)
 			var row := floori((pos.y-601)/251.0)
 			if col >= 0 and col < 4 and row >= 0 and row < 2:
-				Progress.choose_hero(selected_slot,row*4+col)
+				Progress.choose_hero(selected_slot,party_page*8+row*4+col)
 		queue_redraw()
 		return
 	if stage_modal:
@@ -172,23 +176,27 @@ func _input(event: InputEvent) -> void:
 		"home":
 			if Rect2(102, 990, 660, 106).has_point(pos):
 				selected_stage = _home_stage()
-				stage_page = 1 if selected_stage >= 6 else 0
+				stage_page = selected_stage / 6
 				stage_modal = true
 			elif Rect2(30, 1144, 395, 172).has_point(pos):
 				show_page("stages")
 			elif Rect2(439, 1144, 395, 172).has_point(pos):
 				show_page("heroes")
 		"stages":
-			if Rect2(28,226,395,66).has_point(pos): stage_page = 0
-			elif Rect2(440,226,394,66).has_point(pos): stage_page = 1
+			for page in range(3):
+				if Rect2(28+page*274,226,260,66).has_point(pos): stage_page = page
 			for i in range(stage_page * 6,mini((stage_page + 1) * 6,Progress.STAGES.size())):
 				if _stage_rect(i).has_point(pos):
 					selected_stage = i
 					stage_modal = true
 					break
 		"heroes":
-			for i in range(8):
-				if Rect2(28 + (i % 4) * 207, 129 + floori(i / 4.0) * 91, 187, 85).has_point(pos):
+			for page in range(3):
+				if Rect2(28+page*274,259,260,55).has_point(pos):
+					hero_page = page
+					selected_hero = page * 4
+			for i in range(hero_page*4,mini(hero_page*4+4,ART.HERO_NAMES.size())):
+				if Rect2(28 + (i % 4) * 207, 129, 187, 116).has_point(pos):
 					selected_hero = i
 					toast_time = 0
 			if Rect2(440, 764, 360, 78).has_point(pos):
@@ -204,12 +212,13 @@ func _input(event: InputEvent) -> void:
 					if Progress.skill_ranks[id] >= Progress.MAX_SKILL_RANK:
 						_notify("This skill is fully mastered.")
 					elif Progress.upgrade_skill(id):
-						var name: String = REACTIONS.NAMES[REACTIONS.RESPONSES[selected_hero]] if display_slot == 1 else ART.SKILL_NAMES[id]
+						var name: String = REACTIONS.NAMES[REACTIONS.RESPONSES[selected_hero]] if display_slot == 1 and selected_hero < 8 else ART.SKILL_NAMES[id]
 						_notify(name + " upgraded!")
 					else:
 						_notify("Earn gems from first clears and better star scores.")
 			if Rect2(28,1319,808,80).has_point(pos):
 				party_modal = true
+				party_page = 1 if selected_hero >= 8 else 0
 				selected_slot = 0
 		"options":
 			for i in range(4):
@@ -233,8 +242,8 @@ func _draw() -> void:
 	if screen == "battle":
 		return
 	draw_rect(Rect2(0, 0, 864, 1536), NAVY)
-	World.draw_preview(self,Rect2(0,0,864,1110),Color(0.58,0.68,0.83),360.0,6 if screen == "stages" and stage_page == 1 else 0)
-	draw_texture_rect(World.CAVE_FLOOR if screen == "stages" and stage_page == 1 else World.ROAD,Rect2(0,1110,864,426),false,Color(0.45,0.53,0.67))
+	World.draw_preview(self,Rect2(0,0,864,1110),Color(0.58,0.68,0.83),360.0,stage_page*6 if screen == "stages" else 0)
+	draw_texture_rect(World.floor_texture(stage_page*6 if screen == "stages" else 0),Rect2(0,1110,864,426),false,Color(0.45,0.53,0.67))
 	draw_rect(Rect2(0, 0, 864, 1536), Color(0.01, 0.035, 0.09, 0.27 if screen == "home" else 0.74))
 	match screen:
 		"home": _draw_home()
@@ -274,7 +283,7 @@ func _draw_home() -> void:
 		var foot: Vector2 = [Vector2(184, 656), Vector2(359, 621), Vector2(541, 623), Vector2(716, 658)][slot]
 		foot.y += bob * (1 if slot % 2 == 0 else -1)
 		_shadow(foot, 77)
-		_actor(ART.HERO_NAMES[i].to_lower(), foot, 228,175)
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[i]), foot, 228,175)
 	_frame(Rect2(30, 693, 804, 111), GOLD, Color(0.025, 0.07, 0.12, 0.94))
 	for i in range(3):
 		var x := 50 + i * 264
@@ -295,7 +304,7 @@ func _draw_home() -> void:
 	_frame(Rect2(30, 1144, 395, 172), GOLD)
 	_nav_icon(1, Vector2(84, 1197), GOLD)
 	_text("Choose a stage", Vector2(127, 1208), 27, PALE)
-	_text("Explore twelve stages", Vector2(61, 1265), 23, MUTED)
+	_text("Explore %d stages" % Progress.STAGES.size(), Vector2(61, 1265), 23, MUTED)
 	_frame(Rect2(439, 1144, 395, 172), GOLD)
 	_nav_icon(2, Vector2(493, 1197), GOLD)
 	_text("Train your heroes", Vector2(535, 1208), 25, PALE)
@@ -308,10 +317,10 @@ func _stage_rect(id: int) -> Rect2:
 
 
 func _draw_stages() -> void:
-	_text("THE ROAD TO WINDRIDGE" if stage_page == 0 else "THE CRYSTAL CAVERNS", Vector2(34, 165), 30, GOLD)
+	_text(["THE ROAD TO WINDRIDGE", "THE CRYSTAL CAVERNS", "THE INFERNO BASTION"][stage_page], Vector2(34, 165), 30, GOLD)
 	_text("Clear each stage to open the road ahead.", Vector2(35, 211), 24, MUTED)
-	_button(Rect2(28,226,395,66),"WINDRIDGE  1–6",true,stage_page==0,23)
-	_button(Rect2(440,226,394,66),"CAVERNS  7–12",true,stage_page==1,23)
+	for page in range(3):
+		_button(Rect2(28+page*274,226,260,66),["WINDRIDGE  1–6", "CAVERNS  7–12", "INFERNO  13–18"][page],true,stage_page==page,20)
 	for i in range(stage_page * 6,mini((stage_page + 1) * 6,Progress.STAGES.size())):
 		var rect := _stage_rect(i)
 		var stage: Dictionary = Progress.STAGES[i]
@@ -375,13 +384,15 @@ func _draw_stage_detail() -> void:
 
 
 func _draw_heroes() -> void:
-	for i in range(8):
+	for page in range(3):
+		_button(Rect2(28+page*274,259,260,55),["WINDRIDGE", "CAVERNS", "INFERNO"][page],true,hero_page==page,21)
+	for i in range(hero_page*4,mini(hero_page*4+4,ART.HERO_NAMES.size())):
 		var x := 28 + (i%4) * 207
-		var y := 129 + floori(i/4.0)*91
+		var y := 129
 		var chosen := i == selected_hero
-		_frame(Rect2(x, y, 187, 85), GOLD if chosen else Color("#617188"), Color("#233951") if chosen else NAVY)
-		_actor(ART.HERO_NAMES[i].to_lower(),Vector2(x+50,y+72),68,72)
-		_center(ART.HERO_NAMES[i], Rect2(x + 79, y + 26, 103, 36), 20, GOLD if chosen else PALE)
+		_frame(Rect2(x, y, 187, 116), GOLD if chosen else Color("#617188"), Color("#233951") if chosen else NAVY)
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[i]),Vector2(x+93,y+86),78,134)
+		_center(ART.HERO_NAMES[i], Rect2(x + 8, y + 84, 171, 28), 20, GOLD if chosen else PALE)
 	var hero := selected_hero
 	var capped := Progress.hero_ranks[hero] >= Progress.MAX_RANK
 	var hero_cost := Progress.hero_cost(hero)
@@ -392,7 +403,7 @@ func _draw_heroes() -> void:
 	_center("LEVEL %d" % Progress.hero_level(hero), Rect2(639, 370, 162, 36), 27, GOLD)
 	var foot := Vector2(230, 793)
 	_shadow(foot, 117)
-	_actor(ART.HERO_NAMES[hero].to_lower(), foot, 302, 354)
+	_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[hero]), foot, 302, 354)
 	var labels := ["MAX HP", "MAX MP", "ATTACK"]
 	var values := [Progress.hero_hp(hero), int(Progress.hero_mp(hero)), Progress.hero_attack(hero)]
 	var next := [Progress.hero_hp(hero, 1), int(Progress.hero_mp(hero, 1)), Progress.hero_attack(hero, 1)]
@@ -424,22 +435,22 @@ func _draw_heroes() -> void:
 		var icon_rect := Rect2(x + 22, 983, 105, 106)
 		if response:
 			_frame(icon_rect, GOLD)
-			draw_texture_rect(ART.Ui.RESPONSES[response_role], icon_rect.grow(-9), false)
+			draw_texture_rect(ART.Ui.SKILLS[id] if hero >= 8 else ART.Ui.RESPONSES[response_role], icon_rect.grow(-9), false)
 		else:
 			_icon(id, icon_rect)
-		_text(REACTIONS.NAMES[response_role] if response else ART.SKILL_NAMES[id], Vector2(x + 145, 1020), 26, PALE)
+		_text(REACTIONS.NAMES[response_role] if response and hero < 8 else ART.SKILL_NAMES[id], Vector2(x + 145, 1020), 26, PALE)
 		_text("RANK %d / %d" % [rank, Progress.MAX_SKILL_RANK], Vector2(x + 145, 1059), 20, GOLD)
 		for j in range(Progress.MAX_SKILL_RANK):
 			draw_rect(Rect2(x + 147 + j * 40, 1076, 29, 7), GOLD if j < rank else Color("#3a4859"))
-		_center(RESPONSE_NOTES[response_role] if response else SKILL_NOTES[hero][slot], Rect2(x + 20, 1110, 354, 29), 22, MUTED)
-		if response and response_role in [0, 3]:
+		_center(RESPONSE_NOTES[response_role] if response and hero < 8 else SKILL_NOTES[hero][slot], Rect2(x + 20, 1110, 354, 29), 22, MUTED)
+		if response and response_role in [0, 3] and hero != 11:
 			_center("No power bonus • fixed timing", Rect2(x + 20, 1156, 354, 35), 20, MUTED)
 		else:
-			var power_name := "Damage" if response and response_role == 1 else ("Healing" if response else "Power")
+			var power_name := "Damage" if response and response_role in [1, 3] else ("Healing" if response else "Power")
 			_center("%s  %d%%" % [power_name, roundi(Progress.skill_power(id) * 100)] + ("  ›  %d%%" % roundi((Progress.skill_power(id) + 0.2) * 100) if not skill_capped else "  •  MAX"), Rect2(x + 20, 1156, 354, 35), 25, GREEN)
 		_center("2 charges • %.0fs per charge" % REACTIONS.CHARGE_TIME[response_role] if response else "%d MP  •  %ds cooldown" % [ART.COST[id], ART.COOLDOWN[id]], Rect2(x + 20, 1192, 354, 26), 18, MUTED)
 		_button(Rect2(x + 21, 1225, 352, 70), "UPGRADE  •  %d gems" % Progress.skill_cost(id) if not skill_capped else "MASTERED", not skill_capped and Progress.gems >= Progress.skill_cost(id), false, 24)
-	_button(Rect2(28,1319,808,80),"CHOOSE YOUR PARTY  •  4 OF 8 HEROES",true,true,24)
+	_button(Rect2(28,1319,808,80),"CHOOSE YOUR PARTY  •  4 OF %d HEROES" % ART.HERO_NAMES.size(),true,true,24)
 
 
 func _draw_party_picker() -> void:
@@ -452,20 +463,21 @@ func _draw_party_picker() -> void:
 		var id: int = Progress.party[slot]
 		var x := 55+slot*188
 		_frame(Rect2(x,331,180,187),GOLD if selected_slot==slot else Color("#67778b"))
-		_actor(ART.HERO_NAMES[id].to_lower(),Vector2(x+88,457),109,139)
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]),Vector2(x+88,457),109,139)
 		_center("%d • %s" % [slot+1,ART.HERO_NAMES[id]],Rect2(x+6,474,168,32),19,PALE)
 	_center("ALL HEROES • TAP TO ASSIGN",Rect2(65,540,734,42),25,GOLD)
-	for id in range(8):
+	for id in range(party_page*8,mini(party_page*8+8,ART.HERO_NAMES.size())):
 		var col := id%4
-		var row := floori(id/4.0)
+		var row := floori((id%8)/4.0)
 		var x := 43+col*194.5
 		var y := 601+row*251
 		var active: bool = id in Progress.party
 		_frame(Rect2(x,y,185,226),Color("#79e9af") if active else GOLD,Color("#193f46") if active else NAVY)
-		_actor(ART.HERO_NAMES[id].to_lower(),Vector2(x+92,y+146),124,160)
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]),Vector2(x+92,y+146),124,160)
 		_center(ART.HERO_NAMES[id],Rect2(x+8,y+153,169,34),22,PALE)
 		_center("ACTIVE" if active else "SELECT",Rect2(x+8,y+189,169,25),17,GREEN if active else GOLD)
-	_center("Your chosen four will enter every stage.",Rect2(70,1127,724,36),23,PALE)
+	_button(Rect2(65,1120,350,60),"WINDRIDGE + CAVERNS",true,party_page==0,20)
+	_button(Rect2(449,1120,350,60),"INFERNO HEROES",true,party_page==1,22)
 	_button(Rect2(125,1209,614,79),"DONE",true,true,27)
 
 
@@ -496,7 +508,7 @@ func _draw_options() -> void:
 		_text(guide[i][1], Vector2(124, y + 3), 24, PALE)
 		_text(guide[i][2], Vector2(124, y + 33), 20, MUTED)
 	_center("Progress saves on this device" if Progress.last_save_error == OK else "Progress could not be saved", Rect2(30, 1308, 804, 34), 23, GREEN if Progress.last_save_error == OK else Color("#ff9c8f"))
-	_center("Small Heroes  •  Windridge Pass", Rect2(30, 1347, 804, 28), 20, MUTED)
+	_center("Small Heroes  •  Inferno Bastion", Rect2(30, 1347, 804, 28), 20, MUTED)
 
 
 func _nav_rect(id: int) -> Rect2:

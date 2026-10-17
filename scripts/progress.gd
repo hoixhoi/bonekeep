@@ -2,13 +2,15 @@ extends Node
 ## Persistent campaign and upgrades shared by the menus and battle scene.
 signal changed
 
-const BASE_HP = [452, 320, 310, 336, 562, 428, 466, 396]
-const BASE_MP = [100, 160, 140, 120, 100, 120, 140, 120]
-const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30]
-const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18]
+const Inferno = preload("res://scripts/inferno_content.gd")
+
+const BASE_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP
+const BASE_MP = [100, 160, 140, 120, 100, 120, 140, 120] + Inferno.HERO_MP
+const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK
+const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL
 const MAX_RANK = 20
 const MAX_SKILL_RANK = 5
-const RELEASE_VERSION = "24.0.0"
+const RELEASE_VERSION = "25.0.0"
 const STAGES = [
 	{"name": "Greenwood Trail", "region": "GREENWOOD", "description": "Follow the woodland road and face Fenfang, the Alpha.", "level": 17, "waves": 3, "hp": 0.95, "damage": 0.75, "roster": [2, 5, 3], "coins": 120, "gems": 3, "tint": Color(0.9, 1.0, 0.9)},
 	{"name": "Ruined Outpost", "region": "THE BORDERLANDS", "description": "Reclaim the outpost from its skeletal guards.", "level": 18, "waves": 2, "hp": 1.05, "damage": 0.85, "roster": [1, 2, 4, 6, 7], "coins": 170, "gems": 4, "tint": Color(1.0, 0.93, 0.85)},
@@ -22,7 +24,7 @@ const STAGES = [
 	{"name": "Echoing Chasm", "region": "THE SHATTERED BRIDGE", "description": "Cross the abyss and silence the wings below.", "level": 31, "waves": 4, "hp": 2.15, "damage": 1.40, "roster": [9, 9, 11, 8, 9], "coins": 1050, "gems": 18, "tint": Color(0.87, 0.88, 1.0)},
 	{"name": "Lantern Ruins", "region": "THE LOST SHRINE", "description": "Follow the lanterns to their spectral keeper.", "level": 32, "waves": 4, "hp": 2.30, "damage": 1.46, "roster": [11, 8, 10, 11, 9, 8], "coins": 1200, "gems": 20, "tint": Color(0.90, 1.0, 0.98)},
 	{"name": "Crystal Heart", "region": "THE PRISM THRONE", "description": "Shatter the Regent and free the cavern's heart.", "level": 34, "waves": 5, "hp": 2.45, "damage": 1.52, "roster": [8, 11, 10, 9, 8, 11], "coins": 1500, "gems": 24, "tint": Color(1.0, 0.9, 1.0)}
-]
+] + Inferno.STAGES
 
 # Deliberate encounter compositions give each cavern route a different rhythm.
 const CAVE_ENCOUNTERS = [
@@ -37,9 +39,9 @@ const CAVE_ENCOUNTERS = [
 var save_path := "user://small_heroes.cfg"
 var coins := 1284
 var gems := 36
-var hero_ranks: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0]
-var skill_ranks: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-var stars: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var hero_ranks: Array[int] = _validated_list([], BASE_HP.size(), MAX_RANK)
+var skill_ranks: Array[int] = _validated_list([], BASE_HP.size() * 2, MAX_SKILL_RANK)
+var stars: Array[int] = _validated_list([], STAGES.size(), 3)
 var party: Array[int] = [0, 1, 2, 3]
 var auto_enabled := false
 var default_speed := 1
@@ -65,8 +67,8 @@ func load_progress() -> void:
 	# The original currency-only save is upgraded without discarding its wallet.
 	coins = clampi(int(config.get_value("progress", "coins", 1284)), 0, 999999)
 	gems = clampi(int(config.get_value("progress", "gems", 36)), 0, 99999)
-	hero_ranks = _validated_list(config.get_value("heroes", "ranks", []), 8, MAX_RANK)
-	skill_ranks = _validated_list(config.get_value("heroes", "skills", []), 16, MAX_SKILL_RANK)
+	hero_ranks = _validated_list(config.get_value("heroes", "ranks", []), BASE_HP.size(), MAX_RANK)
+	skill_ranks = _validated_list(config.get_value("heroes", "skills", []), BASE_HP.size() * 2, MAX_SKILL_RANK)
 	stars = _validated_list(config.get_value("campaign", "stars", []), STAGES.size(), 3)
 	party = _validated_party(config.get_value("heroes", "party", []))
 	auto_enabled = bool(config.get_value("options", "auto", false))
@@ -89,16 +91,16 @@ func _validated_party(value: Variant) -> Array[int]:
 	if value is Array:
 		for item in value:
 			var id := int(item)
-			if id >= 0 and id < 8 and id not in chosen:
+			if id >= 0 and id < BASE_HP.size() and id not in chosen:
 				chosen.append(id)
 			if chosen.size() == 4: break
-	for id in range(8):
+	for id in range(BASE_HP.size()):
 		if chosen.size() == 4: break
 		if id not in chosen: chosen.append(id)
 	return chosen
 
 func choose_hero(slot: int, hero: int) -> bool:
-	if slot < 0 or slot >= 4 or hero < 0 or hero >= 8: return false
+	if slot < 0 or slot >= 4 or hero < 0 or hero >= BASE_HP.size(): return false
 	var other := party.find(hero)
 	if other == slot: return true
 	if other >= 0: party[other] = party[slot]
@@ -157,7 +159,7 @@ func skill_cost(skill: int) -> int:
 
 
 func upgrade_hero(hero: int) -> bool:
-	if hero < 0 or hero >= 8 or hero_ranks[hero] >= MAX_RANK or coins < hero_cost(hero):
+	if hero < 0 or hero >= BASE_HP.size() or hero_ranks[hero] >= MAX_RANK or coins < hero_cost(hero):
 		return false
 	coins -= hero_cost(hero)
 	hero_ranks[hero] += 1
@@ -166,7 +168,7 @@ func upgrade_hero(hero: int) -> bool:
 
 
 func upgrade_skill(skill: int) -> bool:
-	if skill < 0 or skill >= 16 or skill_ranks[skill] >= MAX_SKILL_RANK or gems < skill_cost(skill):
+	if skill < 0 or skill >= BASE_HP.size() * 2 or skill_ranks[skill] >= MAX_SKILL_RANK or gems < skill_cost(skill):
 		return false
 	gems -= skill_cost(skill)
 	skill_ranks[skill] += 1

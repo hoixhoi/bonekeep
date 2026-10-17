@@ -1,0 +1,54 @@
+{
+  "samurai": {
+    "source": "art_source/inferno/samurai.png",
+    "sha256": "2aef4fc6a4fe4d92858412b8855863a4ba80b51e5627535da5ad089fbb8d4567"
+  },
+  "frost_mage": {
+    "source": "art_source/inferno/frost_mage.png",
+    "sha256": "b8c673d1c36f5df49effc43d1d544e2ff26a390ea4560a739d4d380dfbf5a8c5"
+  },
+  "priest": {
+    "source": "art_source/inferno/priest.png",
+    "sha256": "2de0b8dadf91184d0ce4074f233a5fb24592d1a7817038f6de66377fe97a9b77"
+  },
+  "beast_tamer": {
+    "source": "art_source/inferno/beast_tamer.png",
+    "sha256": "8e3d2d10fee1d315f26d41597ba027ad60d65c9c1a8cc1c1271a652237659e69"
+  },
+  "flame_imp": {
+    "source": "art_source/inferno/flame_imp.png",
+    "sha256": "3defa93b151075ebfd47948e39941c11535364802bdf976a9d7b5af2900bd6d5"
+  },
+  "lava_slime": {
+    "source": "art_source/inferno/lava_slime.png",
+    "sha256": "e447a1e1be75a778d89f49dadac92b4203545b44ae6d76f036b9fc2959777c79"
+  },
+  "fire_drake": {
+    "source": "art_source/inferno/fire_drake.png",
+    "sha256": "f94b0d5c62a6a4f0eda2fc30e89a59c87537824bc60c29ad380a4fa9fabb2c5e"
+  },
+  "hellhound": {
+    "source": "art_source/inferno/hellhound.png",
+    "sha256": "bc7fb4fad1a4461b88611018da4ea1071e6398882b69a0337f8cafd3dc6c05ba"
+  },
+  "infernal_tyrant": {
+    "source": "art_source/inferno/infernal_tyrant.png",
+    "sha256": "a938d999792a8457d89720dea3a86daa16f978ff1c838ce3ea1ae265e2bcdba2"
+  },
+  "inferno_scenes": {
+    "source": "art_source/inferno/inferno_scenes.png",
+    "sha256": "722e132eb38c549108990607f9a4942d5d1065ce67d981fe4547e3b52ee485f5"
+  },
+  "inferno_floor": {
+    "source": "art_source/inferno/inferno_floor.png",
+    "sha256": "b3c47a6f4103bca03e7fb572417f9072fcaf952cb70ca5cdb48d565396e662ad"
+  },
+  "inferno_skills": {
+    "source": "art_source/inferno/inferno_skills.png",
+    "sha256": "4758315ba3c040f9999f418027ba3b06ac6d6c86240854bc3ffb2ab36e851376"
+  },
+  "spirit_wolf": {
+    "source": "art_source/inferno/spirit_wolf.png",
+    "sha256": "0dd0e15644efd7f533d38265ac2313b20e98e52ee497ce03a75f99ac2c717b9b"
+  }
+}

@@ -13,6 +13,8 @@ const CAVE_BACKDROPS = [Env.CRYSTAL_CAVERNS["cavern"], Env.CRYSTAL_CAVERNS["fung
 const CAVE_NEAR_TINTS = [Color.WHITE, Color(1.0,0.82,1.0), Color(0.8,1.0,1.0), Color(0.87,0.8,1.0), Color(0.75,1.0,0.92), Color(1.0,0.8,1.0)]
 const CAVE_FLOOR = Env.CRYSTAL_CAVERNS["floor"]
 const CAVE_NEAR = Env.CRYSTAL_CAVERNS["near"]
+const INFERNO_BACKDROPS = [Env.INFERNO["approach"], Env.INFERNO["gorge"], Env.INFERNO["bridge"], Env.INFERNO["sanctum"], Env.INFERNO["gate"], Env.INFERNO["bastion"]]
+const INFERNO_FLOOR = Env.INFERNO["floor"]
 const VIEW = Vector2(864,949)
 const MOUNTAIN_SPEED := 0.08
 const CASTLE_SPEED := 0.14
@@ -21,6 +23,12 @@ const ROAD_SPEED := 1.0
 const FOREGROUND_SPEED := 1.22
 
 static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 12:
+		var backdrop: Texture2D = INFERNO_BACKDROPS[clampi(stage-12,0,5)]
+		canvas.draw_rect(clip,Color("#261822"))
+		_strip(canvas,backdrop,Rect2(0,0,1050,1050),camera*0.10,tint,0,949,clip)
+		_strip(canvas,INFERNO_FLOOR,Rect2(0,555,1536,394),camera*ROAD_SPEED,tint,65,949,clip)
+		return
 	if stage >= 6:
 		var cave := clampi(stage-6,0,CAVE_BACKDROPS.size()-1)
 		canvas.draw_rect(clip,Color("#08122d"))
@@ -42,14 +50,21 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 	_strip(canvas,ROAD,Rect2(0,554,1536,395),camera*ROAD_SPEED,tint,50,949,clip)
 
 static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 12:
+		# Reuse the dark front lip of the new floor as a shallow foreground layer.
+		_strip(canvas,INFERNO_FLOOR,Rect2(0,908,1536,180),camera*FOREGROUND_SPEED+390,Color(0.6,0.5,0.6)*tint,28,949,clip)
+		return
 	if stage >= 6:
 		_strip(canvas,CAVE_NEAR,Rect2(0,608,1300,341),camera*FOREGROUND_SPEED+390,CAVE_NEAR_TINTS[clampi(stage-6,0,5)]*tint,0,949,clip)
 		return
 	# The texture's clear upper area and clipped bottom keep foliage below the actors.
 	_strip(canvas,FOREGROUND,Rect2(0,614,1152,384),camera*FOREGROUND_SPEED+390,tint,0,949,clip)
 
+static func floor_texture(stage: int) -> Texture2D:
+	return INFERNO_FLOOR if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
+
 static func draw_hud_backdrop(canvas: CanvasItem, stage: int = 0) -> void:
-	canvas.draw_texture_rect(CAVE_FLOOR if stage >= 6 else ROAD,Rect2(0,949,864,587),false,Color("#667084"))
+	canvas.draw_texture_rect(floor_texture(stage),Rect2(0,949,864,587),false,Color("#667084"))
 	canvas.draw_rect(Rect2(0,949,864,587),Color(0.025,0.055,0.12,0.68))
 
 static func draw_preview(canvas: CanvasItem, rect: Rect2, tint: Color = Color.WHITE, camera: float = 360.0, stage: int = 0) -> void:
