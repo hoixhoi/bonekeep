@@ -10,7 +10,7 @@ func check(ok: bool, message: String) -> void:
   failed = true
   printerr("FAIL: ",message)
 func _initialize() -> void:
- check(Fighter.atlas.size()==34,"all 34 visual actors available")
+ check(Fighter.atlas.size()==44,"all 44 visual actors available")
  var total := 0
  for kind in Fighter.atlas:
   var authored16: bool = Fighter.atlas[kind].layout=="actions16"
@@ -55,7 +55,7 @@ func _initialize() -> void:
   unit.hp=100
   Fighter.state(unit,"idle");unit.anim=0.65
   check(Fighter.frame(unit,true)==0,kind+" reduced motion holds idle")
- check(total==478,"478 distinct source poses")
+ check(total==638,"638 distinct source poses")
  for kind in ["druid","gunner"]:
   var unit = Fighter.make(0,kind,true,Vector2.ZERO,100,10,390,50,1,140)
   Fighter.attack(unit,1)

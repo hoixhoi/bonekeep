@@ -27,3 +27,12 @@ const INFERNO = {
     "gorge": preload("res://assets/environments/inferno/gorge.png"),
     "sanctum": preload("res://assets/environments/inferno/sanctum.png")
 }
+const SKY_RUINS = {
+    "aerie": preload("res://assets/environments/sky_ruins/aerie.png"),
+    "approach": preload("res://assets/environments/sky_ruins/approach.png"),
+    "bridge": preload("res://assets/environments/sky_ruins/bridge.png"),
+    "citadel": preload("res://assets/environments/sky_ruins/citadel.png"),
+    "floor": preload("res://assets/environments/sky_ruins/floor.png"),
+    "foundry": preload("res://assets/environments/sky_ruins/foundry.png"),
+    "observatory": preload("res://assets/environments/sky_ruins/observatory.png")
+}

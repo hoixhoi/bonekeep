@@ -12,12 +12,14 @@ const MUTED = Color("#a4b3c6")
 const NAVY = Color("#081526")
 const GREEN = Color("#a4ebad")
 const BLUE = Color("#80dfff")
-const ROLES = ["VANGUARD • MELEE", "ARCANIST • MAGIC", "SUPPORT • HEALING", "MARKSMAN • RANGED", "DEFENDER • MELEE", "ASSASSIN • MELEE", "NATURE • SUPPORT", "MARKSMAN • RANGED"] + ["VANGUARD • KATANA", "ARCANIST • FROST", "SUPPORT • HOLY LIGHT", "RANGER • SPIRIT BOND"]
-const HERO_NOTES = ["Break their line. Protect your party.", "Turn the tide with fire and lightning.", "Keep hope alive, one spell at a time.", "Every arrow finds its mark.", "Strike with light. Guard the entire party.", "Dash through the dark and strike twice.", "Bind enemies and renew your allies.", "Three shots or one explosive surprise."] + ["A crimson blade. An unbroken guard.", "Pierce the flame. Still the storm.", "Carry the light into the inferno.", "Whip, fang and a faithful spirit."]
-const SKILL_NOTES = [["Focused hit + splash", "Stun + personal shield"], ["Explosive area damage", "Horde damage + stun"], ["Party heal + revival", "Shield every living ally"], ["Arrows strike the horde", "Hit up to three enemies"], ["Holy damage + small heal", "Shield every living ally"], ["Two rapid strikes", "Blink strike + evasion"], ["Damage + root enemy", "Revive + healing over time"], ["Three ranged pellets", "Blast damage + splash"]] + [["Sweep nearby foes with a red arc", "Timed party guard"], ["Ice damage + frost root", "Interrupt + frost root"], ["Heal every living ally", "Heal / revive + protective shield"], ["Whip damage + short root", "Party dodge + spirit wolf counter"]]
+const ROLES = ["VANGUARD • MELEE", "ARCANIST • MAGIC", "SUPPORT • HEALING", "MARKSMAN • RANGED", "DEFENDER • MELEE", "ASSASSIN • MELEE", "NATURE • SUPPORT", "MARKSMAN • RANGED"] + ["VANGUARD • KATANA", "ARCANIST • FROST", "SUPPORT • HOLY LIGHT", "RANGER • SPIRIT BOND"] + ["VANGUARD • SKY SPEAR", "DEFENDER • MARTIAL ARTS", "SUPPORT • ALCHEMY", "MARKSMAN • PRECISION"]
+const HERO_NOTES = ["Break their line. Protect your party.", "Turn the tide with fire and lightning.", "Keep hope alive, one spell at a time.", "Every arrow finds its mark.", "Strike with light. Guard the entire party.", "Dash through the dark and strike twice.", "Bind enemies and renew your allies.", "Three shots or one explosive surprise."] + ["A crimson blade. An unbroken guard.", "Pierce the flame. Still the storm.", "Carry the light into the inferno.", "Whip, fang and a faithful spirit."] + ["A silver spear. Wings above the storm.", "Steady your breath. Shatter the stone.", "A flask of courage for the road ahead.", "One clear sight through the gathering gale."]
+const SKILL_NOTES = [["Focused hit + splash", "Stun + personal shield"], ["Explosive area damage", "Horde damage + stun"], ["Party heal + revival", "Shield every living ally"], ["Arrows strike the horde", "Hit up to three enemies"], ["Holy damage + small heal", "Shield every living ally"], ["Two rapid strikes", "Blink strike + evasion"], ["Damage + root enemy", "Revive + healing over time"], ["Three ranged pellets", "Blast damage + splash"]] + [["Sweep nearby foes with a red arc", "Timed party guard"], ["Ice damage + frost root", "Interrupt + frost root"], ["Heal every living ally", "Heal / revive + protective shield"], ["Whip damage + short root", "Party dodge + spirit wolf counter"]] + [["Luminous spear projectile", "Timed wing-assisted party dodge"], ["Heavy strike + nearby impact", "Timed party guard"], ["Acid impact + corrosive splash", "Heal / revive the weakest ally"], ["Piercing rifle shot", "Interrupt casting + suppressive fire"]]
 const RESPONSE_NOTES = ["Timed party damage reduction", "Interrupt casting + damage", "Heal / revive the weakest ally", "Timed party dodge"]
 const SCREENS = ["home", "stages", "heroes", "options"]
 const LABELS = ["Camp", "Campaign", "Heroes", "Options"]
+const REGION_NAMES = ["WINDRIDGE", "CAVERNS", "INFERNO", "SKY RUINS"]
+const REGION_TITLES = ["THE ROAD TO WINDRIDGE", "THE CRYSTAL CAVERNS", "THE INFERNO BASTION", "THE FLOATING CITADEL"]
 
 var screen := "home"
 var selected_hero := 0
@@ -44,6 +46,16 @@ func _ready() -> void:
 
 func _home_stage() -> int:
 	return clampi(Progress.next_stage(), 0, Progress.STAGES.size() - 1)
+
+
+func _background_stage() -> int:
+	if screen == "stages": return stage_page * 6
+	if screen == "heroes": return hero_page * 6
+	return 0
+
+
+func _region_tab_rect(page: int, heroes: bool = false) -> Rect2:
+	return Rect2(28 + page * 207, 259 if heroes else 226, 187, 55 if heroes else 66)
 
 
 func _hero_skill_slot(hero: int, display_slot: int) -> int:
@@ -183,16 +195,16 @@ func _input(event: InputEvent) -> void:
 			elif Rect2(439, 1144, 395, 172).has_point(pos):
 				show_page("heroes")
 		"stages":
-			for page in range(3):
-				if Rect2(28+page*274,226,260,66).has_point(pos): stage_page = page
+			for page in range(REGION_NAMES.size()):
+				if _region_tab_rect(page, false).has_point(pos): stage_page = page
 			for i in range(stage_page * 6,mini((stage_page + 1) * 6,Progress.STAGES.size())):
 				if _stage_rect(i).has_point(pos):
 					selected_stage = i
 					stage_modal = true
 					break
 		"heroes":
-			for page in range(3):
-				if Rect2(28+page*274,259,260,55).has_point(pos):
+			for page in range(REGION_NAMES.size()):
+				if _region_tab_rect(page, true).has_point(pos):
 					hero_page = page
 					selected_hero = page * 4
 			for i in range(hero_page*4,mini(hero_page*4+4,ART.HERO_NAMES.size())):
@@ -242,8 +254,8 @@ func _draw() -> void:
 	if screen == "battle":
 		return
 	draw_rect(Rect2(0, 0, 864, 1536), NAVY)
-	World.draw_preview(self,Rect2(0,0,864,1110),Color(0.58,0.68,0.83),360.0,stage_page*6 if screen == "stages" else 0)
-	draw_texture_rect(World.floor_texture(stage_page*6 if screen == "stages" else 0),Rect2(0,1110,864,426),false,Color(0.45,0.53,0.67))
+	World.draw_preview(self,Rect2(0,0,864,1110),Color(0.58,0.68,0.83),360.0,_background_stage())
+	draw_texture_rect(World.floor_texture(_background_stage()),Rect2(0,1110,864,426),false,Color(0.45,0.53,0.67))
 	draw_rect(Rect2(0, 0, 864, 1536), Color(0.01, 0.035, 0.09, 0.27 if screen == "home" else 0.74))
 	match screen:
 		"home": _draw_home()
@@ -317,10 +329,10 @@ func _stage_rect(id: int) -> Rect2:
 
 
 func _draw_stages() -> void:
-	_text(["THE ROAD TO WINDRIDGE", "THE CRYSTAL CAVERNS", "THE INFERNO BASTION"][stage_page], Vector2(34, 165), 30, GOLD)
+	_text(REGION_TITLES[stage_page], Vector2(34, 165), 30, GOLD)
 	_text("Clear each stage to open the road ahead.", Vector2(35, 211), 24, MUTED)
-	for page in range(3):
-		_button(Rect2(28+page*274,226,260,66),["WINDRIDGE  1–6", "CAVERNS  7–12", "INFERNO  13–18"][page],true,stage_page==page,20)
+	for page in range(REGION_NAMES.size()):
+		_button(_region_tab_rect(page, false), "%s  %d–%d" % [REGION_NAMES[page], page*6+1, (page+1)*6], true, stage_page==page, 16)
 	for i in range(stage_page * 6,mini((stage_page + 1) * 6,Progress.STAGES.size())):
 		var rect := _stage_rect(i)
 		var stage: Dictionary = Progress.STAGES[i]
@@ -384,8 +396,8 @@ func _draw_stage_detail() -> void:
 
 
 func _draw_heroes() -> void:
-	for page in range(3):
-		_button(Rect2(28+page*274,259,260,55),["WINDRIDGE", "CAVERNS", "INFERNO"][page],true,hero_page==page,21)
+	for page in range(REGION_NAMES.size()):
+		_button(_region_tab_rect(page, true), REGION_NAMES[page], true, hero_page==page, 20)
 	for i in range(hero_page*4,mini(hero_page*4+4,ART.HERO_NAMES.size())):
 		var x := 28 + (i%4) * 207
 		var y := 129
@@ -477,7 +489,7 @@ func _draw_party_picker() -> void:
 		_center(ART.HERO_NAMES[id],Rect2(x+8,y+153,169,34),22,PALE)
 		_center("ACTIVE" if active else "SELECT",Rect2(x+8,y+189,169,25),17,GREEN if active else GOLD)
 	_button(Rect2(65,1120,350,60),"WINDRIDGE + CAVERNS",true,party_page==0,20)
-	_button(Rect2(449,1120,350,60),"INFERNO HEROES",true,party_page==1,22)
+	_button(Rect2(449,1120,350,60),"INFERNO + SKY RUINS",true,party_page==1,20)
 	_button(Rect2(125,1209,614,79),"DONE",true,true,27)
 
 
@@ -508,7 +520,7 @@ func _draw_options() -> void:
 		_text(guide[i][1], Vector2(124, y + 3), 24, PALE)
 		_text(guide[i][2], Vector2(124, y + 33), 20, MUTED)
 	_center("Progress saves on this device" if Progress.last_save_error == OK else "Progress could not be saved", Rect2(30, 1308, 804, 34), 23, GREEN if Progress.last_save_error == OK else Color("#ff9c8f"))
-	_center("Small Heroes  •  Inferno Bastion", Rect2(30, 1347, 804, 28), 20, MUTED)
+	_center("Small Heroes  •  Sky Ruins", Rect2(30, 1347, 804, 28), 20, MUTED)
 
 
 func _nav_rect(id: int) -> Rect2:
@@ -628,6 +640,9 @@ func _text(value: String, baseline: Vector2, size: int, color: Color, outline: i
 
 
 func _center(value: String, rect: Rect2, size: int, color: Color, outline: int = 2) -> void:
+	# The expanded roster includes long enemy and skill names in compact cards.
+	while size > 12 and ThemeDB.fallback_font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > rect.size.x:
+		size -= 1
 	var y := rect.position.y + (rect.size.y + size * 0.72) * 0.5
 	draw_string_outline(ThemeDB.fallback_font, Vector2(rect.position.x, y), value, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size, outline, Color(0, 0, 0.03, color.a))
 	draw_string(ThemeDB.fallback_font, Vector2(rect.position.x, y), value, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size, color)

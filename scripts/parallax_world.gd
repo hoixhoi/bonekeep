@@ -15,6 +15,8 @@ const CAVE_FLOOR = Env.CRYSTAL_CAVERNS["floor"]
 const CAVE_NEAR = Env.CRYSTAL_CAVERNS["near"]
 const INFERNO_BACKDROPS = [Env.INFERNO["approach"], Env.INFERNO["gorge"], Env.INFERNO["bridge"], Env.INFERNO["sanctum"], Env.INFERNO["gate"], Env.INFERNO["bastion"]]
 const INFERNO_FLOOR = Env.INFERNO["floor"]
+const SKY_RUINS_BACKDROPS = [Env.SKY_RUINS["approach"], Env.SKY_RUINS["aerie"], Env.SKY_RUINS["observatory"], Env.SKY_RUINS["bridge"], Env.SKY_RUINS["foundry"], Env.SKY_RUINS["citadel"]]
+const SKY_RUINS_FLOOR = Env.SKY_RUINS["floor"]
 const VIEW = Vector2(864,949)
 const MOUNTAIN_SPEED := 0.08
 const CASTLE_SPEED := 0.14
@@ -23,6 +25,12 @@ const ROAD_SPEED := 1.0
 const FOREGROUND_SPEED := 1.22
 
 static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 18:
+		var backdrop: Texture2D = SKY_RUINS_BACKDROPS[clampi(stage-18,0,5)]
+		canvas.draw_rect(clip,Color("#b783aa"))
+		_strip(canvas,backdrop,Rect2(0,0,1050,1050),camera*0.10,tint,0,949,clip)
+		_strip(canvas,SKY_RUINS_FLOOR,Rect2(0,555,1536,394),camera*ROAD_SPEED,tint,65,949,clip)
+		return
 	if stage >= 12:
 		var backdrop: Texture2D = INFERNO_BACKDROPS[clampi(stage-12,0,5)]
 		canvas.draw_rect(clip,Color("#261822"))
@@ -50,6 +58,9 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 	_strip(canvas,ROAD,Rect2(0,554,1536,395),camera*ROAD_SPEED,tint,50,949,clip)
 
 static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 18:
+		_strip(canvas,SKY_RUINS_FLOOR,Rect2(0,908,1536,180),camera*FOREGROUND_SPEED+390,Color(0.69,0.68,0.78)*tint,28,949,clip)
+		return
 	if stage >= 12:
 		# Reuse the dark front lip of the new floor as a shallow foreground layer.
 		_strip(canvas,INFERNO_FLOOR,Rect2(0,908,1536,180),camera*FOREGROUND_SPEED+390,Color(0.6,0.5,0.6)*tint,28,949,clip)
@@ -61,6 +72,7 @@ static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WH
 	_strip(canvas,FOREGROUND,Rect2(0,614,1152,384),camera*FOREGROUND_SPEED+390,tint,0,949,clip)
 
 static func floor_texture(stage: int) -> Texture2D:
+	if stage >= 18: return SKY_RUINS_FLOOR
 	return INFERNO_FLOOR if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
 
 static func draw_hud_backdrop(canvas: CanvasItem, stage: int = 0) -> void:

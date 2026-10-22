@@ -1,7 +1,8 @@
 # v26 — Sky Ruins development plan
 
-Status: branch preparation and proposed scope only. Gameplay, assets, save
-arrays and release metadata have not yet been changed for v26.
+Status: original planning record, retained for reference. The user subsequently
+requested implementation. See [the implementation contract](sky_ruins_v26.md)
+and [validation results](../VALIDATION.md) for the delivered behavior.
 
 Branch `v26` starts from `v25` commit
 `e08eabfed66be7ac6560226edcd9825a1ea02fe3` (Inferno Bastion).

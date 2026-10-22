@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE sky_campaign result=0 stable=true
+CAPTURE sky_heroes result=0 stable=true
+CAPTURE sky_party_picker result=0 stable=true
+CAPTURE stage19_encounter result=0 stable=true
+CAPTURE stage20_encounter result=0 stable=true
+CAPTURE stage21_encounter result=0 stable=true
+CAPTURE stage22_encounter result=0 stable=true
+CAPTURE stage23_encounter result=0 stable=true
+CAPTURE stage24_encounter result=0 stable=true
+CAPTURE sky_party_skills result=0 stable=true
+CAPTURE sky_paused result=0 stable=true
+CAPTURE sky_double_speed result=0 stable=true
+CAPTURE sky_chi_guard result=0 stable=true
+CAPTURE sky_aegis_wing result=0 stable=true
+CAPTURE sky_elixir_revive result=0 stable=true
+CAPTURE storm_dragon_warning result=0 stable=true
+CAPTURE sky_suppress_fire result=0 stable=true
+CAPTURE storm_dragon_enraged result=0 stable=true
+CAPTURE sky_reduce_motion result=0 stable=true
+CAPTURE sky_victory result=0 stable=true

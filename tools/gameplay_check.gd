@@ -166,7 +166,7 @@ func run() -> void:
 	verify(game.state=="lost" and not game.road.boss_defeated,"party defeat cannot award stage victory")
 	# Atlas data is ready for every required actor and action.
 	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Fighter.MAP_PATH))["actors"]
-	var atlas_ok := atlas.size()==34
+	var atlas_ok := atlas.size()==44
 	for kind in atlas:
 		atlas_ok = atlas_ok and atlas[kind]["frames"].size()==(16 if atlas[kind]["layout"]=="actions16" else 10)
 		for box in atlas[kind]["frames"]:

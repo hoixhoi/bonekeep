@@ -1,0 +1,122 @@
+{
+  "valkyrie": {
+    "source": "art_source/sky_ruins/valkyrie.png",
+    "sha256": "1fac9d3d443fbe3cfa15bd2b1332a3d0f47e51eb128ec5e932ec55fc6c514ee9",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "monk": {
+    "source": "art_source/sky_ruins/monk.png",
+    "sha256": "ec632d905a3566aadc56d1726e9aea6238001570b2c6f21bead0d530a95760ef",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "alchemist": {
+    "source": "art_source/sky_ruins/alchemist.png",
+    "sha256": "aa0ecaa75bb616bf62dbcf99fa39b0f78313b39c3edfc931da3c6c3f120e19f4",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "sniper": {
+    "source": "art_source/sky_ruins/sniper.png",
+    "sha256": "6ce407e3ba633a63b852dff0bbda9930a8775f9f00f094c2f772a00c559db8bc",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "gargoyle": {
+    "source": "art_source/sky_ruins/gargoyle.png",
+    "sha256": "96107f77faaf4e944a1b314ec80b78a72862f2a8b1624f85e45f6da409f813b6",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "harpy": {
+    "source": "art_source/sky_ruins/harpy.png",
+    "sha256": "c9ce01c43448cb2d40f4b87cf67b523e71b0817164cab717bbba99f679569364",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "arcane_eye": {
+    "source": "art_source/sky_ruins/arcane_eye.png",
+    "sha256": "33df0bbf7ba1189c3a4f5741e190f22ab8af27f9fcf0f4e1f6a4bc43f5936a35",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "whirlwind": {
+    "source": "art_source/sky_ruins/whirlwind.png",
+    "sha256": "53d56796754e4baf09552a85c89fe651a85d2f58662b4b3eac515d92c7b677ed",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "brass_automaton": {
+    "source": "art_source/sky_ruins/brass_automaton.png",
+    "sha256": "3b5698df2e47173bacae6a5fee9421599b36f42cc01e984c9403779312d601da",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "storm_dragon": {
+    "source": "art_source/sky_ruins/storm_dragon.png",
+    "sha256": "84747920f0c8b3ccd5e4fa34a86052a92ae8a63fbc40b58bb341f4c80d0d2345",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "sky_ruins_scenes": {
+    "source": "art_source/sky_ruins/sky_ruins_scenes.png",
+    "sha256": "dfaee819e658f4f13fd577ea6c1c8a93fe2dc1aa73993802113a6364f8d15d8c",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "sky_ruins_floor": {
+    "source": "art_source/sky_ruins/sky_ruins_floor.png",
+    "sha256": "5760c44077f097db7aa1e523b584cecb61d201bde1f0043040be7c8ce353d0fd",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "sky_ruins_skills": {
+    "source": "art_source/sky_ruins/sky_ruins_skills.png",
+    "sha256": "6437479ee4ce3809863d714975f87ddb0679e92b9dfdf1b1999df9cefa5276b1",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0"
+  },
+  "retired/alchemist_first": {
+    "source": "art_source/sky_ruins/retired/alchemist_first.png",
+    "sha256": "9122017419d92d5e8253079352b21296f2e7a8d7b1fac6acae43a4656ece5b5e",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0",
+    "status": "retired: replaced for pose spacing"
+  },
+  "retired/arcane_eye_first": {
+    "source": "art_source/sky_ruins/retired/arcane_eye_first.png",
+    "sha256": "c9472a9d1be423893d2e080b5cf64ce3f955e6502bc7a11095db80a1edd3566a",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0",
+    "status": "retired: replaced for pose spacing"
+  },
+  "retired/gargoyle_first": {
+    "source": "art_source/sky_ruins/retired/gargoyle_first.png",
+    "sha256": "638576ced08f0deaebeaa9b6a158709f4d7e9315266ec51bad2068d8a742a4d0",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0",
+    "status": "retired: replaced for pose spacing"
+  },
+  "retired/harpy_first": {
+    "source": "art_source/sky_ruins/retired/harpy_first.png",
+    "sha256": "d42c0e0fc1dbafa02ebfe4a24143260582726a8596b5c24f639ed5bb0880f8df",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0",
+    "status": "retired: replaced for pose spacing"
+  },
+  "retired/sniper_first": {
+    "source": "art_source/sky_ruins/retired/sniper_first.png",
+    "sha256": "a1a43b4d3d0d0cd230e66eec773f2842eff4e14c3fcba80bb07d885f0a44ba5a",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0",
+    "status": "retired: replaced for pose spacing"
+  },
+  "retired/valkyrie_first": {
+    "source": "art_source/sky_ruins/retired/valkyrie_first.png",
+    "sha256": "c6cd0676d84fdcee983a3e72bb5110f85bf102b418d54967b07009c4b22e495d",
+    "generator": "OpenAI image generation",
+    "release": "26.0.0",
+    "status": "retired: replaced for pose spacing"
+  }
+}

@@ -1,9 +1,9 @@
 extends RefCounted
 ## Shared response roles. Seconds are simulation time: pause freezes them and x2 scales them.
-const RESPONSE_SLOT = [1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
-const RESPONSES = [0, 1, 2, 3, 0, 3, 2, 1, 0, 1, 2, 3]
-const ENEMY_MOVES = {"orc":"slam", "skeleton":"slam", "goblin":"rend", "wolf":"pounce", "necromancer":"howl", "slime":"rend", "golem":"slam", "bat":"pounce", "mushroom":"howl", "wraith":"howl", "flame_imp":"howl", "lava_slime":"rend", "hellhound":"pounce", "fire_drake":"howl", "infernal_tyrant":"slam"}
-const BOSS_MOVES = ["pounce", "slam", "slam", "howl", "howl", "howl", "slam", "howl", "howl", "pounce", "howl", "howl", "howl", "pounce", "howl", "slam", "slam", "slam"]
+const RESPONSE_SLOT = [1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+const RESPONSES = [0, 1, 2, 3, 0, 3, 2, 1, 0, 1, 2, 3, 3, 0, 2, 1]
+const ENEMY_MOVES = {"orc":"slam", "skeleton":"slam", "goblin":"rend", "wolf":"pounce", "necromancer":"howl", "slime":"rend", "golem":"slam", "bat":"pounce", "mushroom":"howl", "wraith":"howl", "flame_imp":"howl", "lava_slime":"rend", "hellhound":"pounce", "fire_drake":"howl", "infernal_tyrant":"slam", "gargoyle":"slam", "harpy":"pounce", "arcane_eye":"howl", "whirlwind":"pounce", "brass_automaton":"slam", "storm_dragon":"howl"}
+const BOSS_MOVES = ["pounce", "slam", "slam", "howl", "howl", "howl", "slam", "howl", "howl", "pounce", "howl", "howl", "howl", "pounce", "howl", "slam", "slam", "slam", "slam", "pounce", "howl", "pounce", "slam", "howl"]
 const CHARGE_TIME = [11.0, 11.0, 12.0, 10.0]
 const NAMES = ["Guard", "Disrupt", "Recover", "Sidestep"]
 # Logical skill IDs stay unchanged. All responses are displayed on the right.
