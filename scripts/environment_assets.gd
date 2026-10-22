@@ -18,3 +18,12 @@ const CRYSTAL_CAVERNS = {
     "ruins": preload("res://assets/environments/crystal_caverns/ruins.png"),
     "sanctum": preload("res://assets/environments/crystal_caverns/sanctum.png")
 }
+const INFERNO = {
+    "approach": preload("res://assets/environments/inferno/approach.png"),
+    "bastion": preload("res://assets/environments/inferno/bastion.png"),
+    "bridge": preload("res://assets/environments/inferno/bridge.png"),
+    "floor": preload("res://assets/environments/inferno/floor.png"),
+    "gate": preload("res://assets/environments/inferno/gate.png"),
+    "gorge": preload("res://assets/environments/inferno/gorge.png"),
+    "sanctum": preload("res://assets/environments/inferno/sanctum.png")
+}

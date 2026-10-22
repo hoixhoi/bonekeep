@@ -3,20 +3,21 @@ signal battle_finished(victory: bool, report: Dictionary)
 signal menu_requested
 ## Small Heroes: Windridge Pass. All coordinates use the 864 x 1536 canvas.
 
+const Inferno = preload("res://scripts/inferno_content.gd")
 const Ui = preload("res://scripts/ui_assets.gd")
 const CHARACTERS = Ui.CAMP_CAST
 const GOLD = Color("#e8c47c")
 const PALE = Color("#f3edd6")
 const NAVY = Color("#081526")
-const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"]
-const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396]
-const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0]
-const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18]
+const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Inferno.HERO_NAMES
+const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP
+const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + [100.0, 420.0, 380.0, 280.0]
+const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL
 const HERO_POS = [Vector2(135, 507), Vector2(103, 662), Vector2(102, 815), Vector2(170, 936)]
 const HERO_HEIGHTS = [145.0, 154.0, 164.0, 147.0]
-const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30]
-const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25]
-const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")]
+const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK
+const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + [1.15, 1.65, 1.85, 1.25]
+const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + [Color("#ff6d62"), Color("#74daff"), Color("#ffdb73"), Color("#8bebb6")]
 # Atlas regions preserve the generated alpha; no characters are baked into the scene.
 const REGIONS = {
 	"warrior": Rect2(21, 146, 426, 264), "wizard": Rect2(451, 124, 311, 274),
@@ -25,16 +26,16 @@ const REGIONS = {
 	"skeleton": Rect2(435, 480, 269, 262), "wolf": Rect2(771, 528, 438, 226),
 	"necromancer": Rect2(1271, 415, 310, 339), "slime": Rect2(1710, 606, 202, 140)
 }
-const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"]
-const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]]
-const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0]
-const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0]
-const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"]
+const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + ["Blade Storm", "Guard Stance", "Ice Lance", "Blizzard", "Holy Light", "Sanctuary", "Whip Lash", "Summon Fang"]
+const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + [["Blade", "Storm"], ["Guard", "Stance"], ["Ice Lance", ""], ["Blizzard", ""], ["Holy", "Light"], ["Sanctuary", ""], ["Whip", "Lash"], ["Summon", "Fang"]]
+const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + [28.0, 0.0, 38.0, 0.0, 40.0, 0.0, 26.0, 0.0]
+const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + [8.0, 11.0, 9.0, 11.0, 12.0, 12.0, 7.0, 10.0]
+const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + ["flame_imp", "lava_slime", "fire_drake", "hellhound"]
 const ENEMY_POS = [Vector2(615, 529), Vector2(580, 653), Vector2(779, 604), Vector2(585, 809), Vector2(703, 738), Vector2(773, 835), Vector2(657, 932), Vector2(764, 901)]
-const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0]
-const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260]
-const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27]
-const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5]
+const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + [150.0, 115.0, 225.0, 190.0]
+const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + [290, 360, 420, 390]
+const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + [32, 34, 40, 38]
+const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + [2.3, 2.8, 2.6, 1.95]
 
 const Fighter = preload("res://scripts/fighter.gd")
 const RoadStage = preload("res://scripts/road_stage.gd")
@@ -42,10 +43,10 @@ const Projectile = preload("res://scripts/projectile.gd")
 const World = preload("res://scripts/parallax_world.gd")
 const FORMATION = [Vector2(310,718),Vector2(170,637),Vector2(92,844),Vector2(172,797)]
 const TRAVEL_SPEED = 96.0
-const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0]
-const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0]
-const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0]
-const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0]
+const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + [105.0, 360.0, 310.0, 275.0]
+const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + [132.0, 113.0, 110.0, 125.0]
+const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + [148.0, 150.0, 158.0, 145.0]
+const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + [205.0, 900.0, 525.0, 530.0, 900.0, 900.0, 385.0, 900.0]
 var road = RoadStage.new()
 var stage_id := 0
 var max_waves := 2
@@ -103,7 +104,7 @@ func reset_game() -> void:
 		hero_max_mp.append(Progress.hero_mp(roster))
 		hero_levels.append(Progress.hero_level(roster))
 		hero_damage.append(Progress.hero_attack(roster))
-		var h: Dictionary = Fighter.make(i,HERO_NAMES[roster].to_lower(),true,FORMATION[i],hero_max_hp[i],hero_damage[i],REACH[roster],MOVE[roster],HERO_RATE[roster],ACTOR_HEIGHT[roster])
+		var h: Dictionary = Fighter.make(i,Inferno.hero_kind(HERO_NAMES[roster]),true,FORMATION[i],hero_max_hp[i],hero_damage[i],REACH[roster],MOVE[roster],HERO_RATE[roster],ACTOR_HEIGHT[roster])
 		h["hero_index"] = roster
 		h["mp"] = hero_max_mp[i]
 		heroes.append(h)
@@ -306,7 +307,9 @@ func _spawn_encounter() -> void:
 	stats["encounters"] += 1
 	var stage: Dictionary = Progress.STAGES[stage_id]
 	var roster: Array = stage["roster"]
-	if stage_id >= 6:
+	if stage_id >= 12:
+		roster = Inferno.ENCOUNTERS[stage_id-12][wave-1]
+	elif stage_id >= 6:
 		roster = Progress.CAVE_ENCOUNTERS[stage_id-6][wave-1]
 	var count := mini(roster.size(),mini(6,3 + (stage_id+1)/2))
 	wave_max_hp = 0
@@ -314,9 +317,9 @@ func _spawn_encounter() -> void:
 		var source: int = roster[i if stage_id >= 6 else (i+(wave-1)*2) % roster.size()]
 		var hp := roundi(ENEMY_HP[source] * stage["hp"] * (0.72+0.1*wave))
 		var kind: String = ENEMY_TYPES[source]
-		var reach := 315.0 if kind in ["necromancer","mushroom","wraith"] else (100.0 if kind == "golem" else (91.0 if kind in ["orc","wolf"] else 75.0))
+		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","flame_imp","fire_drake"] else (100.0 if kind == "golem" else (91.0 if kind in ["orc","wolf","hellhound"] else 75.0))
 		var pos := Vector2(camera_x+925+(i/3)*130,[675,797,866,623,752,838][i])
-		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind == "bat" else (88 if kind == "wolf" else 72),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
+		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind == "bat" else (98 if kind == "hellhound" else (88 if kind == "wolf" else 72)),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
 		enemies.append(e)
 		next_enemy_id += 1
 		wave_max_hp += hp
@@ -367,9 +370,9 @@ func _release_action(u: Dictionary) -> void:
 		return
 	var target := _find_unit(u["target"])
 	if target.is_empty() or target["hp"] <= 0: return
-	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else Color("#ef80c7")
+	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else (Color("#ff943e") if u.kind in ["flame_imp","fire_drake"] else Color("#ef80c7"))
 	if u["reach"] > 160:
-		var kind := "arrow" if u["kind"] == "ranger" else ("pellet" if u["kind"] == "gunner" else ("dark" if not u["hero"] else "bolt"))
+		var kind := "arrow" if u["kind"] == "ranger" else ("pellet" if u["kind"] == "gunner" else ("fireball" if u.kind in ["flame_imp","fire_drake"] else ("dark" if not u["hero"] else "bolt")))
 		_launch(u,target,u["damage"],kind,color)
 	elif u["pos"].distance_to(target["pos"]) <= _reach(u,target)+14:
 		stats["melee_hits"] += 1
@@ -407,6 +410,9 @@ func _tick_projectiles(dt: float) -> void:
 
 func _projectile_hit(shot: Dictionary, target: Dictionary) -> void:
 	_hurt(target,shot["damage"],shot["color"])
+	if shot.skill == 18 and target.hp > 0:
+		target.root = maxf(target.root, 0.65 if target.boss else 1.8)
+		_fx("ice_burst", target.pos, target.pos + Vector2(0,-65), shot.color, 0.65)
 
 func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 	if u["hp"] <= 0: return
@@ -431,6 +437,9 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 func _boss_special(u: Dictionary) -> void:
 	stats["boss_specials"] += 1
 	var color := Color("#c886ff")
+	if stage_id >= 12:
+		_inferno_boss_special(u)
+		return
 	if stage_id <= 2:
 		var target := _find_unit(u["target"])
 		if not target.is_empty() and target["hp"] > 0:
@@ -499,11 +508,46 @@ func _boss_special(u: Dictionary) -> void:
 				_launch(u,h,roundi(u["damage"]*1.1),"dark",Color("#84e2ff") if stage_id in [3,6,8] else color)
 		_fx("ward",u["pos"],u["pos"]+Vector2(0,-100),color,0.8)
 
+func _inferno_boss_special(u: Dictionary) -> void:
+	var fire := Color("#ff943e")
+	match stage_id:
+		12, 14: # Imp volleys / dragon breath can be interrupted before release.
+			for h in heroes:
+				if h.hp > 0:
+					_launch(u, h, roundi(u.damage * (1.25 if stage_id == 14 else 1.05)), "fireball", fire)
+			_fx("cleave", u.pos + Vector2(-90,-90), u.pos + Vector2(-260,-55), fire, 0.65)
+		13: # The hound leaps onto the back line; Sidestep avoids the impact.
+			var farthest: Dictionary = {}
+			for h in heroes:
+				if h.hp > 0 and (farthest.is_empty() or h.pos.distance_to(u.pos) > farthest.pos.distance_to(u.pos)):
+					farthest = h
+			if not farthest.is_empty():
+				u.pos = farthest.pos + Vector2(104,-12)
+				for h in heroes:
+					if h.hp > 0 and h.pos.distance_to(u.pos) < 190:
+						_hurt(h, roundi(u.damage * 1.65), fire)
+				_fx("cleave", u.pos + Vector2(-70,-55), farthest.pos, fire, 0.65)
+		15: # Eruption hits the party through the shared block/dodge context.
+			for h in heroes:
+				if h.hp > 0:
+					_hurt(h, roundi(u.damage * 1.15), fire)
+					_fx("eruption", h.pos, h.pos + Vector2(0,-100), fire, 0.8)
+		16, 17:
+			for h in heroes:
+				if h.hp <= 0: continue
+				if h.pos.distance_to(u.pos) < 245:
+					_hurt(h, roundi(u.damage * 1.7), fire)
+				else:
+					_launch(u, h, roundi(u.damage * (1.15 if u.enraged and stage_id == 17 else 0.75)), "fireball", fire)
+				if u.enraged and stage_id == 17:
+					_fx("eruption", h.pos, h.pos + Vector2(0,-100), fire, 0.75)
+			_fx("cleave", u.pos + Vector2(-110,-50), u.pos, fire, 0.8)
+
 func _skill_value(skill: int, amount: int) -> int:
 	return roundi(amount*Progress.skill_power(skill))
 
 func _skill_range(skill: int) -> float:
-	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10] and road.phase == "boss" else 0.0)
+	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16] and road.phase == "boss" else 0.0)
 
 func can_cast(hero: int, slot: int) -> bool:
 	if hero < 0 or hero > 3 or slot < 0 or slot > 1: return false
@@ -511,7 +555,7 @@ func can_cast(hero: int, slot: int) -> bool:
 	var id: int = h["hero_index"]*2+slot
 	if state != "battle" or paused or h["hp"] <= 0 or h["cd"][slot] > 0 or h["mp"] < COST[id]: return false
 	if h["stun"] > 0 or h["state"] in ["cast","revive"]: return false
-	return id in [4,5,9,13] or not _target(h,_skill_range(id)).is_empty()
+	return id in [4,5,9,13,20] or not _target(h,_skill_range(id)).is_empty()
 
 func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	if not can_cast(hero,slot):
@@ -530,7 +574,7 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 
 func _release_skill(h: Dictionary, id: int) -> void:
 	var target := _find_unit(h["target"])
-	if id not in [4,5,9,13] and (target.is_empty() or target["hp"] <= 0):
+	if id not in [4,5,9,13,20] and (target.is_empty() or target["hp"] <= 0):
 		target = _target(h,_skill_range(id))
 	var color: Color = HERO_COLORS[h["hero_index"]]
 	match id:
@@ -628,6 +672,25 @@ func _release_skill(h: Dictionary, id: int) -> void:
 				_launch(h,available[pellet%available.size()],_skill_value(id,38),"pellet",color,id)
 		15:
 			if not target.is_empty(): _launch(h,target,_skill_value(id,125),"grenade",Color("#ffa76f"),id)
+		16: # Blade Storm: a red arc cuts the nearby enemy line.
+			for e in enemies:
+				if e.hp > 0 and h.pos.distance_to(e.pos) <= _skill_range(id) + 30:
+					_hurt(e, _skill_value(id, 155), color)
+					_fx("cleave", h.pos + Vector2(20,-65), e.pos + Vector2(0,-60), color, 0.65)
+		18:
+			if not target.is_empty(): _launch(h, target, _skill_value(id, 180), "ice_lance", color, id)
+		20: # Holy Light heals living allies; Sanctuary owns revival.
+			for ally in heroes:
+				if ally.hp <= 0: continue
+				var amount := mini(_skill_value(id, 105), ally.max_hp - ally.hp)
+				ally.hp += amount
+				if amount > 0: _float(ally.pos + Vector2(0,-100), "+%d" % amount, color)
+				_fx("holy_light", ally.pos, ally.pos + Vector2(0,-70), color, 0.85)
+		22:
+			if target.is_empty() or h.pos.distance_to(target.pos) > _skill_range(id) + 30: return
+			_hurt(target, _skill_value(id, 130), color)
+			target.root = maxf(target.root, 0.5 if target.boss else 1.5)
+			_fx("whip", h.pos + Vector2(20,-60), target.pos + Vector2(0,-65), color, 0.55)
 
 func _auto_cast() -> void:
 	for slot in range(4):
@@ -752,7 +815,7 @@ func _draw_cards() -> void:
 		draw_rect(Rect2(x + 8, 1083, 88, 138), Color("#122642"))
 		var portrait: Dictionary = Fighter.portrait(h["kind"])
 		draw_texture_rect_region(portrait["texture"],Rect2(x + 9,1084,85,136),portrait["region"],Color.WHITE if h["hp"] > 0 else Color(0.4,0.4,0.5))
-		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 20, GOLD)
+		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11] else (18 if h.hero_index >= 8 else 20), GOLD)
 		_text("Lv. %d" % hero_levels[i], Vector2(x + 109, 1139), 20, PALE)
 		_bar(Rect2(x + 108, 1150, 89, 18), h["hp"], hero_max_hp[i], Color("#51df3d"), true)
 		_text("HP", Vector2(x + 108, 1194), 17, Color("#b3e8f9"))
@@ -775,8 +838,8 @@ func _draw_cards() -> void:
 				_center("LOW MP", Rect2(rect.position + Vector2(0, 28), Vector2(89, 35)), 18, Color("#83ddff"))
 			draw_rect(Rect2(rect.end - Vector2(40, 21), Vector2(38, 19)), Color(0.01, 0.04, 0.12, 0.9))
 			_center(str(int(COST[id])), Rect2(rect.end - Vector2(40, 24), Vector2(37, 22)), 17, Color("#7de9ff"))
-			_center(SKILL_LINES[id][0], Rect2(rect.position.x - 2, 1336, 94, 28), 20, PALE)
-			_center(SKILL_LINES[id][1], Rect2(rect.position.x - 2, 1362, 94, 24), 21, PALE)
+			_center(SKILL_LINES[id][0], Rect2(rect.position.x - 2, 1336, 94, 28), 18 if h.hero_index >= 8 else 20, PALE)
+			_center(SKILL_LINES[id][1], Rect2(rect.position.x - 2, 1362, 94, 24), 18 if h.hero_index >= 8 else 21, PALE)
 
 
 func _draw_skill_icon(id: int, rect: Rect2) -> void:
@@ -835,6 +898,36 @@ func _draw_effects() -> void:
 		color.a = minf(1.0, fx["life"] * 5.0)
 		var pos := a.lerp(b, minf(1.0, t * 1.6))
 		match fx["kind"]:
+			"holy_light":
+				draw_arc(b, 47 + t * 18, 0, TAU, 32, color, 3)
+				draw_arc(b, 54 + t * 18, 0, TAU, 32, Color(color, color.a * 0.3), 8)
+				draw_rect(Rect2(b - Vector2(5,25), Vector2(10,50)), color)
+				draw_rect(Rect2(b - Vector2(23,5), Vector2(46,10)), color)
+				for j in range(6):
+					var star := b + Vector2.from_angle(j * TAU / 6) * (55 + t * 22)
+					draw_line(star-Vector2(0,5),star+Vector2(0,5),color,2)
+					draw_line(star-Vector2(5,0),star+Vector2(5,0),color,2)
+			"ice_burst":
+				for j in range(6):
+					var ray := Vector2.from_angle(j * TAU / 6)
+					draw_line(b, b + ray * (32 + t * 40), color, 3)
+					var point := b + ray * (23 + t * 25)
+					draw_line(point, point - ray.rotated(0.7) * 14, color, 3)
+					draw_line(point, point - ray.rotated(-0.7) * 14, color, 3)
+			"whip":
+				var rope := PackedVector2Array()
+				for j in range(19):
+					var f := j / 18.0
+					rope.append(a.lerp(b, f) + Vector2(0, sin(f * TAU - t * 5) * 30 * sin(f * PI)))
+				draw_polyline(rope, Color(color, color.a * 0.25), 9)
+				draw_polyline(rope, color, 3)
+			"fang":
+				_draw_spirit_wolf(pos + Vector2(0,-35), color)
+			"eruption":
+				for j in range(5):
+					var base := a + Vector2((j-2)*19,0)
+					var height := (55 + 35 * sin(j*2.0)) * sin(t*PI)
+					draw_colored_polygon(PackedVector2Array([base-Vector2(13,0),base+Vector2(0,-height),base+Vector2(13,0)]), color)
 			"slash", "cleave":
 				var center := a + Vector2(40, 0)
 				var radius := 67.0 if fx["kind"] == "cleave" else 46.0
@@ -1031,7 +1124,14 @@ func _draw_projectiles() -> void:
 		var pos := _screen(shot["pos"])
 		var direction: Vector2 = (shot["aim"]-shot["pos"]).normalized()
 		var color: Color = shot["color"]
-		if shot["kind"] in ["arrow","pellet"]:
+		if shot.kind == "fang":
+			_draw_spirit_wolf(pos, color)
+		elif shot.kind == "ice_lance":
+			draw_line(pos-direction*95,pos,Color(color,0.25),18)
+			var spear := PackedVector2Array([pos+direction*25,pos-direction*35+direction.orthogonal()*12,pos-direction*64,pos-direction*35-direction.orthogonal()*12])
+			draw_colored_polygon(spear,color)
+			draw_line(pos-direction*60,pos+direction*20,PALE,3)
+		elif shot["kind"] in ["arrow","pellet"]:
 			draw_line(pos-direction*64,pos,Color(color.r,color.g,color.b,0.22),8)
 			draw_line(pos-direction*36,pos,Color("#d8b477"),3)
 			draw_colored_polygon(PackedVector2Array([pos+direction*8,pos-direction*7+direction.orthogonal()*5,pos-direction*7-direction.orthogonal()*5]),PALE)
@@ -1042,11 +1142,23 @@ func _draw_projectiles() -> void:
 			draw_circle(pos,radius,color)
 			draw_circle(pos,radius*0.44,PALE)
 
+func _draw_spirit_wolf(pos: Vector2, color: Color) -> void:
+	# Visual only: actual counter damage travels through the projectile system.
+	var texture: Texture2D = Ui.EFFECTS["spirit_wolf"]
+	var size := texture.get_size()
+	var scale_factor := 196.0 / size.x
+	draw_texture_rect(texture, Rect2(pos-Vector2(98,size.y*scale_factor*0.68),size*scale_factor),false,Color(1,1,1,color.a))
+
 func _draw_top() -> void:
 	_frame(Rect2(10,7,477,74),Color("#b8bac0"),Color(0.02,0.045,0.09,0.94))
 	_text("Ch. %d" % (stage_id+1),Vector2(28,35),25,GOLD)
 	_text(Progress.STAGES[stage_id]["name"],Vector2(120,35),27,PALE)
-	_text("⚑  Reach the end. Defeat the boss.",Vector2(28,64),23,PALE)
+	if stage_id >= 12:
+		draw_line(Vector2(30,51), Vector2(30,65), PALE, 2)
+		draw_colored_polygon(PackedVector2Array([Vector2(30,51),Vector2(40,54),Vector2(30,58)]), PALE)
+		_text(Progress.STAGES[stage_id].description,Vector2(50,64),17,PALE)
+	else:
+		_text("⚑  Reach the end. Defeat the boss.",Vector2(28,64),23,PALE)
 	_frame(Rect2(518,11,157,54),Color("#5a697d"))
 	draw_circle(Vector2(541,38),13,Color("#ffc963"))
 	draw_arc(Vector2(541,38),9,0,TAU,16,Color("#fff1a8"),2)

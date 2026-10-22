@@ -19,9 +19,9 @@ func tap(game: Node, pos: Vector2) -> void:
 func defaults() -> void:
 	p.coins = 1284
 	p.gems = 36
-	p.hero_ranks.assign([0, 0, 0, 0, 0, 0, 0, 0])
-	p.skill_ranks.assign([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-	p.stars.assign([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+	p.hero_ranks.assign(p._validated_list([0, 0, 0, 0, 0, 0, 0, 0], p.BASE_HP.size(), p.MAX_RANK))
+	p.skill_ranks.assign(p._validated_list([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], p.BASE_HP.size()*2, p.MAX_SKILL_RANK))
+	p.stars.assign(p._validated_list([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], p.STAGES.size(), 3))
 	p.party.assign([0, 1, 2, 3])
 	p.auto_enabled = false
 	p.default_speed = 1
@@ -125,8 +125,8 @@ func run() -> void:
 	verify(p.coins == coins_before and p.gems == gems_before and p.hero_ranks[0] == 1 and p.skill_ranks[0] == 1 and p.stars[0] == 3, "save reload preserves wallet and progression")
 	verify(p.auto_enabled and p.default_speed == 1 and not p.show_damage and p.reduce_motion, "save reload preserves battle and display options")
 	# Later stages are achievable with the permanent upgrades they encourage.
-	p.hero_ranks.assign([8, 8, 8, 8, 8, 8, 8, 8])
-	p.skill_ranks.assign([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+	p.hero_ranks.assign(p._validated_list([8, 8, 8, 8, 8, 8, 8, 8], p.BASE_HP.size(), p.MAX_RANK))
+	p.skill_ranks.assign(p._validated_list([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], p.BASE_HP.size()*2, p.MAX_SKILL_RANK))
 	for stage in range(1, 6):
 		verify(game.start_stage(stage), "stage %d unlocked in sequence" % (stage + 1))
 		simulate(game)
@@ -139,7 +139,7 @@ func run() -> void:
 	legacy.set_value("progress", "gems", 14)
 	legacy.save(CHECK_SAVE)
 	p.load_progress()
-	verify(p.coins == 907 and p.gems == 14 and p.hero_ranks == [0, 0, 0, 0, 0, 0, 0, 0] and p.stars.size() == 12 and p.party == [0, 1, 2, 3], "legacy wallet migrates without losing currency")
+	verify(p.coins == 907 and p.gems == 14 and p.hero_ranks == p._validated_list([],12,p.MAX_RANK) and p.stars.size() == 18 and p.party == [0, 1, 2, 3], "legacy wallet migrates without losing currency")
 	for suffix in ["", ".tmp"]:
 		var path := ProjectSettings.globalize_path(CHECK_SAVE + suffix)
 		if FileAccess.file_exists(path):

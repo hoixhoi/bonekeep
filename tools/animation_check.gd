@@ -10,10 +10,11 @@ func check(ok: bool, message: String) -> void:
   failed = true
   printerr("FAIL: ",message)
 func _initialize() -> void:
- check(Fighter.atlas.size()==25,"all 25 visual actors available")
+ check(Fighter.atlas.size()==34,"all 34 visual actors available")
  var total := 0
  for kind in Fighter.atlas:
   var authored16: bool = Fighter.atlas[kind].layout=="actions16"
+  var poses: Dictionary = Fighter.atlas[kind].poses
   var count := 16 if authored16 else 10
   var unit = Fighter.make(0,kind,true,Vector2.ZERO,100,10,100,50,1,140)
   var seen := {}
@@ -29,32 +30,32 @@ func _initialize() -> void:
   for t in [0.01,0.13,0.25,0.37]:
    unit.anim=t
    walk[Fighter.frame(unit)] = true
-  check(walk.size()==4,kind+" four walk frames")
+  check(walk.size()==poses.walk.size(),kind+" all authored walk frames")
   Fighter.attack(unit,1)
-  check(Fighter.frame(unit)==(6 if authored16 else 5),kind+" attack windup")
-  check(Fighter.tick(unit,0.4) and Fighter.frame(unit)==(7 if authored16 else 6),kind+" impact synchronized with combat")
+  check(Fighter.frame(unit)==poses.attack_windup,kind+" attack windup")
+  check(Fighter.tick(unit,0.4) and Fighter.frame(unit)==poses.attack_impact,kind+" impact synchronized with combat")
   check(not Fighter.tick(unit,0.05),kind+" releases damage once")
   Fighter.tick(unit,0.15)
-  check(Fighter.frame(unit)==(8 if authored16 else 6),kind+" recovery pose")
+  check(Fighter.frame(unit)==poses.recovery,kind+" recovery pose")
   Fighter.attack(unit,1,9)
-  check(Fighter.frame(unit)==(9 if authored16 else 5),kind+" casting windup")
+  check(Fighter.frame(unit)==poses.cast_windup,kind+" casting windup")
   Fighter.tick(unit,0.4)
-  check(Fighter.frame(unit)==(10 if authored16 else 6),kind+" casting impact")
+  check(Fighter.frame(unit)==poses.cast_impact,kind+" casting impact")
   Fighter.attack(unit,1,-1,true)
-  check(Fighter.frame(unit)==(15 if authored16 else 9),kind+" special windup")
+  check(Fighter.frame(unit)==poses.special_windup,kind+" special windup")
   Fighter.tick(unit,1.15)
-  check(Fighter.frame(unit)==(10 if authored16 else 6),kind+" special impact")
+  check(Fighter.frame(unit)==poses.special_impact,kind+" special impact")
   Fighter.state(unit,"victory")
-  check(Fighter.frame(unit)==(14 if authored16 else 9),kind+" victory pose")
+  check(Fighter.frame(unit)==poses.victory,kind+" victory pose")
   unit.hp=0
   Fighter.tick(unit,0.01)
-  check(Fighter.frame(unit)==(12 if authored16 else 8),kind+" falling pose")
+  check(Fighter.frame(unit)==poses.falling,kind+" falling pose")
   Fighter.tick(unit,0.25)
-  check(Fighter.frame(unit)==(13 if authored16 else 8),kind+" down pose")
+  check(Fighter.frame(unit)==poses.down,kind+" down pose")
   unit.hp=100
   Fighter.state(unit,"idle");unit.anim=0.65
   check(Fighter.frame(unit,true)==0,kind+" reduced motion holds idle")
- check(total==334,"334 distinct source poses")
+ check(total==478,"478 distinct source poses")
  for kind in ["druid","gunner"]:
   var unit = Fighter.make(0,kind,true,Vector2.ZERO,100,10,390,50,1,140)
   Fighter.attack(unit,1)

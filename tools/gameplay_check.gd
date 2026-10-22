@@ -46,8 +46,8 @@ func run() -> void:
 	p.save_path = "user://small_heroes_gameplay_check.cfg"
 	p.coins = 1284
 	p.gems = 36
-	p.hero_ranks.assign([0,0,0,0,0,0,0,0])
-	p.skill_ranks.assign([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])
+	p.hero_ranks.assign(p._validated_list([0,0,0,0,0,0,0,0], p.BASE_HP.size(), p.MAX_RANK))
+	p.skill_ranks.assign(p._validated_list([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], p.BASE_HP.size()*2, p.MAX_SKILL_RANK))
 	p.party.assign([0,1,2,3])
 	p.auto_enabled = false
 	p.default_speed = 1
@@ -166,7 +166,7 @@ func run() -> void:
 	verify(game.state=="lost" and not game.road.boss_defeated,"party defeat cannot award stage victory")
 	# Atlas data is ready for every required actor and action.
 	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Fighter.MAP_PATH))["actors"]
-	var atlas_ok := atlas.size()==25
+	var atlas_ok := atlas.size()==34
 	for kind in atlas:
 		atlas_ok = atlas_ok and atlas[kind]["frames"].size()==(16 if atlas[kind]["layout"]=="actions16" else 10)
 		for box in atlas[kind]["frames"]:

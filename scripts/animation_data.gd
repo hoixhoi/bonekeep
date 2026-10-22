@@ -5,20 +5,29 @@ const SHEETS = {
     "assets/characters/bosses/crystal_regent.png": preload("res://assets/characters/bosses/crystal_regent.png"),
     "assets/characters/bosses/drowned_oracle.png": preload("res://assets/characters/bosses/drowned_oracle.png"),
     "assets/characters/bosses/echo_queen.png": preload("res://assets/characters/bosses/echo_queen.png"),
+    "assets/characters/bosses/infernal_tyrant.png": preload("res://assets/characters/bosses/infernal_tyrant.png"),
     "assets/characters/bosses/lantern_warden.png": preload("res://assets/characters/bosses/lantern_warden.png"),
     "assets/characters/bosses/shardbreaker.png": preload("res://assets/characters/bosses/shardbreaker.png"),
     "assets/characters/bosses/spore_matriarch.png": preload("res://assets/characters/bosses/spore_matriarch.png"),
     "assets/characters/enemies/bat.png": preload("res://assets/characters/enemies/bat.png"),
+    "assets/characters/enemies/fire_drake.png": preload("res://assets/characters/enemies/fire_drake.png"),
+    "assets/characters/enemies/flame_imp.png": preload("res://assets/characters/enemies/flame_imp.png"),
     "assets/characters/enemies/golem.png": preload("res://assets/characters/enemies/golem.png"),
+    "assets/characters/enemies/hellhound.png": preload("res://assets/characters/enemies/hellhound.png"),
+    "assets/characters/enemies/lava_slime.png": preload("res://assets/characters/enemies/lava_slime.png"),
     "assets/characters/enemies/mushroom.png": preload("res://assets/characters/enemies/mushroom.png"),
     "assets/characters/enemies/windridge_a.png": preload("res://assets/characters/enemies/windridge_a.png"),
     "assets/characters/enemies/windridge_b.png": preload("res://assets/characters/enemies/windridge_b.png"),
     "assets/characters/enemies/wraith.png": preload("res://assets/characters/enemies/wraith.png"),
+    "assets/characters/heroes/beast_tamer.png": preload("res://assets/characters/heroes/beast_tamer.png"),
     "assets/characters/heroes/core_heroes.png": preload("res://assets/characters/heroes/core_heroes.png"),
     "assets/characters/heroes/druid.png": preload("res://assets/characters/heroes/druid.png"),
+    "assets/characters/heroes/frost_mage.png": preload("res://assets/characters/heroes/frost_mage.png"),
     "assets/characters/heroes/gunner.png": preload("res://assets/characters/heroes/gunner.png"),
     "assets/characters/heroes/paladin.png": preload("res://assets/characters/heroes/paladin.png"),
-    "assets/characters/heroes/rogue.png": preload("res://assets/characters/heroes/rogue.png")
+    "assets/characters/heroes/priest.png": preload("res://assets/characters/heroes/priest.png"),
+    "assets/characters/heroes/rogue.png": preload("res://assets/characters/heroes/rogue.png"),
+    "assets/characters/heroes/samurai.png": preload("res://assets/characters/heroes/samurai.png")
 }
 const DATA = {
   "warrior": {
@@ -4336,6 +4345,1808 @@ const DATA = {
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
       "path": "bonekeep/assets/animations/v7/crystal_regent.png",
       "sha256": "28401f3b339d89679a4fd64eaf35d28e8a89822c72c0b186f7a37cd809c7f3bb"
+    }
+  },
+  "samurai": {
+    "sheet": "assets/characters/heroes/samurai.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        9,
+        314,
+        305
+      ],
+      [
+        314,
+        24,
+        313,
+        290
+      ],
+      [
+        640,
+        25,
+        300,
+        289
+      ],
+      [
+        940,
+        11,
+        294,
+        303
+      ],
+      [
+        15,
+        314,
+        297,
+        313
+      ],
+      [
+        314,
+        314,
+        313,
+        301
+      ],
+      [
+        627,
+        314,
+        313,
+        313
+      ],
+      [
+        940,
+        314,
+        300,
+        313
+      ],
+      [
+        0,
+        627,
+        314,
+        313
+      ],
+      [
+        314,
+        632,
+        313,
+        308
+      ],
+      [
+        627,
+        628,
+        313,
+        312
+      ],
+      [
+        940,
+        642,
+        313,
+        298
+      ],
+      [
+        13,
+        940,
+        301,
+        286
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        940,
+        314,
+        314
+      ]
+    ],
+    "pivots": [
+      [
+        157.0,
+        304
+      ],
+      [
+        156.5,
+        289
+      ],
+      [
+        143.5,
+        288
+      ],
+      [
+        157.0,
+        302
+      ],
+      [
+        142.0,
+        312
+      ],
+      [
+        156.5,
+        300
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        307
+      ],
+      [
+        156.5,
+        311
+      ],
+      [
+        157.0,
+        297
+      ],
+      [
+        144.0,
+        285
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        313
+      ]
+    ],
+    "base_height": 305,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14,
+      "guard": 15
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/samurai.png",
+      "generator": "OpenAI image generation",
+      "sha256": "2aef4fc6a4fe4d92858412b8855863a4ba80b51e5627535da5ad089fbb8d4567"
+    },
+    "portrait": [
+      94,
+      28,
+      135,
+      216
+    ]
+  },
+  "frost_mage": {
+    "sheet": "assets/characters/heroes/frost_mage.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        25,
+        19,
+        279,
+        295
+      ],
+      [
+        314,
+        31,
+        313,
+        283
+      ],
+      [
+        628,
+        17,
+        312,
+        297
+      ],
+      [
+        940,
+        17,
+        284,
+        297
+      ],
+      [
+        13,
+        314,
+        301,
+        313
+      ],
+      [
+        314,
+        314,
+        313,
+        313
+      ],
+      [
+        627,
+        314,
+        313,
+        313
+      ],
+      [
+        940,
+        314,
+        314,
+        313
+      ],
+      [
+        0,
+        627,
+        314,
+        313
+      ],
+      [
+        314,
+        627,
+        313,
+        313
+      ],
+      [
+        628,
+        627,
+        312,
+        313
+      ],
+      [
+        940,
+        627,
+        314,
+        313
+      ],
+      [
+        0,
+        940,
+        314,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        940,
+        314,
+        314
+      ]
+    ],
+    "pivots": [
+      [
+        132.0,
+        294
+      ],
+      [
+        156.5,
+        282
+      ],
+      [
+        155.5,
+        296
+      ],
+      [
+        157.0,
+        296
+      ],
+      [
+        144.0,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        155.5,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        157.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        313
+      ]
+    ],
+    "base_height": 295,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14,
+      "guard": 15
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/frost_mage.png",
+      "generator": "OpenAI image generation",
+      "sha256": "b8c673d1c36f5df49effc43d1d544e2ff26a390ea4560a739d4d380dfbf5a8c5"
+    },
+    "portrait": [
+      94,
+      28,
+      135,
+      216
+    ]
+  },
+  "priest": {
+    "sheet": "assets/characters/heroes/priest.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        15,
+        312,
+        295
+      ],
+      [
+        318,
+        15,
+        309,
+        299
+      ],
+      [
+        627,
+        16,
+        306,
+        298
+      ],
+      [
+        941,
+        15,
+        293,
+        299
+      ],
+      [
+        0,
+        328,
+        314,
+        299
+      ],
+      [
+        314,
+        314,
+        313,
+        313
+      ],
+      [
+        627,
+        314,
+        313,
+        313
+      ],
+      [
+        940,
+        314,
+        311,
+        313
+      ],
+      [
+        0,
+        627,
+        314,
+        313
+      ],
+      [
+        314,
+        627,
+        313,
+        313
+      ],
+      [
+        627,
+        627,
+        313,
+        313
+      ],
+      [
+        940,
+        642,
+        314,
+        298
+      ],
+      [
+        0,
+        940,
+        314,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        940,
+        314,
+        314
+      ]
+    ],
+    "pivots": [
+      [
+        157.0,
+        294
+      ],
+      [
+        152.5,
+        298
+      ],
+      [
+        156.5,
+        297
+      ],
+      [
+        156.0,
+        298
+      ],
+      [
+        157.0,
+        298
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        297
+      ],
+      [
+        157.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        313
+      ]
+    ],
+    "base_height": 295,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14,
+      "guard": 15
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/priest.png",
+      "generator": "OpenAI image generation",
+      "sha256": "2de0b8dadf91184d0ce4074f233a5fb24592d1a7817038f6de66377fe97a9b77"
+    },
+    "portrait": [
+      94,
+      28,
+      135,
+      216
+    ]
+  },
+  "beast_tamer": {
+    "sheet": "assets/characters/heroes/beast_tamer.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        15,
+        314,
+        299
+      ],
+      [
+        314,
+        19,
+        313,
+        295
+      ],
+      [
+        628,
+        21,
+        305,
+        293
+      ],
+      [
+        941,
+        0,
+        277,
+        313
+      ],
+      [
+        0,
+        314,
+        314,
+        313
+      ],
+      [
+        314,
+        328,
+        313,
+        297
+      ],
+      [
+        627,
+        314,
+        313,
+        310
+      ],
+      [
+        940,
+        315,
+        304,
+        302
+      ],
+      [
+        0,
+        627,
+        314,
+        313
+      ],
+      [
+        314,
+        636,
+        313,
+        304
+      ],
+      [
+        627,
+        630,
+        313,
+        310
+      ],
+      [
+        940,
+        636,
+        308,
+        304
+      ],
+      [
+        0,
+        940,
+        314,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        940,
+        302,
+        314
+      ]
+    ],
+    "pivots": [
+      [
+        157.0,
+        298
+      ],
+      [
+        156.5,
+        294
+      ],
+      [
+        155.5,
+        292
+      ],
+      [
+        156.0,
+        312
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        296
+      ],
+      [
+        156.5,
+        309
+      ],
+      [
+        157.0,
+        301
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        303
+      ],
+      [
+        156.5,
+        309
+      ],
+      [
+        157.0,
+        303
+      ],
+      [
+        157.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        313
+      ]
+    ],
+    "base_height": 299,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14,
+      "guard": 15,
+      "evade": 13
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/beast_tamer.png",
+      "generator": "OpenAI image generation",
+      "sha256": "8e3d2d10fee1d315f26d41597ba027ad60d65c9c1a8cc1c1271a652237659e69"
+    },
+    "portrait": [
+      94,
+      28,
+      135,
+      216
+    ]
+  },
+  "flame_imp": {
+    "sheet": "assets/characters/enemies/flame_imp.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        31,
+        11,
+        279,
+        303
+      ],
+      [
+        316,
+        11,
+        311,
+        303
+      ],
+      [
+        627,
+        9,
+        307,
+        305
+      ],
+      [
+        949,
+        17,
+        304,
+        297
+      ],
+      [
+        0,
+        314,
+        314,
+        313
+      ],
+      [
+        314,
+        314,
+        313,
+        311
+      ],
+      [
+        627,
+        314,
+        313,
+        297
+      ],
+      [
+        940,
+        314,
+        303,
+        313
+      ],
+      [
+        0,
+        630,
+        314,
+        310
+      ],
+      [
+        314,
+        630,
+        313,
+        310
+      ],
+      [
+        627,
+        627,
+        313,
+        313
+      ],
+      [
+        940,
+        628,
+        313,
+        305
+      ],
+      [
+        21,
+        940,
+        293,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        943,
+        314,
+        311
+      ]
+    ],
+    "pivots": [
+      [
+        126.0,
+        302
+      ],
+      [
+        154.5,
+        302
+      ],
+      [
+        156.5,
+        304
+      ],
+      [
+        148.0,
+        296
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        310
+      ],
+      [
+        156.5,
+        296
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        157.0,
+        309
+      ],
+      [
+        156.5,
+        309
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        304
+      ],
+      [
+        136.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        310
+      ]
+    ],
+    "base_height": 303,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/flame_imp.png",
+      "generator": "OpenAI image generation",
+      "sha256": "3defa93b151075ebfd47948e39941c11535364802bdf976a9d7b5af2900bd6d5"
+    }
+  },
+  "lava_slime": {
+    "sheet": "assets/characters/enemies/lava_slime.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        23,
+        21,
+        291,
+        283
+      ],
+      [
+        314,
+        36,
+        313,
+        278
+      ],
+      [
+        627,
+        25,
+        307,
+        279
+      ],
+      [
+        945,
+        25,
+        293,
+        283
+      ],
+      [
+        0,
+        355,
+        314,
+        256
+      ],
+      [
+        314,
+        314,
+        313,
+        297
+      ],
+      [
+        627,
+        330,
+        293,
+        291
+      ],
+      [
+        964,
+        334,
+        271,
+        277
+      ],
+      [
+        0,
+        636,
+        314,
+        304
+      ],
+      [
+        314,
+        656,
+        313,
+        284
+      ],
+      [
+        627,
+        638,
+        313,
+        284
+      ],
+      [
+        940,
+        658,
+        299,
+        267
+      ],
+      [
+        0,
+        940,
+        314,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        943,
+        313,
+        311
+      ],
+      [
+        940,
+        964,
+        294,
+        290
+      ]
+    ],
+    "pivots": [
+      [
+        134.0,
+        282
+      ],
+      [
+        156.5,
+        277
+      ],
+      [
+        156.5,
+        278
+      ],
+      [
+        152.0,
+        282
+      ],
+      [
+        157.0,
+        255
+      ],
+      [
+        156.5,
+        296
+      ],
+      [
+        156.5,
+        290
+      ],
+      [
+        133.0,
+        276
+      ],
+      [
+        157.0,
+        303
+      ],
+      [
+        156.5,
+        283
+      ],
+      [
+        156.5,
+        283
+      ],
+      [
+        157.0,
+        266
+      ],
+      [
+        157.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        310
+      ],
+      [
+        157.0,
+        289
+      ]
+    ],
+    "base_height": 283,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/lava_slime.png",
+      "generator": "OpenAI image generation",
+      "sha256": "e447a1e1be75a778d89f49dadac92b4203545b44ae6d76f036b9fc2959777c79"
+    }
+  },
+  "fire_drake": {
+    "sheet": "assets/characters/enemies/fire_drake.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        33,
+        314,
+        281
+      ],
+      [
+        314,
+        23,
+        313,
+        291
+      ],
+      [
+        627,
+        29,
+        313,
+        285
+      ],
+      [
+        940,
+        31,
+        302,
+        279
+      ],
+      [
+        0,
+        322,
+        314,
+        305
+      ],
+      [
+        314,
+        314,
+        313,
+        313
+      ],
+      [
+        627,
+        314,
+        313,
+        313
+      ],
+      [
+        940,
+        322,
+        300,
+        305
+      ],
+      [
+        0,
+        627,
+        314,
+        313
+      ],
+      [
+        314,
+        627,
+        313,
+        313
+      ],
+      [
+        627,
+        628,
+        313,
+        312
+      ],
+      [
+        940,
+        628,
+        314,
+        312
+      ],
+      [
+        0,
+        940,
+        314,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        940,
+        308,
+        298
+      ]
+    ],
+    "pivots": [
+      [
+        157.0,
+        280
+      ],
+      [
+        156.5,
+        290
+      ],
+      [
+        156.5,
+        284
+      ],
+      [
+        157.0,
+        278
+      ],
+      [
+        157.0,
+        304
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        304
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        311
+      ],
+      [
+        157.0,
+        311
+      ],
+      [
+        157.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        297
+      ]
+    ],
+    "base_height": 281,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/fire_drake.png",
+      "generator": "OpenAI image generation",
+      "sha256": "f94b0d5c62a6a4f0eda2fc30e89a59c87537824bc60c29ad380a4fa9fabb2c5e"
+    }
+  },
+  "hellhound": {
+    "sheet": "assets/characters/enemies/hellhound.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        9,
+        314,
+        305
+      ],
+      [
+        314,
+        9,
+        313,
+        305
+      ],
+      [
+        627,
+        27,
+        313,
+        287
+      ],
+      [
+        940,
+        17,
+        314,
+        293
+      ],
+      [
+        11,
+        314,
+        303,
+        313
+      ],
+      [
+        314,
+        314,
+        313,
+        313
+      ],
+      [
+        627,
+        314,
+        313,
+        313
+      ],
+      [
+        940,
+        322,
+        314,
+        305
+      ],
+      [
+        0,
+        627,
+        314,
+        313
+      ],
+      [
+        314,
+        627,
+        313,
+        313
+      ],
+      [
+        627,
+        633,
+        313,
+        307
+      ],
+      [
+        940,
+        634,
+        314,
+        299
+      ],
+      [
+        0,
+        940,
+        314,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        949,
+        314,
+        305
+      ]
+    ],
+    "pivots": [
+      [
+        157.0,
+        304
+      ],
+      [
+        156.5,
+        304
+      ],
+      [
+        156.5,
+        286
+      ],
+      [
+        157.0,
+        292
+      ],
+      [
+        146.0,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        304
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        306
+      ],
+      [
+        157.0,
+        298
+      ],
+      [
+        157.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        304
+      ]
+    ],
+    "base_height": 305,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/hellhound.png",
+      "generator": "OpenAI image generation",
+      "sha256": "bc7fb4fad1a4461b88611018da4ea1071e6398882b69a0337f8cafd3dc6c05ba"
+    }
+  },
+  "infernal_tyrant": {
+    "sheet": "assets/characters/bosses/infernal_tyrant.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        10,
+        310,
+        304
+      ],
+      [
+        320,
+        0,
+        307,
+        298
+      ],
+      [
+        627,
+        4,
+        313,
+        310
+      ],
+      [
+        941,
+        15,
+        313,
+        299
+      ],
+      [
+        0,
+        314,
+        314,
+        313
+      ],
+      [
+        314,
+        316,
+        313,
+        311
+      ],
+      [
+        627,
+        318,
+        313,
+        309
+      ],
+      [
+        940,
+        314,
+        314,
+        306
+      ],
+      [
+        0,
+        627,
+        314,
+        313
+      ],
+      [
+        314,
+        627,
+        313,
+        313
+      ],
+      [
+        627,
+        627,
+        313,
+        313
+      ],
+      [
+        940,
+        628,
+        314,
+        312
+      ],
+      [
+        0,
+        940,
+        314,
+        314
+      ],
+      [
+        314,
+        940,
+        313,
+        314
+      ],
+      [
+        627,
+        940,
+        313,
+        314
+      ],
+      [
+        940,
+        940,
+        314,
+        283
+      ]
+    ],
+    "pivots": [
+      [
+        157.0,
+        303
+      ],
+      [
+        150.5,
+        297
+      ],
+      [
+        156.5,
+        309
+      ],
+      [
+        156.0,
+        298
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        310
+      ],
+      [
+        156.5,
+        308
+      ],
+      [
+        157.0,
+        305
+      ],
+      [
+        157.0,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        156.5,
+        312
+      ],
+      [
+        157.0,
+        311
+      ],
+      [
+        157.0,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        156.5,
+        313
+      ],
+      [
+        157.0,
+        282
+      ]
+    ],
+    "base_height": 304,
+    "category": "bosses",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3
+      ],
+      "attack_windup": 4,
+      "attack_impact": 5,
+      "recovery": 6,
+      "cast_windup": 7,
+      "cast_impact": 8,
+      "hurt": 9,
+      "falling": 10,
+      "down": 11,
+      "victory": 12,
+      "special_windup": 13,
+      "special_impact": 14
+    },
+    "source": {
+      "release": "25.0.0",
+      "path": "art_source/inferno/infernal_tyrant.png",
+      "generator": "OpenAI image generation",
+      "sha256": "a938d999792a8457d89720dea3a86daa16f978ff1c838ce3ea1ae265e2bcdba2"
     }
   }
 }

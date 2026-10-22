@@ -1,5 +1,6 @@
 # Godot generated import cache and local editor state
 .godot/
+*.import
 
 # Local builds and recordings
 /build/
