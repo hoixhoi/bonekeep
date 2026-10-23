@@ -3,20 +3,22 @@ signal battle_finished(victory: bool, report: Dictionary)
 signal menu_requested
 ## Small Heroes: Windridge Pass. All coordinates use the 864 x 1536 canvas.
 
+const Frost = preload("res://scripts/frostfall_data.gd")
 const Ui = preload("res://scripts/ui_assets.gd")
 const CHARACTERS = Ui.CAMP_CAST
 const GOLD = Color("#e8c47c")
 const PALE = Color("#f3edd6")
 const NAVY = Color("#081526")
-const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"]
-const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396]
-const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0]
-const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18]
+const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Frost.HERO_NAMES
+const HERO_KINDS = ["warrior", "wizard", "cleric", "ranger", "paladin", "rogue", "druid", "gunner"] + Frost.HERO_KINDS
+const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Frost.HP
+const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + Frost.MP
+const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Frost.LEVEL
 const HERO_POS = [Vector2(135, 507), Vector2(103, 662), Vector2(102, 815), Vector2(170, 936)]
 const HERO_HEIGHTS = [145.0, 154.0, 164.0, 147.0]
-const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30]
-const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25]
-const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")]
+const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Frost.ATTACK
+const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + Frost.RATE
+const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + Frost.COLORS
 # Atlas regions preserve the generated alpha; no characters are baked into the scene.
 const REGIONS = {
 	"warrior": Rect2(21, 146, 426, 264), "wizard": Rect2(451, 124, 311, 274),
@@ -25,16 +27,16 @@ const REGIONS = {
 	"skeleton": Rect2(435, 480, 269, 262), "wolf": Rect2(771, 528, 438, 226),
 	"necromancer": Rect2(1271, 415, 310, 339), "slime": Rect2(1710, 606, 202, 140)
 }
-const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"]
-const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]]
-const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0]
-const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0]
-const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"]
+const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + Frost.SKILL_NAMES
+const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + Frost.SKILL_LINES
+const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + Frost.COST
+const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + Frost.COOLDOWN
+const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + Frost.ENEMY_TYPES
 const ENEMY_POS = [Vector2(615, 529), Vector2(580, 653), Vector2(779, 604), Vector2(585, 809), Vector2(703, 738), Vector2(773, 835), Vector2(657, 932), Vector2(764, 901)]
-const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0]
-const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260]
-const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27]
-const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5]
+const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + Frost.ENEMY_HEIGHT
+const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + Frost.ENEMY_HP
+const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + Frost.ENEMY_DAMAGE
+const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + Frost.ENEMY_RATE
 
 const Fighter = preload("res://scripts/fighter.gd")
 const RoadStage = preload("res://scripts/road_stage.gd")
@@ -42,14 +44,15 @@ const Projectile = preload("res://scripts/projectile.gd")
 const World = preload("res://scripts/parallax_world.gd")
 const FORMATION = [Vector2(310,718),Vector2(170,637),Vector2(92,844),Vector2(172,797)]
 const TRAVEL_SPEED = 96.0
-const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0]
-const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0]
-const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0]
-const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0]
+const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + Frost.REACH
+const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + Frost.MOVE
+const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + Frost.HEIGHT
+const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + Frost.SKILL_REACH
 var road = RoadStage.new()
 var stage_id := 0
 var max_waves := 2
 var managed_run := false
+var practice_run := false
 var report_sent := false
 var result_reward := ""
 var run_stars := 0
@@ -98,12 +101,12 @@ func reset_game() -> void:
 		collection.clear()
 	boss = {}
 	for i in range(4):
-		var roster: int = Progress.party[i]
-		hero_max_hp.append(Progress.hero_hp(roster))
-		hero_max_mp.append(Progress.hero_mp(roster))
-		hero_levels.append(Progress.hero_level(roster))
-		hero_damage.append(Progress.hero_attack(roster))
-		var h: Dictionary = Fighter.make(i,HERO_NAMES[roster].to_lower(),true,FORMATION[i],hero_max_hp[i],hero_damage[i],REACH[roster],MOVE[roster],HERO_RATE[roster],ACTOR_HEIGHT[roster])
+		var roster: int = 8+i if practice_run else Progress.party[i]
+		hero_max_hp.append(HERO_MAX_HP[roster] if practice_run else Progress.hero_hp(roster))
+		hero_max_mp.append(float(HERO_MAX_MP[roster]) if practice_run else Progress.hero_mp(roster))
+		hero_levels.append(HERO_LEVELS[roster] if practice_run else Progress.hero_level(roster))
+		hero_damage.append(HERO_DAMAGE[roster] if practice_run else Progress.hero_attack(roster))
+		var h: Dictionary = Fighter.make(i,HERO_KINDS[roster],true,FORMATION[i],hero_max_hp[i],hero_damage[i],REACH[roster],MOVE[roster],HERO_RATE[roster],ACTOR_HEIGHT[roster])
 		h["hero_index"] = roster
 		h["mp"] = hero_max_mp[i]
 		heroes.append(h)
@@ -174,6 +177,8 @@ func _step(dt: float) -> void:
 	for h in heroes:
 		if h["hp"] > 0:
 			h["mp"] = minf(hero_max_mp[h["id"]],h["mp"] + 5.0*dt)
+		if h.get("valor_time",0.0) > 0:
+			h["valor_time"] = maxf(0,h["valor_time"]-dt)
 	for u in heroes + enemies:
 		if Fighter.tick(u,dt):
 			_release_action(u)
@@ -306,7 +311,9 @@ func _spawn_encounter() -> void:
 	stats["encounters"] += 1
 	var stage: Dictionary = Progress.STAGES[stage_id]
 	var roster: Array = stage["roster"]
-	if stage_id >= 6:
+	if stage_id >= 12:
+		roster = Frost.ENCOUNTERS[stage_id-12][wave-1]
+	elif stage_id >= 6:
 		roster = Progress.CAVE_ENCOUNTERS[stage_id-6][wave-1]
 	var count := mini(roster.size(),mini(6,3 + (stage_id+1)/2))
 	wave_max_hp = 0
@@ -314,9 +321,9 @@ func _spawn_encounter() -> void:
 		var source: int = roster[i if stage_id >= 6 else (i+(wave-1)*2) % roster.size()]
 		var hp := roundi(ENEMY_HP[source] * stage["hp"] * (0.72+0.1*wave))
 		var kind: String = ENEMY_TYPES[source]
-		var reach := 315.0 if kind in ["necromancer","mushroom","wraith"] else (100.0 if kind == "golem" else (91.0 if kind in ["orc","wolf"] else 75.0))
+		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","ice_wraith","frost_drake"] else (100.0 if kind in ["golem","snow_yeti"] else (91.0 if kind in ["orc","wolf","snow_wolf"] else 75.0))
 		var pos := Vector2(camera_x+925+(i/3)*130,[675,797,866,623,752,838][i])
-		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind == "bat" else (88 if kind == "wolf" else 72),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
+		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind in ["bat","frost_drake"] else (88 if kind in ["wolf","snow_wolf"] else 72),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
 		enemies.append(e)
 		next_enemy_id += 1
 		wave_max_hp += hp
@@ -367,13 +374,14 @@ func _release_action(u: Dictionary) -> void:
 		return
 	var target := _find_unit(u["target"])
 	if target.is_empty() or target["hp"] <= 0: return
-	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else Color("#ef80c7")
+	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else (Color("#86e7ff") if stage_id >= 12 else Color("#ef80c7"))
+	var damage: int = roundi(u["damage"] * (1.0+u.get("valor_bonus",0.25) if u.get("valor_time",0.0) > 0 else 1.0))
 	if u["reach"] > 160:
-		var kind := "arrow" if u["kind"] == "ranger" else ("pellet" if u["kind"] == "gunner" else ("dark" if not u["hero"] else "bolt"))
-		_launch(u,target,u["damage"],kind,color)
+		var kind := "arrow" if u["kind"] in ["ranger","trapper"] else ("pellet" if u["kind"] == "gunner" else ("dark" if not u["hero"] else "bolt"))
+		_launch(u,target,damage,kind,color)
 	elif u["pos"].distance_to(target["pos"]) <= _reach(u,target)+14:
 		stats["melee_hits"] += 1
-		_hurt(target,u["damage"],color)
+		_hurt(target,damage,color)
 		_fx("slash" if u["hero"] else "enemy_hit",u["pos"]+Vector2(0,-70),target["pos"]+Vector2(0,-65),color,0.3)
 
 func _launch(owner: Dictionary, target: Dictionary, damage: int, kind: String, color: Color, skill: int = -1) -> void:
@@ -421,14 +429,16 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 		Fighter.state(u,"down" if u["hero"] else "dead")
 		u["dead_time"] = 0
 		u["skill"] = -1
-		if not u["hero"] and not u["rewarded"]:
+		if not u["hero"] and not u["rewarded"] and not practice_run:
 			coins = mini(999999,coins + (90+stage_id*25 if u["boss"] else 18+stage_id*3))
 			u["rewarded"] = true
 
 func _boss_special(u: Dictionary) -> void:
 	stats["boss_specials"] += 1
 	var color := Color("#c886ff")
-	if stage_id <= 2:
+	if stage_id >= 12:
+		_frost_boss_special(u)
+	elif stage_id <= 2:
 		var target := _find_unit(u["target"])
 		if not target.is_empty() and target["hp"] > 0:
 			if stage_id == 0:
@@ -496,11 +506,47 @@ func _boss_special(u: Dictionary) -> void:
 				_launch(u,h,roundi(u["damage"]*1.1),"dark",Color("#84e2ff") if stage_id in [3,6,8] else color)
 		_fx("ward",u["pos"],u["pos"]+Vector2(0,-100),color,0.8)
 
+func _frost_boss_special(u: Dictionary) -> void:
+	var ice := Color("#86e7ff")
+	var power := 1.25 if u["enraged"] else 1.0
+	match stage_id:
+		12:
+			var target := _target(u)
+			if target.is_empty(): return
+			u["pos"] = target["pos"] + Vector2(104,-12)
+			for h in heroes:
+				if h["hp"] > 0 and h["pos"].distance_to(u["pos"]) < 195:
+					_hurt(h,roundi(u["damage"]*1.6*power),ice)
+			_fx("frost",u["pos"],target["pos"],ice,0.7)
+		14:
+			u["shield"] = mini(420,u["shield"]+300)
+			for h in heroes:
+				if h["hp"] > 0:
+					_launch(u,h,roundi(u["damage"]*1.05*power),"dark",ice)
+					h["root"] = maxf(h["root"],1.1)
+			_fx("sigil",u["pos"],u["pos"]+Vector2(0,-80),ice,0.8)
+		15,16:
+			if stage_id == 16: u["shield"] = mini(480,u["shield"]+260)
+			for h in heroes:
+				if h["hp"] <= 0: continue
+				if h["pos"].distance_to(u["pos"]) < 245:
+					_hurt(h,roundi(u["damage"]*1.65*power),ice)
+				else:
+					_launch(u,h,roundi(u["damage"]*0.85*power),"dark",ice)
+			_fx("frost",u["pos"],u["pos"]+Vector2(-120,-40),ice,0.85)
+		_:
+			for h in heroes:
+				if h["hp"] <= 0: continue
+				_launch(u,h,roundi(u["damage"]*1.05*power),"dark",ice)
+				if stage_id == 17 and u["enraged"]:
+					_launch(u,h,roundi(u["damage"]*0.45),"dark",Color("#c9abff"))
+			_fx("sigil",u["pos"],u["pos"]+Vector2(0,-110),ice,0.85)
+
 func _skill_value(skill: int, amount: int) -> int:
-	return roundi(amount*Progress.skill_power(skill))
+	return amount if practice_run else roundi(amount*Progress.skill_power(skill))
 
 func _skill_range(skill: int) -> float:
-	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10] and road.phase == "boss" else 0.0)
+	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16] and road.phase == "boss" else 0.0)
 
 func can_cast(hero: int, slot: int) -> bool:
 	if hero < 0 or hero > 3 or slot < 0 or slot > 1: return false
@@ -508,7 +554,7 @@ func can_cast(hero: int, slot: int) -> bool:
 	var id: int = h["hero_index"]*2+slot
 	if state != "battle" or paused or h["hp"] <= 0 or h["cd"][slot] > 0 or h["mp"] < COST[id]: return false
 	if h["stun"] > 0 or h["state"] in ["cast","revive"]: return false
-	return id in [4,5,9,13] or not _target(h,_skill_range(id)).is_empty()
+	return id in [4,5,9,13,20,21] or not _target(h,_skill_range(id)).is_empty()
 
 func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	if not can_cast(hero,slot):
@@ -527,7 +573,7 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 
 func _release_skill(h: Dictionary, id: int) -> void:
 	var target := _find_unit(h["target"])
-	if id not in [4,5,9,13] and (target.is_empty() or target["hp"] <= 0):
+	if id not in [4,5,9,13,20,21] and (target.is_empty() or target["hp"] <= 0):
 		target = _target(h,_skill_range(id))
 	var color: Color = HERO_COLORS[h["hero_index"]]
 	match id:
@@ -625,14 +671,72 @@ func _release_skill(h: Dictionary, id: int) -> void:
 				_launch(h,available[pellet%available.size()],_skill_value(id,38),"pellet",color,id)
 		15:
 			if not target.is_empty(): _launch(h,target,_skill_value(id,125),"grenade",Color("#ffa76f"),id)
+		16,17:
+			if target.is_empty(): return
+			if id == 17:
+				h["pos"].x = clampf(target["pos"].x-118,camera_x+48,camera_x+1100)
+				h["pos"].y = clampf(target["pos"].y,605,885)
+				h["evade"] = 1.6
+			if h["pos"].distance_to(target["pos"]) > _skill_range(id)+20: return
+			_hurt(target,_skill_value(id,205 if id == 16 else 245),color)
+			_fx("lance",h["pos"]+Vector2(10,-70),target["pos"]+Vector2(0,-65),color,0.55)
+			if id == 16:
+				for e in enemies:
+					if e["hp"] > 0 and e != target and e["pos"].distance_to(target["pos"]) < 150:
+						_hurt(e,_skill_value(id,85),color)
+		18,19,23:
+			if target.is_empty(): return
+			var radius := 190.0 if id == 19 else 155.0
+			for e in enemies:
+				if e["hp"] <= 0 or e["pos"].distance_to(target["pos"]) > radius or h["pos"].distance_to(e["pos"]) > _skill_range(id): continue
+				_hurt(e,_skill_value(id,180 if id == 19 else (120 if id == 18 else 90)),color)
+				if e["hp"] <= 0: continue
+				if id == 19:
+					e["stun"] = maxf(e["stun"],0.45 if e["boss"] else 1.25)
+				else:
+					e["root"] = maxf(e["root"],0.8 if e["boss"] else (3.0 if id == 23 else 2.2))
+			_fx("snare" if id == 23 else "sigil",h["pos"]+Vector2(0,-65),target["pos"]+Vector2(0,-45),Color("#c58aff") if id == 19 else Color("#8be5ff"),0.85)
+		20:
+			for ally in heroes:
+				var down: bool = ally["hp"] <= 0
+				var amount := mini(_skill_value(id,165),ally["max_hp"]-ally["hp"])
+				ally["hp"] += amount
+				if down and amount > 0:
+					ally["dead_time"] = 0
+					ally["stun"] = 0
+					ally["root"] = 0
+					ally["skill"] = -1
+					Fighter.state(ally,"revive")
+				ally["regen_time"] = 4.0
+				ally["regen_tick"] = 1.0
+				ally["regen_amount"] = _skill_value(id,24)
+				if amount > 0: _float(ally["pos"]+Vector2(0,-100),"+%d" % amount,color)
+				_fx("music",ally["pos"],ally["pos"]+Vector2(0,-70),color,1.0)
+		21:
+			var bonus := 0.25 * (1.0 if practice_run else Progress.skill_power(id))
+			for ally in heroes:
+				if ally["hp"] <= 0: continue
+				ally["valor_time"] = 6.0
+				ally["valor_bonus"] = bonus
+				_fx("music",ally["pos"],ally["pos"]+Vector2(0,-85),GOLD,1.0)
+			_notice("VALOR ANTHEM • PARTY ATTACK +%d%%" % roundi(bonus*100),1.8)
+		22:
+			var available: Array[Dictionary] = []
+			for e in enemies:
+				if e["hp"] > 0 and h["pos"].distance_to(e["pos"]) <= _skill_range(id): available.append(e)
+			available.sort_custom(func(a,b): return h["pos"].distance_squared_to(a["pos"]) < h["pos"].distance_squared_to(b["pos"]))
+			for i in range(mini(3,available.size())):
+				_launch(h,available[i],_skill_value(id,150),"arrow",color,id)
 
 func _auto_cast() -> void:
 	for slot in range(4):
 		var roster: int = heroes[slot]["hero_index"]
 		var healing_slot := 1 if roster == 6 else 0
 		var heal_id: int = roster*2+healing_slot
-		if roster in [2,6] and _party_max()-_party_hp() > _skill_value(heal_id,80) and use_skill(slot,healing_slot,false): return
+		if roster in [2,6,10] and _party_max()-_party_hp() > _skill_value(heal_id,80) and use_skill(slot,healing_slot,false): return
 	if road.phase == "travel": return
+	for slot in range(4):
+		if heroes[slot]["hero_index"] == 10 and heroes[slot].get("valor_time",0.0) <= 0 and use_skill(slot,1,false): return
 	var shields := 0
 	for h in heroes: shields += h["shield"]
 	if shields < 60:
@@ -640,6 +744,7 @@ func _auto_cast() -> void:
 			if heroes[slot]["hero_index"] in [2,4] and use_skill(slot,1,false): return
 	for slot in [1,3,0,2]:
 		for skill in range(2):
+			if heroes[slot]["hero_index"] == 10: continue
 			if heroes[slot]["hero_index"] in [2,4,6] and skill == 1: continue
 			if use_skill(slot,skill,false): return
 
@@ -657,6 +762,7 @@ func _enemy_hp() -> int:
 	return total
 
 func _save_progress() -> void:
+	if practice_run: return
 	Progress.coins = clampi(coins,0,999999)
 	Progress.gems = clampi(gems,0,99999)
 	Progress.auto_enabled = auto_mode
@@ -749,7 +855,7 @@ func _draw_cards() -> void:
 		draw_rect(Rect2(x + 8, 1083, 88, 138), Color("#122642"))
 		var portrait: Dictionary = Fighter.portrait(h["kind"])
 		draw_texture_rect_region(portrait["texture"],Rect2(x + 9,1084,85,136),portrait["region"],Color.WHITE if h["hp"] > 0 else Color(0.4,0.4,0.5))
-		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 20, GOLD)
+		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 16 if h["hero_index"] == 9 else 20, GOLD)
 		_text("Lv. %d" % hero_levels[i], Vector2(x + 109, 1139), 20, PALE)
 		_bar(Rect2(x + 108, 1150, 89, 18), h["hp"], hero_max_hp[i], Color("#51df3d"), true)
 		_text("HP", Vector2(x + 108, 1194), 17, Color("#b3e8f9"))
@@ -832,6 +938,31 @@ func _draw_effects() -> void:
 		color.a = minf(1.0, fx["life"] * 5.0)
 		var pos := a.lerp(b, minf(1.0, t * 1.6))
 		match fx["kind"]:
+			"lance":
+				var tip := a.lerp(b,minf(1.0,t*2.5))
+				var dir := (b-a).normalized()
+				draw_line(a,tip,Color(color,0.2*color.a),25)
+				draw_line(a,tip,color,7)
+				draw_line(a,tip,Color(PALE,color.a),2)
+				draw_colored_polygon(PackedVector2Array([tip+dir*25,tip-dir*14+dir.orthogonal()*15,tip-dir*6,tip-dir*14-dir.orthogonal()*15]),color)
+			"sigil", "frost", "snare":
+				var radius := 42.0+t*30.0
+				draw_arc(b,radius,0,TAU,36,color,3)
+				draw_arc(b,radius*0.78,0,TAU,36,Color(color,0.5*color.a),2)
+				for j in range(6):
+					var spoke := Vector2.from_angle(j*TAU/6+t*0.4)
+					if fx["kind"] == "snare":
+						draw_colored_polygon(PackedVector2Array([b+spoke*radius,b+spoke*(radius+22)+spoke.orthogonal()*8,b+spoke*(radius+22)-spoke.orthogonal()*8]),color)
+					else:
+						draw_line(b,b+spoke*radius,color,3)
+						draw_line(b+spoke*radius*0.6,b+spoke*radius*0.35+spoke.orthogonal()*12,color,2)
+						draw_line(b+spoke*radius*0.6,b+spoke*radius*0.35-spoke.orthogonal()*12,color,2)
+			"music":
+				for j in range(4):
+					var note := b+Vector2(-45+j*30,sin(j*1.4)*20-t*48)
+					draw_circle(note,6,color)
+					draw_line(note+Vector2(5,0),note+Vector2(5,-26),color,3)
+					draw_line(note+Vector2(5,-26),note+Vector2(17,-21),color,4)
 			"slash", "cleave":
 				var center := a + Vector2(40, 0)
 				var radius := 67.0 if fx["kind"] == "cleave" else 46.0
@@ -936,6 +1067,7 @@ func _draw() -> void:
 	_draw_projectiles()
 	_draw_effects()
 	World.draw_front(self,camera_x,Progress.STAGES[stage_id]["tint"],Rect2(0,0,864,949),stage_id)
+	if stage_id >= 12: World.draw_snow(self,clock,Progress.reduce_motion)
 	_draw_top()
 	_draw_party_bar()
 	_draw_cards()
@@ -955,7 +1087,7 @@ func _draw() -> void:
 		if managed_run:
 			_frame(Rect2(290,615,284,72),GOLD)
 			_center("RETURN TO CAMP",Rect2(295,630,274,39),24,PALE)
-			_center("Earned coins are kept.",Rect2(231,703,400,28),20,PALE)
+			_center("Practice • no rewards" if practice_run else "Earned coins are kept.",Rect2(231,703,400,28),20,PALE)
 
 func _draw_world() -> void:
 	var tint: Color = Progress.STAGES[stage_id]["tint"]
@@ -1014,6 +1146,8 @@ func _draw_actors() -> void:
 			_center("ROOT",Rect2(pos.x-42,pos.y-u["height"]-50,84,26),17,Color("#acff76"))
 		if alive and u["evade"] > 0:
 			draw_arc(pos+Vector2(0,-u["height"]*0.5),u["height"]*0.45,0,TAU,30,Color("#b77dff"),3)
+		if alive and u.get("valor_time",0.0) > 0:
+			_center("ATK +%d%%" % roundi(u.get("valor_bonus",0.25)*100),Rect2(pos.x-48,pos.y-u["height"]-48,96,24),15,GOLD)
 		if alive and u["boss"] and u["state"] == "special" and not u["released"]:
 			for h in heroes:
 				if h["hp"] > 0:
@@ -1042,8 +1176,8 @@ func _draw_projectiles() -> void:
 func _draw_top() -> void:
 	_frame(Rect2(10,7,477,74),Color("#b8bac0"),Color(0.02,0.045,0.09,0.94))
 	_text("Ch. %d" % (stage_id+1),Vector2(28,35),25,GOLD)
-	_text(Progress.STAGES[stage_id]["name"],Vector2(120,35),27,PALE)
-	_text("⚑  Reach the end. Defeat the boss.",Vector2(28,64),23,PALE)
+	_text(Progress.STAGES[stage_id]["name"],Vector2(120,35),23 if stage_id >= 12 else 27,PALE)
+	_text("⚑  " + (Progress.STAGES[stage_id]["description"] if stage_id >= 12 else "Reach the end. Defeat the boss."),Vector2(28,64),19 if stage_id >= 12 else 23,PALE)
 	_frame(Rect2(518,11,157,54),Color("#5a697d"))
 	draw_circle(Vector2(541,38),13,Color("#ffc963"))
 	draw_arc(Vector2(541,38),9,0,TAU,16,Color("#fff1a8"),2)
@@ -1059,6 +1193,7 @@ func _draw_top() -> void:
 	elif road.phase == "boss": status = "BOSS BATTLE"
 	elif state == "won": status = "STAGE CLEARED"
 	elif state == "lost": status = "PARTY DEFEATED"
+	if practice_run: status = "PRACTICE • " + status
 	_text(status,Vector2(36,123),20,GOLD)
 	_text("ROUTE  %d%%" % roundi(road.fraction()*100),Vector2(676,123),20,PALE)
 	_bar(Rect2(39,139,752,16),road.distance,road.length,Color("#52afc8"))
@@ -1096,8 +1231,8 @@ func _draw_controls() -> void:
 	_text("Auto",Vector2(81,1467),29,PALE)
 	draw_circle(Vector2(164,1436),4,Color("#90ff9c") if auto_mode else Color("#6a707a"))
 	_frame(Rect2(268,1412,328,99),GOLD)
-	_center("Small Heroes",Rect2(277,1426,310,28),24,GOLD)
-	var caption := "ADVANCING  ›"
+	_center("Brave Hearts" if stage_id >= 12 else "Small Heroes",Rect2(277,1426,310,28),24,GOLD)
+	var caption := "SHINE BEYOND WINTER" if stage_id >= 12 else "ADVANCING  ›"
 	if state == "ready": caption = "START JOURNEY"
 	elif state in ["won","lost"]: caption = "BACK TO CAMPAIGN" if managed_run else "PLAY AGAIN"
 	elif road.phase == "encounter": caption = "FIGHTING THE HORDE"

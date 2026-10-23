@@ -1,6 +1,7 @@
 extends RefCounted
 ## Travel distance is frozen during encounters. Boss arrival is not victory.
-const LENGTHS = [1600.0, 1900.0, 2300.0, 2650.0, 3000.0, 3450.0, 2800.0, 3100.0, 3500.0, 3750.0, 4000.0, 4400.0]
+const Frost = preload("res://scripts/frostfall_data.gd")
+const LENGTHS = [1600.0, 1900.0, 2300.0, 2650.0, 3000.0, 3450.0, 2800.0, 3100.0, 3500.0, 3750.0, 4000.0, 4400.0] + Frost.LENGTHS
 const BOSSES = [
 	{"kind":"wolf","name":"Fenfang, the Alpha","move":"SAVAGE POUNCE","hp":1050,"damage":30,"height":161.0,"reach":100.0,"rate":2.5,"tint":Color(1.12,0.88,0.83)},
 	{"kind":"skeleton","name":"The Fallen Captain","move":"BONE CLEAVE","hp":1400,"damage":35,"height":190.0,"reach":102.0,"rate":2.6,"tint":Color(1.12,1.05,0.77)},
@@ -14,7 +15,7 @@ const BOSSES = [
 	{"kind":"bat","skin":"echo_queen","name":"Nyx, the Echo Queen","move":"SONIC DIVE","hp":5400,"damage":56,"height":193.0,"reach":110.0,"rate":2.0,"tint":Color(1.2,0.85,1.2)},
 	{"kind":"wraith","skin":"lantern_warden","name":"The Lantern Warden","move":"SOUL TETHER","hp":5900,"damage":61,"height":231.0,"reach":345.0,"rate":2.5,"tint":Color(0.8,1.22,1.0)},
 	{"kind":"golem","skin":"crystal_regent","name":"The Crystal Regent","move":"PRISM BURST","enraged_move":"CRYSTAL COLLAPSE","hp":6800,"damage":65,"height":241.0,"reach":140.0,"rate":2.5,"tint":Color(1.18,0.85,1.2)}
-]
+] + Frost.BOSSES
 var stage_id := 0
 var distance := 0.0
 var length := 1600.0

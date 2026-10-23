@@ -17,15 +17,27 @@ const SKILLS = [
     preload("res://assets/ui/skills/natures_wrath.png"),
     preload("res://assets/ui/skills/rejuvenate.png"),
     preload("res://assets/ui/skills/buckshot.png"),
-    preload("res://assets/ui/skills/grenade.png")
+    preload("res://assets/ui/skills/grenade.png"),
+    preload("res://assets/ui/skills/glacier_thrust.png"),
+    preload("res://assets/ui/skills/sky_vault.png"),
+    preload("res://assets/ui/skills/frost_sigil.png"),
+    preload("res://assets/ui/skills/hex_burst.png"),
+    preload("res://assets/ui/skills/healing_hymn.png"),
+    preload("res://assets/ui/skills/valor_anthem.png"),
+    preload("res://assets/ui/skills/piercing_bolt.png"),
+    preload("res://assets/ui/skills/frost_snare.png")
 ]
 const PORTRAITS = {
+    "bard": preload("res://assets/ui/portraits/bard.png"),
     "cleric": preload("res://assets/ui/portraits/cleric.png"),
+    "dragoon": preload("res://assets/ui/portraits/dragoon.png"),
     "druid": preload("res://assets/ui/portraits/druid.png"),
     "gunner": preload("res://assets/ui/portraits/gunner.png"),
     "paladin": preload("res://assets/ui/portraits/paladin.png"),
     "ranger": preload("res://assets/ui/portraits/ranger.png"),
     "rogue": preload("res://assets/ui/portraits/rogue.png"),
+    "rune_witch": preload("res://assets/ui/portraits/rune_witch.png"),
+    "trapper": preload("res://assets/ui/portraits/trapper.png"),
     "warrior": preload("res://assets/ui/portraits/warrior.png"),
     "wizard": preload("res://assets/ui/portraits/wizard.png")
 }

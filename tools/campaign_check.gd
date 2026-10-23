@@ -65,7 +65,7 @@ func run() -> void:
 	tap(game, Vector2(200, 1250))
 	verify(p.skill_ranks[0] == 1 and p.gems == 30, "skill upgrade pays exact cost")
 	verify(is_equal_approx(p.skill_power(0), 1.25), "hero and skill bonuses combine")
-	tap(game, Vector2(330, 200))
+	tap(game, game._hero_rect(1).get_center())
 	verify(game.selected_hero == 1, "choose wizard")
 	p.coins = 0
 	verify(not p.upgrade_hero(1) and p.hero_ranks[1] == 0 and p.coins == 0, "unaffordable level does not mutate")
@@ -139,7 +139,7 @@ func run() -> void:
 	legacy.set_value("progress", "gems", 14)
 	legacy.save(CHECK_SAVE)
 	p.load_progress()
-	verify(p.coins == 907 and p.gems == 14 and p.hero_ranks == [0, 0, 0, 0, 0, 0, 0, 0] and p.stars.size() == 12 and p.party == [0, 1, 2, 3], "legacy wallet migrates without losing currency")
+	verify(p.coins == 907 and p.gems == 14 and p.hero_ranks == p._validated_list([],p.HERO_COUNT,p.MAX_RANK) and p.stars.size() == p.STAGES.size() and p.party == [0, 1, 2, 3], "legacy wallet migrates without losing currency")
 	for suffix in ["", ".tmp"]:
 		var path := ProjectSettings.globalize_path(CHECK_SAVE + suffix)
 		if FileAccess.file_exists(path):

@@ -1,0 +1,18 @@
+{
+  "party": {
+    "path": "art_source/frostfall/party.png",
+    "sha256": "702a26d2f335ad8f35f449ef6d1c902a4519e9321e93cf10be96255979054334"
+  },
+  "legion": {
+    "path": "art_source/frostfall/legion.png",
+    "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb"
+  },
+  "landscapes": {
+    "path": "art_source/frostfall/landscapes.png",
+    "sha256": "260b41a8ab89a8ed7c0fc67a9aad3b66e19b195f35b754702a0d9350d2642ad7"
+  },
+  "skills": {
+    "path": "art_source/frostfall/skills.png",
+    "sha256": "a953eaf0133855d3b5894bdbd5c1bc8a1b89a5240c8cbb8a04206d5eeeda1c8b"
+  }
+}

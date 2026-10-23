@@ -13,6 +13,8 @@ const CAVE_BACKDROPS = [Env.CRYSTAL_CAVERNS["cavern"], Env.CRYSTAL_CAVERNS["fung
 const CAVE_NEAR_TINTS = [Color.WHITE, Color(1.0,0.82,1.0), Color(0.8,1.0,1.0), Color(0.87,0.8,1.0), Color(0.75,1.0,0.92), Color(1.0,0.8,1.0)]
 const CAVE_FLOOR = Env.CRYSTAL_CAVERNS["floor"]
 const CAVE_NEAR = Env.CRYSTAL_CAVERNS["near"]
+const FROST_BACKDROPS = [Env.FROSTFALL["approach"], Env.FROSTFALL["causeway"], Env.FROSTFALL["pines"], Env.FROSTFALL["keep"], Env.FROSTFALL["summit"], Env.FROSTFALL["throne"]]
+const SNOW = Env.FROSTFALL["snow"]
 const VIEW = Vector2(864,949)
 const MOUNTAIN_SPEED := 0.08
 const CASTLE_SPEED := 0.14
@@ -21,6 +23,14 @@ const ROAD_SPEED := 1.0
 const FOREGROUND_SPEED := 1.22
 
 static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 12:
+		var backdrop: Texture2D = FROST_BACKDROPS[clampi(stage-12,0,5)]
+		canvas.draw_rect(clip,Color("#101e46"))
+		var width := 1728.0
+		var height := width*backdrop.get_height()/backdrop.get_width()
+		_strip(canvas,backdrop,Rect2(0,0,width,height),camera*0.10+350,tint,0,949,clip)
+		_strip(canvas,SNOW,Rect2(0,608,1728,341),camera*ROAD_SPEED,tint,105,949,clip)
+		return
 	if stage >= 6:
 		var cave := clampi(stage-6,0,CAVE_BACKDROPS.size()-1)
 		canvas.draw_rect(clip,Color("#08122d"))
@@ -42,6 +52,9 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 	_strip(canvas,ROAD,Rect2(0,554,1536,395),camera*ROAD_SPEED,tint,50,949,clip)
 
 static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 12:
+		# The winter panoramas already include foreground crystals and snow.
+		return
 	if stage >= 6:
 		_strip(canvas,CAVE_NEAR,Rect2(0,608,1300,341),camera*FOREGROUND_SPEED+390,CAVE_NEAR_TINTS[clampi(stage-6,0,5)]*tint,0,949,clip)
 		return
@@ -49,8 +62,19 @@ static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WH
 	_strip(canvas,FOREGROUND,Rect2(0,614,1152,384),camera*FOREGROUND_SPEED+390,tint,0,949,clip)
 
 static func draw_hud_backdrop(canvas: CanvasItem, stage: int = 0) -> void:
-	canvas.draw_texture_rect(CAVE_FLOOR if stage >= 6 else ROAD,Rect2(0,949,864,587),false,Color("#667084"))
+	canvas.draw_texture_rect(floor_texture(stage),Rect2(0,949,864,587),false,Color("#667084"))
 	canvas.draw_rect(Rect2(0,949,864,587),Color(0.025,0.055,0.12,0.68))
+
+static func floor_texture(stage: int) -> Texture2D:
+	return SNOW if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
+
+static func draw_snow(canvas: CanvasItem, time: float, reduced: bool) -> void:
+	var age := 0.0 if reduced else time
+	for i in range(42):
+		var x := fposmod(i*137.0+age*(12+posmod(i,9)),864)
+		var y := 185+fposmod(i*79.0+age*(25+posmod(i,21)),750)
+		var size := 2.0+posmod(i,3)
+		canvas.draw_rect(Rect2(x,y,size,size),Color(0.8,0.93,1.0,0.28+posmod(i,4)*0.12))
 
 static func draw_preview(canvas: CanvasItem, rect: Rect2, tint: Color = Color.WHITE, camera: float = 360.0, stage: int = 0) -> void:
 	# Fill each menu frame with a crop, preserving the artwork's proportions.

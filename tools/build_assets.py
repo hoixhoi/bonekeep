@@ -26,7 +26,10 @@ def validate(catalog):
         with Image.open(p) as im:
             if im.mode != 'RGBA' or im.getextrema()[3][0] != 0:
                 raise ValueError(f'{kind}: character sheet must have real transparency')
-            expected = 16 if actor['layout'] == 'actions16' else 10
+            layouts = {'actions16': 16, 'legacy10': 10, 'actions5': 5}
+            if actor['layout'] not in layouts:
+                raise ValueError(f'{kind}: unsupported animation layout')
+            expected = layouts[actor['layout']]
             if len(actor['frames']) != expected or len(actor['pivots']) != expected:
                 raise ValueError(f'{kind}: inconsistent frame/pivot count')
             if len({tuple(b) for b in actor['frames']}) != expected:
@@ -45,9 +48,14 @@ def validate(catalog):
             if actor['base_height'] <= 0: raise ValueError(f'{kind}: invalid scale')
     for theme, images in catalog['environments'].items():
         for value in images.values(): path(value)
-    if sorted(p['id'] for p in catalog['ui']['skills']) != list(range(16)):
-        raise ValueError('Expected all sixteen skill IDs')
-    if len(catalog['ui']['portraits']) != 8: raise ValueError('Expected eight portraits')
+    for item in catalog.get('environment_crops', []):
+        if hashlib.sha256(path(item['source']).read_bytes()).hexdigest() != item['sha256']:
+            raise ValueError('Environment source differs from recorded artwork: ' + item['source'])
+    heroes = {kind for kind, actor in kinds.items() if actor['category'] == 'heroes'}
+    if sorted(p['id'] for p in catalog['ui']['skills']) != list(range(len(heroes) * 2)):
+        raise ValueError('Expected two contiguous skill IDs for every hero')
+    if set(catalog['ui']['portraits']) != heroes:
+        raise ValueError('Expected a portrait for every hero')
     names = {s['name'] for s in catalog['ui']['skills']}
     if any(n not in names for n in catalog['ui']['responses'].values()):
         raise ValueError('Response icon has no matching skill art')
@@ -89,7 +97,8 @@ def crop(item):
 def run(check=False):
     catalog = json.loads((ROOT/'assets/catalog.json').read_text())
     validate(catalog)
-    for item in catalog['ui']['skills']+list(catalog['ui']['portraits'].values()):
+    crops = catalog['ui']['skills'] + list(catalog['ui']['portraits'].values()) + catalog.get('environment_crops', [])
+    for item in crops:
         expected = crop(item)
         target = ROOT/item['path']
         if check:
@@ -111,7 +120,10 @@ def run(check=False):
         if check:
             if target.read_text() != text: raise ValueError('Stale generated file: '+relative)
         else: target.write_text(text)
-    print(('CHECK' if check else 'BUILD')+' OK: 25 actors / 334 source frames / 16 skills / 8 portraits / 14 environment layers')
+    print(f'{"CHECK" if check else "BUILD"} OK: {len(catalog["actors"])} actors / '
+          f'{sum(len(a["frames"]) for a in catalog["actors"].values())} source frames / '
+          f'{len(catalog["ui"]["skills"])} skills / {len(catalog["ui"]["portraits"])} portraits / '
+          f'{sum(len(e) for e in catalog["environments"].values())} environment layers')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

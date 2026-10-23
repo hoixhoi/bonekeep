@@ -1,25 +1,17 @@
-# BONEKEEP v20.0.0-test1 handoff
+# BONEKEEP v27.0.0 handoff
 
-User selected **Do v20**. Baseline: complete v19 ZIP, SHA-256 `564240fedf1d2174f8206f78e044204782fdc00bc908272fcccced5f668c31db`. Prior version records identify v20 as Boss/camera/Perfect presentation. Only Stage 1 Fenfang and the original four heroes are affected.
+Branch: `v27`, based on `fe4d35a` (the imported v20.0.0-test1 project). The user requested direct implementation of new stages and heroes from a Frostfall Keep gameplay reference. There were no v21–v26 commits in this checkout.
 
-## Implementation
+`scripts/frostfall_data.gd` supplies additive hero IDs 8–11, skill IDs 16–23, enemy IDs 12–16, stage IDs 12–17, encounter compositions and boss data. Chapter 16 is Frostfall Keep. `battle.gd` handles the new skills, boss specials, Valor attack bonus and isolated practice runs. `menus.gd` provides three chapter tabs, all twelve hero selectors, an expanded party picker and the camp practice entry.
 
-- `boss_presentation.gd`: one bounded intro/enrage/defeat shot, one 70 ms Perfect hold, capped deterministic horizontal shake, once-per-Boss event keys and foot-anchored Boss motion. It never owns damage, RNG, positions or rewards.
-- `reaction_battle.gd` starts effects from actual spawn/enrage/success/death. Its new _process finishes the current original simulation frame before holding whole subsequent frames, with no catch-up. The stepping_combat guard preserves Auto and other releases in that same frame.
-- Intro 1.25 s and enrage 0.85 s freeze complete combat. Defeat 0.95 s is nonblocking and coexists with the original 1.15 s finishing. Presentation timers use real playback time, unaffected by x2 and frozen by pause.
-- Perfect input buffer: last slot per hero, normal revalidation/cost on resume; reject pause/cutscene presses; clear on reset, Boss death, loss/results.
-- Render-only shake: _draw_world saves logical camera and applies the offset for world/actors/projectiles/FX; _draw_top restores it before HUD. Do not use that temporary render camera in asynchronous gameplay callbacks. Captures assert logical camera and unit-position restoration.
-- Reduce Motion removes shake, hitstop, body transforms and intro slide, retaining safe static title cues. Existing v19 Reduce Motion behavior remains.
-- Shared battle.gd, Fighter, rules, catalog, original art and v19 FX files are unchanged. Progress only advances RELEASE_VERSION; save schema is unchanged.
+Practice uses the four winter heroes at fixed base stats. It never changes Progress, grants kill/clear rewards, or writes a save, including when leaving, pausing or closing the application. Normal winter campaign runs use the saved party/upgrades and the existing reward path. The scene tree test loads `battle.gd` after the Progress autoload is available; preloading it in a standalone SceneTree script does not resolve the autoload.
 
-## Verification
+Save schema remains 4 and application name remains `Small Heroes - Crystal Caverns` to retain the user directory. Legacy arrays are padded to 12/24/18; IDs of existing heroes, skills and stages are unchanged. v20 handoff and validation are preserved in `docs/art/history`.
 
-**376 assertions PASS** across seven selected suites. Legacy fixtures disable the new presentation clock because their fixed durations measure simulation seconds. The new 60-check suite covers live holds and full Auto/manual runs with presentation on/off: same HP, responses, move history, stars and simulated duration; only intentional held frames extend playback.
+New generated source atlases: `art_source/frostfall/{party,legion,landscapes,skills}.png`. Source hashes, explicit integer crops and foot anchors are recorded in the catalog and `art_source/frostfall/sources.json`. Runtime party/legion sheets are exact source copies. The five-pose winter layout deliberately reuses semantic windup/recovery poses; it does not claim sixteen unique animation frames. The source images and original game art must be preserved.
 
-Twelve real OpenGL Compatibility PNGs cover arrival/pause, enrage, four windups, Perfect, defeat/results and Reduce Motion, with render-state restoration checks. Asset/source preservation evidence is under docs/qa/v20. Previous QA is historical.
+Regenerate `animation_data.gd`, `ui_assets.gd`, `environment_assets.gd` and UI/environment crops through `tools/build_assets.py`. Do not edit generated mappings. All old PNGs remain byte-identical to the imported baseline. `previews/v27` contains actual desktop Compatibility renders, including naturally simulated combat and the Frost King fight.
 
-Phone/tablet hardware FPS and mobile/Web exports remain unmeasured. No v20 video was requested. The prior v19 video is separate; its Drive upload was blocked pending explicit video-upload approval, so do not upload it silently.
+Relevant checks: `frostfall_check`, `animation_check`, `campaign_check`, `crystal_check` and the existing reaction/boss/travel suites. See `VALIDATION.md` and `docs/qa/v27` for exact results. The test runner isolates saves; captures also require an isolated XDG profile and a graphical display.
 
-## Preserve
-
-Keep 2x actual knockdown retreat and v15 rise/walk-from-landing behavior. Sidestep must preserve paid ally casts. Responses stay on the right, targeting stays automatic, warnings and success remain visible. Preserve original art, v19 effect layering/caps, fixed Boss cycle and enrage values. Do not add sound/music, v16 UI or tutorial waves without selection.
+Preserve the original first-stage reaction rules, fixed Boss cycles, response-right layout, warning/success feedback, doubled retreat, actual landing positions and v19/v20 effects. No music, sound, video, export, remote push or ZIP was requested. MANIFEST remains the original package inventory.

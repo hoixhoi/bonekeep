@@ -9,6 +9,7 @@ const SHEETS = {
     "assets/characters/bosses/shardbreaker.png": preload("res://assets/characters/bosses/shardbreaker.png"),
     "assets/characters/bosses/spore_matriarch.png": preload("res://assets/characters/bosses/spore_matriarch.png"),
     "assets/characters/enemies/bat.png": preload("res://assets/characters/enemies/bat.png"),
+    "assets/characters/enemies/frostfall_legion.png": preload("res://assets/characters/enemies/frostfall_legion.png"),
     "assets/characters/enemies/golem.png": preload("res://assets/characters/enemies/golem.png"),
     "assets/characters/enemies/mushroom.png": preload("res://assets/characters/enemies/mushroom.png"),
     "assets/characters/enemies/windridge_a.png": preload("res://assets/characters/enemies/windridge_a.png"),
@@ -16,6 +17,7 @@ const SHEETS = {
     "assets/characters/enemies/wraith.png": preload("res://assets/characters/enemies/wraith.png"),
     "assets/characters/heroes/core_heroes.png": preload("res://assets/characters/heroes/core_heroes.png"),
     "assets/characters/heroes/druid.png": preload("res://assets/characters/heroes/druid.png"),
+    "assets/characters/heroes/frostfall_party.png": preload("res://assets/characters/heroes/frostfall_party.png"),
     "assets/characters/heroes/gunner.png": preload("res://assets/characters/heroes/gunner.png"),
     "assets/characters/heroes/paladin.png": preload("res://assets/characters/heroes/paladin.png"),
     "assets/characters/heroes/rogue.png": preload("res://assets/characters/heroes/rogue.png")
@@ -4336,6 +4338,880 @@ const DATA = {
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
       "path": "bonekeep/assets/animations/v7/crystal_regent.png",
       "sha256": "28401f3b339d89679a4fd64eaf35d28e8a89822c72c0b186f7a37cd809c7f3bb"
+    }
+  },
+  "dragoon": {
+    "sheet": "assets/characters/heroes/frostfall_party.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        0,
+        304,
+        279
+      ],
+      [
+        304,
+        0,
+        305,
+        279
+      ],
+      [
+        609,
+        0,
+        386,
+        279
+      ],
+      [
+        995,
+        0,
+        241,
+        279
+      ],
+      [
+        1236,
+        0,
+        300,
+        279
+      ]
+    ],
+    "pivots": [
+      [
+        170,
+        270
+      ],
+      [
+        156,
+        270
+      ],
+      [
+        141,
+        270
+      ],
+      [
+        130,
+        270
+      ],
+      [
+        144,
+        270
+      ]
+    ],
+    "base_height": 240,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/party.png",
+      "sha256": "702a26d2f335ad8f35f449ef6d1c902a4519e9321e93cf10be96255979054334"
+    },
+    "portrait": [
+      133,
+      45,
+      74,
+      119
+    ]
+  },
+  "rune_witch": {
+    "sheet": "assets/characters/heroes/frostfall_party.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        279,
+        304,
+        271
+      ],
+      [
+        304,
+        279,
+        304,
+        271
+      ],
+      [
+        608,
+        279,
+        391,
+        271
+      ],
+      [
+        999,
+        279,
+        252,
+        271
+      ],
+      [
+        1251,
+        279,
+        285,
+        271
+      ]
+    ],
+    "pivots": [
+      [
+        157,
+        257
+      ],
+      [
+        151,
+        257
+      ],
+      [
+        147,
+        257
+      ],
+      [
+        131,
+        261
+      ],
+      [
+        144,
+        257
+      ]
+    ],
+    "base_height": 220,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/party.png",
+      "sha256": "702a26d2f335ad8f35f449ef6d1c902a4519e9321e93cf10be96255979054334"
+    },
+    "portrait": [
+      111,
+      312,
+      90,
+      144
+    ]
+  },
+  "bard": {
+    "sheet": "assets/characters/heroes/frostfall_party.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        550,
+        304,
+        247
+      ],
+      [
+        304,
+        550,
+        283,
+        247
+      ],
+      [
+        587,
+        550,
+        396,
+        247
+      ],
+      [
+        983,
+        550,
+        269,
+        247
+      ],
+      [
+        1252,
+        550,
+        284,
+        247
+      ]
+    ],
+    "pivots": [
+      [
+        153,
+        233
+      ],
+      [
+        151,
+        233
+      ],
+      [
+        150,
+        233
+      ],
+      [
+        127,
+        236
+      ],
+      [
+        143,
+        233
+      ]
+    ],
+    "base_height": 215,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/party.png",
+      "sha256": "702a26d2f335ad8f35f449ef6d1c902a4519e9321e93cf10be96255979054334"
+    },
+    "portrait": [
+      106,
+      567,
+      94,
+      150
+    ]
+  },
+  "trapper": {
+    "sheet": "assets/characters/heroes/frostfall_party.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        797,
+        304,
+        227
+      ],
+      [
+        304,
+        797,
+        305,
+        227
+      ],
+      [
+        609,
+        797,
+        369,
+        227
+      ],
+      [
+        978,
+        797,
+        261,
+        227
+      ],
+      [
+        1239,
+        797,
+        297,
+        227
+      ]
+    ],
+    "pivots": [
+      [
+        150,
+        214
+      ],
+      [
+        141,
+        214
+      ],
+      [
+        144,
+        210
+      ],
+      [
+        134,
+        216
+      ],
+      [
+        145,
+        210
+      ]
+    ],
+    "base_height": 210,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/party.png",
+      "sha256": "702a26d2f335ad8f35f449ef6d1c902a4519e9321e93cf10be96255979054334"
+    },
+    "portrait": [
+      109,
+      801,
+      96,
+      154
+    ]
+  },
+  "snow_yeti": {
+    "sheet": "assets/characters/enemies/frostfall_legion.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        0,
+        300,
+        183
+      ],
+      [
+        300,
+        0,
+        315,
+        183
+      ],
+      [
+        615,
+        0,
+        290,
+        183
+      ],
+      [
+        905,
+        0,
+        350,
+        183
+      ],
+      [
+        1255,
+        0,
+        281,
+        183
+      ]
+    ],
+    "pivots": [
+      [
+        154,
+        175
+      ],
+      [
+        150,
+        175
+      ],
+      [
+        140,
+        175
+      ],
+      [
+        185,
+        175
+      ],
+      [
+        140,
+        175
+      ]
+    ],
+    "base_height": 160,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb"
+    }
+  },
+  "ice_wraith": {
+    "sheet": "assets/characters/enemies/frostfall_legion.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        183,
+        300,
+        168
+      ],
+      [
+        300,
+        183,
+        315,
+        168
+      ],
+      [
+        615,
+        183,
+        290,
+        168
+      ],
+      [
+        905,
+        183,
+        350,
+        168
+      ],
+      [
+        1255,
+        183,
+        281,
+        168
+      ]
+    ],
+    "pivots": [
+      [
+        160,
+        162
+      ],
+      [
+        150,
+        162
+      ],
+      [
+        140,
+        162
+      ],
+      [
+        185,
+        162
+      ],
+      [
+        140,
+        162
+      ]
+    ],
+    "base_height": 152,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb"
+    }
+  },
+  "frost_drake": {
+    "sheet": "assets/characters/enemies/frostfall_legion.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        351,
+        300,
+        159
+      ],
+      [
+        300,
+        351,
+        315,
+        159
+      ],
+      [
+        615,
+        351,
+        290,
+        159
+      ],
+      [
+        905,
+        351,
+        350,
+        159
+      ],
+      [
+        1255,
+        351,
+        281,
+        159
+      ]
+    ],
+    "pivots": [
+      [
+        159,
+        151
+      ],
+      [
+        150,
+        151
+      ],
+      [
+        140,
+        151
+      ],
+      [
+        185,
+        151
+      ],
+      [
+        140,
+        151
+      ]
+    ],
+    "base_height": 151,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb"
+    }
+  },
+  "snow_wolf": {
+    "sheet": "assets/characters/enemies/frostfall_legion.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        510,
+        300,
+        134
+      ],
+      [
+        300,
+        510,
+        315,
+        134
+      ],
+      [
+        615,
+        510,
+        290,
+        134
+      ],
+      [
+        905,
+        510,
+        350,
+        134
+      ],
+      [
+        1255,
+        510,
+        281,
+        134
+      ]
+    ],
+    "pivots": [
+      [
+        151,
+        128
+      ],
+      [
+        150,
+        128
+      ],
+      [
+        140,
+        128
+      ],
+      [
+        185,
+        128
+      ],
+      [
+        140,
+        128
+      ]
+    ],
+    "base_height": 127,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb"
+    }
+  },
+  "ice_slime": {
+    "sheet": "assets/characters/enemies/frostfall_legion.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        644,
+        300,
+        130
+      ],
+      [
+        300,
+        644,
+        315,
+        130
+      ],
+      [
+        615,
+        644,
+        290,
+        130
+      ],
+      [
+        905,
+        644,
+        350,
+        130
+      ],
+      [
+        1255,
+        644,
+        281,
+        130
+      ]
+    ],
+    "pivots": [
+      [
+        144,
+        121
+      ],
+      [
+        150,
+        121
+      ],
+      [
+        140,
+        121
+      ],
+      [
+        185,
+        121
+      ],
+      [
+        140,
+        121
+      ]
+    ],
+    "base_height": 120,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb"
+    }
+  },
+  "frost_king": {
+    "sheet": "assets/characters/enemies/frostfall_legion.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        0,
+        774,
+        295,
+        250
+      ],
+      [
+        295,
+        774,
+        336,
+        250
+      ],
+      [
+        631,
+        774,
+        270,
+        250
+      ],
+      [
+        901,
+        774,
+        347,
+        250
+      ],
+      [
+        1248,
+        774,
+        288,
+        250
+      ]
+    ],
+    "pivots": [
+      [
+        155,
+        244
+      ],
+      [
+        155,
+        244
+      ],
+      [
+        124,
+        244
+      ],
+      [
+        189,
+        244
+      ],
+      [
+        147,
+        244
+      ]
+    ],
+    "base_height": 234,
+    "category": "bosses",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 0,
+      "attack_impact": 2,
+      "recovery": 1,
+      "cast_windup": 0,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 1,
+      "down": 4,
+      "victory": 3,
+      "special_windup": 2,
+      "special_impact": 3
+    },
+    "source": {
+      "release": "27.0.0",
+      "path": "art_source/frostfall/legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb"
     }
   }
 }

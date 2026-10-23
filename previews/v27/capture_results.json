@@ -1,0 +1,61 @@
+{
+	"captures": [
+		{
+			"name": "camp",
+			"png_result": 0
+		},
+		{
+			"name": "winter_campaign",
+			"png_result": 0
+		},
+		{
+			"name": "frostfall_details",
+			"png_result": 0
+		},
+		{
+			"name": "rune_witch_skills",
+			"png_result": 0
+		},
+		{
+			"name": "twelve_hero_party",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_13_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_14_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_15_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_16_combat",
+			"png_result": 0
+		},
+		{
+			"name": "frost_king_battle",
+			"png_result": 0
+		},
+		{
+			"name": "frostfall_paused",
+			"png_result": 0
+		},
+		{
+			"name": "frostfall_reduced_motion",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_17_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_18_combat",
+			"png_result": 0
+		}
+	],
+	"passed": true
+}

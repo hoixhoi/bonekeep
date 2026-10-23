@@ -1,3 +1,12 @@
+# v27.0.0 — Frostfall expansion
+
+- Added chapters 13–18, including chapter 16 Frostfall Keep, explicit encounter waves, six boss encounters, rewards and sequential unlocks.
+- Added Dragoon, Rune Witch, Bard and Trapper with eight functional skills, upgrades, Auto support, revival, frost control and a scaling party attack buff.
+- Added original winter sprite atlases, portraits, skill icons, six panoramas and scrolling snow scenery; retained every original artwork file unchanged.
+- Expanded hero training and party selection to twelve heroes and campaign navigation to three chapters. Camp now offers a reward-free Frostfall practice run and the existing Stage 1 trial.
+- Preserved save schema, wallet, old upgrades, party and preferences while extending hero/skill/stage arrays. Practice leaves saved bytes untouched.
+- Godot 4.7.2 validation: 1,571 assertions across twelve suites, asset consistency/source preservation and fourteen desktop-rendered PNGs. Mobile/Web exports were not tested.
+
 # v20.0.0-test1 — Boss presentation and Perfect impact
 
 - Stage 1 Fenfang: original-art arrival cut-in (1.25 s), once-only enrage cue (0.85 s), bounded foot-anchored anticipation for all four moves, and defeat cue (0.95 s) alongside the existing fall/results sequence.

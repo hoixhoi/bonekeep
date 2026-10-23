@@ -18,3 +18,12 @@ const CRYSTAL_CAVERNS = {
     "ruins": preload("res://assets/environments/crystal_caverns/ruins.png"),
     "sanctum": preload("res://assets/environments/crystal_caverns/sanctum.png")
 }
+const FROSTFALL = {
+    "approach": preload("res://assets/environments/frostfall/approach.png"),
+    "causeway": preload("res://assets/environments/frostfall/causeway.png"),
+    "keep": preload("res://assets/environments/frostfall/keep.png"),
+    "pines": preload("res://assets/environments/frostfall/pines.png"),
+    "snow": preload("res://assets/environments/frostfall/snow.png"),
+    "summit": preload("res://assets/environments/frostfall/summit.png"),
+    "throne": preload("res://assets/environments/frostfall/throne.png")
+}
