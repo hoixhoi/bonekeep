@@ -139,7 +139,7 @@ func run() -> void:
 	legacy.set_value("progress", "gems", 14)
 	legacy.save(CHECK_SAVE)
 	p.load_progress()
-	verify(p.coins == 907 and p.gems == 14 and p.hero_ranks == p._validated_list([],12,p.MAX_RANK) and p.stars.size() == 18 and p.party == [0, 1, 2, 3], "legacy wallet migrates without losing currency")
+	verify(p.coins == 907 and p.gems == 14 and p.hero_ranks == p._validated_list([],p.BASE_HP.size(),p.MAX_RANK) and p.stars.size() == p.STAGES.size() and p.party == [0, 1, 2, 3], "legacy wallet migrates without losing currency")
 	for suffix in ["", ".tmp"]:
 		var path := ProjectSettings.globalize_path(CHECK_SAVE + suffix)
 		if FileAccess.file_exists(path):

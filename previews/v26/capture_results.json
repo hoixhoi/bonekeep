@@ -1,0 +1,177 @@
+{
+	"captures": [
+		{
+			"name": "sky_campaign",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "all six Sky route cards and fourth regional tab",
+			"stage": -1,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_heroes",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "four Sky heroes with Alchemist training and both ability names",
+			"stage": -1,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_party_picker",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "all eight Inferno and Sky candidates on the second party page",
+			"stage": -1,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "stage19_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored environment with actual first-wave roster and new party portraits",
+			"stage": 19,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "stage20_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored environment with actual first-wave roster and new party portraits",
+			"stage": 20,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "stage21_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored environment with actual first-wave roster and new party portraits",
+			"stage": 21,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "stage22_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored environment with actual first-wave roster and new party portraits",
+			"stage": 22,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "stage23_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored environment with actual first-wave roster and new party portraits",
+			"stage": 23,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "stage24_encounter",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "authored environment with actual first-wave roster and new party portraits",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_party_skills",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual simultaneous skill releases: Sky Pierce, Meteor Fist, Acid Flask and Piercing Shot",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_paused",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "paused battle while new hero skills are active",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_double_speed",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "double-speed control with actual new skill impacts",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_chi_guard",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual Perfect Chi Guard against Skyfall Crush",
+			"stage": 19,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_aegis_wing",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual Aegis Wing success and party dodge movement",
+			"stage": 20,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_elixir_revive",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual Elixir Mist revival at the fallen ally's location",
+			"stage": 21,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "storm_dragon_warning",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "final lightning dragon with its authored interruptible Thunderbolt Volley warning",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_suppress_fire",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual Sniper interrupt and Perfect success feedback",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "storm_dragon_enraged",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "actual final boss enrage trigger and cinematic",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_reduce_motion",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "readable static new content with Reduce Motion enabled",
+			"stage": 24,
+			"valid_enemy_health": true
+		},
+		{
+			"name": "sky_victory",
+			"png_result": 0,
+			"preserves_coordinates": true,
+			"purpose": "real final boss defeat, stars and first-clear campaign rewards",
+			"stage": 24,
+			"valid_enemy_health": true
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"passed": true,
+	"type": "controlled Compatibility PNG fixtures; no gameplay video"
+}

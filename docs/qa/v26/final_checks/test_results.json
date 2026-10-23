@@ -1,0 +1,27 @@
+{
+  "version": "26.0.0",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "save_profiles": "isolated temporary XDG directories",
+  "checks": [
+    {
+      "suite": "animation_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 1315
+    },
+    {
+      "suite": "reaction_ui_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 35
+    },
+    {
+      "suite": "sky_ruins_v26_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 116
+    }
+  ],
+  "assertions": 1466,
+  "passed": true
+}

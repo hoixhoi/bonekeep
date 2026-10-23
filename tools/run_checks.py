@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = ["animation_check", "reaction_animation_check", "reaction_ui_check",
           "reaction_check", "campaign_check", "gameplay_check", "crystal_check",
-          "travel_response_check", "reaction_presentation_check", "response_effects_v19_check", "boss_presentation_v20_check", "boss_effects_v21_check", "wolf_presentation_v23_check", "wolf_awakening_v23_check", "campaign_reactions_v24_check", "inferno_v25_check"]
+          "travel_response_check", "reaction_presentation_check", "response_effects_v19_check", "boss_presentation_v20_check", "boss_effects_v21_check", "wolf_presentation_v23_check", "wolf_awakening_v23_check", "campaign_reactions_v24_check", "inferno_v25_check", "sky_ruins_v26_check"]
 
 
 def main():

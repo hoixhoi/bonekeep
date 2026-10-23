@@ -470,6 +470,8 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 		0:
 			guard_left=0.85; guard_age=0; guard_provider=hero
 			h.pose="guard"; h.pose_time=0.85
+			if h.hero_index == 13:
+				_fx("chi_guard",h.pos,h.pos+Vector2(30,-65),HERO_COLORS[13],0.85)
 		1:
 			var target := _interrupt_target(h)
 			Fighter.attack(h,target.id,h.hero_index*2+slot)
@@ -483,6 +485,8 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 		3:
 			evade_left=0.65; evade_age=0; evade_provider=hero
 			h.pose="evade"; h.pose_time=0.65
+			if h.hero_index == 12:
+				_fx("aegis_wing",h.pos,h.pos+Vector2(0,-70),HERO_COLORS[12],0.65)
 			if h.hero_index == 11:
 				_fx("fang", h.pos, h.pos + Vector2(115,-20), Color("#6cddff"), 0.65)
 	queue_redraw()
@@ -496,7 +500,11 @@ func _release_skill(h: Dictionary, id: int) -> void:
 		if target.is_empty() or target.hp<=0: return
 		var cast_point: Vector2=_reaction_foot(target)+Vector2(camera_x-25,-target.height*0.67)
 		var staff_tip: Vector2=_reaction_foot(h)+Vector2(camera_x+h.height*0.78,-h.height*0.60)
-		_fx("thunder",staff_tip,cast_point,Color("#88dfff"),0.18)
+		if h.hero_index == 15:
+			for shot in range(3):
+				_fx("rifle",staff_tip+Vector2(0,shot*7),cast_point+Vector2(0,shot*7),HERO_COLORS[15],0.2)
+		else:
+			_fx("thunder",staff_tip,cast_point,Color("#88dfff"),0.18)
 		if target.state=="special" and not target.released and Rules.MOVES[target.move_key].interruptible:
 			var perfect: bool = target.windup-target.anim<=0.6
 			response_stats.disrupt+=1
@@ -538,6 +546,11 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			response_fx.spawn("revive" if down else "recover",_reaction_foot(target)+Vector2(camera_x,0),target.id,false,target.height)
 			_sync_response_fx(0.0)
 			_response_success("Revive" if down else "Recover",false,"+%d HP%s" % [amount," • wound cleared" if cleared_wound else ""])
+		if h.hero_index == 14:
+			target.elixir_ticks = 4
+			target.elixir_tick = 1.0
+			target.elixir_amount = _skill_value(id,22)
+			_fx("elixir",target.pos,target.pos+Vector2(0,-65),HERO_COLORS[14],0.9)
 		if h.hero_index == 10:
 			target.shield = mini(_skill_value(id, 160), target.shield + _skill_value(id, 55))
 			_fx("holy_light", target.pos, target.pos + Vector2(0,-70), Color("#ffdf80"), 0.9)
@@ -904,6 +917,8 @@ func _step(dt: float) -> void:
 	for u in heroes + enemies:
 		if Fighter.tick(u,dt):
 			_release_action(u)
+		_tick_acid(u,dt)
+		_tick_elixir(u,dt)
 		if u["hero"] and u["hp"] > 0 and u["regen_time"] > 0:
 			u["regen_time"] = maxf(0,u["regen_time"]-dt)
 			u["regen_tick"] -= dt
@@ -966,7 +981,7 @@ func _draw_cards() -> void:
 		draw_rect(Rect2(x + 8, 1083, 88, 138), Color("#122642"))
 		var portrait: Dictionary = Fighter.portrait(h["kind"])
 		draw_texture_rect_region(portrait["texture"],Rect2(x + 9,1084,85,136),portrait["region"],Color.WHITE if h["hp"] > 0 else Color(0.4,0.4,0.5))
-		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11] else (18 if h.hero_index >= 8 else 20), GOLD)
+		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11,14] else (18 if h.hero_index >= 8 else 20), GOLD)
 		_text("Lv. %d" % hero_levels[i], Vector2(x + 109, 1139), 20, PALE)
 		_bar(Rect2(x + 108, 1150, 89, 18), h["hp"], hero_max_hp[i], Color("#51df3d"), true)
 		_text("HP", Vector2(x + 108, 1194), 17, Color("#b3e8f9"))
@@ -1035,7 +1050,8 @@ func _draw_reaction_prompts() -> void:
 	if not hint.is_empty():
 		var color: Color = Color("#9aff80") if hint.recovery else Color("#ffd087")
 		_frame(Rect2(66,282,732,122),color,Color("#091828"))
-		_center(hint.title,Rect2(87,292,690,29),25,color)
+		# Sky boss titles include longer names; retain a readable countdown.
+		_center(hint.title,Rect2(87,292,690,29),21 if campaign_mode and stage_id >= 18 else 25,color)
 		_center(hint.instruction,Rect2(87,325,690,41),32,PALE)
 		_center(hint.detail,Rect2(87,371,690,25),20,color)
 		if hint.remaining>0:
@@ -1080,6 +1096,9 @@ func _reaction_frame(u: Dictionary) -> int:
 			"guard": return poses.get("guard", poses.idle[0])
 			"evade": return poses.get("evade", poses.walk[2%poses.walk.size()])
 			"heal", "disrupt":
+				if u.hero_index == 15:
+					if not u.released: return poses.attack_windup
+					return poses.attack_impact if u.anim<u.windup+0.16 else poses.recovery
 				if not u.released: return poses.cast_windup
 				return poses.cast_impact if u.anim<u.windup+0.16 else poses.recovery
 	if not u.hero and u.state=="special":

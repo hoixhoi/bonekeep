@@ -6121,6 +6121,2005 @@
         "generator": "OpenAI image generation",
         "sha256": "a938d999792a8457d89720dea3a86daa16f978ff1c838ce3ea1ae265e2bcdba2"
       }
+    },
+    "valkyrie": {
+      "sheet": "assets/characters/heroes/valkyrie.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          91,
+          108,
+          159,
+          194
+        ],
+        [
+          403,
+          110,
+          154,
+          190
+        ],
+        [
+          705,
+          112,
+          166,
+          189
+        ],
+        [
+          1016,
+          113,
+          171,
+          189
+        ],
+        [
+          58,
+          406,
+          190,
+          183
+        ],
+        [
+          375,
+          412,
+          229,
+          173
+        ],
+        [
+          704,
+          414,
+          173,
+          175
+        ],
+        [
+          1027,
+          391,
+          159,
+          200
+        ],
+        [
+          87,
+          669,
+          155,
+          217
+        ],
+        [
+          401,
+          715,
+          173,
+          171
+        ],
+        [
+          691,
+          743,
+          200,
+          132
+        ],
+        [
+          990,
+          791,
+          234,
+          84
+        ],
+        [
+          86,
+          952,
+          163,
+          231
+        ],
+        [
+          387,
+          1013,
+          201,
+          165
+        ],
+        [
+          696,
+          1011,
+          225,
+          166
+        ],
+        [
+          1022,
+          998,
+          157,
+          180
+        ]
+      ],
+      "pivots": [
+        [
+          66.0,
+          193
+        ],
+        [
+          67.5,
+          189
+        ],
+        [
+          78.5,
+          188
+        ],
+        [
+          81.0,
+          188
+        ],
+        [
+          99.0,
+          182
+        ],
+        [
+          95.5,
+          172
+        ],
+        [
+          79.5,
+          174
+        ],
+        [
+          70.0,
+          199
+        ],
+        [
+          70.0,
+          216
+        ],
+        [
+          69.5,
+          170
+        ],
+        [
+          92.5,
+          131
+        ],
+        [
+          107.0,
+          83
+        ],
+        [
+          71.0,
+          230
+        ],
+        [
+          83.5,
+          164
+        ],
+        [
+          87.5,
+          165
+        ],
+        [
+          75.0,
+          179
+        ]
+      ],
+      "base_height": 194,
+      "category": "heroes",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15,
+        "evade": 15
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/valkyrie.png",
+        "generator": "OpenAI image generation",
+        "sha256": "1fac9d3d443fbe3cfa15bd2b1332a3d0f47e51eb128ec5e932ec55fc6c514ee9"
+      },
+      "portrait": [
+        132,
+        108,
+        90,
+        144
+      ]
+    },
+    "monk": {
+      "sheet": "assets/characters/heroes/monk.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          51,
+          17,
+          193,
+          286
+        ],
+        [
+          361,
+          16,
+          194,
+          287
+        ],
+        [
+          665,
+          17,
+          233,
+          286
+        ],
+        [
+          980,
+          20,
+          235,
+          283
+        ],
+        [
+          37,
+          341,
+          262,
+          266
+        ],
+        [
+          324,
+          328,
+          319,
+          281
+        ],
+        [
+          655,
+          340,
+          270,
+          270
+        ],
+        [
+          975,
+          325,
+          241,
+          290
+        ],
+        [
+          27,
+          636,
+          298,
+          282
+        ],
+        [
+          354,
+          657,
+          286,
+          261
+        ],
+        [
+          654,
+          681,
+          276,
+          219
+        ],
+        [
+          956,
+          819,
+          280,
+          121
+        ],
+        [
+          29,
+          940,
+          254,
+          300
+        ],
+        [
+          324,
+          953,
+          289,
+          280
+        ],
+        [
+          628,
+          940,
+          312,
+          295
+        ],
+        [
+          940,
+          940,
+          303,
+          295
+        ]
+      ],
+      "pivots": [
+        [
+          106.0,
+          285
+        ],
+        [
+          109.5,
+          286
+        ],
+        [
+          118.5,
+          285
+        ],
+        [
+          117.0,
+          282
+        ],
+        [
+          120.0,
+          265
+        ],
+        [
+          146.5,
+          280
+        ],
+        [
+          128.5,
+          269
+        ],
+        [
+          122.0,
+          289
+        ],
+        [
+          130.0,
+          281
+        ],
+        [
+          116.5,
+          260
+        ],
+        [
+          129.5,
+          218
+        ],
+        [
+          141.0,
+          120
+        ],
+        [
+          128.0,
+          299
+        ],
+        [
+          146.5,
+          279
+        ],
+        [
+          155.5,
+          294
+        ],
+        [
+          157.0,
+          294
+        ]
+      ],
+      "base_height": 286,
+      "category": "heroes",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/monk.png",
+        "generator": "OpenAI image generation",
+        "sha256": "ec632d905a3566aadc56d1726e9aea6238001570b2c6f21bead0d530a95760ef"
+      },
+      "portrait": [
+        110,
+        10,
+        120,
+        192
+      ]
+    },
+    "alchemist": {
+      "sheet": "assets/characters/heroes/alchemist.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          100,
+          104,
+          133,
+          196
+        ],
+        [
+          407,
+          99,
+          140,
+          203
+        ],
+        [
+          711,
+          109,
+          142,
+          191
+        ],
+        [
+          1025,
+          108,
+          147,
+          193
+        ],
+        [
+          87,
+          421,
+          163,
+          187
+        ],
+        [
+          392,
+          417,
+          168,
+          192
+        ],
+        [
+          711,
+          427,
+          168,
+          181
+        ],
+        [
+          1029,
+          417,
+          142,
+          191
+        ],
+        [
+          84,
+          719,
+          168,
+          188
+        ],
+        [
+          405,
+          715,
+          164,
+          190
+        ],
+        [
+          686,
+          733,
+          200,
+          166
+        ],
+        [
+          984,
+          803,
+          220,
+          99
+        ],
+        [
+          85,
+          980,
+          152,
+          217
+        ],
+        [
+          400,
+          980,
+          152,
+          219
+        ],
+        [
+          720,
+          1000,
+          149,
+          199
+        ],
+        [
+          1023,
+          1028,
+          150,
+          168
+        ]
+      ],
+      "pivots": [
+        [
+          57.0,
+          195
+        ],
+        [
+          63.5,
+          202
+        ],
+        [
+          72.5,
+          190
+        ],
+        [
+          72.0,
+          192
+        ],
+        [
+          70.0,
+          186
+        ],
+        [
+          78.5,
+          191
+        ],
+        [
+          72.5,
+          180
+        ],
+        [
+          68.0,
+          190
+        ],
+        [
+          73.0,
+          187
+        ],
+        [
+          65.5,
+          189
+        ],
+        [
+          97.5,
+          165
+        ],
+        [
+          113.0,
+          98
+        ],
+        [
+          72.0,
+          216
+        ],
+        [
+          70.5,
+          218
+        ],
+        [
+          63.5,
+          198
+        ],
+        [
+          74.0,
+          167
+        ]
+      ],
+      "base_height": 196,
+      "category": "heroes",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/alchemist.png",
+        "generator": "OpenAI image generation",
+        "sha256": "aa0ecaa75bb616bf62dbcf99fa39b0f78313b39c3edfc931da3c6c3f120e19f4"
+      },
+      "portrait": [
+        135,
+        104,
+        90,
+        144
+      ]
+    },
+    "sniper": {
+      "sheet": "assets/characters/heroes/sniper.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          89,
+          113,
+          167,
+          191
+        ],
+        [
+          411,
+          112,
+          160,
+          192
+        ],
+        [
+          710,
+          114,
+          173,
+          191
+        ],
+        [
+          1011,
+          115,
+          171,
+          191
+        ],
+        [
+          79,
+          414,
+          185,
+          182
+        ],
+        [
+          393,
+          416,
+          195,
+          180
+        ],
+        [
+          694,
+          414,
+          177,
+          184
+        ],
+        [
+          1012,
+          450,
+          191,
+          143
+        ],
+        [
+          78,
+          738,
+          178,
+          139
+        ],
+        [
+          395,
+          691,
+          198,
+          189
+        ],
+        [
+          662,
+          729,
+          213,
+          149
+        ],
+        [
+          978,
+          793,
+          248,
+          77
+        ],
+        [
+          78,
+          975,
+          170,
+          202
+        ],
+        [
+          383,
+          989,
+          208,
+          181
+        ],
+        [
+          693,
+          990,
+          203,
+          181
+        ],
+        [
+          1001,
+          1030,
+          196,
+          141
+        ]
+      ],
+      "pivots": [
+        [
+          68.0,
+          190
+        ],
+        [
+          59.5,
+          191
+        ],
+        [
+          73.5,
+          190
+        ],
+        [
+          86.0,
+          190
+        ],
+        [
+          78.0,
+          181
+        ],
+        [
+          77.5,
+          179
+        ],
+        [
+          89.5,
+          183
+        ],
+        [
+          85.0,
+          142
+        ],
+        [
+          79.0,
+          138
+        ],
+        [
+          75.5,
+          188
+        ],
+        [
+          121.5,
+          148
+        ],
+        [
+          119.0,
+          76
+        ],
+        [
+          79.0,
+          201
+        ],
+        [
+          87.5,
+          180
+        ],
+        [
+          90.5,
+          180
+        ],
+        [
+          96.0,
+          140
+        ]
+      ],
+      "base_height": 191,
+      "category": "heroes",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/sniper.png",
+        "generator": "OpenAI image generation",
+        "sha256": "6ce407e3ba633a63b852dff0bbda9930a8775f9f00f094c2f772a00c559db8bc"
+      },
+      "portrait": [
+        128,
+        113,
+        90,
+        144
+      ]
+    },
+    "gargoyle": {
+      "sheet": "assets/characters/enemies/gargoyle.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          74,
+          65,
+          185,
+          238
+        ],
+        [
+          388,
+          63,
+          185,
+          240
+        ],
+        [
+          694,
+          66,
+          196,
+          237
+        ],
+        [
+          1019,
+          66,
+          186,
+          237
+        ],
+        [
+          67,
+          370,
+          207,
+          244
+        ],
+        [
+          340,
+          392,
+          262,
+          222
+        ],
+        [
+          706,
+          378,
+          187,
+          237
+        ],
+        [
+          1002,
+          379,
+          199,
+          236
+        ],
+        [
+          50,
+          694,
+          221,
+          232
+        ],
+        [
+          363,
+          696,
+          241,
+          232
+        ],
+        [
+          661,
+          742,
+          242,
+          185
+        ],
+        [
+          972,
+          794,
+          256,
+          132
+        ],
+        [
+          51,
+          982,
+          222,
+          233
+        ],
+        [
+          388,
+          1006,
+          190,
+          212
+        ],
+        [
+          694,
+          1006,
+          210,
+          207
+        ],
+        [
+          1020,
+          1006,
+          183,
+          207
+        ]
+      ],
+      "pivots": [
+        [
+          83.0,
+          237
+        ],
+        [
+          82.5,
+          239
+        ],
+        [
+          89.5,
+          236
+        ],
+        [
+          78.0,
+          236
+        ],
+        [
+          90.0,
+          243
+        ],
+        [
+          130.5,
+          221
+        ],
+        [
+          77.5,
+          236
+        ],
+        [
+          95.0,
+          235
+        ],
+        [
+          107.0,
+          231
+        ],
+        [
+          107.5,
+          231
+        ],
+        [
+          122.5,
+          184
+        ],
+        [
+          125.0,
+          131
+        ],
+        [
+          106.0,
+          232
+        ],
+        [
+          82.5,
+          211
+        ],
+        [
+          89.5,
+          206
+        ],
+        [
+          77.0,
+          206
+        ]
+      ],
+      "base_height": 238,
+      "category": "enemies",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/gargoyle.png",
+        "generator": "OpenAI image generation",
+        "sha256": "96107f77faaf4e944a1b314ec80b78a72862f2a8b1624f85e45f6da409f813b6"
+      }
+    },
+    "harpy": {
+      "sheet": "assets/characters/enemies/harpy.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          110,
+          85,
+          145,
+          226
+        ],
+        [
+          422,
+          84,
+          150,
+          226
+        ],
+        [
+          701,
+          88,
+          185,
+          222
+        ],
+        [
+          1016,
+          93,
+          179,
+          214
+        ],
+        [
+          84,
+          410,
+          198,
+          197
+        ],
+        [
+          375,
+          411,
+          232,
+          196
+        ],
+        [
+          708,
+          414,
+          183,
+          194
+        ],
+        [
+          1020,
+          397,
+          179,
+          213
+        ],
+        [
+          69,
+          698,
+          225,
+          189
+        ],
+        [
+          408,
+          691,
+          183,
+          194
+        ],
+        [
+          700,
+          723,
+          218,
+          159
+        ],
+        [
+          1000,
+          778,
+          206,
+          97
+        ],
+        [
+          84,
+          958,
+          203,
+          231
+        ],
+        [
+          406,
+          1007,
+          188,
+          176
+        ],
+        [
+          681,
+          1014,
+          222,
+          172
+        ],
+        [
+          1022,
+          1002,
+          166,
+          181
+        ]
+      ],
+      "pivots": [
+        [
+          47.0,
+          225
+        ],
+        [
+          48.5,
+          225
+        ],
+        [
+          82.5,
+          221
+        ],
+        [
+          81.0,
+          213
+        ],
+        [
+          73.0,
+          196
+        ],
+        [
+          95.5,
+          195
+        ],
+        [
+          75.5,
+          193
+        ],
+        [
+          77.0,
+          212
+        ],
+        [
+          88.0,
+          188
+        ],
+        [
+          62.5,
+          193
+        ],
+        [
+          83.5,
+          158
+        ],
+        [
+          97.0,
+          96
+        ],
+        [
+          73.0,
+          230
+        ],
+        [
+          64.5,
+          175
+        ],
+        [
+          102.5,
+          171
+        ],
+        [
+          75.0,
+          180
+        ]
+      ],
+      "base_height": 226,
+      "category": "enemies",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/harpy.png",
+        "generator": "OpenAI image generation",
+        "sha256": "c9ce01c43448cb2d40f4b87cf67b523e71b0817164cab717bbba99f679569364"
+      }
+    },
+    "arcane_eye": {
+      "sheet": "assets/characters/enemies/arcane_eye.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          46,
+          79,
+          221,
+          222
+        ],
+        [
+          359,
+          79,
+          230,
+          222
+        ],
+        [
+          669,
+          109,
+          227,
+          200
+        ],
+        [
+          990,
+          93,
+          219,
+          211
+        ],
+        [
+          43,
+          385,
+          232,
+          215
+        ],
+        [
+          354,
+          382,
+          235,
+          219
+        ],
+        [
+          669,
+          391,
+          233,
+          212
+        ],
+        [
+          985,
+          380,
+          227,
+          219
+        ],
+        [
+          44,
+          683,
+          237,
+          221
+        ],
+        [
+          365,
+          711,
+          224,
+          185
+        ],
+        [
+          685,
+          723,
+          209,
+          175
+        ],
+        [
+          985,
+          757,
+          232,
+          135
+        ],
+        [
+          44,
+          970,
+          233,
+          220
+        ],
+        [
+          363,
+          975,
+          234,
+          209
+        ],
+        [
+          669,
+          990,
+          231,
+          201
+        ],
+        [
+          990,
+          985,
+          226,
+          206
+        ]
+      ],
+      "pivots": [
+        [
+          111.0,
+          221
+        ],
+        [
+          111.5,
+          221
+        ],
+        [
+          114.5,
+          199
+        ],
+        [
+          107.0,
+          210
+        ],
+        [
+          114.0,
+          214
+        ],
+        [
+          116.5,
+          218
+        ],
+        [
+          114.5,
+          211
+        ],
+        [
+          112.0,
+          218
+        ],
+        [
+          113.0,
+          220
+        ],
+        [
+          105.5,
+          184
+        ],
+        [
+          98.5,
+          174
+        ],
+        [
+          112.0,
+          134
+        ],
+        [
+          113.0,
+          219
+        ],
+        [
+          107.5,
+          208
+        ],
+        [
+          114.5,
+          200
+        ],
+        [
+          107.0,
+          205
+        ]
+      ],
+      "base_height": 222,
+      "category": "enemies",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/arcane_eye.png",
+        "generator": "OpenAI image generation",
+        "sha256": "33df0bbf7ba1189c3a4f5741e190f22ab8af27f9fcf0f4e1f6a4bc43f5936a35"
+      }
+    },
+    "whirlwind": {
+      "sheet": "assets/characters/enemies/whirlwind.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          65,
+          64,
+          194,
+          207
+        ],
+        [
+          370,
+          57,
+          205,
+          214
+        ],
+        [
+          659,
+          65,
+          234,
+          206
+        ],
+        [
+          975,
+          67,
+          241,
+          204
+        ],
+        [
+          61,
+          340,
+          210,
+          243
+        ],
+        [
+          324,
+          373,
+          303,
+          211
+        ],
+        [
+          627,
+          357,
+          287,
+          227
+        ],
+        [
+          996,
+          328,
+          208,
+          256
+        ],
+        [
+          27,
+          684,
+          270,
+          200
+        ],
+        [
+          378,
+          668,
+          214,
+          216
+        ],
+        [
+          654,
+          721,
+          264,
+          164
+        ],
+        [
+          963,
+          746,
+          263,
+          142
+        ],
+        [
+          59,
+          942,
+          220,
+          259
+        ],
+        [
+          370,
+          940,
+          257,
+          260
+        ],
+        [
+          627,
+          952,
+          313,
+          249
+        ],
+        [
+          1009,
+          980,
+          200,
+          221
+        ]
+      ],
+      "pivots": [
+        [
+          92.0,
+          206
+        ],
+        [
+          100.5,
+          213
+        ],
+        [
+          124.5,
+          205
+        ],
+        [
+          122.0,
+          203
+        ],
+        [
+          96.0,
+          242
+        ],
+        [
+          146.5,
+          210
+        ],
+        [
+          156.5,
+          226
+        ],
+        [
+          101.0,
+          255
+        ],
+        [
+          130.0,
+          199
+        ],
+        [
+          92.5,
+          215
+        ],
+        [
+          129.5,
+          163
+        ],
+        [
+          134.0,
+          141
+        ],
+        [
+          98.0,
+          258
+        ],
+        [
+          100.5,
+          259
+        ],
+        [
+          156.5,
+          248
+        ],
+        [
+          88.0,
+          220
+        ]
+      ],
+      "base_height": 207,
+      "category": "enemies",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/whirlwind.png",
+        "generator": "OpenAI image generation",
+        "sha256": "53d56796754e4baf09552a85c89fe651a85d2f58662b4b3eac515d92c7b677ed"
+      }
+    },
+    "brass_automaton": {
+      "sheet": "assets/characters/enemies/brass_automaton.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          78,
+          21,
+          178,
+          285
+        ],
+        [
+          391,
+          22,
+          181,
+          284
+        ],
+        [
+          677,
+          33,
+          225,
+          273
+        ],
+        [
+          982,
+          31,
+          228,
+          275
+        ],
+        [
+          58,
+          324,
+          256,
+          293
+        ],
+        [
+          311,
+          353,
+          316,
+          264
+        ],
+        [
+          627,
+          345,
+          282,
+          272
+        ],
+        [
+          981,
+          340,
+          234,
+          277
+        ],
+        [
+          15,
+          648,
+          319,
+          264
+        ],
+        [
+          376,
+          650,
+          224,
+          261
+        ],
+        [
+          642,
+          696,
+          298,
+          217
+        ],
+        [
+          940,
+          810,
+          305,
+          103
+        ],
+        [
+          59,
+          940,
+          231,
+          286
+        ],
+        [
+          345,
+          962,
+          253,
+          262
+        ],
+        [
+          610,
+          951,
+          330,
+          276
+        ],
+        [
+          994,
+          976,
+          219,
+          248
+        ]
+      ],
+      "pivots": [
+        [
+          79.0,
+          284
+        ],
+        [
+          79.5,
+          283
+        ],
+        [
+          106.5,
+          272
+        ],
+        [
+          115.0,
+          274
+        ],
+        [
+          99.0,
+          292
+        ],
+        [
+          159.5,
+          263
+        ],
+        [
+          156.5,
+          271
+        ],
+        [
+          116.0,
+          276
+        ],
+        [
+          142.0,
+          263
+        ],
+        [
+          94.5,
+          260
+        ],
+        [
+          141.5,
+          216
+        ],
+        [
+          157.0,
+          102
+        ],
+        [
+          98.0,
+          285
+        ],
+        [
+          125.5,
+          261
+        ],
+        [
+          173.5,
+          275
+        ],
+        [
+          103.0,
+          247
+        ]
+      ],
+      "base_height": 285,
+      "category": "enemies",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/brass_automaton.png",
+        "generator": "OpenAI image generation",
+        "sha256": "3b5698df2e47173bacae6a5fee9421599b36f42cc01e984c9403779312d601da"
+      }
+    },
+    "storm_dragon": {
+      "sheet": "assets/characters/bosses/storm_dragon.png",
+      "layout": "actions16",
+      "frames": [
+        [
+          10,
+          56,
+          296,
+          220
+        ],
+        [
+          333,
+          53,
+          281,
+          223
+        ],
+        [
+          638,
+          62,
+          294,
+          214
+        ],
+        [
+          948,
+          53,
+          296,
+          223
+        ],
+        [
+          20,
+          324,
+          286,
+          257
+        ],
+        [
+          314,
+          348,
+          313,
+          229
+        ],
+        [
+          662,
+          356,
+          278,
+          221
+        ],
+        [
+          940,
+          327,
+          302,
+          257
+        ],
+        [
+          10,
+          657,
+          341,
+          237
+        ],
+        [
+          375,
+          654,
+          274,
+          241
+        ],
+        [
+          654,
+          670,
+          279,
+          214
+        ],
+        [
+          944,
+          749,
+          298,
+          139
+        ],
+        [
+          10,
+          940,
+          302,
+          250
+        ],
+        [
+          333,
+          940,
+          277,
+          245
+        ],
+        [
+          610,
+          952,
+          326,
+          239
+        ],
+        [
+          949,
+          984,
+          295,
+          194
+        ]
+      ],
+      "pivots": [
+        [
+          147.0,
+          219
+        ],
+        [
+          137.5,
+          222
+        ],
+        [
+          145.5,
+          213
+        ],
+        [
+          149.0,
+          222
+        ],
+        [
+          137.0,
+          256
+        ],
+        [
+          156.5,
+          228
+        ],
+        [
+          121.5,
+          220
+        ],
+        [
+          157.0,
+          256
+        ],
+        [
+          147.0,
+          236
+        ],
+        [
+          95.5,
+          240
+        ],
+        [
+          129.5,
+          213
+        ],
+        [
+          153.0,
+          138
+        ],
+        [
+          147.0,
+          249
+        ],
+        [
+          137.5,
+          244
+        ],
+        [
+          173.5,
+          238
+        ],
+        [
+          148.0,
+          193
+        ]
+      ],
+      "base_height": 220,
+      "category": "bosses",
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/storm_dragon.png",
+        "generator": "OpenAI image generation",
+        "sha256": "84747920f0c8b3ccd5e4fa34a86052a92ae8a63fbc40b58bb341f4c80d0d2345"
+      }
     }
   },
   "ui": {
@@ -6476,6 +8475,102 @@
           444,
           443
         ]
+      },
+      {
+        "id": 24,
+        "name": "sky_pierce",
+        "path": "assets/ui/skills/sky_pierce.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          0,
+          0,
+          443,
+          444
+        ]
+      },
+      {
+        "id": 25,
+        "name": "aegis_wing",
+        "path": "assets/ui/skills/aegis_wing.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          443,
+          0,
+          443,
+          444
+        ]
+      },
+      {
+        "id": 26,
+        "name": "meteor_fist",
+        "path": "assets/ui/skills/meteor_fist.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          886,
+          0,
+          443,
+          444
+        ]
+      },
+      {
+        "id": 27,
+        "name": "chi_guard",
+        "path": "assets/ui/skills/chi_guard.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          1329,
+          0,
+          443,
+          444
+        ]
+      },
+      {
+        "id": 28,
+        "name": "acid_flask",
+        "path": "assets/ui/skills/acid_flask.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          0,
+          444,
+          443,
+          444
+        ]
+      },
+      {
+        "id": 29,
+        "name": "elixir_mist",
+        "path": "assets/ui/skills/elixir_mist.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          443,
+          444,
+          443,
+          444
+        ]
+      },
+      {
+        "id": 30,
+        "name": "piercing_shot",
+        "path": "assets/ui/skills/piercing_shot.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          886,
+          444,
+          443,
+          444
+        ]
+      },
+      {
+        "id": 31,
+        "name": "suppress_fire",
+        "path": "assets/ui/skills/suppress_fire.png",
+        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "crop": [
+          1329,
+          444,
+          443,
+          444
+        ]
       }
     ],
     "portraits": {
@@ -6598,6 +8693,46 @@
           135,
           216
         ]
+      },
+      "valkyrie": {
+        "path": "assets/ui/portraits/valkyrie.png",
+        "source": "assets/characters/heroes/valkyrie.png",
+        "crop": [
+          132,
+          108,
+          90,
+          144
+        ]
+      },
+      "monk": {
+        "path": "assets/ui/portraits/monk.png",
+        "source": "assets/characters/heroes/monk.png",
+        "crop": [
+          110,
+          10,
+          120,
+          192
+        ]
+      },
+      "alchemist": {
+        "path": "assets/ui/portraits/alchemist.png",
+        "source": "assets/characters/heroes/alchemist.png",
+        "crop": [
+          135,
+          104,
+          90,
+          144
+        ]
+      },
+      "sniper": {
+        "path": "assets/ui/portraits/sniper.png",
+        "source": "assets/characters/heroes/sniper.png",
+        "crop": [
+          128,
+          113,
+          90,
+          144
+        ]
       }
     },
     "responses": {
@@ -6635,6 +8770,15 @@
       "gate": "assets/environments/inferno/gate.png",
       "bastion": "assets/environments/inferno/bastion.png",
       "floor": "assets/environments/inferno/floor.png"
+    },
+    "sky_ruins": {
+      "approach": "assets/environments/sky_ruins/approach.png",
+      "aerie": "assets/environments/sky_ruins/aerie.png",
+      "observatory": "assets/environments/sky_ruins/observatory.png",
+      "bridge": "assets/environments/sky_ruins/bridge.png",
+      "foundry": "assets/environments/sky_ruins/foundry.png",
+      "citadel": "assets/environments/sky_ruins/citadel.png",
+      "floor": "assets/environments/sky_ruins/floor.png"
     }
   },
   "effects": {

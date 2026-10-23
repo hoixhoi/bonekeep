@@ -1,3 +1,11 @@
+# v26.0.0 — Sky Ruins
+
+- Added stages 19–24: Cloudstep Approach, Harpy Aerie, Astral Observatory, Gale Bridge, Aegis Foundry and Sky Ruins, with authored waves, six bosses, rewards and sequential unlocks.
+- Added Valkyrie, Monk, Alchemist and Sniper with eight skills and their four response roles: Aegis Wing/Sidestep, Chi Guard/Guard, Elixir Mist/Recover and Suppress Fire/Disrupt.
+- Added dedicated hero and enemy animation sheets, portraits, skill icons, six floating-citadel environments and a stone floor; all earlier artwork is retained.
+- Expanded campaign/training to four regions and party selection to sixteen heroes. Existing save arrays append four hero ranks, eight skill ranks and six stars while retaining schema 4 and prior progress.
+- Added isolated-save regression, preview and Compatibility capture tools. Actual validation results are recorded in VALIDATION.md.
+
 # v25.0.0 — Inferno Bastion
 
 - Added stages 13–18: Ashen Approach, Ember Gorge, Cinderbridge, Charred Sanctum, Demon Gate and Inferno Bastion, with authored waves, six boss encounters, rewards and unlocks.

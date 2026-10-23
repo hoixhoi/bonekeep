@@ -4,20 +4,21 @@ signal menu_requested
 ## Small Heroes: Windridge Pass. All coordinates use the 864 x 1536 canvas.
 
 const Inferno = preload("res://scripts/inferno_content.gd")
+const SkyContent = preload("res://scripts/sky_ruins_content.gd")
 const Ui = preload("res://scripts/ui_assets.gd")
 const CHARACTERS = Ui.CAMP_CAST
 const GOLD = Color("#e8c47c")
 const PALE = Color("#f3edd6")
 const NAVY = Color("#081526")
-const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Inferno.HERO_NAMES
-const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP
-const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + [100.0, 420.0, 380.0, 280.0]
-const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL
+const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Inferno.HERO_NAMES + SkyContent.HERO_NAMES
+const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP + SkyContent.HERO_HP
+const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + [100.0, 420.0, 380.0, 280.0] + [120.0, 100.0, 152.0, 128.0]
+const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL + SkyContent.HERO_LEVEL
 const HERO_POS = [Vector2(135, 507), Vector2(103, 662), Vector2(102, 815), Vector2(170, 936)]
 const HERO_HEIGHTS = [145.0, 154.0, 164.0, 147.0]
-const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK
-const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + [1.15, 1.65, 1.85, 1.25]
-const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + [Color("#ff6d62"), Color("#74daff"), Color("#ffdb73"), Color("#8bebb6")]
+const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK + SkyContent.HERO_ATTACK
+const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + [1.15, 1.65, 1.85, 1.25] + [1.25, 1.10, 1.70, 1.45]
+const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + [Color("#ff6d62"), Color("#74daff"), Color("#ffdb73"), Color("#8bebb6")] + [Color("#85dcff"), Color("#ffd260"), Color("#9af64e"), Color("#ff796c")]
 # Atlas regions preserve the generated alpha; no characters are baked into the scene.
 const REGIONS = {
 	"warrior": Rect2(21, 146, 426, 264), "wizard": Rect2(451, 124, 311, 274),
@@ -26,16 +27,16 @@ const REGIONS = {
 	"skeleton": Rect2(435, 480, 269, 262), "wolf": Rect2(771, 528, 438, 226),
 	"necromancer": Rect2(1271, 415, 310, 339), "slime": Rect2(1710, 606, 202, 140)
 }
-const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + ["Blade Storm", "Guard Stance", "Ice Lance", "Blizzard", "Holy Light", "Sanctuary", "Whip Lash", "Summon Fang"]
-const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + [["Blade", "Storm"], ["Guard", "Stance"], ["Ice Lance", ""], ["Blizzard", ""], ["Holy", "Light"], ["Sanctuary", ""], ["Whip", "Lash"], ["Summon", "Fang"]]
-const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + [28.0, 0.0, 38.0, 0.0, 40.0, 0.0, 26.0, 0.0]
-const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + [8.0, 11.0, 9.0, 11.0, 12.0, 12.0, 7.0, 10.0]
-const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + ["flame_imp", "lava_slime", "fire_drake", "hellhound"]
+const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + ["Blade Storm", "Guard Stance", "Ice Lance", "Blizzard", "Holy Light", "Sanctuary", "Whip Lash", "Summon Fang"] + ["Sky Pierce", "Aegis Wing", "Meteor Fist", "Chi Guard", "Acid Flask", "Elixir Mist", "Piercing Shot", "Suppress Fire"]
+const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + [["Blade", "Storm"], ["Guard", "Stance"], ["Ice Lance", ""], ["Blizzard", ""], ["Holy", "Light"], ["Sanctuary", ""], ["Whip", "Lash"], ["Summon", "Fang"]] + [["Sky", "Pierce"], ["Aegis", "Wing"], ["Meteor", "Fist"], ["Chi", "Guard"], ["Acid", "Flask"], ["Elixir", "Mist"], ["Piercing", "Shot"], ["Suppress", "Fire"]]
+const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + [28.0, 0.0, 38.0, 0.0, 40.0, 0.0, 26.0, 0.0] + [28.0, 0.0, 24.0, 0.0, 30.0, 0.0, 32.0, 0.0]
+const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + [8.0, 11.0, 9.0, 11.0, 12.0, 12.0, 7.0, 10.0] + [8.0, 10.0, 7.0, 11.0, 9.0, 12.0, 9.0, 11.0]
+const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + ["flame_imp", "lava_slime", "fire_drake", "hellhound"] + ["gargoyle", "harpy", "arcane_eye", "whirlwind", "brass_automaton"]
 const ENEMY_POS = [Vector2(615, 529), Vector2(580, 653), Vector2(779, 604), Vector2(585, 809), Vector2(703, 738), Vector2(773, 835), Vector2(657, 932), Vector2(764, 901)]
-const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + [150.0, 115.0, 225.0, 190.0]
-const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + [290, 360, 420, 390]
-const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + [32, 34, 40, 38]
-const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + [2.3, 2.8, 2.6, 1.95]
+const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + [150.0, 115.0, 225.0, 190.0] + [236.0, 210.0, 176.0, 185.0, 235.0]
+const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + [290, 360, 420, 390] + [440, 350, 340, 360, 520]
+const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + [32, 34, 40, 38] + [39, 35, 37, 35, 43]
+const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + [2.3, 2.8, 2.6, 1.95] + [2.65, 1.95, 2.6, 2.25, 2.9]
 
 const Fighter = preload("res://scripts/fighter.gd")
 const RoadStage = preload("res://scripts/road_stage.gd")
@@ -43,10 +44,10 @@ const Projectile = preload("res://scripts/projectile.gd")
 const World = preload("res://scripts/parallax_world.gd")
 const FORMATION = [Vector2(310,718),Vector2(170,637),Vector2(92,844),Vector2(172,797)]
 const TRAVEL_SPEED = 96.0
-const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + [105.0, 360.0, 310.0, 275.0]
-const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + [132.0, 113.0, 110.0, 125.0]
-const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + [148.0, 150.0, 158.0, 145.0]
-const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + [205.0, 900.0, 525.0, 530.0, 900.0, 900.0, 385.0, 900.0]
+const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + [105.0, 360.0, 310.0, 275.0] + [138.0, 96.0, 345.0, 440.0]
+const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + [132.0, 113.0, 110.0, 125.0] + [130.0, 139.0, 115.0, 119.0]
+const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + [148.0, 150.0, 158.0, 145.0] + [163.0, 151.0, 148.0, 149.0]
+const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + [205.0, 900.0, 525.0, 530.0, 900.0, 900.0, 385.0, 900.0] + [540.0, 900.0, 185.0, 900.0, 500.0, 900.0, 620.0, 600.0]
 var road = RoadStage.new()
 var stage_id := 0
 var max_waves := 2
@@ -178,6 +179,8 @@ func _step(dt: float) -> void:
 	for u in heroes + enemies:
 		if Fighter.tick(u,dt):
 			_release_action(u)
+		_tick_acid(u,dt)
+		_tick_elixir(u,dt)
 		if u["hero"] and u["hp"] > 0 and u["regen_time"] > 0:
 			u["regen_time"] = maxf(0,u["regen_time"]-dt)
 			u["regen_tick"] -= dt
@@ -307,7 +310,9 @@ func _spawn_encounter() -> void:
 	stats["encounters"] += 1
 	var stage: Dictionary = Progress.STAGES[stage_id]
 	var roster: Array = stage["roster"]
-	if stage_id >= 12:
+	if stage_id >= 18:
+		roster = SkyContent.ENCOUNTERS[stage_id-18][wave-1]
+	elif stage_id >= 12:
 		roster = Inferno.ENCOUNTERS[stage_id-12][wave-1]
 	elif stage_id >= 6:
 		roster = Progress.CAVE_ENCOUNTERS[stage_id-6][wave-1]
@@ -317,9 +322,9 @@ func _spawn_encounter() -> void:
 		var source: int = roster[i if stage_id >= 6 else (i+(wave-1)*2) % roster.size()]
 		var hp := roundi(ENEMY_HP[source] * stage["hp"] * (0.72+0.1*wave))
 		var kind: String = ENEMY_TYPES[source]
-		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","flame_imp","fire_drake"] else (100.0 if kind == "golem" else (91.0 if kind in ["orc","wolf","hellhound"] else 75.0))
+		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","flame_imp","fire_drake","arcane_eye","whirlwind"] else (100.0 if kind in ["golem","gargoyle","brass_automaton"] else (91.0 if kind in ["orc","wolf","hellhound"] else 75.0))
 		var pos := Vector2(camera_x+925+(i/3)*130,[675,797,866,623,752,838][i])
-		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind == "bat" else (98 if kind == "hellhound" else (88 if kind == "wolf" else 72)),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
+		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind in ["bat","harpy","whirlwind"] else (98 if kind == "hellhound" else (88 if kind == "wolf" else 72)),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
 		enemies.append(e)
 		next_enemy_id += 1
 		wave_max_hp += hp
@@ -370,9 +375,9 @@ func _release_action(u: Dictionary) -> void:
 		return
 	var target := _find_unit(u["target"])
 	if target.is_empty() or target["hp"] <= 0: return
-	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else (Color("#ff943e") if u.kind in ["flame_imp","fire_drake"] else Color("#ef80c7"))
+	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else (Color("#ff943e") if u.kind in ["flame_imp","fire_drake"] else (Color("#7bdcff") if u.kind in ["storm_dragon","whirlwind"] else Color("#ef80c7")))
 	if u["reach"] > 160:
-		var kind := "arrow" if u["kind"] == "ranger" else ("pellet" if u["kind"] == "gunner" else ("fireball" if u.kind in ["flame_imp","fire_drake"] else ("dark" if not u["hero"] else "bolt")))
+		var kind := "arrow" if u["kind"] == "ranger" else ("pellet" if u["kind"] in ["gunner","sniper"] else ("fireball" if u.kind in ["flame_imp","fire_drake"] else ("storm" if u.kind == "storm_dragon" else ("dark" if not u["hero"] else "bolt"))))
 		_launch(u,target,u["damage"],kind,color)
 	elif u["pos"].distance_to(target["pos"]) <= _reach(u,target)+14:
 		stats["melee_hits"] += 1
@@ -413,6 +418,49 @@ func _projectile_hit(shot: Dictionary, target: Dictionary) -> void:
 	if shot.skill == 18 and target.hp > 0:
 		target.root = maxf(target.root, 0.65 if target.boss else 1.8)
 		_fx("ice_burst", target.pos, target.pos + Vector2(0,-65), shot.color, 0.65)
+	elif shot.skill == 28:
+		_apply_acid(target,28)
+		_fx("acid",target.pos,target.pos+Vector2(0,-55),shot.color,0.8)
+		for other in enemies:
+			if other.hp > 0 and other.id != target.id and other.pos.distance_to(target.pos) < 150:
+				_hurt(other,_skill_value(28,70),shot.color)
+				_apply_acid(other,28)
+	elif shot.skill == 30:
+		var origin: Vector2 = shot.pierce_origin
+		var axis: Vector2 = (target.pos-origin).normalized()
+		for other in enemies:
+			var offset: Vector2 = other.pos-target.pos
+			if other.hp > 0 and other.id != target.id and offset.dot(axis) > 0 and offset.dot(axis) <= 280 and absf(offset.cross(axis)) <= 65:
+				_hurt(other,_skill_value(30,115),shot.color)
+				_fx("rifle",target.pos+Vector2(0,-65),other.pos+Vector2(0,-65),shot.color,0.25)
+
+func _apply_acid(target: Dictionary, skill: int) -> void:
+	if target.hp <= 0: return
+	# Refresh one bounded three-tick effect; repeated flasks never stack timers.
+	target.acid_ticks = 3
+	target.acid_tick = 1.0
+	target.acid_damage = _skill_value(skill,20)
+
+func _tick_acid(u: Dictionary, dt: float) -> void:
+	if u.hp <= 0 or u.get("acid_ticks",0) <= 0: return
+	u.acid_tick -= dt
+	if u.acid_tick <= 0.00001:
+		u.acid_tick += 1.0
+		u.acid_ticks -= 1
+		_hurt(u,u.acid_damage,Color("#a7f54e"))
+		_fx("acid",u.pos,u.pos+Vector2(0,-45),Color("#a7f54e"),0.3)
+
+func _tick_elixir(u: Dictionary, dt: float) -> void:
+	if u.get("elixir_ticks",0) <= 0: return
+	if u.hp <= 0:
+		u.elixir_ticks = 0
+		return
+	u.elixir_tick -= dt
+	if u.elixir_tick <= 0.00001:
+		u.elixir_tick += 1.0
+		u.elixir_ticks -= 1
+		u.hp = mini(u.max_hp,u.hp+u.elixir_amount)
+		_fx("elixir",u.pos,u.pos+Vector2(0,-55),Color("#a7f54e"),0.25)
 
 func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 	if u["hp"] <= 0: return
@@ -437,6 +485,9 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 func _boss_special(u: Dictionary) -> void:
 	stats["boss_specials"] += 1
 	var color := Color("#c886ff")
+	if stage_id >= 18:
+		_sky_boss_special(u)
+		return
 	if stage_id >= 12:
 		_inferno_boss_special(u)
 		return
@@ -543,11 +594,55 @@ func _inferno_boss_special(u: Dictionary) -> void:
 					_fx("eruption", h.pos, h.pos + Vector2(0,-100), fire, 0.75)
 			_fx("cleave", u.pos + Vector2(-110,-50), u.pos, fire, 0.8)
 
+func _sky_boss_special(u: Dictionary) -> void:
+	var storm := Color("#7bdcff")
+	match stage_id:
+		18: # A stone-wing shockwave: Guard and Aegis Wing both protect.
+			for h in heroes:
+				if h.hp > 0:
+					_hurt(h,roundi(u.damage*1.2),storm)
+					_fx("impact",h.pos,h.pos+Vector2(0,-45),storm,0.65)
+			_fx("cleave",u.pos+Vector2(-95,-55),u.pos,storm,0.7)
+		19: # The matriarch dives toward the farthest living ally.
+			var farthest: Dictionary = {}
+			for h in heroes:
+				if h.hp > 0 and (farthest.is_empty() or h.pos.distance_to(u.pos) > farthest.pos.distance_to(u.pos)):
+					farthest = h
+			if not farthest.is_empty():
+				u.pos = farthest.pos+Vector2(105,-16)
+				for h in heroes:
+					if h.hp > 0 and h.pos.distance_to(u.pos) < 205:
+						_hurt(h,roundi(u.damage*1.6),Color("#da9cff"))
+				_fx("aegis_wing",u.pos,u.pos+Vector2(-80,-65),Color("#da9cff"),0.7)
+		20: # The eye's interruptible arcane bolts travel to their real targets.
+			for h in heroes:
+				if h.hp > 0:
+					_launch(u,h,roundi(u.damage*1.15),"dark",Color("#d79cff"))
+			_fx("ward",u.pos,u.pos+Vector2(0,-100),Color("#d79cff"),0.7)
+		21: # A party-wide gale, dodgeable without moving heroes artificially.
+			for h in heroes:
+				if h.hp > 0:
+					_hurt(h,roundi(u.damage*1.15),storm)
+					_fx("gale",h.pos,h.pos+Vector2(0,-90),storm,0.7)
+		22: # Front-line hammer plus rear-line energy fire uses shared protection.
+			for h in heroes:
+				if h.hp <= 0: continue
+				if h.pos.distance_to(u.pos) < 240:
+					_hurt(h,roundi(u.damage*1.6),Color("#ffd171"))
+				else:
+					_launch(u,h,roundi(u.damage*0.85),"storm",storm)
+			_fx("meteor",u.pos+Vector2(-55,-35),u.pos+Vector2(-120,-45),Color("#ffd171"),0.7)
+		23: # Interrupt the lightning breath; enrage strengthens only this payload.
+			for h in heroes:
+				if h.hp > 0:
+					_launch(u,h,roundi(u.damage*(1.4 if u.enraged else 1.1)),"storm",storm)
+			_fx("thunder",u.pos+Vector2(-60,-u.height*0.65),u.pos+Vector2(-310,-60),storm,0.65)
+
 func _skill_value(skill: int, amount: int) -> int:
 	return roundi(amount*Progress.skill_power(skill))
 
 func _skill_range(skill: int) -> float:
-	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16] and road.phase == "boss" else 0.0)
+	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16,26] and road.phase == "boss" else 0.0)
 
 func can_cast(hero: int, slot: int) -> bool:
 	if hero < 0 or hero > 3 or slot < 0 or slot > 1: return false
@@ -691,6 +786,21 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			_hurt(target, _skill_value(id, 130), color)
 			target.root = maxf(target.root, 0.5 if target.boss else 1.5)
 			_fx("whip", h.pos + Vector2(20,-60), target.pos + Vector2(0,-65), color, 0.55)
+		24:
+			if not target.is_empty(): _launch(h,target,_skill_value(id,185),"sky_spear",color,id)
+		26:
+			if target.is_empty() or h.pos.distance_to(target.pos) > _skill_range(id)+30: return
+			_hurt(target,_skill_value(id,165),color)
+			_fx("meteor",h.pos+Vector2(25,-65),target.pos+Vector2(0,-60),color,0.55)
+			for other in enemies:
+				if other.hp > 0 and other.id != target.id and other.pos.distance_to(target.pos) < 155:
+					_hurt(other,_skill_value(id,85),color)
+		28:
+			if not target.is_empty(): _launch(h,target,_skill_value(id,125),"acid_flask",color,id)
+		30:
+			if not target.is_empty():
+				_launch(h,target,_skill_value(id,205),"piercing",color,id)
+				projectiles.back().pierce_origin = h.pos
 
 func _auto_cast() -> void:
 	for slot in range(4):
@@ -896,8 +1006,35 @@ func _draw_effects() -> void:
 		var b: Vector2 = _screen(fx["b"])
 		var color: Color = fx["color"]
 		color.a = minf(1.0, fx["life"] * 5.0)
+		if Progress.reduce_motion and fx.kind in ["aegis_wing","meteor","chi_guard","acid","elixir","rifle","gale"]:
+			t = 0.35
 		var pos := a.lerp(b, minf(1.0, t * 1.6))
 		match fx["kind"]:
+			"aegis_wing":
+				for side in [-1.0,1.0]:
+					for feather in range(5):
+						var tip := b+Vector2(side*(32+feather*13),-42+feather*12)
+						draw_line(b+Vector2(side*12,18),tip,Color(color,color.a*0.25),12)
+						draw_line(b+Vector2(side*12,18),tip,color,4)
+			"meteor", "chi_guard":
+				draw_line(a,b,Color(color,color.a*0.25),23)
+				draw_arc(b,27+t*30,0,TAU,28,color,5)
+				draw_arc(b,37+t*38,0,TAU,28,Color(color,color.a*0.4),3)
+				if fx.kind == "meteor": draw_circle(b,12*(1-t),PALE)
+			"acid", "elixir":
+				for drop in range(9):
+					var seed := float(drop)*2.4
+					var spot := b+Vector2(cos(seed)*(18+t*52),sin(seed)*(13+t*20)-t*22)
+					draw_circle(spot,6+float(drop%3),Color(color,color.a*0.55))
+					draw_circle(spot-Vector2(2,2),2,color)
+			"rifle":
+				draw_line(a,b,Color(color,color.a*0.2),15)
+				draw_line(a,b,color,5)
+				draw_line(a,b,Color(PALE,color.a),2)
+			"gale":
+				for ring in range(4):
+					var c := b+Vector2(sin(t*5+ring)*8,ring*20)
+					draw_arc(c,18+ring*9,-0.4+t*3,PI*1.6+t*3,24,color,3)
 			"holy_light":
 				draw_arc(b, 47 + t * 18, 0, TAU, 32, color, 3)
 				draw_arc(b, 54 + t * 18, 0, TAU, 32, Color(color, color.a * 0.3), 8)
@@ -1126,11 +1263,20 @@ func _draw_projectiles() -> void:
 		var color: Color = shot["color"]
 		if shot.kind == "fang":
 			_draw_spirit_wolf(pos, color)
-		elif shot.kind == "ice_lance":
+		elif shot.kind in ["ice_lance","sky_spear"]:
 			draw_line(pos-direction*95,pos,Color(color,0.25),18)
 			var spear := PackedVector2Array([pos+direction*25,pos-direction*35+direction.orthogonal()*12,pos-direction*64,pos-direction*35-direction.orthogonal()*12])
 			draw_colored_polygon(spear,color)
 			draw_line(pos-direction*60,pos+direction*20,PALE,3)
+		elif shot.kind == "acid_flask":
+			draw_circle(pos,12,Color(color,0.35))
+			draw_arc(pos,12,0,TAU,12,color,3)
+			draw_rect(Rect2(pos+Vector2(-5,-20),Vector2(10,10)),color)
+			draw_rect(Rect2(pos+Vector2(-6,-24),Vector2(12,5)),GOLD)
+		elif shot.kind in ["piercing","storm"]:
+			draw_line(pos-direction*95,pos,Color(color,0.25),14)
+			draw_line(pos-direction*65,pos,color,5)
+			draw_line(pos-direction*36,pos+direction*10,PALE,2)
 		elif shot["kind"] in ["arrow","pellet"]:
 			draw_line(pos-direction*64,pos,Color(color.r,color.g,color.b,0.22),8)
 			draw_line(pos-direction*36,pos,Color("#d8b477"),3)
