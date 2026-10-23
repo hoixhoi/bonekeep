@@ -1,3 +1,11 @@
+# v27.1.0 — Frostfall animation and scenery refinement
+
+- Expanded all ten winter actors from five to sixteen authored poses, with distinct walks, attack/cast phases, hurt, fall, defeat and victory. Existing portraits, skill icons and original artwork are retained.
+- Added foot-anchored breathing, walking weight, floating creature motion, attack anticipation/recovery and a Sky Vault arc. These are render-only transforms; combat positions, release timing, damage and saves retain their existing behavior.
+- Replaced the six winter panorama crops with individual high-resolution scenes, a dedicated snow road and transparent foreground. Aspect-preserving layers, bounded landmark parallax and two depths of snowfall improve scene depth.
+- Corrected menu hero sizing using reviewed visible bounds, keeping animation gutters from shrinking camp, training and party previews.
+- Reduce Motion disables decorative body transforms and freezes snow. All fourteen suites pass 3,159 assertions, with 224 targeted follow-up assertions and thirty desktop PNGs. Original v27 QA history is retained; see `VALIDATION.md` for scope.
+
 # v27.0.0 — Frostfall expansion
 
 - Added chapters 13–18, including chapter 16 Frostfall Keep, explicit encounter waves, six boss encounters, rewards and sequential unlocks.

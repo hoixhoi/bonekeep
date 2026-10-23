@@ -39,6 +39,7 @@ const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + Frost.EN
 const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + Frost.ENEMY_RATE
 
 const Fighter = preload("res://scripts/fighter.gd")
+const FrostMotion = preload("res://scripts/frostfall_motion.gd")
 const RoadStage = preload("res://scripts/road_stage.gd")
 const Projectile = preload("res://scripts/projectile.gd")
 const World = preload("res://scripts/parallax_world.gd")
@@ -1104,12 +1105,29 @@ func _draw_world() -> void:
 		draw_set_transform(Vector2.ZERO)
 	World.draw_hud_backdrop(self,stage_id)
 
+func _frost_motion(u: Dictionary) -> Dictionary:
+	var kind: String = u.get("skin",u["kind"])
+	var walk_frames: int = Fighter.atlas[kind]["poses"]["walk"].size()
+	var motion := FrostMotion.sample(u,clock,Progress.reduce_motion,walk_frames)
+	if motion["vault_progress"] > 0:
+		# Preview the existing Sky Vault landing; the release event still owns pos.
+		var target := _find_unit(u["target"])
+		if target.is_empty() or target["hp"] <= 0:
+			target = _target(u,_skill_range(17))
+		if not target.is_empty():
+			var landing := Vector2(clampf(target["pos"].x-118,camera_x+48,camera_x+1100),clampf(target["pos"].y,605,885))
+			motion["ground_offset"] = (landing-u["pos"])*motion["vault_progress"]
+			motion["offset"] += motion["ground_offset"]
+	return motion
+
 func _sprite_rect(u: Dictionary) -> Rect2:
 	var data: Dictionary = Fighter.sprite(u.get("skin",u["kind"]),Fighter.frame(u,Progress.reduce_motion))
 	var source: Rect2 = data["region"]
 	var scale_factor: float = u["height"]/data["base_height"]
 	var foot := _screen(u["pos"])
 	var pivot: Vector2 = data.get("pivot",Vector2(source.size.x*0.5,source.size.y))
+	if FrostMotion.applies(u):
+		return FrostMotion.transform(foot,_frost_motion(u))*Rect2(-pivot*scale_factor,source.size*scale_factor)
 	return Rect2(foot-pivot*scale_factor,source.size*scale_factor)
 
 func _draw_actors() -> void:
@@ -1122,18 +1140,31 @@ func _draw_actors() -> void:
 		if pos.x < -250 or pos.x > 1130: continue
 		var data: Dictionary = Fighter.sprite(u.get("skin",u["kind"]),Fighter.frame(u,Progress.reduce_motion))
 		var rect := _sprite_rect(u)
+		var winter := FrostMotion.applies(u)
+		var motion := _frost_motion(u) if winter else {}
 		var tint: Color = u.get("tint",Color.WHITE)
 		if not alive:
 			tint = Color(0.68,0.68,0.76,0.75 if u["hero"] else clampf(1.3-u["dead_time"],0,1))
 		elif u["flash"] > 0: tint = tint.lightened(0.25)
-		elif u["state"] == "idle" and not Progress.reduce_motion:
+		elif not winter and u["state"] == "idle" and not Progress.reduce_motion:
 			rect.position.y += sin(clock*2.2+u["id"])*1.1
-		_shadow(pos,62 if u["boss"] else 39)
+		var shadow_radius := 62.0 if u["boss"] else 39.0
+		if winter:
+			_shadow(pos+motion["ground_offset"],shadow_radius*motion["shadow_scale"])
+		else:
+			_shadow(pos,shadow_radius)
 		if selected_id == u["id"] and alive:
 			draw_set_transform(pos,0,Vector2(1,0.32))
 			draw_arc(Vector2.ZERO,52,0,TAU,30,GOLD,4)
 			draw_set_transform(Vector2.ZERO)
-		draw_texture_rect_region(data["texture"],rect,data["region"],tint)
+		if winter:
+			var sprite_scale: float = u["height"]/data["base_height"]
+			var local_rect := Rect2(-data["pivot"]*sprite_scale,data["region"].size*sprite_scale)
+			draw_set_transform_matrix(FrostMotion.transform(pos,motion))
+			draw_texture_rect_region(data["texture"],local_rect,data["region"],tint)
+			draw_set_transform(Vector2.ZERO)
+		else:
+			draw_texture_rect_region(data["texture"],rect,data["region"],tint)
 		if u["boss"] and not u.has("skin") and u["kind"] != "bone_king" and alive:
 			var crown := pos+Vector2(0,-u["height"]-14)
 			draw_colored_polygon(PackedVector2Array([crown+Vector2(-17,9),crown+Vector2(-22,-10),crown+Vector2(-7,0),crown+Vector2(0,-18),crown+Vector2(7,0),crown+Vector2(22,-10),crown+Vector2(17,9)]),GOLD)

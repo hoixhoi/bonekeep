@@ -1,0 +1,1262 @@
+{
+  "baseline": "cd543b1",
+  "images": 251,
+  "all_unchanged": true,
+  "files": [
+    {
+      "path": "art_source/frostfall/landscapes.png",
+      "sha256": "260b41a8ab89a8ed7c0fc67a9aad3b66e19b195f35b754702a0d9350d2642ad7",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/frostfall/legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/frostfall/party.png",
+      "sha256": "702a26d2f335ad8f35f449ef6d1c902a4519e9321e93cf10be96255979054334",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/frostfall/skills.png",
+      "sha256": "a953eaf0133855d3b5894bdbd5c1bc8a1b89a5240c8cbb8a04206d5eeeda1c8b",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/legacy/crystal_heroes.png",
+      "sha256": "5ac6e36d65c180f91eb4747baec2db6d5d6cd737463e4bb5f61ead08a4ca4afa",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/legacy/crystal_monsters.png",
+      "sha256": "5245c5315867f061a7e1d63c6bdad6a19ad1299e9a5b30902ee56131e4816a43",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/ui/cave_skills.png",
+      "sha256": "2c6f3b63cd01934c63a86a2de22817d2d3d825b710fa5e5b696e9b31c41225fc",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/ui/core_skills.png",
+      "sha256": "4b114a7a25ecc744249f3212919d78d9152f72d2d462ee1e49583518513683b2",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/bat.png",
+      "sha256": "493190863d03f16ff5a098a81fbd7b080a1be9d0367bb481b0c0569fd22ca6bc",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/crystal_regent.png",
+      "sha256": "f67a9ece729b2295d56d33cd44876b2f92dc5b326c5ae3827dd8725b5617c67a",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/drowned_oracle.png",
+      "sha256": "7a1774c44e67b720e599d2cc3fceb9c8205b7e4c955acb3b3c41a2abd44f4985",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/druid.png",
+      "sha256": "762066c74f4220f41edffa20bfe3f2a185f8c9f9ca041043dee8c8b3c0e1e85f",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/echo_queen.png",
+      "sha256": "1ee005c8499532fc0241d512e4fb9f436e572c9d5c29c935d07c049ebf21d2ad",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/golem.png",
+      "sha256": "c2320219e39a4606306c88fcf554761f7734c460776fb96df2b47b85b9fc0fe8",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/gunner.png",
+      "sha256": "9b87f34ee2b01e59f8c8d4b92d34bd321abb328649850ae7824bbf56e64d5188",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/lantern_warden.png",
+      "sha256": "cad5132b243106364d4ed66628e40c4dd9a4497bfb9aa5140b8f290b7d29984a",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/mushroom.png",
+      "sha256": "3593ec7a7a2403b863aa662fd6f2afa33b667f2e91ec3885d6d52e36c3917161",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/paladin.png",
+      "sha256": "456427da60641e561e855e15699baefdbf9032d286c25376759ca042523fc421",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/rogue.png",
+      "sha256": "7fcb6239ab26d69f0a7d2bd610733e6943912893230600fff13c1f153feea19a",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/shardbreaker.png",
+      "sha256": "9790986630da9d4e5402742fde75ac4828e91e19f3971cefde43cba04ca7d236",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/spore_matriarch.png",
+      "sha256": "59bb48eeb3c59085f13afa6f630a0d2c01eb445ab9db29f025a406eea3157992",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/generated/wraith.png",
+      "sha256": "510c125bb05b04fd18e1f085c8c75622a05dcf3510e7c519ba256b0c3c1a6c48",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/bat.png",
+      "sha256": "d3315e7c18083794add8a1646a761148046eb85a9db034c7f78f437a3df08793",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/crystal_regent.png",
+      "sha256": "9405c5b19f23d256f92acee3e88e56b9c9954dc74380ee929fc0cb9322b5f39b",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/drowned_oracle.png",
+      "sha256": "c430b6dd87251192c183c14da7f2df88603afd9e9c636f28fbace36da63692c1",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/druid.png",
+      "sha256": "3bc62876ec93497a52482dbfa5dee50849b49f2bdcf7d1bc80388f2159d70aa4",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/echo_queen.png",
+      "sha256": "f45b0b03f5cac85cd31dc967ff2d3c6fc0fe4e91a465d214fff69dc65d6e21a7",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/golem.png",
+      "sha256": "864b6da5bbec46b374c2fcf62e28bfe516debc54aa2b26088f325ee25774a464",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/gunner.png",
+      "sha256": "cc24619890417ccfdd1efd7a14c1534718740040d1164ae1125f7032fccb25b0",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/lantern_warden.png",
+      "sha256": "670ecf965f8560097ecd6a25ce5e83876b7015bab5765fa442cd5eef1ad2ed82",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/mushroom.png",
+      "sha256": "6a8736dfea32ea35e5c03ca7382ca7c7bec37507aa368a34eed7482e6cffd471",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/paladin.png",
+      "sha256": "d7e52b5d132114ff2f5a3db59ff9f9ae136a8f606303b971a0a7f1f379500a5e",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/rogue.png",
+      "sha256": "451696c21f3de776cda30a31d7f240e9b4f2f0c9f7afe040813cd22cab0d2fbc",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/shardbreaker.png",
+      "sha256": "3917d95fff406af214d7d7f6785e101f7ebe7f1f3a49fd6b4c128033f223e299",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/spore_matriarch.png",
+      "sha256": "e350941d3eccfbfbfb24c785c3231002d3e44aa1b182391d48ada3853f2ff51b",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/animations/source/wraith.png",
+      "sha256": "caad495f02c486436dc363b45496f2ea278cd84e88fa14c64cf82ae49a8d26d9",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/v10/previews/v7_animation_review.png",
+      "sha256": "02866bb2f3ca1a40fe377eb4587bcf56d50f001ec9a965c1b81c4be89ec7bd8a",
+      "unchanged": true
+    },
+    {
+      "path": "art_source/windridge/composite_background.png",
+      "sha256": "65e9e90009cfadea2e7f9d19a569ae04cd7d351c6832f220c78bf9040a0c64c9",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/bosses/bone_king.png",
+      "sha256": "4c41193d0aade9456f44dec2990b637597752d0e6ba87e7359e916d5c518bb55",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/bosses/crystal_regent.png",
+      "sha256": "28401f3b339d89679a4fd64eaf35d28e8a89822c72c0b186f7a37cd809c7f3bb",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/bosses/drowned_oracle.png",
+      "sha256": "499a76ee40339e808a6d92ce5f270d6173a17b2a501b1403124595b677d80488",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/bosses/echo_queen.png",
+      "sha256": "e22d8316adb7a672dd2542a6468c476c42ca376f7916ddf55886fd29a838a9d5",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/bosses/lantern_warden.png",
+      "sha256": "1a9a03e0d8c6a212d3f5530888d51085e613bb59389e7ebb98889d8783ded3c4",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/bosses/shardbreaker.png",
+      "sha256": "bc7d33ccae1d35d2aaf2ee5bbb2fa2eb722dd383b515bb0022ea0bf3607106b9",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/bosses/spore_matriarch.png",
+      "sha256": "e63ec47a8b45f349f25a3b86597b65ede793b5446809d1ada342bca364c593b7",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/enemies/bat.png",
+      "sha256": "61672850d562bc49ab2d90b3dcad6bbea88ebded660b9f05e4e857b474554bd9",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/enemies/frostfall_legion.png",
+      "sha256": "bc98627cf3fe7f935279f66affee9898f08397de3960f10fc2a8b18e19fd1ceb",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/enemies/golem.png",
+      "sha256": "d1744eac6d3a0961f7040f2013921ac0c98543f3b74fa1a69b1dd18dbcd764f7",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/enemies/mushroom.png",
+      "sha256": "f215b7388c06cade9c79e74d792c15d7b0f802081d39a15b67f42dac6070bc43",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/enemies/windridge_a.png",
+      "sha256": "e753c55f3c88f47ca02cb5d5eec10d226302311667ab124201fb73442b513f69",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/enemies/windridge_b.png",
+      "sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/enemies/wraith.png",
+      "sha256": "a5aa1a7ad6d5fdf170e22542e8f2d1edb0b290d786cbb03849e16accf6555dee",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/heroes/core_heroes.png",
+      "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/heroes/druid.png",
+      "sha256": "9dfb998c67785c05d5f5fcb9babab81c90ed86014264109c96e3712992b74c5e",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/heroes/frostfall_party.png",
+      "sha256": "702a26d2f335ad8f35f449ef6d1c902a4519e9321e93cf10be96255979054334",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/heroes/gunner.png",
+      "sha256": "691640080fa86eab21c65096a26aee53b4a51cc5db6844a8257946910676b861",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/heroes/paladin.png",
+      "sha256": "a76c59246d5c3f64e5dce7067d26e3c1a1228f539b402166d3252284e7913c46",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/heroes/rogue.png",
+      "sha256": "7f2fc30936eb0d47eafaf12352dbf8f20c24d920a8517606a4d07723c8dfdc04",
+      "unchanged": true
+    },
+    {
+      "path": "assets/characters/shared/camp_cast.png",
+      "sha256": "9c8497ddd94e072019a0a62ce1bca9667760d29dcbd562e77d05c4a143f266c2",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/cavern.png",
+      "sha256": "fa07af4753e0bbf1dea58104b44791a0bcab9ead16c8e8c3cbbf1cdbf68e74bc",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/chasm.png",
+      "sha256": "43e6b2a0564d8d1cca236cf36c40a535151eb29aba543a90b49a09e94395ee17",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/floor.png",
+      "sha256": "acc918d54f41fb68a614c9ae7eadf0d2c6a2b15c100e5c3ceb59ecb77db22fec",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/fungal.png",
+      "sha256": "4895eb10a312b0413a44ef96bf9b4198984339f383d2a8753a0aa82c7086ca63",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/heart.png",
+      "sha256": "8fb9036b7deb0ec80441eccb919f504ab362fdd094efce8ed6265f5629dfe159",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/near.png",
+      "sha256": "fd534a97c4e51bf69d7fa3dcb2160a19b18c3a076e29220fc06fd23b32a1fdc0",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/ruins.png",
+      "sha256": "06b79ae2356c5d89a9074448b731755157871bb17347dab4799cf536e8d312af",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/crystal_caverns/sanctum.png",
+      "sha256": "f88025f9855c04c99c1772431eee071c76f98f244b44bc29375a5b0fa8598d06",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/frostfall/approach.png",
+      "sha256": "c23bb172a9c9fb5618da5ac6148534b3a6a533296732f7161a14317407da666c",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/frostfall/causeway.png",
+      "sha256": "7de7982b196095115b3175add72a7ef84e2f1aac97ed42da8ffb21308e4a4089",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/frostfall/keep.png",
+      "sha256": "8815a3cd74ba237b6a623bc08c707b8c8a708aa458a1cc898267929bbb6492ef",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/frostfall/pines.png",
+      "sha256": "3d1159c15e3855bb7b2884fc9dee79f564335ec061a732f4b6ee8257e77968b5",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/frostfall/snow.png",
+      "sha256": "b54b551dae48d049af1f816e7b0cbfe190e74ac15bc445c993eb4d22d4b882d1",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/frostfall/summit.png",
+      "sha256": "0a3257ed875f37dbc0f28b66f9cd9e4c4ac0dead469b286e8fcf58fa3d0acdca",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/frostfall/throne.png",
+      "sha256": "c23f902ed9aba3f02ac83af9d3767b5f071f7b6b1a3d86eab54910f215da0bbc",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/windridge/castle.png",
+      "sha256": "e48eec3c688d2cc96f65e136aed041d389ae0c1bdf1040c9ac78470dd3c4617e",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/windridge/foreground.png",
+      "sha256": "ed22317b91482b5153b3feab465801cf9f59f9a413179649a98bc3ded9ef7221",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/windridge/mountains.png",
+      "sha256": "a6d4b47661c72be16da91ea31460f54ea9abfe4d835199e46520c685551e0bab",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/windridge/road.png",
+      "sha256": "7993218a654148050480e4a14657f476b45f4291eff68e0900e34223432f4d71",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/windridge/sky.png",
+      "sha256": "dff503cf92dae5e6b2782ac0b6271be0477d64e46061a8a3ca7c6cc7fda91c72",
+      "unchanged": true
+    },
+    {
+      "path": "assets/environments/windridge/woodland.png",
+      "sha256": "d1a796daeec13402f391279fd7540855337cd6b7ab6f565dd55eabc59fc3aa20",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/bard.png",
+      "sha256": "fa379570049e5e4548b144acb03bfa397a6d528a15606f5b1de404be0974ff37",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/cleric.png",
+      "sha256": "32aa439a7722897ee6d557404d26ef813131b80081f42f77276479ace9eaf6b0",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/dragoon.png",
+      "sha256": "8bf051333eb4fe8b2dd1d2ab5f3edba03c7cedb6d5d715d253abe3a3cd98ce2f",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/druid.png",
+      "sha256": "5c4685445f47091f39094772b15b9632e78408270a1fef30831e737377e4052a",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/gunner.png",
+      "sha256": "dbf60bd599dac2a47b88d39a06a0b14135d751ce7448bfaecbf27592fc000aa3",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/paladin.png",
+      "sha256": "0ba5e44d69066ef3d657f2de834b48fd58127841a427911d2e844f975e438243",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/ranger.png",
+      "sha256": "9c916f9de39efafc3c3982fb12998e1be4b8f0fdeac8fa060061a032547ac1dd",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/rogue.png",
+      "sha256": "087fbf81fccd7fd35d2fcd8a49df91cf359e0039b67988a2088384a60d00373d",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/rune_witch.png",
+      "sha256": "ec0155f3656648d3a808ecfbbae728f18c2fdd77e591f5a18b7cadc4caf72272",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/trapper.png",
+      "sha256": "0fc181affa7bf7fa5a73eca89daac4e4a0f9174e55267debc1a96d35d27c8955",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/warrior.png",
+      "sha256": "dba5726755903bf1b8ae32c1d601c9147f95f054b0b94b04cdd1535665ceeaa2",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/portraits/wizard.png",
+      "sha256": "de762556b692121379e28089ebc002ef3dab8bc70d13d47e8849179b001f4c03",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/buckshot.png",
+      "sha256": "5f41885d328f084942495241ee5923add8a34f353f2d591159e6eecaa3ed3cb6",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/divine_barrier.png",
+      "sha256": "3cc1c539ab5d8cc6d003adf415def70442dc9ce850228d7b695f510bacd18027",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/fireball.png",
+      "sha256": "a200d0cd6bf4ada81c8feb1aeab9e44be058e233fbd4f81f83133a3cced0f532",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/frost_sigil.png",
+      "sha256": "50cded3b18e8e93aac2f906ee408634f98701e5224245e420ae9005c6c8e9c76",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/frost_snare.png",
+      "sha256": "ddfd9de483d647f02d6f4e9121d6fe3fc8a4a9523e00b7739c5c295cf316ac4b",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/glacier_thrust.png",
+      "sha256": "76c892d1706375fa677432872849f05c805486b3d4e5c9f06fac75856003d17a",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/grenade.png",
+      "sha256": "056a1e81155d484d79efb4c7a0a041589321360bd0b3a6062291ce0293d9f065",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/heal.png",
+      "sha256": "1556638a9d9ab535fe7f917f7dcdb3cb4c9fe0eec1e8cc81ee035ae0523bdd5e",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/healing_hymn.png",
+      "sha256": "a970e93187057d60f995230945a4517ce9dd26e90d09e7541af19cfc657b127c",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/hex_burst.png",
+      "sha256": "9b7fc24dbf08b8daba6956be83a12e18ae774a16d246eac559fdbbcbe000055a",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/holy_shield.png",
+      "sha256": "e41460b2eb5e93bdae02a4adb9baeaf70401e23bf7e62bfebb2ca45ff53a0022",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/holy_smite.png",
+      "sha256": "0b438bbc5e80c76495ae7a596e096b9c0f9562b8ca8565386bb933ee07bc2f8d",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/multi_shot.png",
+      "sha256": "b52697454a42449bb48dbadeea47eee529f30c5e7fca485c4ad0fe1e0ed1c742",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/natures_wrath.png",
+      "sha256": "209ca37e473feccc6b72119dc0eec67f49f29c47a5a5242034b35895f15c8875",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/piercing_bolt.png",
+      "sha256": "3b1daedafcc244a96f436c306124a3fb0304a4228dbfa586308a6ccff2bc8a9a",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/power_slash.png",
+      "sha256": "cb2fff9c3e51dffe2151e51c010aeea48f6cc9f9ca000e293c04aca6189a9770",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/rain_arrow.png",
+      "sha256": "bf31b89e51ef2918a1fd12f02aaa81515becb93a4516adebb18902a01ab8299b",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/rejuvenate.png",
+      "sha256": "6561be56323f5935a063405b83b1c5a60d7167df0d83420ab5b9b496a1b8b6cd",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/shadow_step.png",
+      "sha256": "8515c483885197396e3075b7ba20490fe325f2593921669feff99f8981c95043",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/shield_bash.png",
+      "sha256": "e143c02d540253fc0368708371e5dd6efa4aad06ce5b0321828b223a6d7667b1",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/sky_vault.png",
+      "sha256": "a8fe3b9d8ddd9484bd45ade38d5e2a4398e39070b7f7e48baab512a6ff757cb6",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/swift_strike.png",
+      "sha256": "aad41dbc22fac05b341cf627d06313284c82bc331d1e20c38d9a489aee5a3380",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/thunder.png",
+      "sha256": "ecfdfc1e0b3b029d717d8fcce13069da0e91ba7e2b6d6ef0f5bc70a0c5a615ac",
+      "unchanged": true
+    },
+    {
+      "path": "assets/ui/skills/valor_anthem.png",
+      "sha256": "5f0dcc8b8992c08dbd4cfc075da477ce595bc6b3afe2f8638ad93a3eb6e041e8",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_boss_07.png",
+      "sha256": "3bdb0e51f006b69332cb87266e5a984b960fabdcffb3dbd5d1389f3cece1499b",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_boss_08.png",
+      "sha256": "ab2391dc11ff4eb5e33bced81a110c2c635cc9e20113e2428d4331e5cdd26285",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_boss_09.png",
+      "sha256": "d4f4ac0c29f90b50b4554cda298a87acd0c8449972ff7fd627d6115f5cc186a9",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_boss_10.png",
+      "sha256": "30c4435a9cf33a60e9d51186388a3f676defa723b331bf4be234136647365ffd",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_boss_11.png",
+      "sha256": "e5b5eba49873a2ebf48c1dd4d1be731c6ed7cd2f22bd36a3918186f1acbb51ec",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_boss_12.png",
+      "sha256": "7e8ca44ef6cb8142fa40882d29c987ea729ad7488897e8a398afccea9e3944e9",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_briefing.png",
+      "sha256": "3b84e074294d1db9870657a5c2b64da936de95a0967f656595f20891133942c8",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_camp.png",
+      "sha256": "131521c2af6c62fbb61a69796df4d0b40055bf3f25d81bf57dc52da9f165d01c",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_campaign.png",
+      "sha256": "95ef52081a9c5561ba26007b72e9c2c770316b6d7b7c3dab05dd91c06d15aa08",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_hero_druid.png",
+      "sha256": "2a731503b0fe50b9e59113e7cedf093e27315dfff53865a0723e1b74464d3b86",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_hero_gunner.png",
+      "sha256": "ad2985c0c2c96351fa805c37df6e1345ebcc74a1f43e95012854c7cd44f4d198",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_hero_paladin.png",
+      "sha256": "4ea53fb1a0b00e171f7156a5a4a91b96ba0b37db02c1dd08c71dc6fe1ce64b55",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_hero_rogue.png",
+      "sha256": "0ec6e0150477b84d8009fc4c9f33be257d9788844180c44d3f1e10fb8fbe33d2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_heroes.png",
+      "sha256": "2a731503b0fe50b9e59113e7cedf093e27315dfff53865a0723e1b74464d3b86",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_party.png",
+      "sha256": "84daa1cb17169bd2537fb65386248d70763bf0e5d7b9be9954816bd5d985c48f",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_recover_warning.png",
+      "sha256": "4daef63b2ee14abe2d8bbe30cf886c62db69ec0f4cd3c92108c59ab7ff4c32ee",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_review_bosses.png",
+      "sha256": "7e8183aeb8f171d9786436524048eaa374a3b5fca49ee00a8ea44ec0185320cd",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_review_heroes.png",
+      "sha256": "9fffef6283f42b83eab1155e530389e93444580d26b24e90791348071621153c",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_review_reaction.png",
+      "sha256": "67316a5eb6e632a0a1bd2e8890e1c22edd0e1c913f5508c23f4d80881de940f6",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_review_stages.png",
+      "sha256": "8ee99771bdd332298ef2bf96e3b2a8ce42f831744a5e65d11a12b34a004b88be",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_stage_07.png",
+      "sha256": "60a95bcf4cfb62ad8bd85e96879f7a02af95ac5b782e28dca3d41c998b322029",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_stage_08.png",
+      "sha256": "6ffa621504bafd4fc617b643b7a2b1b1840132bad5f4d4dd43bf1ac8c57e11af",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_stage_09.png",
+      "sha256": "106681cd4dfdb404648e68e88237758e2e5b70d4e191058daafcb642414f6c37",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_stage_10.png",
+      "sha256": "987823b15be5b9a26587d9a6b9adb5ec0a8fda0d1a3fea106be74fc39a1ddbac",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_stage_11.png",
+      "sha256": "f68e0e7d460cea4bc75788d87dd110600d3f256e72887e83e644a50a6146c444",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_stage_12.png",
+      "sha256": "169ca8b0995cb55d750ca3098e83240a41be581808253a1a8cf20d3e97ce73d3",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_stage_detail.png",
+      "sha256": "62f18d922a8e188756008c50292febc122a5c3647732a5c6208d1aa41ed715f3",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_success_guard.png",
+      "sha256": "6e8ff7bb5548fa03158c8264dfd3598d6197837c68c467ac744cb311549d2725",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_success_recover.png",
+      "sha256": "1bcd71b4f82802bc9c9bd1cc7a391dfe1b667fd5fb6848be5a199af061475f25",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_warning_and_success.png",
+      "sha256": "35f688e022fe96865cbc402c45f9d9ed38bb71a32b15a24bb58cc8b4576c7b69",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_warning_boss.png",
+      "sha256": "d70a671ffc9635c7848d4c64da771d0da2ddc486832ba20d644be97afb6efd0a",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_warning_cast.png",
+      "sha256": "90cad8427131ebf9660d6e0023b6e15e07c6587e9ad9d42f97b9c09144ee5107",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_warning_now.png",
+      "sha256": "6c4e598d313cb7585766a50564256c8da3cbe2114d854d9a26a5ea2bcf411c58",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v11_warning_prepare.png",
+      "sha256": "b14c0bd594a480c603fdefa95b47ea30d54b2b53be9acb5a16c334ab9c522bd4",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_boss_disrupt_down.png",
+      "sha256": "bd819d98b65ae1fe5c5a2b6e15301ecfd93c056b832e5310876605bb06faf5a4",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_boss_disrupt_recovered.png",
+      "sha256": "b3ab50692a7f5d98c2de21fab7abd743380740f0a3ede0b63608319f7fb241fd",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_briefing.png",
+      "sha256": "16b5f4f63629df6561f1a1901ac394e51f70e59553ac87d51ffd784862fd05ce",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_contact_1.png",
+      "sha256": "b8c7ee622b0356ad2fc4ce8d02169ee78e4b2f08dad788f22cbb06c10d2bfc9f",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_contact_2.png",
+      "sha256": "cde9d0c09772985f5ba41bcef401a28926b3770ad44337fc527c84c5960b0824",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_death_during_evade.png",
+      "sha256": "6307060994580f3cc325a934fc1a7656db07d1709037528c63cd0d725c33b556",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_death_during_stun.png",
+      "sha256": "30e93349ada49b2eb9a11c2ad9d3348ce6545f5f91a5e745ad002fb1fe39739c",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_disrupt_before.png",
+      "sha256": "103470b29f3c7298f8e28a009607e06e12985d0703ca02f8f570cc7afbead0b7",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_disrupt_down.png",
+      "sha256": "60c248d26ff296e07826f9a76efce30a62abe9ebc3bd4e76d391803eb24c2214",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_disrupt_hit.png",
+      "sha256": "fce314870a01b58cbe80434be97d3af1d8689d67ca7820ad6519553b5fca62fc",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_disrupt_recovered.png",
+      "sha256": "aea19036b79fc4ea79133f93b91066209010f7ddf0b49b837a067e418f99398c",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_disrupt_standing_up.png",
+      "sha256": "0bfeaa8ffce058f591d699542330aac535f24b4fbcfc441d1e2dffc83d136cd9",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_evade_before.png",
+      "sha256": "5091283a101fe7d48ac04eb70a1ed18c8bd496f2e5bb3b18970d6db2b8232f4a",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_evade_preserves_recover.png",
+      "sha256": "3c38e29f5d024ffc13da7f745ae34a491d18fc4b96fba4d022e2a197afb7574b",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_evade_return.png",
+      "sha256": "64b3516baa6086904f8125eaa01c767f6d3bd5d7ce7413465a172622695e9d9b",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_evade_step_back.png",
+      "sha256": "2c484c06ae3647d69c96c3d76d991d2f2f3383934058f7134ca1f8accd639ab5",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_fail_before.png",
+      "sha256": "86d0af097904165f5c4d32774c7fd106fad7b3e2b76e0389f2ff8e238af2ca8a",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_fail_down.png",
+      "sha256": "8179ee236c323689a9aa2245acc1cf8c937ee7da99cace682809f59ad1f3d507",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_fail_hit.png",
+      "sha256": "6f763bd542fe3c6bf44309324979f8a4d5ac2ed91d10b2e011acabe9bddfb514",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_fail_recovered.png",
+      "sha256": "7cf6be1668b4a867649f72b7305689cc6d72c6ccd73131bdd87df6b7a28a8efb",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_fail_standing_up.png",
+      "sha256": "bfdaee379aa0772f1fa4f0fa196e76608a60c1d40682cb4c1e70933375647a21",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_fatal_fail_body.png",
+      "sha256": "d5054d1d8b06eb9902a1153b5c35c47b6368b3b7859bd46d9dfae9368ecc22fa",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_guard_recovered.png",
+      "sha256": "37be37bcb14147f1cb4529413c137b93c0eb0c829ff6fce1cad9ad0c4ea27ee8",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_guard_stun.png",
+      "sha256": "647502a08cf09d8326b61832d540a97b8ae1efe3ec925b667fe1fb04ebee19ab",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_now_right_guard.png",
+      "sha256": "b4c108e46c48736286b80a49f6761f1b6e92e05b3d27ad2eb187d5424cc98b80",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_pause_during_evade.png",
+      "sha256": "e194dbf0cd2a904cf10ba1b7a7d0ef2e22770f9db2b1bffa7b6f2877e338c171",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_prepare_right_buttons.png",
+      "sha256": "c654172b231c9c6b3f46fbc4d322f78810f883def0162825b2644e54434447a5",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_revive_body_position.png",
+      "sha256": "3cb1374ec973598cfe6b3336a031f1ca424aee5b00914cecb42052d6310e0534",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_revive_complete.png",
+      "sha256": "b2bf42eef07fcadf0e7a336465c3d2ad134a5dd83b6bd4e718058aa0da1d877c",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_revive_return.png",
+      "sha256": "dc8089a687b6aafa99f3ac639491e5e87c8df2b53dd88e324e35b36a50f40ae1",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_right_edge_disrupt.png",
+      "sha256": "05ef1364e7a3f98fcca51a733969db1903d87104106fac5c33fbcd593a24db8c",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_wrong_response_party_down.png",
+      "sha256": "f73724a903938cf541ff97828ace2e2e8ae50049a72122111ce82d82ef8feea6",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v13/v13_x2_disrupt.png",
+      "sha256": "af22017d6fd2534c5edda471dd2533792863ebc60a3d2d419c1ea40c1b05b1aa",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/retreat_comparison.png",
+      "sha256": "57337e044ba5cf658ffdd346d56416c61569d5755830cdca3b57c348e0ed811f",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/travel_comparison.png",
+      "sha256": "959ad1f566dde00312d56f6867ff4655a9faea19d969308a50a189c5f09f2af3",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_enemy_before.png",
+      "sha256": "f9c0d2791d12638723c927345c6be8346fb0405f8fb38bd4ab0ec1f582ccd6f2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_enemy_retreat.png",
+      "sha256": "d640f7fc6aa8b6a2ece171373c219c7d2d6654b896c17d345160c569490c8a61",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_hero_before.png",
+      "sha256": "d49c2fcca61d73e9f7a8c194b5aab5040fc42535f16eec6b42b38a2e9ad80f81",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_hero_failed_retreat.png",
+      "sha256": "846fa60071a88a6d5714aaebe9baa2ab991ba6fda4e0f949e680134828a30541",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_party_before.png",
+      "sha256": "c422eeb60945a7aac413d521ac4674fb1e984b1cf9aa28f0428c0161181c16e2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_party_evade_retreat.png",
+      "sha256": "c2a82a61241b190cabc1e93af21068e7c9ec37325daf4d4d0ed578251fc0aa91",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_wave1_march_a.png",
+      "sha256": "7604f4ccd668fd67d18fae23ae8840afe58538c073fa153b5ac0cd9bf29317c1",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_wave1_march_b.png",
+      "sha256": "459bfed71459ca9ba2505fc05ffab828cc4e7eea5e84eca107a7a218a0c825cc",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_wave1_march_full.png",
+      "sha256": "9ee53563058d32dd33b4d378719a57ce39aa9ede079334c8222b0d3ba64af7ad",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_wave1_march_start.png",
+      "sha256": "c353c63c6538ce6a1ea66c8a77acd5309f260301c089f974eeff63cc75d52110",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_wave2_march_a.png",
+      "sha256": "9b4b207097a55b384deaa3140fa628f3998e9e7cc2478c54d74bb07c84d25089",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_wave2_march_b.png",
+      "sha256": "aa111f860cfaf9591e6ebcfe892d52a2176555d3d2331b45e69e09e49a8a925f",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v13_wave2_march_start.png",
+      "sha256": "a0ab79e8330e48dc0fda18c24e6ab6214ef5d46c9ed678c0320d671755a747c6",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_enemy_before.png",
+      "sha256": "f9c0d2791d12638723c927345c6be8346fb0405f8fb38bd4ab0ec1f582ccd6f2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_enemy_retreat.png",
+      "sha256": "aefb4dcf10cde409c866b90a1a09650e4b528a03d889139df79ad92fcde62c14",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_hero_before.png",
+      "sha256": "d49c2fcca61d73e9f7a8c194b5aab5040fc42535f16eec6b42b38a2e9ad80f81",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_hero_failed_retreat.png",
+      "sha256": "1fa56f7302da7b8ebc20d64cc682b523791c27133f7daf12354f8bdeec6efc9a",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_party_before.png",
+      "sha256": "c422eeb60945a7aac413d521ac4674fb1e984b1cf9aa28f0428c0161181c16e2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_party_evade_retreat.png",
+      "sha256": "35094d9faa5fcfedee96270fad017c144ae3787863b3ad9b34a58d6f2b9dbd3d",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_wave1_march_a.png",
+      "sha256": "acef0028318ad7173ba94c293f34957620714e5e6cb1f3dae0617f9bf1b226ef",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_wave1_march_b.png",
+      "sha256": "e2dc9bb334d1b30638ee678e8c8c85b94c5de3c88580fc1929f1d179004a6dca",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_wave1_march_full.png",
+      "sha256": "94154d1db3059f5d4a5682db8d52ea3609beb4e422bc01a06e785bbc4ca232a2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_wave1_march_start.png",
+      "sha256": "3722fc58f023bae88d1d36ce10a9a7bee486226bea6670dc5027885c56de2f62",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_wave2_march_a.png",
+      "sha256": "56b87464b70ee7a5b32ceb6d31bb9827feaaf159829caced44789aab1d3b47a8",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_wave2_march_b.png",
+      "sha256": "46279a60ea5be01ec68e8108176ad2cc061ed5764fb5edac9ccc41ebd0047d8d",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v14/v14_wave2_march_start.png",
+      "sha256": "3bb03165cda410aa296e6c8c2aa227519b9e3c65f6a3097da9e91b846e0e7ccd",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v18/disrupt_landing.png",
+      "sha256": "f5af6e5f72b46f82a04fb9b6f24b3a833f031cb93d054d9c7e75772649dee000",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v18/disrupt_shatter.png",
+      "sha256": "e384b6c1538850b517b0ec15d564a76b0777df92acf2bbe06ccb7195d8486ad4",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v18/failed_landing.png",
+      "sha256": "8ce56e654ef35208d9af6bdd31a8148e77bde7dde5f9c657e6fda54361711c04",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v18/guard_contact.png",
+      "sha256": "2ebbe33b4c625f5f879be38b6a5fe024822b6288e58a1bd082683a1fe81d27a0",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v18/party_sidestep.png",
+      "sha256": "9aa36b6a04ca97668c685fa62efe117bdb664c4ac047b063dbb07453729536c9",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v18/standing_at_landing.png",
+      "sha256": "0581827a313f821ce6ad45b772519e6beadeea63edb1c8e61049425490aa62fa",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/disrupt_monster_landing.png",
+      "sha256": "d7ea1410723f43943f96fda1687caa1c773ccd9779af67d8fdd6550854a4cdea",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/failed_landing_dust.png",
+      "sha256": "5ed2e1099d5cccecbccbd52a1dae673cab2e0c587e187b044718a4a409ea92c2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/recover_and_sidestep.png",
+      "sha256": "5441ad49538928f64b1bf27a52b79e42d6f575580f7d6a8261d6e7b033604dd2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/recover_seal.png",
+      "sha256": "57d252b40ec05895580e43916a362b18913fdacf4c48b0fce700cd8a1b7fa876",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/reduce_motion_recover.png",
+      "sha256": "2cc6596c9e5c6be4befd51618f025d054f4c1999fa1b60b040450c8a231480e2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/revive_rising.png",
+      "sha256": "2777da6d2a1d4f16dcb37d31045fbf32848d1973e31f82ad50ae74b696479d71",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/revive_standing.png",
+      "sha256": "85b9a41db73b5f587166886a56bd25a2d4a11312ebfd1fdd96231f1512fd358f",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v19/sidestep_wind_whiff.png",
+      "sha256": "37aaf13149f03947a2df946ef6e534d9b9850ac08344a9933b978bfa4433375d",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/arrival_paused.png",
+      "sha256": "027e4e169ebee01dcb4be821b0799b51db8bb7feb1f9c60ba985e9d12076e45f",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/boss_arrival.png",
+      "sha256": "41efa7184c18381a5ead2134b21d5970d09c3ec3c2b69ed8e5aecf82a2fc8fb2",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/boss_defeated.png",
+      "sha256": "c0872d7e806712fbfa75f376c639a4fc32c3af50927e8c0ee3d42e62a463aa38",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/boss_enrage.png",
+      "sha256": "0d89a6c394a7a67c5e65f2d1a8cf041ea221f965717425e7f44b8da85541a6a0",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/boss_windup_howl.png",
+      "sha256": "1d99c7d179413592b8bb531a5254092501102a8d2d85bbb37b5b8b5d4d8a0881",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/boss_windup_pounce.png",
+      "sha256": "742ce0fd4a6503151e24a150bf4d1013672e9e25d7ee2e75e1818114e6e1a5b6",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/boss_windup_rend.png",
+      "sha256": "d6a279c62a3c99f7b183b14c3e7cf46002be87b1e8702e131333a012bc29a180",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/boss_windup_slam.png",
+      "sha256": "b4b3410fa1d2c0c4736a30045a73bf86143099443d8a94ac21496c8ef5f2cbc3",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/perfect_guard_hold.png",
+      "sha256": "598b22cb32758251b04bc8d9783812867c4a27a9b89d5f233e8460269df40a59",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/reduced_motion_arrival.png",
+      "sha256": "a6b8176e75f764687579dcea524a16f48d4b5d23745f5b508f9733028b994cf8",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/reduced_motion_enrage.png",
+      "sha256": "97496b96cf14fcf3016e172172739042e6f209c7cfcb31d79bb6fe46a8f1d0d1",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v20/stage_result.png",
+      "sha256": "d5a4ba70f83d33e1a832bf7b3baa3605db7429ea057ad49dcd375e2c534142af",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/camp.png",
+      "sha256": "d8227722b4bbc811406d8c96e1b649fb7073e0600f92e1b774b679dca47500a3",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/chapter_13_combat.png",
+      "sha256": "9fb6d87b684da2eb30bf575062a835ac99c389ca221d6f3793bac4e8b9d32c7d",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/chapter_14_combat.png",
+      "sha256": "12365e7babdb052d173eff8bb1e44cda15bbc01b007db8c190c61f90bc35171f",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/chapter_15_combat.png",
+      "sha256": "04fe7968b893da773e8ba252ad647e085e6c68e29e9d6700622f2771f88e1ef4",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/chapter_16_combat.png",
+      "sha256": "e16a2e262b3e05645db35a8929404a0ef30de379bc80b8eb5694e0e4a6ab3407",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/chapter_17_combat.png",
+      "sha256": "09a5741d5dc66fcb5485c3f28ef139670c52061a04c021f122ac96552e981d73",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/chapter_18_combat.png",
+      "sha256": "1f47c78f746130891b18b1a97da34d93b7148c37cbf59b9e32dcba277e195d6d",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/frost_king_battle.png",
+      "sha256": "3576bcacefba1c2a953448a6a0024489d0f6e44f7198a0a5b7a3c5bf313029a9",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/frostfall_details.png",
+      "sha256": "a2cc5a88312f19847bca5afae31c92b3d0b5ae8e1c4512780127aa613f6a05c6",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/frostfall_paused.png",
+      "sha256": "f4ae4b129a113ee7fa9761faee2fb5930151d597ecbeaf8ccb034e45fd5f15df",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/frostfall_reduced_motion.png",
+      "sha256": "048493f6c0d062d6f4c8e8eabc746a73cff4e067c66396beb7caa7af6da026ff",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/rune_witch_skills.png",
+      "sha256": "aadf3842901ee94048092ad17a367261665174fefaf6ad173aa473f0f8fd723e",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/twelve_hero_party.png",
+      "sha256": "36432dbae1511acd4b086e9dc1a88c61e162a2071cc2ac351eecfe797c7c3a19",
+      "unchanged": true
+    },
+    {
+      "path": "previews/v27/winter_campaign.png",
+      "sha256": "6d777c5a497f06f78a098ee6c40265f643ec2807f95d03ed034758958daaa28f",
+      "unchanged": true
+    }
+  ]
+}

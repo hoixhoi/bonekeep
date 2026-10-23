@@ -46,6 +46,11 @@ def validate(catalog):
                 if any(not 0 <= n < expected for n in indices):
                     raise ValueError(f'{kind}: semantic pose points outside sheet')
             if actor['base_height'] <= 0: raise ValueError(f'{kind}: invalid scale')
+            if 'preview_bounds' in actor:
+                x,y,w,h = actor['preview_bounds']
+                fx,fy,fw,fh = actor['frames'][actor['poses']['idle'][0]]
+                if any(type(n) is not int for n in [x,y,w,h]) or min(w,h) <= 0 or x < fx or y < fy or x+w > fx+fw or y+h > fy+fh:
+                    raise ValueError(f'{kind}: menu preview bounds must fit inside its idle frame')
     for theme, images in catalog['environments'].items():
         for value in images.values(): path(value)
     for item in catalog.get('environment_crops', []):

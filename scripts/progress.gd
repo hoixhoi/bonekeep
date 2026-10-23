@@ -11,7 +11,7 @@ const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30] + Frost.ATTACK
 const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18] + Frost.LEVEL
 const MAX_RANK = 20
 const MAX_SKILL_RANK = 5
-const RELEASE_VERSION = "27.0.0"
+const RELEASE_VERSION = "27.1.0"
 const STAGES = [
 	{"name": "Reaction Trial", "region": "GREENWOOD", "description": "Read enemy movements and time your skills.", "level": 17, "waves": 3, "hp": 0.95, "damage": 0.75, "roster": [2, 5, 3], "coins": 120, "gems": 3, "tint": Color(0.9, 1.0, 0.9)},
 	{"name": "Ruined Outpost", "region": "THE BORDERLANDS", "description": "Reclaim the outpost from its skeletal guards.", "level": 18, "waves": 2, "hp": 1.05, "damage": 0.85, "roster": [1, 2, 4, 6, 7], "coins": 170, "gems": 4, "tint": Color(1.0, 0.93, 0.85)},

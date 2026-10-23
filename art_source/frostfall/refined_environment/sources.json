@@ -1,0 +1,77 @@
+{
+  "theme": "frostfall_refined",
+  "sources": {
+    "approach": {
+      "path": "art_source/frostfall/refined_environment/approach.png",
+      "sha256": "c15335b66fad219d483d80fe9fd69d420d3f218b76679ac6f9c6e2913eb0588c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "causeway": {
+      "path": "art_source/frostfall/refined_environment/causeway.png",
+      "sha256": "9068266766fecded18e32edc55b93b96e3fd114e46e3c605735de801f3e46263",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "pines": {
+      "path": "art_source/frostfall/refined_environment/pines.png",
+      "sha256": "9026a1c74d2a104f9f072b26a645014aff653e2d96da4204a65b4a989c9997c3",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "keep": {
+      "path": "art_source/frostfall/refined_environment/keep.png",
+      "sha256": "c49420fd64aac2e4a65f26cbf931412ad9e3f2ef3431f27a07ac7bab193200cc",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "summit": {
+      "path": "art_source/frostfall/refined_environment/summit.png",
+      "sha256": "3602346e3a8be75d22fe780b0b36d13282ec6fe2656921c1a819b8dc95cd5d6a",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "throne": {
+      "path": "art_source/frostfall/refined_environment/throne.png",
+      "sha256": "06e82e611c4554c7c8b53b338fe2240838c63c1298bc6e86516c979ea83eb7e3",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "snow": {
+      "path": "art_source/frostfall/refined_environment/snow.png",
+      "sha256": "acc5e2c68ff07202b7e8d86591e626b5ba79e3f711c081a61e955c1c97327ea0",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGB"
+    },
+    "foreground": {
+      "path": "art_source/frostfall/refined_environment/foreground.png",
+      "sha256": "26351b6d8dcf045a191ff523348587568f54e74300f8576afe31ca5137deba6b",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA"
+    }
+  }
+}

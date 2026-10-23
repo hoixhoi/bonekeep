@@ -55,7 +55,7 @@ func _initialize() -> void:
   unit.hp=100
   Fighter.state(unit,"idle");unit.anim=0.65
   check(Fighter.frame(unit,true)==0,kind+" reduced motion holds idle")
- check(total==384,"384 distinct source poses")
+ check(total==494,"494 distinct source poses")
  for kind in ["druid","gunner"]:
   var unit = Fighter.make(0,kind,true,Vector2.ZERO,100,10,390,50,1,140)
   Fighter.attack(unit,1)

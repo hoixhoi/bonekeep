@@ -535,7 +535,12 @@ func _actor(kind: String, foot: Vector2, height: float, max_width: float = 500) 
 	if kind not in ART.REGIONS:
 		var data: Dictionary = Fighter.sprite(kind,0)
 		var frame: Rect2 = data["region"]
-		var unit_scale := minf(height/frame.size.y,max_width/frame.size.x)
+		var fit_size := frame.size
+		# Animation gutters preserve full poses; menu fitting uses the reviewed silhouette.
+		if Fighter.atlas[kind].has("preview_bounds"):
+			var bounds: Array = Fighter.atlas[kind]["preview_bounds"]
+			fit_size = Vector2(bounds[2],bounds[3])
+		var unit_scale := minf(height/fit_size.y,max_width/fit_size.x)
 		var pivot: Vector2 = data["pivot"]
 		draw_texture_rect_region(data["texture"],Rect2(foot-pivot*unit_scale,frame.size*unit_scale),frame)
 		return
