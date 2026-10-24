@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": {
+    "v26_all_44_actor_mappings_unchanged": true,
+    "v26_all_32_skill_ids_unchanged": true,
+    "v26_all_16_portraits_unchanged": true,
+    "v26_all_environment_mappings_unchanged": true,
+    "v26_effects_unchanged": true,
+    "v27_all_10_winter_actor_mappings_unchanged": true,
+    "v27_winter_portraits_unchanged": true,
+    "v27_frost_skill_art_unchanged": true,
+    "v27_all_winter_environments_preserved": true,
+    "v27_all_winter_source_crops_preserved": true
+  },
+  "counts": {
+    "actors": 54,
+    "frames": 798,
+    "skills": 40,
+    "portraits": 20,
+    "environment_textures": 43
+  }
+}

@@ -66,7 +66,7 @@ static func sample(unit: Dictionary, clock: float, reduced: bool, walk_frames: i
 				var recovery := 1.0-smoothstep(windup,duration,elapsed)
 				angle += direction * 0.055 * recovery * weight
 				scale += Vector2(-0.009,0.012)*recovery
-			if kind == "dragoon" and unit["skill"] == 17:
+			if kind == "dragoon" and unit["skill"] == 33:
 				if not unit["released"]:
 					var travel := smoothstep(0,windup,elapsed)
 					motion["vault_progress"] = travel

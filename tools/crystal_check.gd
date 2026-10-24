@@ -38,8 +38,8 @@ func run() -> void:
 	old.set_value("campaign","stars",[3,2,1,2,1,0])
 	old.save(SAVE)
 	p.load_progress()
-	verify(p.coins==2460 and p.gems==52 and p.hero_ranks.size()==p.HERO_COUNT and p.hero_ranks[3]==4 and p.hero_ranks[7]==0,"old save keeps wallet and existing hero ranks")
-	verify(p.skill_ranks.size()==p.SKILL_COUNT and p.skill_ranks[3]==2 and p.stars.size()==p.STAGES.size() and p.stars[4]==1,"old skill ranks and stage stars expand safely")
+	verify(p.coins==2460 and p.gems==52 and p.hero_ranks.size()==p.BASE_HP.size() and p.hero_ranks[3]==4 and p.hero_ranks[7]==0,"old save keeps wallet and existing hero ranks")
+	verify(p.skill_ranks.size()==p.BASE_HP.size()*2 and p.skill_ranks[3]==2 and p.stars.size()==p.STAGES.size() and p.stars[4]==1,"old skill ranks and stage stars expand safely")
 	verify(p.party==[0,1,2,3] and not p.is_unlocked(6),"default party and chapter lock survive migration")
 	verify(p._validated_party([5,5,20,-3])==[5,0,1,2],"invalid and duplicate party entries repair safely")
 	var menu = load("res://scenes/game.tscn").instantiate()
@@ -47,14 +47,15 @@ func run() -> void:
 	menu.set_process(false)
 	await process_frame
 	menu.show_page("heroes")
-	tap(menu,menu._hero_rect(4).get_center())
+	tap(menu,menu._region_tab_rect(1,true).get_center())
+	tap(menu,Vector2(120,180))
 	verify(menu.selected_hero==4,"fifth hero has a selectable upgrade card")
 	tap(menu,Vector2(420,1350))
 	verify(menu.party_modal,"party selection opens from Heroes")
-	tap(menu,menu._party_hero_rect(7).get_center())
+	tap(menu,Vector2(740,1000))
 	verify(p.party[0]==7 and p.party.size()==4,"picker adds Gunner to the active four")
 	tap(menu,Vector2(300,369))
-	tap(menu,menu._party_hero_rect(7).get_center())
+	tap(menu,Vector2(740,1000))
 	verify(p.party[0]==1 and p.party[1]==7,"choosing an active hero swaps slots without duplicates")
 	tap(menu,Vector2(440,1240))
 	verify(not menu.party_modal,"party picker closes through Done")
@@ -75,16 +76,16 @@ func run() -> void:
 	p.load_progress()
 	verify(p.stars[8]==3 and p.stars[11]==0,"v6 save round trip preserves old and new stage slots")
 	# Make all older chapters available and train the four new heroes for the caves.
-	p.stars.assign([1,1,1,1,1,1,0,0,0,0,0,0])
+	p.stars.assign(p._validated_list([1,1,1,1,1,1,0,0,0,0,0,0], p.STAGES.size(), 3))
 	p.party.assign([4,5,6,7])
-	p.hero_ranks.assign([8,8,8,8,12,12,12,12])
-	p.skill_ranks.assign([2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3])
+	p.hero_ranks.assign(p._validated_list([8,8,8,8,12,12,12,12], p.BASE_HP.size(), p.MAX_RANK))
+	p.skill_ranks.assign(p._validated_list([2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3], p.BASE_HP.size()*2, p.MAX_SKILL_RANK))
 	p.coins = 50000
 	p.gems = 5000
 	p.save_progress()
 	verify(p.is_unlocked(6) and not p.is_unlocked(7),"Crystal Caverns unlocks after the original sixth stage")
 	menu.show_page("stages")
-	tap(menu,menu._chapter_rect(1).get_center())
+	tap(menu,menu._region_tab_rect(1).get_center())
 	verify(menu.stage_page==1,"cave chapter has its own campaign page")
 	for stage in range(6,12):
 		tap(menu,menu._stage_rect(stage).get_center())
@@ -93,6 +94,7 @@ func run() -> void:
 		var battle: Node = menu.battle
 		battle.set_process(false)
 		battle.auto_mode = true
+		battle.start_battle()
 		verify(battle.heroes[0]["kind"]=="paladin" and battle.heroes[3]["kind"]=="gunner","new party enters stage %d" % (stage+1))
 		verify(battle.road.markers.size()==p.STAGES[stage]["waves"],"stage has its own encounter count")
 		var elapsed := 0.0

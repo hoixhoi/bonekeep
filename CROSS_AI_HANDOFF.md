@@ -1,21 +1,82 @@
-# BONEKEEP v27.1.0 handoff
+# BONEKEEP v27.2.0 handoff
 
-Branch: `v27`, based on `fe4d35a` (the imported v20.0.0-test1 project). The user requested direct implementation of new stages and heroes from a Frostfall Keep gameplay reference. There were no v21–v26 commits in this checkout. The follow-up request refines animation and stage graphics on the same branch, following the v27.0.0 implementation at `cd543b1`.
+The corrected `v27` merges v26 (`19a412ed`) with the published Frostfall work
+(`8fb13c4`). Both histories are retained. The earlier v27 releases started from
+the v20 import and omitted v26; this correction restores that complete lineage.
+See `docs/v27_v26_integration.md` for the ID and save contract.
 
-`scripts/frostfall_data.gd` supplies additive hero IDs 8–11, skill IDs 16–23, enemy IDs 12–16, stage IDs 12–17, encounter compositions and boss data. Chapter 16 is Frostfall Keep. `battle.gd` handles the new skills, boss specials, Valor attack bonus and isolated practice runs. `menus.gd` provides three chapter tabs, all twelve hero selectors, an expanded party picker and the camp practice entry.
+## Runtime and IDs
 
-Practice uses the four winter heroes at fixed base stats. It never changes Progress, grants kill/clear rewards, or writes a save, including when leaving, pausing or closing the application. Normal winter campaign runs use the saved party/upgrades and the existing reward path. The scene tree test loads `battle.gd` after the Progress autoload is available; preloading it in a standalone SceneTree script does not resolve the autoload.
+Preserve all existing content and IDs from v26: v21 Boss effects, v23 wolf fire
+and 3D awakening, v24 campaign reaction combat, v25 Inferno stages 13–18 and
+heroes, and v26 Sky Ruins stages 19–24 and heroes. The shared campaign controller
+runs all thirty stages. Existing Boss cycles, source values, 40% enrage, automatic
+targeting, warning/success feedback, doubled actual retreat and movement from
+landing positions remain authoritative.
 
-Save schema remains 4 and application name remains `Small Heroes - Crystal Caverns` to retain the user directory. Legacy arrays are padded to 12/24/18; IDs of existing heroes, skills and stages are unchanged. v20 handoff and validation are preserved in `docs/art/history`.
+`scripts/frostfall_data.gd` appends hero IDs **16–19**, skill IDs **32–39**,
+stage IDs **24–29**, and enemy IDs **21–25**. Displayed Frostfall chapters are
+25–30; Frostfall Keep is chapter 28. The campaign now has twenty heroes, forty
+skill slots and thirty stage results. Five menu/training regions and a three-page
+party picker expose all content.
 
-The original `art_source/frostfall/{party,legion,landscapes,skills}.png` atlases remain preserved. Refined character sources are in `art_source/frostfall/refined_heroes/` and `refined_enemies/`; runtime sheets are under the corresponding `assets/characters/*/frostfall_refined/` directories. All ten winter actors use the existing `actions16` semantic layout, bringing the project to 494 source poses across 35 actors. Explicit integer crops, foot pivots and source hashes are authoritative in `assets/catalog.json`. Portraits and skill icons retain their original mappings.
+Existing heroes 0–15 retain their right-side, charge-based responses. Frostfall
+heroes retain both original MP/cooldown skills and their release effects: spear
+splash, Sky Vault, frost root, Hex stun, healing/revival/regeneration, Valor attack
+bonus, multi-target bolts and Frost Snare. Right-column winter skills keep their
+names and mechanics. Mixed parties retain the response roles of existing heroes.
 
-`scripts/frostfall_motion.gd` supplies pure winter-only render transforms for breathing, walking weight, hovering, attack anticipation/recovery, hurt, falling/revival and Sky Vault. `battle.gd` restores the draw transform after each sprite and uses the transformed bounds for selection. Sky Vault previews its existing landing during windup; the unchanged release event still owns damage and logical movement. Reduce Motion disables these decorative transforms. Original actors, combat values, timers and the save schema remain unchanged.
+Camp's TRY FROSTFALL starts stage index 27 with the four winter heroes at base
+stats. Practice follows the complete route and Boss fight, grants no rewards,
+and leaves player party, wallet, upgrades, options, stars and save bytes intact.
+The original Stage 1 reaction trial remains a separate regression fixture.
 
-`art_source/frostfall/refined_environment/` preserves six independent 1536 × 1024 panoramas, a 2172 × 724 road and transparent foreground, with runtime counterparts under `assets/environments/frostfall/refined/`. `parallax_world.gd` keeps landmark drift bounded, preserves image proportions and layers the road, foreground and 54 deterministic snow particles. Reduced motion freezes snowfall, and all animation uses the battle clock.
+## Saves
 
-Regenerate `animation_data.gd`, `ui_assets.gd`, `environment_assets.gd` and UI/environment crops through `tools/build_assets.py`. Do not edit generated mappings or replace preserved source art. Refined captures use `tools/capture_frostfall_refined.gd` and `previews/v27_refined`; original v27 evidence remains in `previews/v27` and `docs/qa/v27`.
+Schema remains **4**; application name remains `Small Heroes - Crystal Caverns`
+to retain the user directory. Loading v26 data preserves its sixteen hero ranks,
+thirty-two skill ranks, twenty-four stage results, selected party and preferences,
+then pads the new Frostfall slots with zero.
 
-Relevant checks include `frostfall_motion_check`, `frostfall_world_check`, `frostfall_check`, `animation_check`, the campaign suites and existing reaction/boss/travel suites. Run with `--output docs/qa/v27_refined` to preserve historical logs. See `VALIDATION.md` for actual results and platform coverage. The test runner isolates saves; PNG captures require an isolated XDG profile and a graphical display.
+Only schema-4 saves with exact release `27.0.0` or `27.1.0` use the published-v27
+migration: winter hero/rank IDs 8–11 move to 16–19, skill/rank IDs 16–23 to
+32–39, and stage results 12–17 to 24–29. Original first-eight heroes, first-sixteen
+skills and first-twelve stages retain their entries. Wallet and preferences are
+preserved. This migration cannot reconstruct v26 entries already overwritten or
+truncated by an earlier v27 save.
 
-Preserve the original first-stage reaction rules, fixed Boss cycles, response-right layout, warning/success feedback, doubled retreat, actual landing positions and v19/v20 effects. No music, sound, video, export, remote push or ZIP was requested. MANIFEST remains the original package inventory.
+## Assets and presentation
+
+The combined catalog contains **54 visual actors, 798 source poses, 40 skill
+icons, 20 portraits and 43 environment textures**. All v26 mappings remain;
+Frostfall assets append. `assets/catalog.json` is authoritative. Generate
+`animation_data.gd`, `ui_assets.gd` and `environment_assets.gd` through
+`tools/build_assets.py`; do not edit generated maps by hand.
+
+Original and refined Frostfall sources remain under `art_source/frostfall/`,
+including `refined_heroes/`, `refined_enemies/` and `refined_environment/`, with
+SHA-256 metadata. All ten winter actors retain `actions16`, explicit integer
+crops and foot pivots. `preview_bounds` fits menu silhouettes without shrinking
+for transparent animation gutters. Portrait/icon pixels retain their mappings.
+
+`scripts/frostfall_motion.gd` supplies pure winter render transforms, including
+Sky Vault's arc; the release event still owns logical movement and damage.
+Winter environment routing begins at stage index 24, after Inferno and Sky Ruins.
+Six 1536 × 1024 panoramas, the 2172 × 724 road, foreground depth and 54 snow
+particles retain their aspect ratios and clipping. Pause/×2 use the existing
+clock; Reduce Motion disables decorative transforms and freezes snow.
+
+## Verification and delivery
+
+Run `tools/build_assets.py --check` and `tools/run_checks.py` with output
+`docs/qa/v27_corrected`. Retain the earlier suites alongside Frostfall and save
+integration checks. `tools/capture_v27_corrected.gd` creates combined-region,
+combat and practice stills under `previews/v27_corrected`, using a temporary XDG
+profile and a graphical display. See `VALIDATION.md` for actual executed results;
+do not infer mobile/Web exports or hardware performance from desktop checks.
+
+Original `docs/qa/v27`, `docs/qa/v27_refined` and their previews remain historical
+records of the published pre-correction work. Earlier v21–v26 QA and source art
+are retained with the merge. Keep Godot `.uid` files; exclude caches, player saves,
+recordings and builds. `MANIFEST.json` remains the original v20 inventory. The
+user authorized correction and push on the existing v27 branch.

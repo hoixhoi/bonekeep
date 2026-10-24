@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE awakening_ignition png=0 world_restore=true render_anchor=true awakening=0.15686274509804
+CAPTURE awakening_roar png=0 world_restore=true render_anchor=true awakening=0.47058823529412
+CAPTURE awakening_outward_sweep png=0 world_restore=true render_anchor=true awakening=0.84313725490196
+CAPTURE awakened_persistent_aura png=0 world_restore=true render_anchor=true awakening=-1.0
+CAPTURE awakened_slam_warning png=0 world_restore=true render_anchor=true awakening=-1.0
+CAPTURE paused_awakening png=0 world_restore=true render_anchor=true awakening=0.47058823529412
+CAPTURE reduced_motion_awakening png=0 world_restore=true render_anchor=true awakening=0.47058823529412
+CAPTURE defeat_clears_awakening png=0 world_restore=true render_anchor=true awakening=-1.0

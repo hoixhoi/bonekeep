@@ -1,3 +1,13 @@
+# v27.2.0 — restore v26 continuity
+
+- Integrated the complete v26 history, retaining Boss effects, wolf fire/awakening, campaign reactions, Inferno Bastion and Sky Ruins.
+- Appended Frostfall as stages 25–30, with Frostfall Keep at chapter 28 and winter heroes at IDs 16–19. Existing v26 hero, skill and stage IDs remain intact; totals are thirty stages, twenty heroes and forty skill slots.
+- Added explicit migration for published 27.0.0/27.1.0 schema-4 saves, while preserving v26 save entries and padding new winter slots. Wallet, preferences and the save directory remain unchanged.
+- Combined campaign/training navigation and party selection across all five regions. Retained both winter MP skills alongside existing heroes' charge-based right responses.
+- Retained the refined sixteen-pose winter art, motion, menu sizing and layered snow scenery. Corrected evidence uses docs/qa/v27_corrected and previews/v27_corrected; see VALIDATION.md for actual results.
+
+- Validation: all 21 suites pass 5,368 assertions; 32 desktop PNGs pass draw/save checks. Inferno/Sky journey outcomes match the final v26 logs exactly.
+
 # v27.1.0 — Frostfall animation and scenery refinement
 
 - Expanded all ten winter actors from five to sixteen authored poses, with distinct walks, attack/cast phases, hurt, fall, defeat and victory. Existing portraits, skill icons and original artwork are retained.
@@ -14,6 +24,31 @@
 - Expanded hero training and party selection to twelve heroes and campaign navigation to three chapters. Camp now offers a reward-free Frostfall practice run and the existing Stage 1 trial.
 - Preserved save schema, wallet, old upgrades, party and preferences while extending hero/skill/stage arrays. Practice leaves saved bytes untouched.
 - Godot 4.7.2 validation: 1,571 assertions across twelve suites, asset consistency/source preservation and fourteen desktop-rendered PNGs. Mobile/Web exports were not tested.
+
+# v26.0.0 — Sky Ruins
+
+- Added stages 19–24: Cloudstep Approach, Harpy Aerie, Astral Observatory, Gale Bridge, Aegis Foundry and Sky Ruins, with authored waves, six bosses, rewards and sequential unlocks.
+- Added Valkyrie, Monk, Alchemist and Sniper with eight skills and their four response roles: Aegis Wing/Sidestep, Chi Guard/Guard, Elixir Mist/Recover and Suppress Fire/Disrupt.
+- Added dedicated hero and enemy animation sheets, portraits, skill icons, six floating-citadel environments and a stone floor; all earlier artwork is retained.
+- Expanded campaign/training to four regions and party selection to sixteen heroes. Existing save arrays append four hero ranks, eight skill ranks and six stars while retaining schema 4 and prior progress.
+- Added isolated-save regression, preview and Compatibility capture tools. Actual validation results are recorded in VALIDATION.md.
+
+# v25.0.0 — Inferno Bastion
+
+- Added stages 13–18: Ashen Approach, Ember Gorge, Cinderbridge, Charred Sanctum, Demon Gate and Inferno Bastion, with authored waves, six boss encounters, rewards and unlocks.
+- Added Samurai, Frost Mage, Priest and Beast Tamer, their eight skills, sixteen-pose sprite sheets, portraits and icons. Their right responses provide Guard, Disrupt, Recover and Sidestep with themed effects and a spirit-wolf counter.
+- Added four Inferno enemy types, a demon boss sheet, six scenery crops, a lava floor and a spectral wolf effect. Preserved earlier art and source metadata; new raw images and hashes live under art_source/inferno.
+- Expanded menus to three campaign/hero regions and a twelve-hero picker. Save arrays append four ranks, eight skills and six stars while preserving existing values, IDs and schema 4.
+- Added isolated-save Inferno regression, interactive preview and Compatibility capture tools; retained v24 behavior checks and historical artifacts. No audio, recording, export or ZIP is included.
+
+# v24.0.0 — reaction combat across the campaign
+
+- All twelve normal stages now use the reaction combat controller through `campaign_battle.tscn`, with the saved four-of-eight party, permanent upgrades and options. Camp/Campaign no longer expose TEST STAGE.
+- Right-side responses follow hero identity and party order: Warrior/Paladin Guard, Wizard/Gunner Disrupt, Cleric/Druid Recover, Ranger/Rogue Sidestep. Ordinary skills retain their MP/cooldown/upgrade IDs; responses use two charges. Heroes training now shows the matching response names and charge/power behavior.
+- Retained authored roads, waves, monster rosters, Boss skins/HP/basic damage, rewards and save schema. Ordinary enemies gain kind-based response specials; Stage 1 Fenfang uses the fixed four-move cycle with campaign-scaled special damage. These changes alter campaign special-attack timing and balance.
+- Stages 2–12 retain their original Boss payloads, projectile/status/ward/dive/phase behavior, 9.5-second special cooldown and campaign enrage rate, with telegraphed Guard/Disrupt/Sidestep responses and protection captured into projectile damage.
+- Existing warning/success UI, actual landing recoil/rise/travel, Boss presentation, 3D responses and wolf fire/awakening now run in normal campaign battles. Added campaign integration coverage to the full check runner and seven native Compatibility PNG fixtures for normal stages; results are in `VALIDATION.md`, `docs/qa/v24/` and `previews/v24/`.
+- No new assets, audio, gameplay recordings, exported builds or ZIP. Historical v23 handoff/validation and presentation artifacts remain available.
 
 # v20.0.0-test1 — Boss presentation and Perfect impact
 

@@ -5,10 +5,10 @@ config_version=5
 [application]
 
 config/name="Small Heroes - Crystal Caverns"
-config/version="27.1.0"
+config/version="27.2.0"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/description="v27.1: Refined Frostfall animation and scenery. Six northern stages, ten winter actors with sixteen authored poses, and layered snow landscapes."
+config/description="v27.2: Complete v26 campaign plus Frostfall stages 25-30. Twenty heroes, forty skills, preserved reactions and explicit save migration."
 
 [autoload]
 

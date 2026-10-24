@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real desktop PNGs, source-pose review and clipped stage previews. No recording.
-const OUT = "res://previews/v27_refined"
+const OUT = "res://previews/v27_corrected/pose_review"
 const Fighter = preload("res://scripts/fighter.gd")
 const World = preload("res://scripts/parallax_world.gd")
 const KINDS = ["dragoon","rune_witch","bard","trapper","snow_yeti","ice_wraith","frost_drake","snow_wolf","ice_slime","frost_king"]
@@ -13,7 +13,7 @@ class ReviewCanvas extends Node2D:
 	const CAMERAS = [0.0,1535.0,1536.0,1537.0,4608.0,100000.0]
 	const BACK = Color("#101d31")
 	var kind := "dragoon"
-	var stage := 15
+	var stage := 27
 	var mode := "poses"
 	var preview_rects: Array[Rect2] = []
 
@@ -87,7 +87,7 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	var p: Node = root.get_node("Progress")
 	p.save_path="user://v27_refined_capture.cfg"
-	p.party.assign([8,9,10,11])
+	p.party.assign([16,17,18,19])
 	p.coins=12640
 	p.gems=512
 	menu=load("res://scenes/game.tscn").instantiate()
@@ -95,18 +95,20 @@ func run() -> void:
 	menu.set_process(false)
 	await save_frame("camp")
 	menu.show_page("stages")
-	menu.stage_page=2
-	for i in range(15): p.stars[i]=3
+	menu.stage_page=4
+	for i in range(27): p.stars[i]=3
 	await save_frame("winter_campaign")
-	menu.selected_stage=15
+	menu.selected_stage=27
 	menu.stage_modal=true
 	await save_frame("frostfall_details")
 	menu.show_page("heroes")
-	menu.selected_hero=9
+	menu.hero_page=4
+	menu.selected_hero=17
 	await save_frame("rune_witch_skills")
 	menu.party_modal=true
-	await save_frame("twelve_hero_party")
-	for stage in range(12,18):
+	menu.party_page=2
+	await save_frame("twenty_hero_party")
+	for stage in range(24,30):
 		menu.start_stage(stage,true)
 		var b: Node=menu.battle
 		b.set_process(false)
@@ -117,7 +119,7 @@ func run() -> void:
 			elapsed+=0.1
 		for i in range(30): b._process(0.1)
 		await save_frame("chapter_%02d_combat" % (stage+1))
-		if stage==15:
+		if stage==27:
 			while b.boss.is_empty() and b.state=="battle" and elapsed<600:
 				b._process(0.1)
 				elapsed+=0.1
@@ -139,7 +141,7 @@ func run() -> void:
 		review.kind=kind
 		await save_frame("poses_"+kind,review)
 	review.mode="scenery"
-	for stage in range(12,18):
+	for stage in range(24,30):
 		review.stage=stage
 		await save_frame("scenery_%02d_scroll" % (stage+1),review)
 	var file := FileAccess.open(OUT.path_join("capture_results.json"),FileAccess.WRITE)

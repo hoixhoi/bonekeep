@@ -90,7 +90,7 @@ func check_battle() -> void:
 	battle.camera_x = 120.0
 	battle.clock = 2.7
 	var unit := actor("dragoon")
-	unit["hero_index"] = 8
+	unit["hero_index"] = 16
 	var target := actor("snow_yeti")
 	target["id"] = 100
 	target["pos"] = Vector2(600,760)
@@ -119,7 +119,7 @@ func check_battle() -> void:
 	verify(near_rect(battle._sprite_rect(unit),Rect2(battle._screen(unit["pos"])-original["pivot"]*scale_factor,original["region"].size*scale_factor)),"legacy sprite bounds remain unchanged")
 	unit["kind"] = "dragoon"
 	unit["hero"] = true
-	Fighter.attack(unit,target["id"],17)
+	Fighter.attack(unit,target["id"],33)
 	var start: Vector2 = unit["pos"]
 	var target_hp: int = target["hp"]
 	var landed := Vector2(target["pos"].x-118,target["pos"].y)
@@ -141,7 +141,7 @@ func check_battle() -> void:
 	verify(battle._frost_motion(unit)["offset"] == Vector2.ZERO and not Fighter.tick(unit,0.01),"post-release motion rests on actual feet without a second release")
 	# The render preview follows the same living-target fallback used by release.
 	unit["pos"] = start
-	Fighter.attack(unit,target["id"],17)
+	Fighter.attack(unit,target["id"],33)
 	unit["anim"] = 0.16
 	target["hp"] = 0
 	verify(battle._frost_motion(unit)["ground_offset"] == Vector2.ZERO,"missing living target degrades to an in-place arc")
@@ -164,7 +164,7 @@ func check_simulation() -> void:
 	for reduced in [false,true]:
 		progress.reduce_motion = reduced
 		var battle: Node = load("res://scripts/battle.gd").new()
-		battle.stage_id = 15
+		battle.stage_id = 27
 		battle.practice_run = true
 		battle.reset_game()
 		battle.start_battle()

@@ -1,0 +1,72 @@
+{
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"events": [
+		{
+			"event": "intro",
+			"frame": 0,
+			"time_seconds": 0.0
+		},
+		{
+			"event": "attack_warning",
+			"frame": 47,
+			"time_seconds": 1.56666666666667
+		},
+		{
+			"event": "guard_input",
+			"frame": 95,
+			"time_seconds": 3.16666666666667
+		},
+		{
+			"event": "perfect_contact",
+			"frame": 100,
+			"time_seconds": 3.33333333333333
+		},
+		{
+			"event": "enrage_threshold_damage",
+			"frame": 153,
+			"time_seconds": 5.1
+		},
+		{
+			"event": "enrage_awakening",
+			"frame": 153,
+			"time_seconds": 5.1
+		},
+		{
+			"event": "enraged_attack_warning",
+			"frame": 192,
+			"time_seconds": 6.4
+		},
+		{
+			"event": "enraged_guard_input",
+			"frame": 233,
+			"time_seconds": 7.76666666666667
+		},
+		{
+			"event": "boss_defeat",
+			"frame": 300,
+			"time_seconds": 10.0
+		}
+	],
+	"final_state": "won",
+	"fps": 30,
+	"party_hp_unchanged": true,
+	"passed": true,
+	"perfect_count": 2,
+	"saw_contact": true,
+	"saw_enrage": true,
+	"saw_persistent_aura": true,
+	"saw_shockwave": true,
+	"saw_warning": true,
+	"showcase_setup": true,
+	"simulation_frames": 420
+}

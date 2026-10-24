@@ -4,21 +4,23 @@ signal menu_requested
 ## Small Heroes: Windridge Pass. All coordinates use the 864 x 1536 canvas.
 
 const Frost = preload("res://scripts/frostfall_data.gd")
+const Inferno = preload("res://scripts/inferno_content.gd")
+const SkyContent = preload("res://scripts/sky_ruins_content.gd")
 const Ui = preload("res://scripts/ui_assets.gd")
 const CHARACTERS = Ui.CAMP_CAST
 const GOLD = Color("#e8c47c")
 const PALE = Color("#f3edd6")
 const NAVY = Color("#081526")
-const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Frost.HERO_NAMES
-const HERO_KINDS = ["warrior", "wizard", "cleric", "ranger", "paladin", "rogue", "druid", "gunner"] + Frost.HERO_KINDS
-const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Frost.HP
-const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + Frost.MP
-const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Frost.LEVEL
+const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Inferno.HERO_NAMES + SkyContent.HERO_NAMES + Frost.HERO_NAMES
+const HERO_KINDS = ["warrior", "wizard", "cleric", "ranger", "paladin", "rogue", "druid", "gunner", "samurai", "frost_mage", "priest", "beast_tamer", "valkyrie", "monk", "alchemist", "sniper"] + Frost.HERO_KINDS
+const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP + SkyContent.HERO_HP + Frost.HP
+const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + [100.0, 420.0, 380.0, 280.0] + [120.0, 100.0, 152.0, 128.0] + Frost.MP
+const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL + SkyContent.HERO_LEVEL + Frost.LEVEL
 const HERO_POS = [Vector2(135, 507), Vector2(103, 662), Vector2(102, 815), Vector2(170, 936)]
 const HERO_HEIGHTS = [145.0, 154.0, 164.0, 147.0]
-const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Frost.ATTACK
-const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + Frost.RATE
-const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + Frost.COLORS
+const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK + SkyContent.HERO_ATTACK + Frost.ATTACK
+const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + [1.15, 1.65, 1.85, 1.25] + [1.25, 1.10, 1.70, 1.45] + Frost.RATE
+const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + [Color("#ff6d62"), Color("#74daff"), Color("#ffdb73"), Color("#8bebb6")] + [Color("#85dcff"), Color("#ffd260"), Color("#9af64e"), Color("#ff796c")] + Frost.COLORS
 # Atlas regions preserve the generated alpha; no characters are baked into the scene.
 const REGIONS = {
 	"warrior": Rect2(21, 146, 426, 264), "wizard": Rect2(451, 124, 311, 274),
@@ -27,16 +29,16 @@ const REGIONS = {
 	"skeleton": Rect2(435, 480, 269, 262), "wolf": Rect2(771, 528, 438, 226),
 	"necromancer": Rect2(1271, 415, 310, 339), "slime": Rect2(1710, 606, 202, 140)
 }
-const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + Frost.SKILL_NAMES
-const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + Frost.SKILL_LINES
-const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + Frost.COST
-const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + Frost.COOLDOWN
-const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + Frost.ENEMY_TYPES
+const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + ["Blade Storm", "Guard Stance", "Ice Lance", "Blizzard", "Holy Light", "Sanctuary", "Whip Lash", "Summon Fang"] + ["Sky Pierce", "Aegis Wing", "Meteor Fist", "Chi Guard", "Acid Flask", "Elixir Mist", "Piercing Shot", "Suppress Fire"] + Frost.SKILL_NAMES
+const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + [["Blade", "Storm"], ["Guard", "Stance"], ["Ice Lance", ""], ["Blizzard", ""], ["Holy", "Light"], ["Sanctuary", ""], ["Whip", "Lash"], ["Summon", "Fang"]] + [["Sky", "Pierce"], ["Aegis", "Wing"], ["Meteor", "Fist"], ["Chi", "Guard"], ["Acid", "Flask"], ["Elixir", "Mist"], ["Piercing", "Shot"], ["Suppress", "Fire"]] + Frost.SKILL_LINES
+const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + [28.0, 0.0, 38.0, 0.0, 40.0, 0.0, 26.0, 0.0] + [28.0, 0.0, 24.0, 0.0, 30.0, 0.0, 32.0, 0.0] + Frost.COST
+const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + [8.0, 11.0, 9.0, 11.0, 12.0, 12.0, 7.0, 10.0] + [8.0, 10.0, 7.0, 11.0, 9.0, 12.0, 9.0, 11.0] + Frost.COOLDOWN
+const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + ["flame_imp", "lava_slime", "fire_drake", "hellhound"] + ["gargoyle", "harpy", "arcane_eye", "whirlwind", "brass_automaton"] + Frost.ENEMY_TYPES
 const ENEMY_POS = [Vector2(615, 529), Vector2(580, 653), Vector2(779, 604), Vector2(585, 809), Vector2(703, 738), Vector2(773, 835), Vector2(657, 932), Vector2(764, 901)]
-const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + Frost.ENEMY_HEIGHT
-const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + Frost.ENEMY_HP
-const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + Frost.ENEMY_DAMAGE
-const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + Frost.ENEMY_RATE
+const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + [150.0, 115.0, 225.0, 190.0] + [236.0, 210.0, 176.0, 185.0, 235.0] + Frost.ENEMY_HEIGHT
+const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + [290, 360, 420, 390] + [440, 350, 340, 360, 520] + Frost.ENEMY_HP
+const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + [32, 34, 40, 38] + [39, 35, 37, 35, 43] + Frost.ENEMY_DAMAGE
+const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + [2.3, 2.8, 2.6, 1.95] + [2.65, 1.95, 2.6, 2.25, 2.9] + Frost.ENEMY_RATE
 
 const Fighter = preload("res://scripts/fighter.gd")
 const FrostMotion = preload("res://scripts/frostfall_motion.gd")
@@ -45,10 +47,10 @@ const Projectile = preload("res://scripts/projectile.gd")
 const World = preload("res://scripts/parallax_world.gd")
 const FORMATION = [Vector2(310,718),Vector2(170,637),Vector2(92,844),Vector2(172,797)]
 const TRAVEL_SPEED = 96.0
-const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + Frost.REACH
-const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + Frost.MOVE
-const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + Frost.HEIGHT
-const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + Frost.SKILL_REACH
+const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + [105.0, 360.0, 310.0, 275.0] + [138.0, 96.0, 345.0, 440.0] + Frost.REACH
+const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + [132.0, 113.0, 110.0, 125.0] + [130.0, 139.0, 115.0, 119.0] + Frost.MOVE
+const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + [148.0, 150.0, 158.0, 145.0] + [163.0, 151.0, 148.0, 149.0] + Frost.HEIGHT
+const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + [205.0, 900.0, 525.0, 530.0, 900.0, 900.0, 385.0, 900.0] + [540.0, 900.0, 185.0, 900.0, 500.0, 900.0, 620.0, 600.0] + Frost.SKILL_REACH
 var road = RoadStage.new()
 var stage_id := 0
 var max_waves := 2
@@ -102,7 +104,7 @@ func reset_game() -> void:
 		collection.clear()
 	boss = {}
 	for i in range(4):
-		var roster: int = 8+i if practice_run else Progress.party[i]
+		var roster: int = Frost.HERO_OFFSET+i if practice_run else Progress.party[i]
 		hero_max_hp.append(HERO_MAX_HP[roster] if practice_run else Progress.hero_hp(roster))
 		hero_max_mp.append(float(HERO_MAX_MP[roster]) if practice_run else Progress.hero_mp(roster))
 		hero_levels.append(HERO_LEVELS[roster] if practice_run else Progress.hero_level(roster))
@@ -178,11 +180,14 @@ func _step(dt: float) -> void:
 	for h in heroes:
 		if h["hp"] > 0:
 			h["mp"] = minf(hero_max_mp[h["id"]],h["mp"] + 5.0*dt)
+	for h in heroes:
 		if h.get("valor_time",0.0) > 0:
 			h["valor_time"] = maxf(0,h["valor_time"]-dt)
 	for u in heroes + enemies:
 		if Fighter.tick(u,dt):
 			_release_action(u)
+		_tick_acid(u,dt)
+		_tick_elixir(u,dt)
 		if u["hero"] and u["hp"] > 0 and u["regen_time"] > 0:
 			u["regen_time"] = maxf(0,u["regen_time"]-dt)
 			u["regen_tick"] -= dt
@@ -312,8 +317,12 @@ func _spawn_encounter() -> void:
 	stats["encounters"] += 1
 	var stage: Dictionary = Progress.STAGES[stage_id]
 	var roster: Array = stage["roster"]
-	if stage_id >= 12:
-		roster = Frost.ENCOUNTERS[stage_id-12][wave-1]
+	if stage_id >= Frost.STAGE_OFFSET:
+		roster = Frost.ENCOUNTERS[stage_id-Frost.STAGE_OFFSET][wave-1]
+	elif stage_id >= 18:
+		roster = SkyContent.ENCOUNTERS[stage_id-18][wave-1]
+	elif stage_id >= 12:
+		roster = Inferno.ENCOUNTERS[stage_id-12][wave-1]
 	elif stage_id >= 6:
 		roster = Progress.CAVE_ENCOUNTERS[stage_id-6][wave-1]
 	var count := mini(roster.size(),mini(6,3 + (stage_id+1)/2))
@@ -322,9 +331,9 @@ func _spawn_encounter() -> void:
 		var source: int = roster[i if stage_id >= 6 else (i+(wave-1)*2) % roster.size()]
 		var hp := roundi(ENEMY_HP[source] * stage["hp"] * (0.72+0.1*wave))
 		var kind: String = ENEMY_TYPES[source]
-		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","ice_wraith","frost_drake"] else (100.0 if kind in ["golem","snow_yeti"] else (91.0 if kind in ["orc","wolf","snow_wolf"] else 75.0))
+		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","flame_imp","fire_drake","arcane_eye","whirlwind","ice_wraith","frost_drake"] else (100.0 if kind in ["golem","gargoyle","brass_automaton","snow_yeti"] else (91.0 if kind in ["orc","wolf","hellhound","snow_wolf"] else 75.0))
 		var pos := Vector2(camera_x+925+(i/3)*130,[675,797,866,623,752,838][i])
-		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind in ["bat","frost_drake"] else (88 if kind in ["wolf","snow_wolf"] else 72),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
+		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind in ["bat","harpy","whirlwind","frost_drake"] else (98 if kind == "hellhound" else (88 if kind in ["wolf","snow_wolf"] else 72)),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
 		enemies.append(e)
 		next_enemy_id += 1
 		wave_max_hp += hp
@@ -375,10 +384,10 @@ func _release_action(u: Dictionary) -> void:
 		return
 	var target := _find_unit(u["target"])
 	if target.is_empty() or target["hp"] <= 0: return
-	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else (Color("#86e7ff") if stage_id >= 12 else Color("#ef80c7"))
 	var damage: int = roundi(u["damage"] * (1.0+u.get("valor_bonus",0.25) if u.get("valor_time",0.0) > 0 else 1.0))
+	var color: Color = HERO_COLORS[u["hero_index"]] if u["hero"] else (Color("#86e7ff") if stage_id >= Frost.STAGE_OFFSET else (Color("#ff943e") if u.kind in ["flame_imp","fire_drake"] else (Color("#7bdcff") if u.kind in ["storm_dragon","whirlwind"] else Color("#ef80c7"))))
 	if u["reach"] > 160:
-		var kind := "arrow" if u["kind"] in ["ranger","trapper"] else ("pellet" if u["kind"] == "gunner" else ("dark" if not u["hero"] else "bolt"))
+		var kind := "arrow" if u["kind"] in ["ranger","trapper"] else ("pellet" if u["kind"] in ["gunner","sniper"] else ("fireball" if u.kind in ["flame_imp","fire_drake"] else ("storm" if u.kind == "storm_dragon" else ("dark" if not u["hero"] else "bolt"))))
 		_launch(u,target,damage,kind,color)
 	elif u["pos"].distance_to(target["pos"]) <= _reach(u,target)+14:
 		stats["melee_hits"] += 1
@@ -396,7 +405,7 @@ func _tick_projectiles(dt: float) -> void:
 		if Projectile.step(shot,target,dt):
 			if not target.is_empty() and target["hp"] > 0:
 				stats["projectile_hits"] += 1
-				_hurt(target,shot["damage"],shot["color"])
+				_projectile_hit(shot,target)
 				_fx("impact",target["pos"]+Vector2(0,-60),target["pos"]+Vector2(0,-60),shot["color"],0.3)
 				if shot["skill"] == 2:
 					for other in enemies:
@@ -413,6 +422,55 @@ func _tick_projectiles(dt: float) -> void:
 			projectiles.remove_at(i)
 		elif shot["life"] <= 0:
 			projectiles.remove_at(i)
+
+func _projectile_hit(shot: Dictionary, target: Dictionary) -> void:
+	_hurt(target,shot["damage"],shot["color"])
+	if shot.skill == 18 and target.hp > 0:
+		target.root = maxf(target.root, 0.65 if target.boss else 1.8)
+		_fx("ice_burst", target.pos, target.pos + Vector2(0,-65), shot.color, 0.65)
+	elif shot.skill == 28:
+		_apply_acid(target,28)
+		_fx("acid",target.pos,target.pos+Vector2(0,-55),shot.color,0.8)
+		for other in enemies:
+			if other.hp > 0 and other.id != target.id and other.pos.distance_to(target.pos) < 150:
+				_hurt(other,_skill_value(28,70),shot.color)
+				_apply_acid(other,28)
+	elif shot.skill == 30:
+		var origin: Vector2 = shot.pierce_origin
+		var axis: Vector2 = (target.pos-origin).normalized()
+		for other in enemies:
+			var offset: Vector2 = other.pos-target.pos
+			if other.hp > 0 and other.id != target.id and offset.dot(axis) > 0 and offset.dot(axis) <= 280 and absf(offset.cross(axis)) <= 65:
+				_hurt(other,_skill_value(30,115),shot.color)
+				_fx("rifle",target.pos+Vector2(0,-65),other.pos+Vector2(0,-65),shot.color,0.25)
+
+func _apply_acid(target: Dictionary, skill: int) -> void:
+	if target.hp <= 0: return
+	# Refresh one bounded three-tick effect; repeated flasks never stack timers.
+	target.acid_ticks = 3
+	target.acid_tick = 1.0
+	target.acid_damage = _skill_value(skill,20)
+
+func _tick_acid(u: Dictionary, dt: float) -> void:
+	if u.hp <= 0 or u.get("acid_ticks",0) <= 0: return
+	u.acid_tick -= dt
+	if u.acid_tick <= 0.00001:
+		u.acid_tick += 1.0
+		u.acid_ticks -= 1
+		_hurt(u,u.acid_damage,Color("#a7f54e"))
+		_fx("acid",u.pos,u.pos+Vector2(0,-45),Color("#a7f54e"),0.3)
+
+func _tick_elixir(u: Dictionary, dt: float) -> void:
+	if u.get("elixir_ticks",0) <= 0: return
+	if u.hp <= 0:
+		u.elixir_ticks = 0
+		return
+	u.elixir_tick -= dt
+	if u.elixir_tick <= 0.00001:
+		u.elixir_tick += 1.0
+		u.elixir_ticks -= 1
+		u.hp = mini(u.max_hp,u.hp+u.elixir_amount)
+		_fx("elixir",u.pos,u.pos+Vector2(0,-55),Color("#a7f54e"),0.25)
 
 func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 	if u["hp"] <= 0: return
@@ -435,11 +493,19 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 			u["rewarded"] = true
 
 func _boss_special(u: Dictionary) -> void:
+	if stage_id >= Frost.STAGE_OFFSET:
+		stats["boss_specials"] += 1
+		_frost_boss_special(u)
+		return
 	stats["boss_specials"] += 1
 	var color := Color("#c886ff")
+	if stage_id >= 18:
+		_sky_boss_special(u)
+		return
 	if stage_id >= 12:
-		_frost_boss_special(u)
-	elif stage_id <= 2:
+		_inferno_boss_special(u)
+		return
+	if stage_id <= 2:
 		var target := _find_unit(u["target"])
 		if not target.is_empty() and target["hp"] > 0:
 			if stage_id == 0:
@@ -507,11 +573,90 @@ func _boss_special(u: Dictionary) -> void:
 				_launch(u,h,roundi(u["damage"]*1.1),"dark",Color("#84e2ff") if stage_id in [3,6,8] else color)
 		_fx("ward",u["pos"],u["pos"]+Vector2(0,-100),color,0.8)
 
+func _inferno_boss_special(u: Dictionary) -> void:
+	var fire := Color("#ff943e")
+	match stage_id:
+		12, 14: # Imp volleys / dragon breath can be interrupted before release.
+			for h in heroes:
+				if h.hp > 0:
+					_launch(u, h, roundi(u.damage * (1.25 if stage_id == 14 else 1.05)), "fireball", fire)
+			_fx("cleave", u.pos + Vector2(-90,-90), u.pos + Vector2(-260,-55), fire, 0.65)
+		13: # The hound leaps onto the back line; Sidestep avoids the impact.
+			var farthest: Dictionary = {}
+			for h in heroes:
+				if h.hp > 0 and (farthest.is_empty() or h.pos.distance_to(u.pos) > farthest.pos.distance_to(u.pos)):
+					farthest = h
+			if not farthest.is_empty():
+				u.pos = farthest.pos + Vector2(104,-12)
+				for h in heroes:
+					if h.hp > 0 and h.pos.distance_to(u.pos) < 190:
+						_hurt(h, roundi(u.damage * 1.65), fire)
+				_fx("cleave", u.pos + Vector2(-70,-55), farthest.pos, fire, 0.65)
+		15: # Eruption hits the party through the shared block/dodge context.
+			for h in heroes:
+				if h.hp > 0:
+					_hurt(h, roundi(u.damage * 1.15), fire)
+					_fx("eruption", h.pos, h.pos + Vector2(0,-100), fire, 0.8)
+		16, 17:
+			for h in heroes:
+				if h.hp <= 0: continue
+				if h.pos.distance_to(u.pos) < 245:
+					_hurt(h, roundi(u.damage * 1.7), fire)
+				else:
+					_launch(u, h, roundi(u.damage * (1.15 if u.enraged and stage_id == 17 else 0.75)), "fireball", fire)
+				if u.enraged and stage_id == 17:
+					_fx("eruption", h.pos, h.pos + Vector2(0,-100), fire, 0.75)
+			_fx("cleave", u.pos + Vector2(-110,-50), u.pos, fire, 0.8)
+
+func _sky_boss_special(u: Dictionary) -> void:
+	var storm := Color("#7bdcff")
+	match stage_id:
+		18: # A stone-wing shockwave: Guard and Aegis Wing both protect.
+			for h in heroes:
+				if h.hp > 0:
+					_hurt(h,roundi(u.damage*1.2),storm)
+					_fx("impact",h.pos,h.pos+Vector2(0,-45),storm,0.65)
+			_fx("cleave",u.pos+Vector2(-95,-55),u.pos,storm,0.7)
+		19: # The matriarch dives toward the farthest living ally.
+			var farthest: Dictionary = {}
+			for h in heroes:
+				if h.hp > 0 and (farthest.is_empty() or h.pos.distance_to(u.pos) > farthest.pos.distance_to(u.pos)):
+					farthest = h
+			if not farthest.is_empty():
+				u.pos = farthest.pos+Vector2(105,-16)
+				for h in heroes:
+					if h.hp > 0 and h.pos.distance_to(u.pos) < 205:
+						_hurt(h,roundi(u.damage*1.6),Color("#da9cff"))
+				_fx("aegis_wing",u.pos,u.pos+Vector2(-80,-65),Color("#da9cff"),0.7)
+		20: # The eye's interruptible arcane bolts travel to their real targets.
+			for h in heroes:
+				if h.hp > 0:
+					_launch(u,h,roundi(u.damage*1.15),"dark",Color("#d79cff"))
+			_fx("ward",u.pos,u.pos+Vector2(0,-100),Color("#d79cff"),0.7)
+		21: # A party-wide gale, dodgeable without moving heroes artificially.
+			for h in heroes:
+				if h.hp > 0:
+					_hurt(h,roundi(u.damage*1.15),storm)
+					_fx("gale",h.pos,h.pos+Vector2(0,-90),storm,0.7)
+		22: # Front-line hammer plus rear-line energy fire uses shared protection.
+			for h in heroes:
+				if h.hp <= 0: continue
+				if h.pos.distance_to(u.pos) < 240:
+					_hurt(h,roundi(u.damage*1.6),Color("#ffd171"))
+				else:
+					_launch(u,h,roundi(u.damage*0.85),"storm",storm)
+			_fx("meteor",u.pos+Vector2(-55,-35),u.pos+Vector2(-120,-45),Color("#ffd171"),0.7)
+		23: # Interrupt the lightning breath; enrage strengthens only this payload.
+			for h in heroes:
+				if h.hp > 0:
+					_launch(u,h,roundi(u.damage*(1.4 if u.enraged else 1.1)),"storm",storm)
+			_fx("thunder",u.pos+Vector2(-60,-u.height*0.65),u.pos+Vector2(-310,-60),storm,0.65)
+
 func _frost_boss_special(u: Dictionary) -> void:
 	var ice := Color("#86e7ff")
 	var power := 1.25 if u["enraged"] else 1.0
 	match stage_id:
-		12:
+		24:
 			var target := _target(u)
 			if target.is_empty(): return
 			u["pos"] = target["pos"] + Vector2(104,-12)
@@ -519,15 +664,15 @@ func _frost_boss_special(u: Dictionary) -> void:
 				if h["hp"] > 0 and h["pos"].distance_to(u["pos"]) < 195:
 					_hurt(h,roundi(u["damage"]*1.6*power),ice)
 			_fx("frost",u["pos"],target["pos"],ice,0.7)
-		14:
+		26:
 			u["shield"] = mini(420,u["shield"]+300)
 			for h in heroes:
 				if h["hp"] > 0:
 					_launch(u,h,roundi(u["damage"]*1.05*power),"dark",ice)
 					h["root"] = maxf(h["root"],1.1)
 			_fx("sigil",u["pos"],u["pos"]+Vector2(0,-80),ice,0.8)
-		15,16:
-			if stage_id == 16: u["shield"] = mini(480,u["shield"]+260)
+		27,28:
+			if stage_id == 28: u["shield"] = mini(480,u["shield"]+260)
 			for h in heroes:
 				if h["hp"] <= 0: continue
 				if h["pos"].distance_to(u["pos"]) < 245:
@@ -539,7 +684,7 @@ func _frost_boss_special(u: Dictionary) -> void:
 			for h in heroes:
 				if h["hp"] <= 0: continue
 				_launch(u,h,roundi(u["damage"]*1.05*power),"dark",ice)
-				if stage_id == 17 and u["enraged"]:
+				if stage_id == 29 and u["enraged"]:
 					_launch(u,h,roundi(u["damage"]*0.45),"dark",Color("#c9abff"))
 			_fx("sigil",u["pos"],u["pos"]+Vector2(0,-110),ice,0.85)
 
@@ -547,7 +692,7 @@ func _skill_value(skill: int, amount: int) -> int:
 	return amount if practice_run else roundi(amount*Progress.skill_power(skill))
 
 func _skill_range(skill: int) -> float:
-	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16] and road.phase == "boss" else 0.0)
+	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16,26,32] and road.phase == "boss" else 0.0)
 
 func can_cast(hero: int, slot: int) -> bool:
 	if hero < 0 or hero > 3 or slot < 0 or slot > 1: return false
@@ -555,7 +700,7 @@ func can_cast(hero: int, slot: int) -> bool:
 	var id: int = h["hero_index"]*2+slot
 	if state != "battle" or paused or h["hp"] <= 0 or h["cd"][slot] > 0 or h["mp"] < COST[id]: return false
 	if h["stun"] > 0 or h["state"] in ["cast","revive"]: return false
-	return id in [4,5,9,13,20,21] or not _target(h,_skill_range(id)).is_empty()
+	return id in [4,5,9,13,20,36,37] or not _target(h,_skill_range(id)).is_empty()
 
 func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	if not can_cast(hero,slot):
@@ -574,7 +719,7 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 
 func _release_skill(h: Dictionary, id: int) -> void:
 	var target := _find_unit(h["target"])
-	if id not in [4,5,9,13,20,21] and (target.is_empty() or target["hp"] <= 0):
+	if id not in [4,5,9,13,20,36,37] and (target.is_empty() or target["hp"] <= 0):
 		target = _target(h,_skill_range(id))
 	var color: Color = HERO_COLORS[h["hero_index"]]
 	match id:
@@ -672,32 +817,67 @@ func _release_skill(h: Dictionary, id: int) -> void:
 				_launch(h,available[pellet%available.size()],_skill_value(id,38),"pellet",color,id)
 		15:
 			if not target.is_empty(): _launch(h,target,_skill_value(id,125),"grenade",Color("#ffa76f"),id)
-		16,17:
+		16: # Blade Storm: a red arc cuts the nearby enemy line.
+			for e in enemies:
+				if e.hp > 0 and h.pos.distance_to(e.pos) <= _skill_range(id) + 30:
+					_hurt(e, _skill_value(id, 155), color)
+					_fx("cleave", h.pos + Vector2(20,-65), e.pos + Vector2(0,-60), color, 0.65)
+		18:
+			if not target.is_empty(): _launch(h, target, _skill_value(id, 180), "ice_lance", color, id)
+		20: # Holy Light heals living allies; Sanctuary owns revival.
+			for ally in heroes:
+				if ally.hp <= 0: continue
+				var amount := mini(_skill_value(id, 105), ally.max_hp - ally.hp)
+				ally.hp += amount
+				if amount > 0: _float(ally.pos + Vector2(0,-100), "+%d" % amount, color)
+				_fx("holy_light", ally.pos, ally.pos + Vector2(0,-70), color, 0.85)
+		22:
+			if target.is_empty() or h.pos.distance_to(target.pos) > _skill_range(id) + 30: return
+			_hurt(target, _skill_value(id, 130), color)
+			target.root = maxf(target.root, 0.5 if target.boss else 1.5)
+			_fx("whip", h.pos + Vector2(20,-60), target.pos + Vector2(0,-65), color, 0.55)
+		24:
+			if not target.is_empty(): _launch(h,target,_skill_value(id,185),"sky_spear",color,id)
+		26:
+			if target.is_empty() or h.pos.distance_to(target.pos) > _skill_range(id)+30: return
+			_hurt(target,_skill_value(id,165),color)
+			_fx("meteor",h.pos+Vector2(25,-65),target.pos+Vector2(0,-60),color,0.55)
+			for other in enemies:
+				if other.hp > 0 and other.id != target.id and other.pos.distance_to(target.pos) < 155:
+					_hurt(other,_skill_value(id,85),color)
+		28:
+			if not target.is_empty(): _launch(h,target,_skill_value(id,125),"acid_flask",color,id)
+		30:
+			if not target.is_empty():
+				_launch(h,target,_skill_value(id,205),"piercing",color,id)
+				projectiles.back().pierce_origin = h.pos
+
+		32,33:
 			if target.is_empty(): return
-			if id == 17:
+			if id == 33:
 				h["pos"].x = clampf(target["pos"].x-118,camera_x+48,camera_x+1100)
 				h["pos"].y = clampf(target["pos"].y,605,885)
 				h["evade"] = 1.6
 			if h["pos"].distance_to(target["pos"]) > _skill_range(id)+20: return
-			_hurt(target,_skill_value(id,205 if id == 16 else 245),color)
+			_hurt(target,_skill_value(id,205 if id == 32 else 245),color)
 			_fx("lance",h["pos"]+Vector2(10,-70),target["pos"]+Vector2(0,-65),color,0.55)
-			if id == 16:
+			if id == 32:
 				for e in enemies:
 					if e["hp"] > 0 and e != target and e["pos"].distance_to(target["pos"]) < 150:
 						_hurt(e,_skill_value(id,85),color)
-		18,19,23:
+		34,35,39:
 			if target.is_empty(): return
-			var radius := 190.0 if id == 19 else 155.0
+			var radius := 190.0 if id == 35 else 155.0
 			for e in enemies:
 				if e["hp"] <= 0 or e["pos"].distance_to(target["pos"]) > radius or h["pos"].distance_to(e["pos"]) > _skill_range(id): continue
-				_hurt(e,_skill_value(id,180 if id == 19 else (120 if id == 18 else 90)),color)
+				_hurt(e,_skill_value(id,180 if id == 35 else (120 if id == 34 else 90)),color)
 				if e["hp"] <= 0: continue
-				if id == 19:
+				if id == 35:
 					e["stun"] = maxf(e["stun"],0.45 if e["boss"] else 1.25)
 				else:
-					e["root"] = maxf(e["root"],0.8 if e["boss"] else (3.0 if id == 23 else 2.2))
-			_fx("snare" if id == 23 else "sigil",h["pos"]+Vector2(0,-65),target["pos"]+Vector2(0,-45),Color("#c58aff") if id == 19 else Color("#8be5ff"),0.85)
-		20:
+					e["root"] = maxf(e["root"],0.8 if e["boss"] else (3.0 if id == 39 else 2.2))
+			_fx("snare" if id == 39 else "sigil",h["pos"]+Vector2(0,-65),target["pos"]+Vector2(0,-45),Color("#c58aff") if id == 35 else Color("#8be5ff"),0.85)
+		36:
 			for ally in heroes:
 				var down: bool = ally["hp"] <= 0
 				var amount := mini(_skill_value(id,165),ally["max_hp"]-ally["hp"])
@@ -713,7 +893,7 @@ func _release_skill(h: Dictionary, id: int) -> void:
 				ally["regen_amount"] = _skill_value(id,24)
 				if amount > 0: _float(ally["pos"]+Vector2(0,-100),"+%d" % amount,color)
 				_fx("music",ally["pos"],ally["pos"]+Vector2(0,-70),color,1.0)
-		21:
+		37:
 			var bonus := 0.25 * (1.0 if practice_run else Progress.skill_power(id))
 			for ally in heroes:
 				if ally["hp"] <= 0: continue
@@ -721,7 +901,7 @@ func _release_skill(h: Dictionary, id: int) -> void:
 				ally["valor_bonus"] = bonus
 				_fx("music",ally["pos"],ally["pos"]+Vector2(0,-85),GOLD,1.0)
 			_notice("VALOR ANTHEM • PARTY ATTACK +%d%%" % roundi(bonus*100),1.8)
-		22:
+		38:
 			var available: Array[Dictionary] = []
 			for e in enemies:
 				if e["hp"] > 0 and h["pos"].distance_to(e["pos"]) <= _skill_range(id): available.append(e)
@@ -729,23 +909,36 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			for i in range(mini(3,available.size())):
 				_launch(h,available[i],_skill_value(id,150),"arrow",color,id)
 
+func _auto_frost_cast() -> bool:
+	for slot in range(heroes.size()):
+		if heroes[slot]["hero_index"] == 18 and _party_max()-_party_hp() > _skill_value(36,80):
+			if use_skill(slot,0,false): return true
+	if road.phase == "travel": return false
+	for slot in range(heroes.size()):
+		if heroes[slot]["hero_index"] == 18 and heroes[slot].get("valor_time",0.0) <= 0:
+			if use_skill(slot,1,false): return true
+	for slot in [1,3,0,2]:
+		if heroes[slot]["hero_index"] < Frost.HERO_OFFSET or heroes[slot]["hero_index"] == 18: continue
+		for skill in range(2):
+			if use_skill(slot,skill,false): return true
+	return false
+
 func _auto_cast() -> void:
+	if _auto_frost_cast(): return
 	for slot in range(4):
 		var roster: int = heroes[slot]["hero_index"]
 		var healing_slot := 1 if roster == 6 else 0
 		var heal_id: int = roster*2+healing_slot
-		if roster in [2,6,10] and _party_max()-_party_hp() > _skill_value(heal_id,80) and use_skill(slot,healing_slot,false): return
+		if roster in [2,6] and _party_max()-_party_hp() > _skill_value(heal_id,80) and use_skill(slot,healing_slot,false): return
 	if road.phase == "travel": return
-	for slot in range(4):
-		if heroes[slot]["hero_index"] == 10 and heroes[slot].get("valor_time",0.0) <= 0 and use_skill(slot,1,false): return
 	var shields := 0
 	for h in heroes: shields += h["shield"]
 	if shields < 60:
 		for slot in range(4):
 			if heroes[slot]["hero_index"] in [2,4] and use_skill(slot,1,false): return
 	for slot in [1,3,0,2]:
+		if heroes[slot]["hero_index"] >= Frost.HERO_OFFSET: continue
 		for skill in range(2):
-			if heroes[slot]["hero_index"] == 10: continue
 			if heroes[slot]["hero_index"] in [2,4,6] and skill == 1: continue
 			if use_skill(slot,skill,false): return
 
@@ -856,7 +1049,7 @@ func _draw_cards() -> void:
 		draw_rect(Rect2(x + 8, 1083, 88, 138), Color("#122642"))
 		var portrait: Dictionary = Fighter.portrait(h["kind"])
 		draw_texture_rect_region(portrait["texture"],Rect2(x + 9,1084,85,136),portrait["region"],Color.WHITE if h["hp"] > 0 else Color(0.4,0.4,0.5))
-		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 16 if h["hero_index"] == 9 else 20, GOLD)
+		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11] else (18 if h.hero_index >= 8 else 20), GOLD)
 		_text("Lv. %d" % hero_levels[i], Vector2(x + 109, 1139), 20, PALE)
 		_bar(Rect2(x + 108, 1150, 89, 18), h["hp"], hero_max_hp[i], Color("#51df3d"), true)
 		_text("HP", Vector2(x + 108, 1194), 17, Color("#b3e8f9"))
@@ -879,8 +1072,8 @@ func _draw_cards() -> void:
 				_center("LOW MP", Rect2(rect.position + Vector2(0, 28), Vector2(89, 35)), 18, Color("#83ddff"))
 			draw_rect(Rect2(rect.end - Vector2(40, 21), Vector2(38, 19)), Color(0.01, 0.04, 0.12, 0.9))
 			_center(str(int(COST[id])), Rect2(rect.end - Vector2(40, 24), Vector2(37, 22)), 17, Color("#7de9ff"))
-			_center(SKILL_LINES[id][0], Rect2(rect.position.x - 2, 1336, 94, 28), 20, PALE)
-			_center(SKILL_LINES[id][1], Rect2(rect.position.x - 2, 1362, 94, 24), 21, PALE)
+			_center(SKILL_LINES[id][0], Rect2(rect.position.x - 2, 1336, 94, 28), 18 if h.hero_index >= 8 else 20, PALE)
+			_center(SKILL_LINES[id][1], Rect2(rect.position.x - 2, 1362, 94, 24), 18 if h.hero_index >= 8 else 21, PALE)
 
 
 func _draw_skill_icon(id: int, rect: Rect2) -> void:
@@ -937,8 +1130,65 @@ func _draw_effects() -> void:
 		var b: Vector2 = _screen(fx["b"])
 		var color: Color = fx["color"]
 		color.a = minf(1.0, fx["life"] * 5.0)
+		if Progress.reduce_motion and fx.kind in ["aegis_wing","meteor","chi_guard","acid","elixir","rifle","gale"]:
+			t = 0.35
 		var pos := a.lerp(b, minf(1.0, t * 1.6))
 		match fx["kind"]:
+			"aegis_wing":
+				for side in [-1.0,1.0]:
+					for feather in range(5):
+						var tip := b+Vector2(side*(32+feather*13),-42+feather*12)
+						draw_line(b+Vector2(side*12,18),tip,Color(color,color.a*0.25),12)
+						draw_line(b+Vector2(side*12,18),tip,color,4)
+			"meteor", "chi_guard":
+				draw_line(a,b,Color(color,color.a*0.25),23)
+				draw_arc(b,27+t*30,0,TAU,28,color,5)
+				draw_arc(b,37+t*38,0,TAU,28,Color(color,color.a*0.4),3)
+				if fx.kind == "meteor": draw_circle(b,12*(1-t),PALE)
+			"acid", "elixir":
+				for drop in range(9):
+					var seed := float(drop)*2.4
+					var spot := b+Vector2(cos(seed)*(18+t*52),sin(seed)*(13+t*20)-t*22)
+					draw_circle(spot,6+float(drop%3),Color(color,color.a*0.55))
+					draw_circle(spot-Vector2(2,2),2,color)
+			"rifle":
+				draw_line(a,b,Color(color,color.a*0.2),15)
+				draw_line(a,b,color,5)
+				draw_line(a,b,Color(PALE,color.a),2)
+			"gale":
+				for ring in range(4):
+					var c := b+Vector2(sin(t*5+ring)*8,ring*20)
+					draw_arc(c,18+ring*9,-0.4+t*3,PI*1.6+t*3,24,color,3)
+			"holy_light":
+				draw_arc(b, 47 + t * 18, 0, TAU, 32, color, 3)
+				draw_arc(b, 54 + t * 18, 0, TAU, 32, Color(color, color.a * 0.3), 8)
+				draw_rect(Rect2(b - Vector2(5,25), Vector2(10,50)), color)
+				draw_rect(Rect2(b - Vector2(23,5), Vector2(46,10)), color)
+				for j in range(6):
+					var star := b + Vector2.from_angle(j * TAU / 6) * (55 + t * 22)
+					draw_line(star-Vector2(0,5),star+Vector2(0,5),color,2)
+					draw_line(star-Vector2(5,0),star+Vector2(5,0),color,2)
+			"ice_burst":
+				for j in range(6):
+					var ray := Vector2.from_angle(j * TAU / 6)
+					draw_line(b, b + ray * (32 + t * 40), color, 3)
+					var point := b + ray * (23 + t * 25)
+					draw_line(point, point - ray.rotated(0.7) * 14, color, 3)
+					draw_line(point, point - ray.rotated(-0.7) * 14, color, 3)
+			"whip":
+				var rope := PackedVector2Array()
+				for j in range(19):
+					var f := j / 18.0
+					rope.append(a.lerp(b, f) + Vector2(0, sin(f * TAU - t * 5) * 30 * sin(f * PI)))
+				draw_polyline(rope, Color(color, color.a * 0.25), 9)
+				draw_polyline(rope, color, 3)
+			"fang":
+				_draw_spirit_wolf(pos + Vector2(0,-35), color)
+			"eruption":
+				for j in range(5):
+					var base := a + Vector2((j-2)*19,0)
+					var height := (55 + 35 * sin(j*2.0)) * sin(t*PI)
+					draw_colored_polygon(PackedVector2Array([base-Vector2(13,0),base+Vector2(0,-height),base+Vector2(13,0)]), color)
 			"lance":
 				var tip := a.lerp(b,minf(1.0,t*2.5))
 				var dir := (b-a).normalized()
@@ -1068,7 +1318,7 @@ func _draw() -> void:
 	_draw_projectiles()
 	_draw_effects()
 	World.draw_front(self,camera_x,Progress.STAGES[stage_id]["tint"],Rect2(0,0,864,949),stage_id)
-	if stage_id >= 12: World.draw_snow(self,clock,Progress.reduce_motion)
+	if stage_id >= Frost.STAGE_OFFSET: World.draw_snow(self,clock,Progress.reduce_motion)
 	_draw_top()
 	_draw_party_bar()
 	_draw_cards()
@@ -1113,7 +1363,7 @@ func _frost_motion(u: Dictionary) -> Dictionary:
 		# Preview the existing Sky Vault landing; the release event still owns pos.
 		var target := _find_unit(u["target"])
 		if target.is_empty() or target["hp"] <= 0:
-			target = _target(u,_skill_range(17))
+			target = _target(u,_skill_range(33))
 		if not target.is_empty():
 			var landing := Vector2(clampf(target["pos"].x-118,camera_x+48,camera_x+1100),clampf(target["pos"].y,605,885))
 			motion["ground_offset"] = (landing-u["pos"])*motion["vault_progress"]
@@ -1193,7 +1443,23 @@ func _draw_projectiles() -> void:
 		var pos := _screen(shot["pos"])
 		var direction: Vector2 = (shot["aim"]-shot["pos"]).normalized()
 		var color: Color = shot["color"]
-		if shot["kind"] in ["arrow","pellet"]:
+		if shot.kind == "fang":
+			_draw_spirit_wolf(pos, color)
+		elif shot.kind in ["ice_lance","sky_spear"]:
+			draw_line(pos-direction*95,pos,Color(color,0.25),18)
+			var spear := PackedVector2Array([pos+direction*25,pos-direction*35+direction.orthogonal()*12,pos-direction*64,pos-direction*35-direction.orthogonal()*12])
+			draw_colored_polygon(spear,color)
+			draw_line(pos-direction*60,pos+direction*20,PALE,3)
+		elif shot.kind == "acid_flask":
+			draw_circle(pos,12,Color(color,0.35))
+			draw_arc(pos,12,0,TAU,12,color,3)
+			draw_rect(Rect2(pos+Vector2(-5,-20),Vector2(10,10)),color)
+			draw_rect(Rect2(pos+Vector2(-6,-24),Vector2(12,5)),GOLD)
+		elif shot.kind in ["piercing","storm"]:
+			draw_line(pos-direction*95,pos,Color(color,0.25),14)
+			draw_line(pos-direction*65,pos,color,5)
+			draw_line(pos-direction*36,pos+direction*10,PALE,2)
+		elif shot["kind"] in ["arrow","pellet"]:
 			draw_line(pos-direction*64,pos,Color(color.r,color.g,color.b,0.22),8)
 			draw_line(pos-direction*36,pos,Color("#d8b477"),3)
 			draw_colored_polygon(PackedVector2Array([pos+direction*8,pos-direction*7+direction.orthogonal()*5,pos-direction*7-direction.orthogonal()*5]),PALE)
@@ -1204,11 +1470,23 @@ func _draw_projectiles() -> void:
 			draw_circle(pos,radius,color)
 			draw_circle(pos,radius*0.44,PALE)
 
+func _draw_spirit_wolf(pos: Vector2, color: Color) -> void:
+	# Visual only: actual counter damage travels through the projectile system.
+	var texture: Texture2D = Ui.EFFECTS["spirit_wolf"]
+	var size := texture.get_size()
+	var scale_factor := 196.0 / size.x
+	draw_texture_rect(texture, Rect2(pos-Vector2(98,size.y*scale_factor*0.68),size*scale_factor),false,Color(1,1,1,color.a))
+
 func _draw_top() -> void:
 	_frame(Rect2(10,7,477,74),Color("#b8bac0"),Color(0.02,0.045,0.09,0.94))
 	_text("Ch. %d" % (stage_id+1),Vector2(28,35),25,GOLD)
-	_text(Progress.STAGES[stage_id]["name"],Vector2(120,35),23 if stage_id >= 12 else 27,PALE)
-	_text("⚑  " + (Progress.STAGES[stage_id]["description"] if stage_id >= 12 else "Reach the end. Defeat the boss."),Vector2(28,64),19 if stage_id >= 12 else 23,PALE)
+	_text(Progress.STAGES[stage_id]["name"],Vector2(120,35),27,PALE)
+	if stage_id >= 12:
+		draw_line(Vector2(30,51), Vector2(30,65), PALE, 2)
+		draw_colored_polygon(PackedVector2Array([Vector2(30,51),Vector2(40,54),Vector2(30,58)]), PALE)
+		_text(Progress.STAGES[stage_id].description,Vector2(50,64),17,PALE)
+	else:
+		_text("⚑  Reach the end. Defeat the boss.",Vector2(28,64),23,PALE)
 	_frame(Rect2(518,11,157,54),Color("#5a697d"))
 	draw_circle(Vector2(541,38),13,Color("#ffc963"))
 	draw_arc(Vector2(541,38),9,0,TAU,16,Color("#fff1a8"),2)
@@ -1262,8 +1540,8 @@ func _draw_controls() -> void:
 	_text("Auto",Vector2(81,1467),29,PALE)
 	draw_circle(Vector2(164,1436),4,Color("#90ff9c") if auto_mode else Color("#6a707a"))
 	_frame(Rect2(268,1412,328,99),GOLD)
-	_center("Brave Hearts" if stage_id >= 12 else "Small Heroes",Rect2(277,1426,310,28),24,GOLD)
-	var caption := "SHINE BEYOND WINTER" if stage_id >= 12 else "ADVANCING  ›"
+	_center("Brave Hearts" if stage_id >= Frost.STAGE_OFFSET else "Small Heroes",Rect2(277,1426,310,28),24,GOLD)
+	var caption := "SHINE BEYOND WINTER" if stage_id >= Frost.STAGE_OFFSET else "ADVANCING  ›"
 	if state == "ready": caption = "START JOURNEY"
 	elif state in ["won","lost"]: caption = "BACK TO CAMPAIGN" if managed_run else "PLAY AGAIN"
 	elif road.phase == "encounter": caption = "FIGHTING THE HORDE"

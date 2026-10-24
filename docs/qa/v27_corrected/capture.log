@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE camp: 0 stable=true
+CAPTURE campaign_windridge: 0 stable=true
+CAPTURE campaign_caverns: 0 stable=true
+CAPTURE campaign_inferno: 0 stable=true
+CAPTURE campaign_sky_ruins: 0 stable=true
+CAPTURE campaign_frostfall: 0 stable=true
+CAPTURE frostfall_details: 0 stable=true
+CAPTURE training_dragoon: 0 stable=true
+CAPTURE training_rune_witch: 0 stable=true
+CAPTURE training_bard: 0 stable=true
+CAPTURE training_trapper: 0 stable=true
+CAPTURE party_page_0: 0 stable=true
+CAPTURE party_page_1: 0 stable=true
+CAPTURE party_page_2: 0 stable=true
+CAPTURE inferno_combat: 0 stable=true
+CAPTURE sky_ruins_combat: 0 stable=true
+CAPTURE chapter_25_combat: 0 stable=true
+CAPTURE chapter_26_combat: 0 stable=true
+CAPTURE chapter_27_combat: 0 stable=true
+CAPTURE chapter_28_combat: 0 stable=true
+CAPTURE frost_king_battle: 0 stable=true
+CAPTURE frostfall_paused: 0 stable=true
+CAPTURE frostfall_reduced_motion: 0 stable=true
+CAPTURE chapter_29_combat: 0 stable=true
+CAPTURE chapter_30_combat: 0 stable=true
+CAPTURE frostfall_practice: 0 stable=true
+CAPTURE scenery_25_scroll: 0 stable=true
+CAPTURE scenery_26_scroll: 0 stable=true
+CAPTURE scenery_27_scroll: 0 stable=true
+CAPTURE scenery_28_scroll: 0 stable=true
+CAPTURE scenery_29_scroll: 0 stable=true
+CAPTURE scenery_30_scroll: 0 stable=true

@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE stage07_reordered_party_briefing png=0 world_restore=true
+CAPTURE stage02_mixed_encounter png=0 world_restore=true
+CAPTURE stage07_shardbreaker_guard_warning png=0 world_restore=true
+CAPTURE stage07_shardbreaker_perfect_guard png=0 world_restore=true
+CAPTURE stage12_crystal_regent_intro png=0 world_restore=true
+CAPTURE stage12_crystal_regent_enraged png=0 world_restore=true
+CAPTURE stage12_three_star_result png=0 world_restore=true

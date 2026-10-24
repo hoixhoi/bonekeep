@@ -3,7 +3,7 @@ extends SceneTree
 var menu: Node
 var failed := false
 var captures: Array[Dictionary] = []
-const OUT = "res://previews/v27"
+const OUT = "res://previews/v27_corrected/legacy_review"
 
 func _initialize() -> void: call_deferred("run")
 
@@ -22,7 +22,7 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	var p: Node = root.get_node("Progress")
 	p.save_path="user://v27_capture.cfg"
-	p.party.assign([8,9,10,11])
+	p.party.assign([16,17,18,19])
 	p.coins=12640
 	p.gems=512
 	menu=load("res://scenes/game.tscn").instantiate()
@@ -30,18 +30,20 @@ func run() -> void:
 	menu.set_process(false)
 	await capture("camp")
 	menu.show_page("stages")
-	menu.stage_page=2
-	for i in range(15): p.stars[i]=3
+	menu.stage_page=4
+	for i in range(27): p.stars[i]=3
 	await capture("winter_campaign")
-	menu.selected_stage=15
+	menu.selected_stage=27
 	menu.stage_modal=true
 	await capture("frostfall_details")
 	menu.show_page("heroes")
-	menu.selected_hero=9
+	menu.hero_page=4
+	menu.selected_hero=17
 	await capture("rune_witch_skills")
 	menu.party_modal=true
-	await capture("twelve_hero_party")
-	for stage in range(12,18):
+	menu.party_page=2
+	await capture("twenty_hero_party")
+	for stage in range(24,30):
 		menu.start_stage(stage,true)
 		var b: Node=menu.battle
 		b.set_process(false)
@@ -52,7 +54,7 @@ func run() -> void:
 			elapsed+=0.1
 		for i in range(30): b._process(0.1)
 		await capture("chapter_%02d_combat" % (stage+1))
-		if stage==15:
+		if stage==27:
 			# Capture the genuine final encounter after normal route simulation.
 			while b.boss.is_empty() and b.state=="battle" and elapsed<600:
 				b._process(0.1)

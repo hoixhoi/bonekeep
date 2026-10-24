@@ -13,6 +13,10 @@ const CAVE_BACKDROPS = [Env.CRYSTAL_CAVERNS["cavern"], Env.CRYSTAL_CAVERNS["fung
 const CAVE_NEAR_TINTS = [Color.WHITE, Color(1.0,0.82,1.0), Color(0.8,1.0,1.0), Color(0.87,0.8,1.0), Color(0.75,1.0,0.92), Color(1.0,0.8,1.0)]
 const CAVE_FLOOR = Env.CRYSTAL_CAVERNS["floor"]
 const CAVE_NEAR = Env.CRYSTAL_CAVERNS["near"]
+const INFERNO_BACKDROPS = [Env.INFERNO["approach"], Env.INFERNO["gorge"], Env.INFERNO["bridge"], Env.INFERNO["sanctum"], Env.INFERNO["gate"], Env.INFERNO["bastion"]]
+const INFERNO_FLOOR = Env.INFERNO["floor"]
+const SKY_RUINS_BACKDROPS = [Env.SKY_RUINS["approach"], Env.SKY_RUINS["aerie"], Env.SKY_RUINS["observatory"], Env.SKY_RUINS["bridge"], Env.SKY_RUINS["foundry"], Env.SKY_RUINS["citadel"]]
+const SKY_RUINS_FLOOR = Env.SKY_RUINS["floor"]
 const FROST_BACKDROPS = [Env.FROSTFALL_REFINED["approach"], Env.FROSTFALL_REFINED["causeway"], Env.FROSTFALL_REFINED["pines"], Env.FROSTFALL_REFINED["keep"], Env.FROSTFALL_REFINED["summit"], Env.FROSTFALL_REFINED["throne"]]
 const SNOW = Env.FROSTFALL_REFINED["snow"]
 const FROST_NEAR = Env.FROSTFALL_REFINED["foreground"]
@@ -25,13 +29,25 @@ const ROAD_SPEED := 1.0
 const FOREGROUND_SPEED := 1.22
 
 static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
-	if stage >= 12:
-		var backdrop: Texture2D = FROST_BACKDROPS[clampi(stage-12,0,5)]
+	if stage >= 24:
+		var backdrop: Texture2D = FROST_BACKDROPS[clampi(stage-24,0,5)]
 		canvas.draw_rect(clip,Color("#101e46")*tint)
 		# One landmark per stage. Bounded drift keeps the full lane covered at both ends.
 		_quad(canvas,backdrop,winter_backdrop_rect(camera,backdrop.get_size()),0,1,false,tint,tint,clip)
 		# Preserve the road's authored proportions and blend its distant edge into the scene.
-		_strip(canvas,SNOW,winter_road_rect(),camera*ROAD_SPEED,FROST_LIGHT[clampi(stage-12,0,5)]*tint,96,949,clip)
+		_strip(canvas,SNOW,winter_road_rect(),camera*ROAD_SPEED,FROST_LIGHT[clampi(stage-24,0,5)]*tint,96,949,clip)
+		return
+	if stage >= 18:
+		var backdrop: Texture2D = SKY_RUINS_BACKDROPS[clampi(stage-18,0,5)]
+		canvas.draw_rect(clip,Color("#b783aa"))
+		_strip(canvas,backdrop,Rect2(0,0,1050,1050),camera*0.10,tint,0,949,clip)
+		_strip(canvas,SKY_RUINS_FLOOR,Rect2(0,555,1536,394),camera*ROAD_SPEED,tint,65,949,clip)
+		return
+	if stage >= 12:
+		var backdrop: Texture2D = INFERNO_BACKDROPS[clampi(stage-12,0,5)]
+		canvas.draw_rect(clip,Color("#261822"))
+		_strip(canvas,backdrop,Rect2(0,0,1050,1050),camera*0.10,tint,0,949,clip)
+		_strip(canvas,INFERNO_FLOOR,Rect2(0,555,1536,394),camera*ROAD_SPEED,tint,65,949,clip)
 		return
 	if stage >= 6:
 		var cave := clampi(stage-6,0,CAVE_BACKDROPS.size()-1)
@@ -54,11 +70,18 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 	_strip(canvas,ROAD,Rect2(0,554,1536,395),camera*ROAD_SPEED,tint,50,949,clip)
 
 static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
-	if stage >= 12:
+	if stage >= 24:
 		# Clear upper pixels keep the foreground below combat while the crystals pass faster.
 		var width := 1152.0
 		var height := width*FROST_NEAR.get_height()/FROST_NEAR.get_width()
-		_strip(canvas,FROST_NEAR,Rect2(0,268,width,height),camera*FOREGROUND_SPEED+240,FROST_LIGHT[clampi(stage-12,0,5)]*tint,0,949,clip)
+		_strip(canvas,FROST_NEAR,Rect2(0,268,width,height),camera*FOREGROUND_SPEED+240,FROST_LIGHT[clampi(stage-24,0,5)]*tint,0,949,clip)
+		return
+	if stage >= 18:
+		_strip(canvas,SKY_RUINS_FLOOR,Rect2(0,908,1536,180),camera*FOREGROUND_SPEED+390,Color(0.69,0.68,0.78)*tint,28,949,clip)
+		return
+	if stage >= 12:
+		# Reuse the dark front lip of the new floor as a shallow foreground layer.
+		_strip(canvas,INFERNO_FLOOR,Rect2(0,908,1536,180),camera*FOREGROUND_SPEED+390,Color(0.6,0.5,0.6)*tint,28,949,clip)
 		return
 	if stage >= 6:
 		_strip(canvas,CAVE_NEAR,Rect2(0,608,1300,341),camera*FOREGROUND_SPEED+390,CAVE_NEAR_TINTS[clampi(stage-6,0,5)]*tint,0,949,clip)
@@ -66,12 +89,14 @@ static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WH
 	# The texture's clear upper area and clipped bottom keep foliage below the actors.
 	_strip(canvas,FOREGROUND,Rect2(0,614,1152,384),camera*FOREGROUND_SPEED+390,tint,0,949,clip)
 
+static func floor_texture(stage: int) -> Texture2D:
+	if stage >= 24: return SNOW
+	if stage >= 18: return SKY_RUINS_FLOOR
+	return INFERNO_FLOOR if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
+
 static func draw_hud_backdrop(canvas: CanvasItem, stage: int = 0) -> void:
 	canvas.draw_texture_rect(floor_texture(stage),Rect2(0,949,864,587),false,Color("#667084"))
 	canvas.draw_rect(Rect2(0,949,864,587),Color(0.025,0.055,0.12,0.68))
-
-static func floor_texture(stage: int) -> Texture2D:
-	return SNOW if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
 
 static func draw_snow(canvas: CanvasItem, time: float, reduced: bool) -> void:
 	for flake in winter_snow(time,reduced):

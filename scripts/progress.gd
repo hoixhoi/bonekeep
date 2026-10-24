@@ -2,18 +2,21 @@ extends Node
 ## Persistent campaign and upgrades shared by the menus and battle scene.
 signal changed
 
+const Inferno = preload("res://scripts/inferno_content.gd")
+const SkyContent = preload("res://scripts/sky_ruins_content.gd")
 const Frost = preload("res://scripts/frostfall_data.gd")
-const HERO_COUNT = 12
+const HERO_COUNT = 20
 const SKILL_COUNT = HERO_COUNT * 2
-const BASE_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Frost.HP
-const BASE_MP = [100, 160, 140, 120, 100, 120, 140, 120] + Frost.MP
-const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30] + Frost.ATTACK
-const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18] + Frost.LEVEL
+
+const BASE_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP + SkyContent.HERO_HP + Frost.HP
+const BASE_MP = [100, 160, 140, 120, 100, 120, 140, 120] + Inferno.HERO_MP + SkyContent.HERO_MP + Frost.MP
+const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK + SkyContent.HERO_ATTACK + Frost.ATTACK
+const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL + SkyContent.HERO_LEVEL + Frost.LEVEL
 const MAX_RANK = 20
 const MAX_SKILL_RANK = 5
-const RELEASE_VERSION = "27.1.0"
+const RELEASE_VERSION = "27.2.0"
 const STAGES = [
-	{"name": "Reaction Trial", "region": "GREENWOOD", "description": "Read enemy movements and time your skills.", "level": 17, "waves": 3, "hp": 0.95, "damage": 0.75, "roster": [2, 5, 3], "coins": 120, "gems": 3, "tint": Color(0.9, 1.0, 0.9)},
+	{"name": "Greenwood Trail", "region": "GREENWOOD", "description": "Follow the woodland road and face Fenfang, the Alpha.", "level": 17, "waves": 3, "hp": 0.95, "damage": 0.75, "roster": [2, 5, 3], "coins": 120, "gems": 3, "tint": Color(0.9, 1.0, 0.9)},
 	{"name": "Ruined Outpost", "region": "THE BORDERLANDS", "description": "Reclaim the outpost from its skeletal guards.", "level": 18, "waves": 2, "hp": 1.05, "damage": 0.85, "roster": [1, 2, 4, 6, 7], "coins": 170, "gems": 4, "tint": Color(1.0, 0.93, 0.85)},
 	{"name": "Windridge Pass", "region": "THE HIGH ROAD", "description": "Hold the pass against the gathered horde.", "level": 20, "waves": 3, "hp": 1.0, "damage": 1.0, "roster": [0, 1, 2, 3, 4, 5, 6, 7], "coins": 230, "gems": 5, "tint": Color.WHITE},
 	{"name": "Moonlit Bridge", "region": "SILVERFALL", "description": "Break the ambush beneath the pale moon.", "level": 22, "waves": 3, "hp": 1.55, "damage": 1.12, "roster": [0, 2, 3, 4, 5], "coins": 300, "gems": 6, "tint": Color(0.78, 0.88, 1.0)},
@@ -25,7 +28,7 @@ const STAGES = [
 	{"name": "Echoing Chasm", "region": "THE SHATTERED BRIDGE", "description": "Cross the abyss and silence the wings below.", "level": 31, "waves": 4, "hp": 2.15, "damage": 1.40, "roster": [9, 9, 11, 8, 9], "coins": 1050, "gems": 18, "tint": Color(0.87, 0.88, 1.0)},
 	{"name": "Lantern Ruins", "region": "THE LOST SHRINE", "description": "Follow the lanterns to their spectral keeper.", "level": 32, "waves": 4, "hp": 2.30, "damage": 1.46, "roster": [11, 8, 10, 11, 9, 8], "coins": 1200, "gems": 20, "tint": Color(0.90, 1.0, 0.98)},
 	{"name": "Crystal Heart", "region": "THE PRISM THRONE", "description": "Shatter the Regent and free the cavern's heart.", "level": 34, "waves": 5, "hp": 2.45, "damage": 1.52, "roster": [8, 11, 10, 9, 8, 11], "coins": 1500, "gems": 24, "tint": Color(1.0, 0.9, 1.0)}
-] + Frost.STAGES
+] + Inferno.STAGES + SkyContent.STAGES + Frost.STAGES
 
 # Deliberate encounter compositions give each cavern route a different rhythm.
 const CAVE_ENCOUNTERS = [
@@ -40,8 +43,8 @@ const CAVE_ENCOUNTERS = [
 var save_path := "user://small_heroes.cfg"
 var coins := 1284
 var gems := 36
-var hero_ranks: Array[int] = _validated_list([], HERO_COUNT, MAX_RANK)
-var skill_ranks: Array[int] = _validated_list([], SKILL_COUNT, MAX_SKILL_RANK)
+var hero_ranks: Array[int] = _validated_list([], BASE_HP.size(), MAX_RANK)
+var skill_ranks: Array[int] = _validated_list([], BASE_HP.size() * 2, MAX_SKILL_RANK)
 var stars: Array[int] = _validated_list([], STAGES.size(), 3)
 var party: Array[int] = [0, 1, 2, 3]
 var auto_enabled := false
@@ -68,10 +71,26 @@ func load_progress() -> void:
 	# The original currency-only save is upgraded without discarding its wallet.
 	coins = clampi(int(config.get_value("progress", "coins", 1284)), 0, 999999)
 	gems = clampi(int(config.get_value("progress", "gems", 36)), 0, 99999)
-	hero_ranks = _validated_list(config.get_value("heroes", "ranks", []), HERO_COUNT, MAX_RANK)
-	skill_ranks = _validated_list(config.get_value("heroes", "skills", []), SKILL_COUNT, MAX_SKILL_RANK)
-	stars = _validated_list(config.get_value("campaign", "stars", []), STAGES.size(), 3)
-	party = _validated_party(config.get_value("heroes", "party", []))
+	var saved_heroes: Variant = config.get_value("heroes", "ranks", [])
+	var saved_skills: Variant = config.get_value("heroes", "skills", [])
+	var saved_stars: Variant = config.get_value("campaign", "stars", [])
+	var saved_party: Variant = config.get_value("heroes", "party", [])
+	# The two published Frostfall-only releases reused the Inferno/Sky slots.
+	# Their release stamp identifies those IDs; all other saves keep v26 semantics.
+	var saved_release := str(config.get_value("progress", "release", ""))
+	if int(config.get_value("progress", "schema", 0)) == 4 and saved_release in ["27.0.0", "27.1.0"]:
+		saved_heroes = _relocate_frostfall(saved_heroes,8,Frost.HERO_OFFSET,4,BASE_HP.size(),MAX_RANK)
+		saved_skills = _relocate_frostfall(saved_skills,16,Frost.SKILL_OFFSET,8,BASE_HP.size()*2,MAX_SKILL_RANK)
+		saved_stars = _relocate_frostfall(saved_stars,12,Frost.STAGE_OFFSET,6,STAGES.size(),3)
+		if saved_party is Array:
+			saved_party = saved_party.duplicate()
+			for i in range(saved_party.size()):
+				var hero := int(saved_party[i])
+				saved_party[i] = Frost.HERO_OFFSET+hero-8 if hero >= 8 and hero < 12 else (hero if hero >= 0 and hero < 8 else -1)
+	hero_ranks = _validated_list(saved_heroes,BASE_HP.size(),MAX_RANK)
+	skill_ranks = _validated_list(saved_skills,BASE_HP.size()*2,MAX_SKILL_RANK)
+	stars = _validated_list(saved_stars,STAGES.size(),3)
+	party = _validated_party(saved_party)
 	auto_enabled = bool(config.get_value("options", "auto", false))
 	default_speed = clampi(int(config.get_value("options", "speed", 1)), 1, 2)
 	show_damage = bool(config.get_value("options", "damage_numbers", true))
@@ -79,6 +98,17 @@ func load_progress() -> void:
 	if migrated:
 		save_progress()
 	changed.emit()
+
+
+func _relocate_frostfall(value: Variant, old_offset: int, new_offset: int, count: int, length: int, maximum: int) -> Array[int]:
+	var result := _validated_list([],length,maximum)
+	if value is Array:
+		for i in range(mini(old_offset,value.size())):
+			result[i] = clampi(int(value[i]),0,maximum)
+		for i in range(count):
+			if old_offset+i < value.size():
+				result[new_offset+i] = clampi(int(value[old_offset+i]),0,maximum)
+	return result
 
 
 func _validated_list(value: Variant, length: int, maximum: int) -> Array[int]:
@@ -92,16 +122,16 @@ func _validated_party(value: Variant) -> Array[int]:
 	if value is Array:
 		for item in value:
 			var id := int(item)
-			if id >= 0 and id < HERO_COUNT and id not in chosen:
+			if id >= 0 and id < BASE_HP.size() and id not in chosen:
 				chosen.append(id)
 			if chosen.size() == 4: break
-	for id in range(HERO_COUNT):
+	for id in range(BASE_HP.size()):
 		if chosen.size() == 4: break
 		if id not in chosen: chosen.append(id)
 	return chosen
 
 func choose_hero(slot: int, hero: int) -> bool:
-	if slot < 0 or slot >= 4 or hero < 0 or hero >= HERO_COUNT: return false
+	if slot < 0 or slot >= 4 or hero < 0 or hero >= BASE_HP.size(): return false
 	var other := party.find(hero)
 	if other == slot: return true
 	if other >= 0: party[other] = party[slot]
@@ -160,7 +190,7 @@ func skill_cost(skill: int) -> int:
 
 
 func upgrade_hero(hero: int) -> bool:
-	if hero < 0 or hero >= HERO_COUNT or hero_ranks[hero] >= MAX_RANK or coins < hero_cost(hero):
+	if hero < 0 or hero >= BASE_HP.size() or hero_ranks[hero] >= MAX_RANK or coins < hero_cost(hero):
 		return false
 	coins -= hero_cost(hero)
 	hero_ranks[hero] += 1
@@ -169,7 +199,7 @@ func upgrade_hero(hero: int) -> bool:
 
 
 func upgrade_skill(skill: int) -> bool:
-	if skill < 0 or skill >= SKILL_COUNT or skill_ranks[skill] >= MAX_SKILL_RANK or gems < skill_cost(skill):
+	if skill < 0 or skill >= BASE_HP.size() * 2 or skill_ranks[skill] >= MAX_SKILL_RANK or gems < skill_cost(skill):
 		return false
 	gems -= skill_cost(skill)
 	skill_ranks[skill] += 1

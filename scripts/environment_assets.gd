@@ -18,6 +18,24 @@ const CRYSTAL_CAVERNS = {
     "ruins": preload("res://assets/environments/crystal_caverns/ruins.png"),
     "sanctum": preload("res://assets/environments/crystal_caverns/sanctum.png")
 }
+const INFERNO = {
+    "approach": preload("res://assets/environments/inferno/approach.png"),
+    "bastion": preload("res://assets/environments/inferno/bastion.png"),
+    "bridge": preload("res://assets/environments/inferno/bridge.png"),
+    "floor": preload("res://assets/environments/inferno/floor.png"),
+    "gate": preload("res://assets/environments/inferno/gate.png"),
+    "gorge": preload("res://assets/environments/inferno/gorge.png"),
+    "sanctum": preload("res://assets/environments/inferno/sanctum.png")
+}
+const SKY_RUINS = {
+    "aerie": preload("res://assets/environments/sky_ruins/aerie.png"),
+    "approach": preload("res://assets/environments/sky_ruins/approach.png"),
+    "bridge": preload("res://assets/environments/sky_ruins/bridge.png"),
+    "citadel": preload("res://assets/environments/sky_ruins/citadel.png"),
+    "floor": preload("res://assets/environments/sky_ruins/floor.png"),
+    "foundry": preload("res://assets/environments/sky_ruins/foundry.png"),
+    "observatory": preload("res://assets/environments/sky_ruins/observatory.png")
+}
 const FROSTFALL = {
     "approach": preload("res://assets/environments/frostfall/approach.png"),
     "causeway": preload("res://assets/environments/frostfall/causeway.png"),

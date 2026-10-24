@@ -1,0 +1,174 @@
+{
+	"capture_type": "deterministic actual-render fixtures; not full-playthrough captures",
+	"captures": [
+		{
+			"enemies": [],
+			"fixture": {
+				"purpose": "normal-stage briefing and all four new heroes in saved order"
+			},
+			"height": 1536,
+			"name": "stage07_reordered_party_briefing",
+			"party": [
+				7,
+				4,
+				6,
+				5
+			],
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"stage": 7,
+			"state": "ready",
+			"width": 864
+		},
+		{
+			"enemies": [
+				"goblin",
+				"skeleton",
+				"skeleton",
+				"slime"
+			],
+			"fixture": {
+				"purpose": "source campaign wave with goblin, skeletons and slime"
+			},
+			"height": 1536,
+			"name": "stage02_mixed_encounter",
+			"party": [
+				7,
+				4,
+				6,
+				5
+			],
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"stage": 2,
+			"state": "battle",
+			"width": 864
+		},
+		{
+			"enemies": [
+				"shardbreaker"
+			],
+			"fixture": {
+				"purpose": "cavern boss identity, original stage payload, right-side Guard NOW"
+			},
+			"height": 1536,
+			"name": "stage07_shardbreaker_guard_warning",
+			"party": [
+				7,
+				4,
+				6,
+				5
+			],
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"stage": 7,
+			"state": "battle",
+			"width": 864
+		},
+		{
+			"enemies": [
+				"shardbreaker"
+			],
+			"fixture": {
+				"guard": 1,
+				"perfect": 1,
+				"purpose": "actual response result and shared Perfect Guard effects"
+			},
+			"height": 1536,
+			"name": "stage07_shardbreaker_perfect_guard",
+			"party": [
+				7,
+				4,
+				6,
+				5
+			],
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"stage": 7,
+			"state": "battle",
+			"width": 864
+		},
+		{
+			"enemies": [
+				"crystal_regent"
+			],
+			"fixture": {
+				"purpose": "final campaign boss name, region and original Crystal Regent skin"
+			},
+			"height": 1536,
+			"name": "stage12_crystal_regent_intro",
+			"party": [
+				7,
+				4,
+				6,
+				5
+			],
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"stage": 12,
+			"state": "battle",
+			"width": 864
+		},
+		{
+			"enemies": [
+				"crystal_regent"
+			],
+			"fixture": {
+				"hp_fraction": 0.39,
+				"purpose": "final boss retains enrage threshold, cinematic and HUD state"
+			},
+			"height": 1536,
+			"name": "stage12_crystal_regent_enraged",
+			"party": [
+				7,
+				4,
+				6,
+				5
+			],
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"stage": 12,
+			"state": "battle",
+			"width": 864
+		},
+		{
+			"enemies": [
+				"crystal_regent"
+			],
+			"fixture": {
+				"purpose": "real victory transition, star calculation and normal first-clear handler",
+				"reward": "First clear  \u2022  +1500 coins  \u2022  +24 gems",
+				"stars": 3
+			},
+			"height": 1536,
+			"name": "stage12_three_star_result",
+			"party": [
+				7,
+				4,
+				6,
+				5
+			],
+			"png_result": 0,
+			"render_preserves_camera_and_positions": true,
+			"stage": 12,
+			"state": "won",
+			"width": 864
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"passed": true,
+	"renderer": "gl_compatibility",
+	"runtime_error_count": 0,
+	"runtime_log": "docs/qa/v24/render_capture.log",
+	"visual_inspection": "All seven native PNGs inspected with view_image; party labels, native stage/enemy/boss art, warnings, Perfect Guard feedback, Regent intro/enrage, reward and three stars readable."
+}

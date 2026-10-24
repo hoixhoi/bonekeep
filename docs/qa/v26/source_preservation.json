@@ -1,0 +1,9 @@
+{
+  "baseline_commit": "e08eabfed66be7ac6560226edcd9825a1ea02fe3",
+  "prior_image_files_verified": 133,
+  "changed_images": [],
+  "changed_prior_catalog_entries": [],
+  "passed": true,
+  "new_source_hashes_verified": 19,
+  "new_source_hash_mismatches": []
+}

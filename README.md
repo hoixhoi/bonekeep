@@ -1,40 +1,85 @@
-# BONEKEEP — v27.1.0 Frostfall
+# BONEKEEP — v27.2.0 · Frostfall and the complete campaign
 
-An 864 × 1536 portrait party battler built with **Godot 4.7.2**, using the Compatibility renderer. v27 adds the frozen north from the gameplay reference: six stages, four heroes, eight skills, five enemy types and the Frost King. v27.1 refines their animation and rebuilds the six northern landscapes with sharper art and layered scenery.
+The corrected v27 builds on **v26**, with **30 stages, 20 heroes and 40 skill
+slots**. It retains the Inferno and Sky Ruins expansions, campaign reaction
+combat, Boss effects, and wolf fire/awakening presentation. Frostfall now
+continues the campaign as stages **25–30**.
 
-Open `project.godot` and press **F5**. At camp, choose **TRY FROSTFALL** to play chapter 16 immediately with Dragoon, Rune Witch, Bard and Trapper. This practice run uses their base stats and gives no rewards or campaign progress. Press **A** for Auto, **F** for ×2, **1–8** for skills, and **Space / Esc** to pause. The same controls are available by touch.
+## Play
 
-For campaign play, choose **Heroes → Choose your party** to assign any four of the twelve heroes. All four winter heroes are available for selection and training. **Campaign → Frostfall 13–18** opens the new chapter after Crystal Heart; later stages unlock sequentially. Chapter 1 retains its original fixed reaction-trial party and response controls.
+Open `project.godot` in **Godot 4.7.2**, Compatibility renderer, and press F5.
+At camp, choose **TRY FROSTFALL** to play **chapter 28, Frostfall Keep** with
+Dragoon, Rune Witch, Bard and Trapper at base stats. This isolated practice run
+gives no rewards or campaign progress. The Stage 1 trial remains available.
 
-| Chapter | Stage | Boss |
+For campaign play, use **Heroes → Choose your party** to assign any four of the
+twenty heroes. Training and campaign navigation expose five regions; the party
+picker spans three pages. New heroes can join earlier unlocked stages.
+
+| Region | Stages | Heroes added |
 |---|---|---|
-| 13 | Snowbound Approach | Snowfang, the White Hunter |
-| 14 | Frozen Causeway | Rimewing, the Ice Drake |
-| 15 | Whispering Pines | The Pale Cantor |
-| 16 | Frostfall Keep | The Frost King |
-| 17 | Crown of Winter | Hailstone, the Summit Warden |
-| 18 | Heart of the Blizzard | Borealis, the Eternal |
+| Windridge | 1–6 | Warrior, Wizard, Cleric, Ranger |
+| Crystal Caverns | 7–12 | Paladin, Rogue, Druid, Gunner |
+| Inferno Bastion | 13–18 | Samurai, Frost Mage, Priest, Beast Tamer |
+| Sky Ruins | 19–24 | Valkyrie, Monk, Alchemist, Sniper |
+| Frostfall | 25–30 | Dragoon, Rune Witch, Bard, Trapper |
 
-| Hero | Skills |
+Frostfall unlocks after stage 24; later routes unlock sequentially. The supplied
+screenshot's chapter number is a visual reference. Frostfall Keep occupies
+chapter 28 so existing campaign stages retain their numbers.
+
+Heroes automatically walk, attack and choose targets. Keyboard pairs **1/2,
+3/4, 5/6 and 7/8** follow party slots. Existing heroes keep their charge-based
+right responses and **PREPARE → NOW → SUCCESS** feedback. Winter heroes have
+two MP/cooldown skills, including Sky Vault, Hex Burst, Valor Anthem and Frost
+Snare in the right column. Auto/A, ×2/F, pause via Space/Esc and Reduce Motion
+remain available.
+
+| Winter hero | Skills |
 |---|---|
 | Dragoon | Glacier Thrust · Sky Vault |
 | Rune Witch | Frost Sigil · Hex Burst |
 | Bard | Healing Hymn · Valor Anthem |
 | Trapper | Piercing Bolt · Frost Snare |
 
-Skills include area damage, evasion, roots, stuns, healing, revival, regeneration and a temporary party attack bonus. MP, cooldowns, range, upgrades, Auto and projectile impacts are integrated with the existing combat system. See [the v27 implementation notes](docs/frostfall_v27.md) for mechanics and asset details.
+## Saves and content
 
-Existing saves retain their wallet, upgrades, party, preferences and results. The original schema and application name remain intact; missing entries expand to twelve hero ranks, twenty-four skill ranks and eighteen stage results. Existing artwork and the first twelve stages are retained.
+All v26 hero, skill and stage IDs retain their meaning. Existing saves keep their
+wallet, party, upgrades, preferences and results; four hero ranks, eight skill
+ranks and six stage results append as zero. Save schema 4 and the application
+save directory remain unchanged. Saves written by the earlier 27.0.0/27.1.0
+releases receive an explicit Frostfall ID migration. See
+[the integration notes](docs/v27_v26_integration.md) for its scope and limits.
 
-`assets/catalog.json` is the source of truth for actor frames, pivots, portraits, skills and environment mappings. Source images live in `art_source/`; runtime images live in `assets/`. Godot generates its import cache on first open. The ten winter actors now have sixteen authored poses each, with four-frame walks, distinct windup/impact/recovery poses, hurt, falling, defeat and victory. Foot-anchored motion adds breathing, creature weight and a visible Sky Vault arc without changing combat timing. Six individual panoramas, a properly proportioned snow road, foreground crystals and layered snowfall give the stages more depth. Reduce Motion disables decorative body motion and freezes snow; original actors retain their existing sheets.
+The ten winter actors retain their sixteen-pose animation sheets, foot-anchored
+movement and Sky Vault arc. Six detailed panoramas, a proportioned snow road,
+foreground crystals and two depths of snowfall provide the winter scenery.
+Reduce Motion disables decorative body transforms and freezes snow. Existing
+artwork and source-image hashes are preserved.
 
-Install Pillow, then run:
+## Development and review
 
 ```sh
 python3 tools/build_assets.py --check
-python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v27_refined
+python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v27_corrected
 ```
 
-Checks use isolated temporary save profiles. Refined desktop PNG captures are in [previews/v27_refined](previews/v27_refined); reproduce them with `tools/capture_frostfall_refined.gd` on a graphical display using temporary XDG data, config and cache directories. Original v27 captures remain in `previews/v27`. See [VALIDATION.md](VALIDATION.md) for results and platform coverage.
+Open the project once to import assets before CLI checks on a fresh checkout.
+The runner uses isolated save profiles and includes the earlier campaign,
+reaction, Boss/wolf, Inferno and Sky Ruins suites plus Frostfall and integration
+coverage. See [VALIDATION.md](VALIDATION.md) for executed results and limits.
 
-`MANIFEST.json` still describes the original v20 delivered package. No v27 ZIP or export is generated by this Git change. Use `tools/package_project.py` when preparing a new package. Earlier release details and QA remain in `CHANGELOG.md`, `docs/reaction_trial_v20.md`, and `docs/art/history`.
+`tools/capture_v27_corrected.gd` creates desktop Compatibility PNGs under
+`previews/v27_corrected`; it requires a graphical display and temporary XDG
+data/config/cache directories. Earlier QA and previews remain historical evidence.
+No gameplay recording is required by these tools.
+
+`assets/catalog.json` owns the asset mappings. Rebuild generated animation,
+UI and environment maps through `tools/build_assets.py`. Sources and provenance
+remain under `art_source/`; exclude `.godot`/`.import` caches, saves and builds
+from Git. `MANIFEST.json` still describes the original v20 package.
+
+See [Frostfall mechanics](docs/frostfall_v27.md),
+[Sky Ruins mechanics](docs/sky_ruins_v26.md),
+[the v26 integration correction](docs/v27_v26_integration.md), and
+[CROSS_AI_HANDOFF.md](CROSS_AI_HANDOFF.md).

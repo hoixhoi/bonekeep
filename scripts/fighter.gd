@@ -79,7 +79,7 @@ static func frame(unit: Dictionary, reduced_idle: bool = false) -> int:
 			var special: bool = unit["state"] == "special"
 			# v10 marks ranged basic attacks as cast. They still use attack poses;
 			# damage/projectile timing remains controlled by the release event.
-			var magic: bool = unit["state"] == "cast" and unit["skill"] >= 0 and unit["skill"] not in [8,10,14,16,22]
+			var magic: bool = unit["state"] == "cast" and unit["skill"] >= 0 and unit["skill"] not in [8,10,14,16,22,24,26,30,31,32,38]
 			if not unit["released"]:
 				return poses["special_windup"] if special else poses["cast_windup" if magic else "attack_windup"]
 			if unit["anim"] < unit["windup"] + 0.20:

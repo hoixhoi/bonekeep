@@ -1,5 +1,10 @@
 extends RefCounted
 ## v27 expansion. IDs append to the existing campaign, hero and skill lists.
+const HERO_OFFSET = 16
+const SKILL_OFFSET = 32
+const STAGE_OFFSET = 24
+const ENEMY_OFFSET = 21
+const PRACTICE_STAGE = STAGE_OFFSET+3
 const HERO_NAMES = ["Dragoon", "Rune Witch", "Bard", "Trapper"]
 const HERO_KINDS = ["dragoon", "rune_witch", "bard", "trapper"]
 const HP = [1680, 1240, 1420, 1300]
@@ -26,20 +31,20 @@ const ENEMY_RATE = [2.7, 2.8, 2.3, 1.8, 2.5]
 const ENEMY_HEIGHT = [232.0, 185.0, 208.0, 152.0, 105.0]
 const LENGTHS = [3200.0, 3500.0, 3750.0, 4000.0, 4250.0, 4600.0]
 const STAGES = [
-	{"name":"Snowbound Approach", "region":"THE NORTHERN MARCH", "description":"Follow the aurora into the frozen north.", "level":35, "waves":3, "hp":2.35, "damage":1.45, "roster":[15,16,12], "coins":1650, "gems":26, "tint":Color.WHITE},
-	{"name":"Frozen Causeway", "region":"THE GLASSWATER", "description":"Cross the ice before the drakes descend.", "level":36, "waves":3, "hp":2.45, "damage":1.50, "roster":[14,16,15,12], "coins":1800, "gems":28, "tint":Color.WHITE},
-	{"name":"Whispering Pines", "region":"THE HUSHED WOOD", "description":"Silence the spirits beneath the snow.", "level":37, "waves":4, "hp":2.55, "damage":1.55, "roster":[13,15,12,16], "coins":1950, "gems":30, "tint":Color.WHITE},
-	{"name":"Frostfall Keep", "region":"THE FROZEN LEGION", "description":"Break the frozen legion!", "level":38, "waves":4, "hp":2.65, "damage":1.60, "roster":[12,13,14,15,16], "coins":2150, "gems":32, "tint":Color.WHITE},
-	{"name":"Crown of Winter", "region":"THE AURORA SUMMIT", "description":"Climb beyond the reach of the blizzard.", "level":40, "waves":4, "hp":2.80, "damage":1.68, "roster":[12,14,15,13], "coins":2350, "gems":34, "tint":Color.WHITE},
-	{"name":"Heart of the Blizzard", "region":"THE EVERFROST THRONE", "description":"End the long winter. Bring back the dawn.", "level":42, "waves":5, "hp":3.00, "damage":1.78, "roster":[12,13,14,15,16], "coins":2700, "gems":40, "tint":Color.WHITE}
+	{"name":"Snowbound Approach", "region":"THE NORTHERN MARCH", "description":"Follow the aurora into the frozen north.", "level":35, "waves":3, "hp":2.35, "damage":1.45, "roster":[24,25,21], "coins":1650, "gems":26, "tint":Color.WHITE},
+	{"name":"Frozen Causeway", "region":"THE GLASSWATER", "description":"Cross the ice before the drakes descend.", "level":36, "waves":3, "hp":2.45, "damage":1.50, "roster":[23,25,24,21], "coins":1800, "gems":28, "tint":Color.WHITE},
+	{"name":"Whispering Pines", "region":"THE HUSHED WOOD", "description":"Silence the spirits beneath the snow.", "level":37, "waves":4, "hp":2.55, "damage":1.55, "roster":[22,24,21,25], "coins":1950, "gems":30, "tint":Color.WHITE},
+	{"name":"Frostfall Keep", "region":"THE FROZEN LEGION", "description":"Break the frozen legion!", "level":38, "waves":4, "hp":2.65, "damage":1.60, "roster":[21,22,23,24,25], "coins":2150, "gems":32, "tint":Color.WHITE},
+	{"name":"Crown of Winter", "region":"THE AURORA SUMMIT", "description":"Climb beyond the reach of the blizzard.", "level":40, "waves":4, "hp":2.80, "damage":1.68, "roster":[21,23,24,22], "coins":2350, "gems":34, "tint":Color.WHITE},
+	{"name":"Heart of the Blizzard", "region":"THE EVERFROST THRONE", "description":"End the long winter. Bring back the dawn.", "level":42, "waves":5, "hp":3.00, "damage":1.78, "roster":[21,22,23,24,25], "coins":2700, "gems":40, "tint":Color.WHITE}
 ]
 const ENCOUNTERS = [
-	[[15,16,15], [12,15,16,15], [12,15,12,16,15]],
-	[[14,16,14], [15,14,16,14], [12,14,15,16,14]],
-	[[13,15,13], [12,13,16,15], [13,13,15,12], [12,13,15,13,16]],
-	[[12,15,16], [14,13,15,16], [12,12,13,14,16], [12,14,13,15,16,12]],
-	[[12,15,12], [14,12,15,14], [12,13,14,15,12], [12,14,12,13,14,15]],
-	[[15,16,13], [12,14,13,16], [14,12,15,13,16], [12,13,14,12,15,16], [12,14,13,12,14,13]]
+	[[24,25,24], [21,24,25,24], [21,24,21,25,24]],
+	[[23,25,23], [24,23,25,23], [21,23,24,25,23]],
+	[[22,24,22], [21,22,25,24], [22,22,24,21], [21,22,24,22,25]],
+	[[21,24,25], [23,22,24,25], [21,21,22,23,25], [21,23,22,24,25,21]],
+	[[21,24,21], [23,21,24,23], [21,22,23,24,21], [21,23,21,22,23,24]],
+	[[24,25,22], [21,23,22,25], [23,21,24,22,25], [21,22,23,21,24,25], [21,23,22,21,23,22]]
 ]
 const BOSSES = [
 	{"kind":"snow_wolf", "skin":"snow_wolf", "name":"Snowfang, the White Hunter", "move":"WINTER POUNCE", "hp":7400, "damage":76, "height":204.0, "reach":110.0, "rate":2.2, "tint":Color.WHITE},

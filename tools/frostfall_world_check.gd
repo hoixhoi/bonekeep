@@ -31,6 +31,10 @@ func _initialize() -> void:
 	for stage in range(6,12):
 		verify(World.floor_texture(stage)==Env.CRYSTAL_CAVERNS["floor"],"original cavern stage keeps its floor %d" % stage)
 	for stage in range(12,18):
+		verify(World.floor_texture(stage)==Env.INFERNO["floor"],"Inferno stage retains its floor %d" % stage)
+	for stage in range(18,24):
+		verify(World.floor_texture(stage)==Env.SKY_RUINS["floor"],"Sky Ruins stage retains its floor %d" % stage)
+	for stage in range(24,30):
 		verify(World.floor_texture(stage)==Env.FROSTFALL_REFINED["snow"],"winter stage selects the refined road %d" % stage)
 	var still: Array[Dictionary] = World.winter_snow(0,true)
 	verify(still==World.winter_snow(98765,true),"Reduce Motion freezes every snow particle")

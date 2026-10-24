@@ -46,8 +46,8 @@ func run() -> void:
 	p.save_path = "user://small_heroes_gameplay_check.cfg"
 	p.coins = 1284
 	p.gems = 36
-	p.hero_ranks.assign([0,0,0,0,0,0,0,0])
-	p.skill_ranks.assign([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])
+	p.hero_ranks.assign(p._validated_list([0,0,0,0,0,0,0,0], p.BASE_HP.size(), p.MAX_RANK))
+	p.skill_ranks.assign(p._validated_list([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], p.BASE_HP.size()*2, p.MAX_SKILL_RANK))
 	p.party.assign([0,1,2,3])
 	p.auto_enabled = false
 	p.default_speed = 1
@@ -166,13 +166,12 @@ func run() -> void:
 	verify(game.state=="lost" and not game.road.boss_defeated,"party defeat cannot award stage victory")
 	# Atlas data is ready for every required actor and action.
 	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Fighter.MAP_PATH))["actors"]
-	var atlas_ok := atlas.size()==35
+	var atlas_ok := atlas.size()==54
 	for kind in atlas:
-		var expected: int = {"legacy10":10,"actions16":16,"actions5":5}.get(atlas[kind]["layout"],0)
-		atlas_ok = atlas_ok and atlas[kind]["frames"].size()==expected
+		atlas_ok = atlas_ok and atlas[kind]["frames"].size()==(16 if atlas[kind]["layout"]=="actions16" else 10)
 		for box in atlas[kind]["frames"]:
 			atlas_ok = atlas_ok and box[2]>0 and box[3]>0
-	verify(atlas_ok,"thirty-five actor types have their authored 5, 10 or 16 poses")
+	verify(atlas_ok,"all fifty-four actor types have their authored 10 or 16 poses")
 	for suffix in ["", ".tmp"]:
 		var path: String = ProjectSettings.globalize_path(p.save_path+suffix)
 		if FileAccess.file_exists(path): DirAccess.remove_absolute(path)
