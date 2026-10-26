@@ -1,0 +1,242 @@
+{
+	"captures": [
+		{
+			"name": "camp",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "corrected v27 camp with the appended winter party",
+			"stage": -1
+		},
+		{
+			"name": "campaign_windridge",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "all six retained route cards for windridge",
+			"stage": -1
+		},
+		{
+			"name": "campaign_caverns",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "all six retained route cards for caverns",
+			"stage": -1
+		},
+		{
+			"name": "campaign_inferno",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "all six retained route cards for inferno",
+			"stage": -1
+		},
+		{
+			"name": "campaign_sky_ruins",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "all six retained route cards for sky_ruins",
+			"stage": -1
+		},
+		{
+			"name": "campaign_frostfall",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "all six retained route cards for frostfall",
+			"stage": -1
+		},
+		{
+			"name": "frostfall_details",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "Frostfall Keep now appends as chapter 28 after the complete v26 campaign",
+			"stage": -1
+		},
+		{
+			"name": "training_dragoon",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "winter hero training with preserved skill names and appended hero ID",
+			"stage": -1
+		},
+		{
+			"name": "training_rune_witch",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "winter hero training with preserved skill names and appended hero ID",
+			"stage": -1
+		},
+		{
+			"name": "training_bard",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "winter hero training with preserved skill names and appended hero ID",
+			"stage": -1
+		},
+		{
+			"name": "training_trapper",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "winter hero training with preserved skill names and appended hero ID",
+			"stage": -1
+		},
+		{
+			"name": "party_page_0",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "party picker page 1 of three; all twenty heroes remain selectable",
+			"stage": -1
+		},
+		{
+			"name": "party_page_1",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "party picker page 2 of three; all twenty heroes remain selectable",
+			"stage": -1
+		},
+		{
+			"name": "party_page_2",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "party picker page 3 of three; all twenty heroes remain selectable",
+			"stage": -1
+		},
+		{
+			"name": "inferno_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "retained Inferno roster, scenery and right-side responses in real campaign combat",
+			"stage": 13
+		},
+		{
+			"name": "sky_ruins_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "retained Sky Ruins roster, scenery and right-side responses in real campaign combat",
+			"stage": 19
+		},
+		{
+			"name": "chapter_25_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "real Frostfall campaign first encounter after the complete v26 regions",
+			"stage": 25
+		},
+		{
+			"name": "chapter_26_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "real Frostfall campaign first encounter after the complete v26 regions",
+			"stage": 26
+		},
+		{
+			"name": "chapter_27_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "real Frostfall campaign first encounter after the complete v26 regions",
+			"stage": 27
+		},
+		{
+			"name": "chapter_28_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "real Frostfall campaign first encounter after the complete v26 regions",
+			"stage": 28
+		},
+		{
+			"name": "frost_king_battle",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "Frost King after natural travel and all four encounters",
+			"stage": 28
+		},
+		{
+			"name": "frostfall_paused",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "paused winter boss encounter",
+			"stage": 28
+		},
+		{
+			"name": "frostfall_reduced_motion",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "winter encounter with decorative body motion and snowfall disabled",
+			"stage": 28
+		},
+		{
+			"name": "chapter_29_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "real Frostfall campaign first encounter after the complete v26 regions",
+			"stage": 29
+		},
+		{
+			"name": "chapter_30_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "real Frostfall campaign first encounter after the complete v26 regions",
+			"stage": 30
+		},
+		{
+			"name": "frostfall_practice",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "reward-free winter practice with a different saved party",
+			"stage": 28
+		},
+		{
+			"name": "scenery_25_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "road seams, extreme landmark drift and preview clipping",
+			"stage": -1
+		},
+		{
+			"name": "scenery_26_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "road seams, extreme landmark drift and preview clipping",
+			"stage": -1
+		},
+		{
+			"name": "scenery_27_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "road seams, extreme landmark drift and preview clipping",
+			"stage": -1
+		},
+		{
+			"name": "scenery_28_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "road seams, extreme landmark drift and preview clipping",
+			"stage": -1
+		},
+		{
+			"name": "scenery_29_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "road seams, extreme landmark drift and preview clipping",
+			"stage": -1
+		},
+		{
+			"name": "scenery_30_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "road seams, extreme landmark drift and preview clipping",
+			"stage": -1
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"passed": true,
+	"type": "native Compatibility PNG fixtures; no gameplay video",
+	"version": "27.2.0"
+}

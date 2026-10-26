@@ -1,0 +1,129 @@
+{
+	"captures": [
+		{
+			"name": "camp",
+			"png_result": 0
+		},
+		{
+			"name": "winter_campaign",
+			"png_result": 0
+		},
+		{
+			"name": "frostfall_details",
+			"png_result": 0
+		},
+		{
+			"name": "rune_witch_skills",
+			"png_result": 0
+		},
+		{
+			"name": "twelve_hero_party",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_13_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_14_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_15_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_16_combat",
+			"png_result": 0
+		},
+		{
+			"name": "frost_king_battle",
+			"png_result": 0
+		},
+		{
+			"name": "frostfall_paused",
+			"png_result": 0
+		},
+		{
+			"name": "frostfall_reduced_motion",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_17_combat",
+			"png_result": 0
+		},
+		{
+			"name": "chapter_18_combat",
+			"png_result": 0
+		},
+		{
+			"name": "poses_dragoon",
+			"png_result": 0
+		},
+		{
+			"name": "poses_rune_witch",
+			"png_result": 0
+		},
+		{
+			"name": "poses_bard",
+			"png_result": 0
+		},
+		{
+			"name": "poses_trapper",
+			"png_result": 0
+		},
+		{
+			"name": "poses_snow_yeti",
+			"png_result": 0
+		},
+		{
+			"name": "poses_ice_wraith",
+			"png_result": 0
+		},
+		{
+			"name": "poses_frost_drake",
+			"png_result": 0
+		},
+		{
+			"name": "poses_snow_wolf",
+			"png_result": 0
+		},
+		{
+			"name": "poses_ice_slime",
+			"png_result": 0
+		},
+		{
+			"name": "poses_frost_king",
+			"png_result": 0
+		},
+		{
+			"name": "scenery_13_scroll",
+			"png_result": 0
+		},
+		{
+			"name": "scenery_14_scroll",
+			"png_result": 0
+		},
+		{
+			"name": "scenery_15_scroll",
+			"png_result": 0
+		},
+		{
+			"name": "scenery_16_scroll",
+			"png_result": 0
+		},
+		{
+			"name": "scenery_17_scroll",
+			"png_result": 0
+		},
+		{
+			"name": "scenery_18_scroll",
+			"png_result": 0
+		}
+	],
+	"checks": [
+		"battle state unchanged by rendering",
+		"stage preview gutters preserve clipping"
+	],
+	"passed": true
+}

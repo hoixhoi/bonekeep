@@ -33,12 +33,22 @@ const SKILLS = [
     preload("res://assets/ui/skills/acid_flask.png"),
     preload("res://assets/ui/skills/elixir_mist.png"),
     preload("res://assets/ui/skills/piercing_shot.png"),
-    preload("res://assets/ui/skills/suppress_fire.png")
+    preload("res://assets/ui/skills/suppress_fire.png"),
+    preload("res://assets/ui/skills/glacier_thrust.png"),
+    preload("res://assets/ui/skills/sky_vault.png"),
+    preload("res://assets/ui/skills/frost_sigil.png"),
+    preload("res://assets/ui/skills/hex_burst.png"),
+    preload("res://assets/ui/skills/healing_hymn.png"),
+    preload("res://assets/ui/skills/valor_anthem.png"),
+    preload("res://assets/ui/skills/piercing_bolt.png"),
+    preload("res://assets/ui/skills/frost_snare.png")
 ]
 const PORTRAITS = {
     "alchemist": preload("res://assets/ui/portraits/alchemist.png"),
+    "bard": preload("res://assets/ui/portraits/bard.png"),
     "beast_tamer": preload("res://assets/ui/portraits/beast_tamer.png"),
     "cleric": preload("res://assets/ui/portraits/cleric.png"),
+    "dragoon": preload("res://assets/ui/portraits/dragoon.png"),
     "druid": preload("res://assets/ui/portraits/druid.png"),
     "frost_mage": preload("res://assets/ui/portraits/frost_mage.png"),
     "gunner": preload("res://assets/ui/portraits/gunner.png"),
@@ -47,8 +57,10 @@ const PORTRAITS = {
     "priest": preload("res://assets/ui/portraits/priest.png"),
     "ranger": preload("res://assets/ui/portraits/ranger.png"),
     "rogue": preload("res://assets/ui/portraits/rogue.png"),
+    "rune_witch": preload("res://assets/ui/portraits/rune_witch.png"),
     "samurai": preload("res://assets/ui/portraits/samurai.png"),
     "sniper": preload("res://assets/ui/portraits/sniper.png"),
+    "trapper": preload("res://assets/ui/portraits/trapper.png"),
     "valkyrie": preload("res://assets/ui/portraits/valkyrie.png"),
     "warrior": preload("res://assets/ui/portraits/warrior.png"),
     "wizard": preload("res://assets/ui/portraits/wizard.png")

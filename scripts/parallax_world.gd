@@ -17,6 +17,10 @@ const INFERNO_BACKDROPS = [Env.INFERNO["approach"], Env.INFERNO["gorge"], Env.IN
 const INFERNO_FLOOR = Env.INFERNO["floor"]
 const SKY_RUINS_BACKDROPS = [Env.SKY_RUINS["approach"], Env.SKY_RUINS["aerie"], Env.SKY_RUINS["observatory"], Env.SKY_RUINS["bridge"], Env.SKY_RUINS["foundry"], Env.SKY_RUINS["citadel"]]
 const SKY_RUINS_FLOOR = Env.SKY_RUINS["floor"]
+const FROST_BACKDROPS = [Env.FROSTFALL_REFINED["approach"], Env.FROSTFALL_REFINED["causeway"], Env.FROSTFALL_REFINED["pines"], Env.FROSTFALL_REFINED["keep"], Env.FROSTFALL_REFINED["summit"], Env.FROSTFALL_REFINED["throne"]]
+const SNOW = Env.FROSTFALL_REFINED["snow"]
+const FROST_NEAR = Env.FROSTFALL_REFINED["foreground"]
+const FROST_LIGHT = [Color("#e6f3ff"), Color("#c9dcff"), Color("#d2fff3"), Color.WHITE, Color("#e3d5ff"), Color("#c8e6ff")]
 const VIEW = Vector2(864,949)
 const MOUNTAIN_SPEED := 0.08
 const CASTLE_SPEED := 0.14
@@ -25,6 +29,14 @@ const ROAD_SPEED := 1.0
 const FOREGROUND_SPEED := 1.22
 
 static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 24:
+		var backdrop: Texture2D = FROST_BACKDROPS[clampi(stage-24,0,5)]
+		canvas.draw_rect(clip,Color("#101e46")*tint)
+		# One landmark per stage. Bounded drift keeps the full lane covered at both ends.
+		_quad(canvas,backdrop,winter_backdrop_rect(camera,backdrop.get_size()),0,1,false,tint,tint,clip)
+		# Preserve the road's authored proportions and blend its distant edge into the scene.
+		_strip(canvas,SNOW,winter_road_rect(),camera*ROAD_SPEED,FROST_LIGHT[clampi(stage-24,0,5)]*tint,96,949,clip)
+		return
 	if stage >= 18:
 		var backdrop: Texture2D = SKY_RUINS_BACKDROPS[clampi(stage-18,0,5)]
 		canvas.draw_rect(clip,Color("#b783aa"))
@@ -58,6 +70,12 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 	_strip(canvas,ROAD,Rect2(0,554,1536,395),camera*ROAD_SPEED,tint,50,949,clip)
 
 static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 24:
+		# Clear upper pixels keep the foreground below combat while the crystals pass faster.
+		var width := 1152.0
+		var height := width*FROST_NEAR.get_height()/FROST_NEAR.get_width()
+		_strip(canvas,FROST_NEAR,Rect2(0,268,width,height),camera*FOREGROUND_SPEED+240,FROST_LIGHT[clampi(stage-24,0,5)]*tint,0,949,clip)
+		return
 	if stage >= 18:
 		_strip(canvas,SKY_RUINS_FLOOR,Rect2(0,908,1536,180),camera*FOREGROUND_SPEED+390,Color(0.69,0.68,0.78)*tint,28,949,clip)
 		return
@@ -72,12 +90,39 @@ static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WH
 	_strip(canvas,FOREGROUND,Rect2(0,614,1152,384),camera*FOREGROUND_SPEED+390,tint,0,949,clip)
 
 static func floor_texture(stage: int) -> Texture2D:
+	if stage >= 24: return SNOW
 	if stage >= 18: return SKY_RUINS_FLOOR
 	return INFERNO_FLOOR if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
 
 static func draw_hud_backdrop(canvas: CanvasItem, stage: int = 0) -> void:
 	canvas.draw_texture_rect(floor_texture(stage),Rect2(0,949,864,587),false,Color("#667084"))
 	canvas.draw_rect(Rect2(0,949,864,587),Color(0.025,0.055,0.12,0.68))
+
+static func draw_snow(canvas: CanvasItem, time: float, reduced: bool) -> void:
+	for flake in winter_snow(time,reduced):
+		canvas.draw_rect(flake.rect,flake.color)
+
+static func winter_backdrop_rect(camera: float, source_size: Vector2) -> Rect2:
+	var width := 1344.0
+	var drift := clampf(camera*0.035,0,220)
+	return Rect2(-(width-VIEW.x)*0.5-drift,0,width,width*source_size.y/source_size.x)
+
+static func winter_road_rect() -> Rect2:
+	return Rect2(0,610,1536,1536.0*SNOW.get_height()/SNOW.get_width())
+
+static func winter_snow(time: float, reduced: bool) -> Array[Dictionary]:
+	var flakes: Array[Dictionary] = []
+	var age := 0.0 if reduced else time
+	# Two depths: small slow distant flakes and a few brighter, faster near flakes.
+	for i in range(54):
+		var near := i >= 38
+		var speed := (39.0 if near else 17.0)+posmod(i,13)
+		var sway := sin(age*0.8+i*2.37)*(11 if near else 5)
+		var size := (3.0 if near else 1.0)+posmod(i,2)
+		var x := fposmod(i*137.0+age*(18 if near else 6)+sway,VIEW.x-size)
+		var y := 110+fposmod(i*79.0+age*speed,VIEW.y-110-size)
+		flakes.append({"rect":Rect2(floorf(x),floorf(y),size,size),"color":Color(0.83,0.94,1.0,(0.48 if near else 0.22)+posmod(i,3)*0.07)})
+	return flakes
 
 static func draw_preview(canvas: CanvasItem, rect: Rect2, tint: Color = Color.WHITE, camera: float = 360.0, stage: int = 0) -> void:
 	# Fill each menu frame with a crop, preserving the artwork's proportions.

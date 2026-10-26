@@ -15,6 +15,12 @@ const SHEETS = {
     "assets/characters/enemies/brass_automaton.png": preload("res://assets/characters/enemies/brass_automaton.png"),
     "assets/characters/enemies/fire_drake.png": preload("res://assets/characters/enemies/fire_drake.png"),
     "assets/characters/enemies/flame_imp.png": preload("res://assets/characters/enemies/flame_imp.png"),
+    "assets/characters/enemies/frostfall_refined/frost_drake.png": preload("res://assets/characters/enemies/frostfall_refined/frost_drake.png"),
+    "assets/characters/enemies/frostfall_refined/frost_king.png": preload("res://assets/characters/enemies/frostfall_refined/frost_king.png"),
+    "assets/characters/enemies/frostfall_refined/ice_slime.png": preload("res://assets/characters/enemies/frostfall_refined/ice_slime.png"),
+    "assets/characters/enemies/frostfall_refined/ice_wraith.png": preload("res://assets/characters/enemies/frostfall_refined/ice_wraith.png"),
+    "assets/characters/enemies/frostfall_refined/snow_wolf.png": preload("res://assets/characters/enemies/frostfall_refined/snow_wolf.png"),
+    "assets/characters/enemies/frostfall_refined/snow_yeti.png": preload("res://assets/characters/enemies/frostfall_refined/snow_yeti.png"),
     "assets/characters/enemies/gargoyle.png": preload("res://assets/characters/enemies/gargoyle.png"),
     "assets/characters/enemies/golem.png": preload("res://assets/characters/enemies/golem.png"),
     "assets/characters/enemies/harpy.png": preload("res://assets/characters/enemies/harpy.png"),
@@ -30,6 +36,10 @@ const SHEETS = {
     "assets/characters/heroes/core_heroes.png": preload("res://assets/characters/heroes/core_heroes.png"),
     "assets/characters/heroes/druid.png": preload("res://assets/characters/heroes/druid.png"),
     "assets/characters/heroes/frost_mage.png": preload("res://assets/characters/heroes/frost_mage.png"),
+    "assets/characters/heroes/frostfall_refined/bard.png": preload("res://assets/characters/heroes/frostfall_refined/bard.png"),
+    "assets/characters/heroes/frostfall_refined/dragoon.png": preload("res://assets/characters/heroes/frostfall_refined/dragoon.png"),
+    "assets/characters/heroes/frostfall_refined/rune_witch.png": preload("res://assets/characters/heroes/frostfall_refined/rune_witch.png"),
+    "assets/characters/heroes/frostfall_refined/trapper.png": preload("res://assets/characters/heroes/frostfall_refined/trapper.png"),
     "assets/characters/heroes/gunner.png": preload("res://assets/characters/heroes/gunner.png"),
     "assets/characters/heroes/monk.png": preload("res://assets/characters/heroes/monk.png"),
     "assets/characters/heroes/paladin.png": preload("res://assets/characters/heroes/paladin.png"),
@@ -8156,6 +8166,2010 @@ const DATA = {
       "path": "art_source/sky_ruins/storm_dragon.png",
       "generator": "OpenAI image generation",
       "sha256": "84747920f0c8b3ccd5e4fa34a86052a92ae8a63fbc40b58bb341f4c80d0d2345"
+    }
+  },
+  "dragoon": {
+    "sheet": "assets/characters/heroes/frostfall_refined/dragoon.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        315,
+        330
+      ],
+      [
+        315,
+        0,
+        325,
+        330
+      ],
+      [
+        640,
+        0,
+        305,
+        330
+      ],
+      [
+        945,
+        0,
+        309,
+        330
+      ],
+      [
+        0,
+        330,
+        315,
+        297
+      ],
+      [
+        315,
+        330,
+        325,
+        297
+      ],
+      [
+        640,
+        330,
+        305,
+        297
+      ],
+      [
+        945,
+        330,
+        309,
+        297
+      ],
+      [
+        0,
+        627,
+        315,
+        318
+      ],
+      [
+        315,
+        627,
+        325,
+        318
+      ],
+      [
+        640,
+        627,
+        305,
+        318
+      ],
+      [
+        945,
+        627,
+        309,
+        318
+      ],
+      [
+        0,
+        945,
+        315,
+        309
+      ],
+      [
+        315,
+        945,
+        325,
+        309
+      ],
+      [
+        640,
+        945,
+        305,
+        309
+      ],
+      [
+        945,
+        945,
+        309,
+        309
+      ]
+    ],
+    "pivots": [
+      [
+        179,
+        293
+      ],
+      [
+        177,
+        293
+      ],
+      [
+        149,
+        293
+      ],
+      [
+        155,
+        293
+      ],
+      [
+        171,
+        253
+      ],
+      [
+        184,
+        253
+      ],
+      [
+        162,
+        253
+      ],
+      [
+        131,
+        253
+      ],
+      [
+        181,
+        278
+      ],
+      [
+        182,
+        278
+      ],
+      [
+        158,
+        278
+      ],
+      [
+        180,
+        274
+      ],
+      [
+        175,
+        255
+      ],
+      [
+        178,
+        253
+      ],
+      [
+        146,
+        256
+      ],
+      [
+        161,
+        256
+      ]
+    ],
+    "base_height": 182,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_heroes/dragoon_draft02.png",
+      "sha256": "fc0001447a0e327a53e45b5aa9fca5a780c1d3bd5003c1382082b619be889d56"
+    },
+    "preview_bounds": [
+      52,
+      61,
+      212,
+      241
+    ]
+  },
+  "rune_witch": {
+    "sheet": "assets/characters/heroes/frostfall_refined/rune_witch.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        318,
+        365
+      ],
+      [
+        318,
+        0,
+        324,
+        365
+      ],
+      [
+        642,
+        0,
+        318,
+        365
+      ],
+      [
+        960,
+        0,
+        294,
+        365
+      ],
+      [
+        0,
+        365,
+        318,
+        325
+      ],
+      [
+        318,
+        365,
+        324,
+        325
+      ],
+      [
+        642,
+        365,
+        318,
+        325
+      ],
+      [
+        960,
+        365,
+        294,
+        325
+      ],
+      [
+        0,
+        690,
+        318,
+        290
+      ],
+      [
+        318,
+        690,
+        324,
+        290
+      ],
+      [
+        642,
+        690,
+        318,
+        290
+      ],
+      [
+        960,
+        690,
+        294,
+        290
+      ],
+      [
+        0,
+        980,
+        318,
+        274
+      ],
+      [
+        318,
+        980,
+        324,
+        274
+      ],
+      [
+        642,
+        980,
+        318,
+        274
+      ],
+      [
+        960,
+        980,
+        294,
+        274
+      ]
+    ],
+    "pivots": [
+      [
+        181,
+        324
+      ],
+      [
+        179,
+        324
+      ],
+      [
+        178,
+        326
+      ],
+      [
+        176,
+        324
+      ],
+      [
+        203,
+        287
+      ],
+      [
+        190,
+        287
+      ],
+      [
+        160,
+        288
+      ],
+      [
+        185,
+        288
+      ],
+      [
+        181,
+        271
+      ],
+      [
+        177,
+        273
+      ],
+      [
+        157,
+        271
+      ],
+      [
+        185,
+        271
+      ],
+      [
+        182,
+        238
+      ],
+      [
+        161,
+        235
+      ],
+      [
+        156,
+        248
+      ],
+      [
+        176,
+        241
+      ]
+    ],
+    "base_height": 240,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_heroes/rune_witch_draft02.png",
+      "sha256": "cac095dc9c3d3fc4aeec1075012d6ebcefb77b52f8cccf57b77f0cce45ca6b52"
+    },
+    "preview_bounds": [
+      36,
+      74,
+      244,
+      259
+    ]
+  },
+  "bard": {
+    "sheet": "assets/characters/heroes/frostfall_refined/bard.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        320,
+        345
+      ],
+      [
+        320,
+        0,
+        320,
+        345
+      ],
+      [
+        640,
+        0,
+        320,
+        345
+      ],
+      [
+        960,
+        0,
+        294,
+        345
+      ],
+      [
+        0,
+        345,
+        320,
+        295
+      ],
+      [
+        320,
+        345,
+        320,
+        295
+      ],
+      [
+        640,
+        345,
+        320,
+        295
+      ],
+      [
+        960,
+        345,
+        294,
+        295
+      ],
+      [
+        0,
+        640,
+        320,
+        290
+      ],
+      [
+        320,
+        640,
+        320,
+        290
+      ],
+      [
+        640,
+        640,
+        320,
+        290
+      ],
+      [
+        960,
+        640,
+        294,
+        290
+      ],
+      [
+        0,
+        930,
+        320,
+        324
+      ],
+      [
+        320,
+        930,
+        320,
+        324
+      ],
+      [
+        640,
+        930,
+        320,
+        324
+      ],
+      [
+        960,
+        930,
+        294,
+        324
+      ]
+    ],
+    "pivots": [
+      [
+        194,
+        306
+      ],
+      [
+        188,
+        306
+      ],
+      [
+        184,
+        306
+      ],
+      [
+        176,
+        307
+      ],
+      [
+        210,
+        267
+      ],
+      [
+        203,
+        267
+      ],
+      [
+        162,
+        267
+      ],
+      [
+        160,
+        267
+      ],
+      [
+        199,
+        271
+      ],
+      [
+        186,
+        271
+      ],
+      [
+        171,
+        271
+      ],
+      [
+        165,
+        271
+      ],
+      [
+        200,
+        268
+      ],
+      [
+        170,
+        264
+      ],
+      [
+        166,
+        267
+      ],
+      [
+        164,
+        269
+      ]
+    ],
+    "base_height": 228,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_heroes/bard_draft02.png",
+      "sha256": "f0fd4c6eaa3a0cfafd93dde2803c7322a5344b2494b1d8ce09210ca8a9f8f269"
+    },
+    "preview_bounds": [
+      54,
+      71,
+      230,
+      244
+    ]
+  },
+  "trapper": {
+    "sheet": "assets/characters/heroes/frostfall_refined/trapper.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        315,
+        330
+      ],
+      [
+        315,
+        0,
+        315,
+        330
+      ],
+      [
+        630,
+        0,
+        315,
+        330
+      ],
+      [
+        945,
+        0,
+        309,
+        330
+      ],
+      [
+        0,
+        330,
+        315,
+        300
+      ],
+      [
+        315,
+        330,
+        315,
+        300
+      ],
+      [
+        630,
+        330,
+        315,
+        300
+      ],
+      [
+        945,
+        330,
+        309,
+        300
+      ],
+      [
+        0,
+        630,
+        315,
+        315
+      ],
+      [
+        315,
+        630,
+        315,
+        315
+      ],
+      [
+        630,
+        630,
+        315,
+        315
+      ],
+      [
+        945,
+        630,
+        309,
+        315
+      ],
+      [
+        0,
+        945,
+        315,
+        309
+      ],
+      [
+        315,
+        945,
+        315,
+        309
+      ],
+      [
+        630,
+        945,
+        315,
+        309
+      ],
+      [
+        945,
+        945,
+        309,
+        309
+      ]
+    ],
+    "pivots": [
+      [
+        174,
+        298
+      ],
+      [
+        173,
+        298
+      ],
+      [
+        166,
+        298
+      ],
+      [
+        170,
+        298
+      ],
+      [
+        172,
+        269
+      ],
+      [
+        161,
+        268
+      ],
+      [
+        170,
+        269
+      ],
+      [
+        168,
+        269
+      ],
+      [
+        167,
+        275
+      ],
+      [
+        165,
+        275
+      ],
+      [
+        154,
+        275
+      ],
+      [
+        189,
+        275
+      ],
+      [
+        181,
+        243
+      ],
+      [
+        159,
+        243
+      ],
+      [
+        159,
+        243
+      ],
+      [
+        175,
+        239
+      ]
+    ],
+    "base_height": 192,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_heroes/trapper_draft02.png",
+      "sha256": "03f808fe4e45698e107363d223b2ba064342c3e08e8ab88b06d726a11cd475b6"
+    },
+    "preview_bounds": [
+      53,
+      99,
+      214,
+      208
+    ]
+  },
+  "snow_yeti": {
+    "sheet": "assets/characters/enemies/frostfall_refined/snow_yeti.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        314,
+        311
+      ],
+      [
+        314,
+        0,
+        308,
+        311
+      ],
+      [
+        622,
+        0,
+        316,
+        311
+      ],
+      [
+        938,
+        0,
+        316,
+        311
+      ],
+      [
+        0,
+        311,
+        305,
+        293
+      ],
+      [
+        305,
+        311,
+        322,
+        293
+      ],
+      [
+        627,
+        311,
+        278,
+        293
+      ],
+      [
+        905,
+        311,
+        349,
+        293
+      ],
+      [
+        0,
+        604,
+        311,
+        309
+      ],
+      [
+        311,
+        604,
+        298,
+        309
+      ],
+      [
+        609,
+        604,
+        329,
+        309
+      ],
+      [
+        938,
+        604,
+        316,
+        309
+      ],
+      [
+        0,
+        913,
+        349,
+        341
+      ],
+      [
+        349,
+        913,
+        299,
+        341
+      ],
+      [
+        648,
+        913,
+        304,
+        341
+      ],
+      [
+        952,
+        913,
+        302,
+        341
+      ]
+    ],
+    "pivots": [
+      [
+        193,
+        284
+      ],
+      [
+        181,
+        285
+      ],
+      [
+        171,
+        286
+      ],
+      [
+        162,
+        284
+      ],
+      [
+        181,
+        269
+      ],
+      [
+        192,
+        266
+      ],
+      [
+        161,
+        270
+      ],
+      [
+        231,
+        267
+      ],
+      [
+        194,
+        263
+      ],
+      [
+        196,
+        263
+      ],
+      [
+        225,
+        267
+      ],
+      [
+        163,
+        267
+      ],
+      [
+        171,
+        258
+      ],
+      [
+        132,
+        242
+      ],
+      [
+        140,
+        247
+      ],
+      [
+        155,
+        252
+      ]
+    ],
+    "base_height": 175,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_enemies/snow_yeti.png",
+      "sha256": "3558496c3c05e5e9ef2b61f65510f7bac8a28b0b45f47980eb16d0e0b5e729a5"
+    }
+  },
+  "ice_wraith": {
+    "sheet": "assets/characters/enemies/frostfall_refined/ice_wraith.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        309,
+        307
+      ],
+      [
+        309,
+        0,
+        339,
+        307
+      ],
+      [
+        648,
+        0,
+        320,
+        307
+      ],
+      [
+        968,
+        0,
+        286,
+        307
+      ],
+      [
+        0,
+        307,
+        299,
+        333
+      ],
+      [
+        299,
+        307,
+        318,
+        333
+      ],
+      [
+        617,
+        307,
+        321,
+        333
+      ],
+      [
+        938,
+        307,
+        316,
+        333
+      ],
+      [
+        0,
+        640,
+        301,
+        323
+      ],
+      [
+        301,
+        640,
+        337,
+        323
+      ],
+      [
+        638,
+        640,
+        296,
+        323
+      ],
+      [
+        934,
+        640,
+        320,
+        323
+      ],
+      [
+        0,
+        963,
+        325,
+        291
+      ],
+      [
+        325,
+        963,
+        309,
+        291
+      ],
+      [
+        634,
+        963,
+        304,
+        291
+      ],
+      [
+        938,
+        963,
+        316,
+        291
+      ]
+    ],
+    "pivots": [
+      [
+        170,
+        283
+      ],
+      [
+        172,
+        283
+      ],
+      [
+        139,
+        284
+      ],
+      [
+        133,
+        284
+      ],
+      [
+        170,
+        281
+      ],
+      [
+        189,
+        281
+      ],
+      [
+        171,
+        285
+      ],
+      [
+        181,
+        285
+      ],
+      [
+        174,
+        248
+      ],
+      [
+        188,
+        248
+      ],
+      [
+        173,
+        254
+      ],
+      [
+        177,
+        258
+      ],
+      [
+        183,
+        232
+      ],
+      [
+        156,
+        224
+      ],
+      [
+        164,
+        234
+      ],
+      [
+        167,
+        232
+      ]
+    ],
+    "base_height": 175,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_enemies/ice_wraith.png",
+      "sha256": "f8b42cacbea3263d18f3a87d38a6e82607d57f47586f477bb8be5b79277d4d55"
+    }
+  },
+  "frost_drake": {
+    "sheet": "assets/characters/enemies/frostfall_refined/frost_drake.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        315,
+        301
+      ],
+      [
+        315,
+        0,
+        312,
+        301
+      ],
+      [
+        627,
+        0,
+        313,
+        301
+      ],
+      [
+        940,
+        0,
+        314,
+        301
+      ],
+      [
+        0,
+        301,
+        301,
+        361
+      ],
+      [
+        301,
+        301,
+        333,
+        361
+      ],
+      [
+        634,
+        301,
+        305,
+        361
+      ],
+      [
+        939,
+        301,
+        315,
+        361
+      ],
+      [
+        0,
+        662,
+        307,
+        282
+      ],
+      [
+        307,
+        662,
+        309,
+        282
+      ],
+      [
+        616,
+        662,
+        352,
+        282
+      ],
+      [
+        968,
+        662,
+        286,
+        282
+      ],
+      [
+        0,
+        944,
+        314,
+        310
+      ],
+      [
+        314,
+        944,
+        314,
+        310
+      ],
+      [
+        628,
+        944,
+        310,
+        310
+      ],
+      [
+        938,
+        944,
+        316,
+        310
+      ]
+    ],
+    "pivots": [
+      [
+        145,
+        280
+      ],
+      [
+        143,
+        280
+      ],
+      [
+        152,
+        280
+      ],
+      [
+        144,
+        280
+      ],
+      [
+        146,
+        291
+      ],
+      [
+        162,
+        290
+      ],
+      [
+        134,
+        291
+      ],
+      [
+        171,
+        291
+      ],
+      [
+        145,
+        226
+      ],
+      [
+        156,
+        226
+      ],
+      [
+        172,
+        228
+      ],
+      [
+        136,
+        226
+      ],
+      [
+        156,
+        239
+      ],
+      [
+        154,
+        238
+      ],
+      [
+        163,
+        238
+      ],
+      [
+        164,
+        238
+      ]
+    ],
+    "base_height": 171,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_enemies/frost_drake.png",
+      "sha256": "b7a811879cc13d7c9f64253b770f47996938edb70affe3e6b88688ba6bbbb4fa"
+    }
+  },
+  "snow_wolf": {
+    "sheet": "assets/characters/enemies/frostfall_refined/snow_wolf.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        303,
+        349
+      ],
+      [
+        303,
+        0,
+        335,
+        349
+      ],
+      [
+        638,
+        0,
+        302,
+        349
+      ],
+      [
+        940,
+        0,
+        314,
+        349
+      ],
+      [
+        0,
+        349,
+        313,
+        281
+      ],
+      [
+        313,
+        349,
+        335,
+        281
+      ],
+      [
+        648,
+        349,
+        292,
+        281
+      ],
+      [
+        940,
+        349,
+        314,
+        281
+      ],
+      [
+        0,
+        630,
+        327,
+        268
+      ],
+      [
+        327,
+        630,
+        294,
+        268
+      ],
+      [
+        621,
+        630,
+        332,
+        268
+      ],
+      [
+        953,
+        630,
+        301,
+        268
+      ],
+      [
+        0,
+        898,
+        327,
+        356
+      ],
+      [
+        327,
+        898,
+        301,
+        356
+      ],
+      [
+        628,
+        898,
+        312,
+        356
+      ],
+      [
+        940,
+        898,
+        314,
+        356
+      ]
+    ],
+    "pivots": [
+      [
+        148,
+        300
+      ],
+      [
+        158,
+        300
+      ],
+      [
+        135,
+        300
+      ],
+      [
+        149,
+        299
+      ],
+      [
+        150,
+        257
+      ],
+      [
+        149,
+        258
+      ],
+      [
+        132,
+        257
+      ],
+      [
+        186,
+        257
+      ],
+      [
+        149,
+        251
+      ],
+      [
+        151,
+        248
+      ],
+      [
+        185,
+        247
+      ],
+      [
+        158,
+        247
+      ],
+      [
+        158,
+        258
+      ],
+      [
+        151,
+        260
+      ],
+      [
+        149,
+        258
+      ],
+      [
+        167,
+        259
+      ]
+    ],
+    "base_height": 154,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_enemies/snow_wolf.png",
+      "sha256": "ef51aefbb0c49be0ff3ebb8fc6867ca63f576ac279a78d65085901094e3b1011"
+    }
+  },
+  "ice_slime": {
+    "sheet": "assets/characters/enemies/frostfall_refined/ice_slime.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        344,
+        309
+      ],
+      [
+        344,
+        0,
+        288,
+        309
+      ],
+      [
+        632,
+        0,
+        297,
+        309
+      ],
+      [
+        929,
+        0,
+        325,
+        309
+      ],
+      [
+        0,
+        309,
+        360,
+        369
+      ],
+      [
+        360,
+        309,
+        255,
+        369
+      ],
+      [
+        615,
+        309,
+        323,
+        369
+      ],
+      [
+        938,
+        309,
+        316,
+        369
+      ],
+      [
+        0,
+        678,
+        334,
+        254
+      ],
+      [
+        334,
+        678,
+        264,
+        254
+      ],
+      [
+        598,
+        678,
+        354,
+        254
+      ],
+      [
+        952,
+        678,
+        302,
+        254
+      ],
+      [
+        0,
+        932,
+        312,
+        322
+      ],
+      [
+        312,
+        932,
+        303,
+        322
+      ],
+      [
+        615,
+        932,
+        306,
+        322
+      ],
+      [
+        921,
+        932,
+        333,
+        322
+      ]
+    ],
+    "pivots": [
+      [
+        166,
+        291
+      ],
+      [
+        132,
+        291
+      ],
+      [
+        153,
+        292
+      ],
+      [
+        175,
+        293
+      ],
+      [
+        164,
+        290
+      ],
+      [
+        131,
+        290
+      ],
+      [
+        178,
+        291
+      ],
+      [
+        186,
+        291
+      ],
+      [
+        165,
+        225
+      ],
+      [
+        156,
+        224
+      ],
+      [
+        230,
+        229
+      ],
+      [
+        156,
+        231
+      ],
+      [
+        171,
+        256
+      ],
+      [
+        166,
+        257
+      ],
+      [
+        182,
+        257
+      ],
+      [
+        186,
+        259
+      ]
+    ],
+    "base_height": 165,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_enemies/ice_slime.png",
+      "sha256": "faaba694b57848e5222bba58af3d6f4c39d575f57399d815e3d2f6beb3d6cd03"
+    }
+  },
+  "frost_king": {
+    "sheet": "assets/characters/enemies/frostfall_refined/frost_king.png",
+    "layout": "actions16",
+    "frames": [
+      [
+        0,
+        0,
+        314,
+        314
+      ],
+      [
+        314,
+        0,
+        311,
+        314
+      ],
+      [
+        625,
+        0,
+        325,
+        314
+      ],
+      [
+        950,
+        0,
+        304,
+        314
+      ],
+      [
+        0,
+        314,
+        314,
+        313
+      ],
+      [
+        314,
+        314,
+        297,
+        313
+      ],
+      [
+        611,
+        314,
+        329,
+        313
+      ],
+      [
+        940,
+        314,
+        314,
+        313
+      ],
+      [
+        0,
+        627,
+        319,
+        303
+      ],
+      [
+        319,
+        627,
+        308,
+        303
+      ],
+      [
+        627,
+        627,
+        313,
+        303
+      ],
+      [
+        940,
+        627,
+        314,
+        303
+      ],
+      [
+        0,
+        930,
+        314,
+        324
+      ],
+      [
+        314,
+        930,
+        313,
+        324
+      ],
+      [
+        627,
+        930,
+        313,
+        324
+      ],
+      [
+        940,
+        930,
+        314,
+        324
+      ]
+    ],
+    "pivots": [
+      [
+        177,
+        287
+      ],
+      [
+        169,
+        288
+      ],
+      [
+        165,
+        288
+      ],
+      [
+        127,
+        286
+      ],
+      [
+        175,
+        273
+      ],
+      [
+        180,
+        277
+      ],
+      [
+        178,
+        278
+      ],
+      [
+        168,
+        277
+      ],
+      [
+        178,
+        251
+      ],
+      [
+        171,
+        250
+      ],
+      [
+        208,
+        257
+      ],
+      [
+        167,
+        253
+      ],
+      [
+        180,
+        243
+      ],
+      [
+        172,
+        243
+      ],
+      [
+        168,
+        237
+      ],
+      [
+        158,
+        237
+      ]
+    ],
+    "base_height": 174,
+    "category": "bosses",
+    "poses": {
+      "idle": [
+        0,
+        1
+      ],
+      "walk": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "attack_windup": 6,
+      "attack_impact": 7,
+      "recovery": 8,
+      "cast_windup": 9,
+      "cast_impact": 10,
+      "hurt": 11,
+      "falling": 12,
+      "down": 13,
+      "victory": 14,
+      "special_windup": 15,
+      "special_impact": 10
+    },
+    "source": {
+      "release": "v27-refinement",
+      "path": "art_source/frostfall/refined_enemies/frost_king.png",
+      "sha256": "b1249eb403e8d9d90517877a91dd5b4713fa7322c8a181098b09b381a4910a19"
     }
   }
 }

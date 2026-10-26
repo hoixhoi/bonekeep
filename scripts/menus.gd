@@ -5,21 +5,24 @@ const Fighter = preload("res://scripts/fighter.gd")
 const ROAD = preload("res://scripts/road_stage.gd")
 const World = preload("res://scripts/parallax_world.gd")
 const REACTIONS = preload("res://scripts/reaction_rules.gd")
+const Frost = preload("res://scripts/frostfall_data.gd")
 const CAMPAIGN_SCENE = preload("res://scenes/campaign_battle.tscn")
+const TRIAL_SCENE = preload("res://scenes/reaction_test.tscn")
 const GOLD = Color("#e8c47c")
 const PALE = Color("#f3edd6")
 const MUTED = Color("#a4b3c6")
 const NAVY = Color("#081526")
 const GREEN = Color("#a4ebad")
 const BLUE = Color("#80dfff")
-const ROLES = ["VANGUARD • MELEE", "ARCANIST • MAGIC", "SUPPORT • HEALING", "MARKSMAN • RANGED", "DEFENDER • MELEE", "ASSASSIN • MELEE", "NATURE • SUPPORT", "MARKSMAN • RANGED"] + ["VANGUARD • KATANA", "ARCANIST • FROST", "SUPPORT • HOLY LIGHT", "RANGER • SPIRIT BOND"] + ["VANGUARD • SKY SPEAR", "DEFENDER • MARTIAL ARTS", "SUPPORT • ALCHEMY", "MARKSMAN • PRECISION"]
-const HERO_NOTES = ["Break their line. Protect your party.", "Turn the tide with fire and lightning.", "Keep hope alive, one spell at a time.", "Every arrow finds its mark.", "Strike with light. Guard the entire party.", "Dash through the dark and strike twice.", "Bind enemies and renew your allies.", "Three shots or one explosive surprise."] + ["A crimson blade. An unbroken guard.", "Pierce the flame. Still the storm.", "Carry the light into the inferno.", "Whip, fang and a faithful spirit."] + ["A silver spear. Wings above the storm.", "Steady your breath. Shatter the stone.", "A flask of courage for the road ahead.", "One clear sight through the gathering gale."]
-const SKILL_NOTES = [["Focused hit + splash", "Stun + personal shield"], ["Explosive area damage", "Horde damage + stun"], ["Party heal + revival", "Shield every living ally"], ["Arrows strike the horde", "Hit up to three enemies"], ["Holy damage + small heal", "Shield every living ally"], ["Two rapid strikes", "Blink strike + evasion"], ["Damage + root enemy", "Revive + healing over time"], ["Three ranged pellets", "Blast damage + splash"]] + [["Sweep nearby foes with a red arc", "Timed party guard"], ["Ice damage + frost root", "Interrupt + frost root"], ["Heal every living ally", "Heal / revive + protective shield"], ["Whip damage + short root", "Party dodge + spirit wolf counter"]] + [["Luminous spear projectile", "Timed wing-assisted party dodge"], ["Heavy strike + nearby impact", "Timed party guard"], ["Acid impact + corrosive splash", "Heal / revive the weakest ally"], ["Piercing rifle shot", "Interrupt casting + suppressive fire"]]
+const ROLES = ["VANGUARD • MELEE", "ARCANIST • MAGIC", "SUPPORT • HEALING", "MARKSMAN • RANGED", "DEFENDER • MELEE", "ASSASSIN • MELEE", "NATURE • SUPPORT", "MARKSMAN • RANGED"] + ["VANGUARD • KATANA", "ARCANIST • FROST", "SUPPORT • HOLY LIGHT", "RANGER • SPIRIT BOND"] + ["VANGUARD • SKY SPEAR", "DEFENDER • MARTIAL ARTS", "SUPPORT • ALCHEMY", "MARKSMAN • PRECISION"] + Frost.ROLES
+const HERO_NOTES = ["Break their line. Protect your party.", "Turn the tide with fire and lightning.", "Keep hope alive, one spell at a time.", "Every arrow finds its mark.", "Strike with light. Guard the entire party.", "Dash through the dark and strike twice.", "Bind enemies and renew your allies.", "Three shots or one explosive surprise."] + ["A crimson blade. An unbroken guard.", "Pierce the flame. Still the storm.", "Carry the light into the inferno.", "Whip, fang and a faithful spirit."] + ["A silver spear. Wings above the storm.", "Steady your breath. Shatter the stone.", "A flask of courage for the road ahead.", "One clear sight through the gathering gale."] + Frost.HERO_NOTES
+const SKILL_NOTES = [["Focused hit + splash", "Stun + personal shield"], ["Explosive area damage", "Horde damage + stun"], ["Party heal + revival", "Shield every living ally"], ["Arrows strike the horde", "Hit up to three enemies"], ["Holy damage + small heal", "Shield every living ally"], ["Two rapid strikes", "Blink strike + evasion"], ["Damage + root enemy", "Revive + healing over time"], ["Three ranged pellets", "Blast damage + splash"]] + [["Sweep nearby foes with a red arc", "Timed party guard"], ["Ice damage + frost root", "Interrupt + frost root"], ["Heal every living ally", "Heal / revive + protective shield"], ["Whip damage + short root", "Party dodge + spirit wolf counter"]] + [["Luminous spear projectile", "Timed wing-assisted party dodge"], ["Heavy strike + nearby impact", "Timed party guard"], ["Acid impact + corrosive splash", "Heal / revive the weakest ally"], ["Piercing rifle shot", "Interrupt casting + suppressive fire"]] + Frost.SKILL_NOTES
 const RESPONSE_NOTES = ["Timed party damage reduction", "Interrupt casting + damage", "Heal / revive the weakest ally", "Timed party dodge"]
 const SCREENS = ["home", "stages", "heroes", "options"]
 const LABELS = ["Camp", "Campaign", "Heroes", "Options"]
-const REGION_NAMES = ["WINDRIDGE", "CAVERNS", "INFERNO", "SKY RUINS"]
-const REGION_TITLES = ["THE ROAD TO WINDRIDGE", "THE CRYSTAL CAVERNS", "THE INFERNO BASTION", "THE FLOATING CITADEL"]
+const REGION_NAMES = ["WINDRIDGE", "CAVERNS", "INFERNO", "SKY RUINS", "FROSTFALL"]
+const REGION_TITLES = ["THE ROAD TO WINDRIDGE", "THE CRYSTAL CAVERNS", "THE INFERNO BASTION", "THE FLOATING CITADEL", "FROSTFALL • THE FROZEN NORTH"]
+const PARTY_PAGES = ["WINDRIDGE + CAVERNS", "INFERNO + SKY RUINS", "FROSTFALL"]
 
 var screen := "home"
 var selected_hero := 0
@@ -55,10 +58,23 @@ func _background_stage() -> int:
 
 
 func _region_tab_rect(page: int, heroes: bool = false) -> Rect2:
-	return Rect2(28 + page * 207, 259 if heroes else 226, 187, 55 if heroes else 66)
+	return Rect2(28 + page * 164, 259 if heroes else 226, 152, 55 if heroes else 66)
+
+
+func _party_page_rect(page: int) -> Rect2:
+	return Rect2(65+page*250,1120,234,60)
+
+
+func _practice_rect() -> Rect2:
+	return Rect2(42,1255,371,52)
+
+
+func _trial_rect() -> Rect2:
+	return Rect2(451,1255,371,52)
 
 
 func _hero_skill_slot(hero: int, display_slot: int) -> int:
+	if hero >= Frost.HERO_OFFSET: return display_slot
 	return REACTIONS.RESPONSE_SLOT[hero] if display_slot == 1 else 1 - REACTIONS.RESPONSE_SLOT[hero]
 
 
@@ -87,8 +103,11 @@ func show_page(page: String) -> void:
 	queue_redraw()
 
 
-func start_stage(stage: int) -> bool:
-	if is_instance_valid(battle) or not Progress.is_unlocked(stage):
+func start_stage(stage: int, practice: bool = false) -> bool:
+	if is_instance_valid(battle) or stage < 0 or stage >= Progress.STAGES.size():
+		return false
+	if practice and stage < Frost.STAGE_OFFSET: return false
+	if not practice and not Progress.is_unlocked(stage):
 		return false
 	selected_stage = stage
 	stage_page = stage / 6
@@ -99,9 +118,31 @@ func start_stage(stage: int) -> bool:
 	battle = CAMPAIGN_SCENE.instantiate()
 	battle.stage_id = stage
 	battle.managed_run = true
+	battle.practice_run = practice
 	battle.battle_finished.connect(_on_battle_finished)
 	battle.menu_requested.connect(_return_from_battle)
 	add_child(battle)
+	if practice: battle.start_battle()
+	queue_redraw()
+	return true
+
+
+func start_trial() -> bool:
+	if is_instance_valid(battle): return false
+	selected_stage = 0
+	stage_page = 0
+	run_complete_handled = false
+	stage_modal = false
+	party_modal = false
+	screen = "battle"
+	battle = TRIAL_SCENE.instantiate()
+	battle.stage_id = 0
+	battle.managed_run = true
+	battle.practice_run = true
+	battle.battle_finished.connect(_on_battle_finished)
+	battle.menu_requested.connect(_return_from_battle)
+	add_child(battle)
+	battle.start_battle()
 	queue_redraw()
 	return true
 
@@ -110,6 +151,10 @@ func _on_battle_finished(victory: bool, report: Dictionary) -> void:
 	if run_complete_handled or not is_instance_valid(battle):
 		return
 	run_complete_handled = true
+	if battle.practice_run:
+		battle.result_reward = "Practice complete • campaign progress unchanged"
+		battle.queue_redraw()
+		return
 	if victory:
 		var reward := Progress.complete_stage(report["stage"], report["stars"])
 		if not reward.is_empty():
@@ -163,13 +208,15 @@ func _input(event: InputEvent) -> void:
 			party_modal = false
 		elif Rect2(55,331,754,187).has_point(pos):
 			selected_slot = clampi(floori((pos.x-55)/188.5),0,3)
-		elif Rect2(65,1120,350,60).has_point(pos): party_page = 0
-		elif Rect2(449,1120,350,60).has_point(pos): party_page = 1
+		elif Rect2(65,1120,734,60).has_point(pos):
+			for page in range(PARTY_PAGES.size()):
+				if _party_page_rect(page).has_point(pos): party_page = page
 		elif Rect2(43,601,778,505).has_point(pos):
 			var col := floori((pos.x-43)/194.5)
 			var row := floori((pos.y-601)/251.0)
 			if col >= 0 and col < 4 and row >= 0 and row < 2:
-				Progress.choose_hero(selected_slot,party_page*8+row*4+col)
+				var hero := party_page*8+row*4+col
+				if hero < ART.HERO_NAMES.size(): Progress.choose_hero(selected_slot,hero)
 		queue_redraw()
 		return
 	if stage_modal:
@@ -186,7 +233,11 @@ func _input(event: InputEvent) -> void:
 			return
 	match screen:
 		"home":
-			if Rect2(102, 990, 660, 106).has_point(pos):
+			if _practice_rect().has_point(pos):
+				start_stage(Frost.PRACTICE_STAGE,true)
+			elif _trial_rect().has_point(pos):
+				start_trial()
+			elif Rect2(102, 990, 660, 106).has_point(pos):
 				selected_stage = _home_stage()
 				stage_page = selected_stage / 6
 				stage_modal = true
@@ -230,7 +281,7 @@ func _input(event: InputEvent) -> void:
 						_notify("Earn gems from first clears and better star scores.")
 			if Rect2(28,1319,808,80).has_point(pos):
 				party_modal = true
-				party_page = 1 if selected_hero >= 8 else 0
+				party_page = selected_hero/8
 				selected_slot = 0
 		"options":
 			for i in range(4):
@@ -316,11 +367,13 @@ func _draw_home() -> void:
 	_frame(Rect2(30, 1144, 395, 172), GOLD)
 	_nav_icon(1, Vector2(84, 1197), GOLD)
 	_text("Choose a stage", Vector2(127, 1208), 27, PALE)
-	_text("Explore %d stages" % Progress.STAGES.size(), Vector2(61, 1265), 23, MUTED)
+	_text("Explore %d stages" % Progress.STAGES.size(), Vector2(61, 1240), 23, MUTED)
 	_frame(Rect2(439, 1144, 395, 172), GOLD)
 	_nav_icon(2, Vector2(493, 1197), GOLD)
 	_text("Train your heroes", Vector2(535, 1208), 25, PALE)
-	_text("Level up. Master your skills.", Vector2(469, 1265), 22, MUTED)
+	_text("Level up. Master your skills.", Vector2(469, 1240), 22, MUTED)
+	_button(_practice_rect(),"TRY FROSTFALL  ›",true,true,20)
+	_button(_trial_rect(),"STAGE 1 TRIAL",true,false,20)
 	_center("Four brave souls. One brighter tomorrow.  •  v" + Progress.RELEASE_VERSION, Rect2(30, 1341, 804, 31), 21, PALE)
 
 
@@ -332,7 +385,7 @@ func _draw_stages() -> void:
 	_text(REGION_TITLES[stage_page], Vector2(34, 165), 30, GOLD)
 	_text("Clear each stage to open the road ahead.", Vector2(35, 211), 24, MUTED)
 	for page in range(REGION_NAMES.size()):
-		_button(_region_tab_rect(page, false), "%s  %d–%d" % [REGION_NAMES[page], page*6+1, (page+1)*6], true, stage_page==page, 16)
+		_button(_region_tab_rect(page, false), "%s  %d–%d" % [REGION_NAMES[page], page*6+1, (page+1)*6], true, stage_page==page, 14)
 	for i in range(stage_page * 6,mini((stage_page + 1) * 6,Progress.STAGES.size())):
 		var rect := _stage_rect(i)
 		var stage: Dictionary = Progress.STAGES[i]
@@ -397,7 +450,7 @@ func _draw_stage_detail() -> void:
 
 func _draw_heroes() -> void:
 	for page in range(REGION_NAMES.size()):
-		_button(_region_tab_rect(page, true), REGION_NAMES[page], true, hero_page==page, 20)
+		_button(_region_tab_rect(page, true), REGION_NAMES[page], true, hero_page==page, 17)
 	for i in range(hero_page*4,mini(hero_page*4+4,ART.HERO_NAMES.size())):
 		var x := 28 + (i%4) * 207
 		var y := 129
@@ -438,8 +491,8 @@ func _draw_heroes() -> void:
 	for display_slot in range(2):
 		var slot := _hero_skill_slot(hero, display_slot)
 		var id := hero * 2 + slot
-		var response := display_slot == 1
-		var response_role: int = REACTIONS.RESPONSES[hero]
+		var response := display_slot == 1 and hero < Frost.HERO_OFFSET
+		var response_role: int = REACTIONS.RESPONSES[hero] if response else -1
 		var x := 28 + display_slot * 414
 		var skill_capped := Progress.skill_ranks[id] >= Progress.MAX_SKILL_RANK
 		var rank := Progress.skill_ranks[id]
@@ -488,8 +541,8 @@ func _draw_party_picker() -> void:
 		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]),Vector2(x+92,y+146),124,160)
 		_center(ART.HERO_NAMES[id],Rect2(x+8,y+153,169,34),22,PALE)
 		_center("ACTIVE" if active else "SELECT",Rect2(x+8,y+189,169,25),17,GREEN if active else GOLD)
-	_button(Rect2(65,1120,350,60),"WINDRIDGE + CAVERNS",true,party_page==0,20)
-	_button(Rect2(449,1120,350,60),"INFERNO + SKY RUINS",true,party_page==1,20)
+	for page in range(PARTY_PAGES.size()):
+		_button(_party_page_rect(page),PARTY_PAGES[page],true,party_page==page,17)
 	_button(Rect2(125,1209,614,79),"DONE",true,true,27)
 
 
@@ -520,7 +573,7 @@ func _draw_options() -> void:
 		_text(guide[i][1], Vector2(124, y + 3), 24, PALE)
 		_text(guide[i][2], Vector2(124, y + 33), 20, MUTED)
 	_center("Progress saves on this device" if Progress.last_save_error == OK else "Progress could not be saved", Rect2(30, 1308, 804, 34), 23, GREEN if Progress.last_save_error == OK else Color("#ff9c8f"))
-	_center("Small Heroes  •  Sky Ruins", Rect2(30, 1347, 804, 28), 20, MUTED)
+	_center("Small Heroes  •  Frostfall", Rect2(30, 1347, 804, 28), 20, MUTED)
 
 
 func _nav_rect(id: int) -> Rect2:
@@ -562,7 +615,12 @@ func _actor(kind: String, foot: Vector2, height: float, max_width: float = 500) 
 	if kind not in ART.REGIONS:
 		var data: Dictionary = Fighter.sprite(kind,0)
 		var frame: Rect2 = data["region"]
-		var unit_scale := minf(height/frame.size.y,max_width/frame.size.x)
+		var fit_size := frame.size
+		# Fit the visible idle silhouette without shrinking transparent animation gutters.
+		if Fighter.atlas[kind].has("preview_bounds"):
+			var bounds: Array = Fighter.atlas[kind]["preview_bounds"]
+			fit_size = Vector2(bounds[2],bounds[3])
+		var unit_scale := minf(height/fit_size.y,max_width/fit_size.x)
 		var pivot: Vector2 = data["pivot"]
 		draw_texture_rect_region(data["texture"],Rect2(foot-pivot*unit_scale,frame.size*unit_scale),frame)
 		return

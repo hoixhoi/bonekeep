@@ -5,10 +5,10 @@ config_version=5
 [application]
 
 config/name="Small Heroes - Crystal Caverns"
-config/version="26.0.0"
+config/version="27.2.0"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/description="v26: Sky Ruins, six new campaign stages and Valkyrie, Monk, Alchemist and Sniper. Sixteen heroes, twenty-four stages, compatible saves and reaction combat."
+config/description="v27.2: Complete v26 campaign plus Frostfall stages 25-30. Twenty heroes, forty skills, preserved reactions and explicit save migration."
 
 [autoload]
 

@@ -81,15 +81,15 @@ func migration() -> void:
 	old.set_value("options", "reduce_motion", true)
 	verify(old.save(SAVE) == OK, "real v25-format save fixture writes")
 	p.load_progress()
-	verify(p.hero_ranks == ranks + [0,0,0,0], "all twelve v25 ranks survive with four zero defaults")
-	verify(p.skill_ranks == skills + [0,0,0,0,0,0,0,0], "all twenty-four v25 skills survive with eight zero defaults")
-	verify(p.stars == stars + [0,0,0,0,0,0], "all eighteen v25 results survive with six uncleared slots")
+	verify(p.hero_ranks == ranks + [0,0,0,0,0,0,0,0], "all twelve v25 ranks survive with eight zero defaults")
+	verify(p.skill_ranks == skills + [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], "all twenty-four v25 skills survive with sixteen zero defaults")
+	verify(p.stars == stars + [0,0,0,0,0,0,0,0,0,0,0,0], "all eighteen v25 results survive with twelve uncleared slots")
 	verify(p.coins == 5320 and p.gems == 173 and p.party == [11,8,10,9], "migration preserves the wallet and reordered Inferno party")
 	verify(p.auto_enabled and p.default_speed == 2 and not p.show_damage and p.reduce_motion, "migration preserves all player options")
 	verify(p.is_unlocked(18) and not p.is_unlocked(19) and p.next_stage() == 18, "completed Inferno opens only Cloudstep Approach")
 	for slot in range(4):
 		verify(p.choose_hero(slot, PARTY[slot]), "new hero %d can join the saved party" % PARTY[slot])
-	verify(not p.choose_hero(0,16) and not p.upgrade_hero(16) and not p.upgrade_skill(32), "expanded roster and skill bounds reject invalid IDs")
+	verify(not p.choose_hero(0,20) and not p.upgrade_hero(20) and not p.upgrade_skill(40), "expanded roster and skill bounds reject invalid IDs")
 	verify(p._validated_party([15,15,-1,99]) == [15,0,1,2], "invalid or duplicate expanded party IDs repair safely")
 	p.save_progress()
 	p.party.assign([0,1,2,3])
@@ -100,7 +100,7 @@ func migration() -> void:
 	verify(p.upgrade_hero(15) and p.upgrade_skill(31), "last hero and last skill support permanent upgrades")
 	p.stars.fill(0)
 	verify(p.is_unlocked(0) and not p.is_unlocked(18), "fresh progression does not expose Sky Ruins early")
-	p.stars.assign(stars + [0,0,0,0,0,0])
+	p.stars.assign(stars + [0,0,0,0,0,0,0,0,0,0,0,0])
 	p.hero_ranks.fill(0)
 	p.skill_ranks.fill(0)
 	p.auto_enabled = false
@@ -317,10 +317,10 @@ func journeys() -> void:
 		verify(p.coins == coins, "stage %d duplicate result cannot duplicate rewards" % (stage + 1))
 		menu._return_from_battle()
 		await process_frame
-	verify(p.cleared_stages() == 24 and p.next_stage() == 23, "complete campaign retains final-stage replay")
+	verify(p.cleared_stages() == 24 and p.next_stage() == 24, "Sky completion opens the appended Frostfall region")
 	p.save_progress()
 	p.load_progress()
-	verify(p.stars.size() == 24 and p.stars[23] > 0 and p.party == PARTY, "completed Sky progress survives reload")
+	verify(p.stars.size() == 30 and p.stars[23] > 0 and p.stars[24] == 0 and p.party == PARTY, "completed Sky progress survives reload")
 
 func run() -> void:
 	p = root.get_node("Progress")

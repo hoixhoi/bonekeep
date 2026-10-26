@@ -1,0 +1,80 @@
+{
+  "snow_yeti": {
+    "release": "27.0.0",
+    "path": "art_source/frostfall/refined_enemies/snow_yeti.png",
+    "sha256": "3558496c3c05e5e9ef2b61f65510f7bac8a28b0b45f47980eb16d0e0b5e729a5",
+    "generated_reference": "assets/characters/enemies/frostfall_legion.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "frame_count": 16,
+    "review": "All 16 authored poses reviewed; full wings, weapons, crowns and defeat silhouettes preserved. Individual source-pixel partitions and per-pose ground/hover anchors; source and runtime byte-identical.",
+    "maximum_frame_boundary_alpha": 1
+  },
+  "ice_wraith": {
+    "release": "27.0.0",
+    "path": "art_source/frostfall/refined_enemies/ice_wraith.png",
+    "sha256": "f8b42cacbea3263d18f3a87d38a6e82607d57f47586f477bb8be5b79277d4d55",
+    "generated_reference": "assets/characters/enemies/frostfall_legion.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "frame_count": 16,
+    "review": "All 16 authored poses reviewed; full wings, weapons, crowns and defeat silhouettes preserved. Individual source-pixel partitions and per-pose ground/hover anchors; source and runtime byte-identical.",
+    "maximum_frame_boundary_alpha": 1
+  },
+  "frost_drake": {
+    "release": "27.0.0",
+    "path": "art_source/frostfall/refined_enemies/frost_drake.png",
+    "sha256": "b7a811879cc13d7c9f64253b770f47996938edb70affe3e6b88688ba6bbbb4fa",
+    "generated_reference": "assets/characters/enemies/frostfall_legion.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "frame_count": 16,
+    "review": "All 16 authored poses reviewed; full wings, weapons, crowns and defeat silhouettes preserved. Individual source-pixel partitions and per-pose ground/hover anchors; source and runtime byte-identical.",
+    "maximum_frame_boundary_alpha": 2
+  },
+  "snow_wolf": {
+    "release": "27.0.0",
+    "path": "art_source/frostfall/refined_enemies/snow_wolf.png",
+    "sha256": "ef51aefbb0c49be0ff3ebb8fc6867ca63f576ac279a78d65085901094e3b1011",
+    "generated_reference": "assets/characters/enemies/frostfall_legion.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "frame_count": 16,
+    "review": "All 16 authored poses reviewed; full wings, weapons, crowns and defeat silhouettes preserved. Individual source-pixel partitions and per-pose ground/hover anchors; source and runtime byte-identical.",
+    "maximum_frame_boundary_alpha": 1
+  },
+  "ice_slime": {
+    "release": "27.0.0",
+    "path": "art_source/frostfall/refined_enemies/ice_slime.png",
+    "sha256": "faaba694b57848e5222bba58af3d6f4c39d575f57399d815e3d2f6beb3d6cd03",
+    "generated_reference": "assets/characters/enemies/frostfall_legion.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "frame_count": 16,
+    "review": "All 16 authored poses reviewed; full wings, weapons, crowns and defeat silhouettes preserved. Individual source-pixel partitions and per-pose ground/hover anchors; source and runtime byte-identical.",
+    "maximum_frame_boundary_alpha": 1
+  },
+  "frost_king": {
+    "release": "27.0.0",
+    "path": "art_source/frostfall/refined_enemies/frost_king.png",
+    "sha256": "b1249eb403e8d9d90517877a91dd5b4713fa7322c8a181098b09b381a4910a19",
+    "generated_reference": "assets/characters/enemies/frostfall_legion.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "frame_count": 16,
+    "review": "All 16 authored poses reviewed; full wings, weapons, crowns and defeat silhouettes preserved. Individual source-pixel partitions and per-pose ground/hover anchors; source and runtime byte-identical.",
+    "maximum_frame_boundary_alpha": 1
+  }
+}

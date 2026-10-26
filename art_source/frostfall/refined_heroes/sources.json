@@ -1,0 +1,110 @@
+{
+  "dragoon_reference.png": {
+    "path": "art_source/frostfall/refined_heroes/dragoon_reference.png",
+    "sha256": "f7241ece2d39f10691366838fed56c9cfe577b275ea27f82947e4e4552ba6377",
+    "size": [
+      304,
+      279
+    ],
+    "purpose": "Unmodified integer crop from preserved v27 party sheet, used as image-edit reference."
+  },
+  "dragoon_draft01.png": {
+    "path": "art_source/frostfall/refined_heroes/dragoon_draft01.png",
+    "sha256": "47f725b27d6053ceb400d496c88307e76cbc7cff9cd08e932c84b45049e0e4df",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "First imagegen animation draft; preserved for provenance, not runtime."
+  },
+  "dragoon_draft02.png": {
+    "path": "art_source/frostfall/refined_heroes/dragoon_draft02.png",
+    "sha256": "fc0001447a0e327a53e45b5aa9fca5a780c1d3bd5003c1382082b619be889d56",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "Approved imagegen layout correction; exact bytes copied to runtime atlas."
+  },
+  "rune_witch_reference.png": {
+    "path": "art_source/frostfall/refined_heroes/rune_witch_reference.png",
+    "sha256": "55632c899d83a239d74f8347200e3a67b2d20b58a4fef9cc1d9f0bea4de4953c",
+    "size": [
+      304,
+      271
+    ],
+    "purpose": "Unmodified integer crop from preserved v27 party sheet, used as image-edit reference."
+  },
+  "rune_witch_draft01.png": {
+    "path": "art_source/frostfall/refined_heroes/rune_witch_draft01.png",
+    "sha256": "b12642d70d9fffc6ab40d2ea5a03c2920d07dc8027fae1d43bf6cac65a50e5c9",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "First imagegen animation draft; preserved for provenance, not runtime."
+  },
+  "rune_witch_draft02.png": {
+    "path": "art_source/frostfall/refined_heroes/rune_witch_draft02.png",
+    "sha256": "cac095dc9c3d3fc4aeec1075012d6ebcefb77b52f8cccf57b77f0cce45ca6b52",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "Approved imagegen layout correction; exact bytes copied to runtime atlas."
+  },
+  "bard_reference.png": {
+    "path": "art_source/frostfall/refined_heroes/bard_reference.png",
+    "sha256": "64792e807c5ad696bb9fc0521f3bfb1073b81bf738a32e9c83d9526c95e043b7",
+    "size": [
+      304,
+      247
+    ],
+    "purpose": "Unmodified integer crop from preserved v27 party sheet, used as image-edit reference."
+  },
+  "bard_draft01.png": {
+    "path": "art_source/frostfall/refined_heroes/bard_draft01.png",
+    "sha256": "925d76f9b5a8f6bda18468048167e3569cf6f3aa85a60f860d2c1550bff3a02d",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "First imagegen animation draft; preserved for provenance, not runtime."
+  },
+  "bard_draft02.png": {
+    "path": "art_source/frostfall/refined_heroes/bard_draft02.png",
+    "sha256": "f0fd4c6eaa3a0cfafd93dde2803c7322a5344b2494b1d8ce09210ca8a9f8f269",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "Approved imagegen layout correction; exact bytes copied to runtime atlas."
+  },
+  "trapper_reference.png": {
+    "path": "art_source/frostfall/refined_heroes/trapper_reference.png",
+    "sha256": "9c12cdb6a9a70cbc245602c52509a264e5bfdfd125103627b0a9d8628339e8c6",
+    "size": [
+      304,
+      227
+    ],
+    "purpose": "Unmodified integer crop from preserved v27 party sheet, used as image-edit reference."
+  },
+  "trapper_draft01.png": {
+    "path": "art_source/frostfall/refined_heroes/trapper_draft01.png",
+    "sha256": "ccc2e42c59d60fef6c411b8c354773bae94e0c0a9f2761fc8abe0a792d55fdfb",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "First imagegen animation draft; preserved for provenance, not runtime."
+  },
+  "trapper_draft02.png": {
+    "path": "art_source/frostfall/refined_heroes/trapper_draft02.png",
+    "sha256": "03f808fe4e45698e107363d223b2ba064342c3e08e8ab88b06d726a11cd475b6",
+    "size": [
+      1254,
+      1254
+    ],
+    "purpose": "Approved imagegen layout correction; exact bytes copied to runtime atlas."
+  }
+}

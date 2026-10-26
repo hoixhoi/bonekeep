@@ -443,7 +443,7 @@ func _healing_target() -> Dictionary:
 func can_cast(hero: int, slot: int) -> bool:
 	if hero<0 or hero>3 or slot<0 or slot>1: return false
 	if presentation.cutscene_locked() and not stepping_combat: return false
-	if slot!=_response_slot(hero): return super.can_cast(hero,slot)
+	if _response_role(hero)<0 or slot!=_response_slot(hero): return super.can_cast(hero,slot)
 	var h: Dictionary = heroes[hero]
 	if state!="battle" or paused or h.hp<=0 or h.stun>0 or h.charges<1 or h.response_lock>0: return false
 	if h.state=="revive": return false
@@ -460,7 +460,7 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 			buffered_skills[hero]=slot
 			return true
 		return false
-	if slot!=_response_slot(hero): return super.use_skill(hero,slot,feedback)
+	if _response_role(hero)<0 or slot!=_response_slot(hero): return super.use_skill(hero,slot,feedback)
 	if not can_cast(hero,slot): return false
 	var h: Dictionary = heroes[hero]
 	h.charges-=1; h.response_lock=0.7
@@ -493,6 +493,19 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	return true
 
 func _release_skill(h: Dictionary, id: int) -> void:
+	if h.hero_index >= Frost.HERO_OFFSET:
+		# Healing Hymn rises from the same actual fallen feet as the shared Recover path.
+		var fallen := {}
+		if id == 36:
+			for ally in heroes:
+				if ally.hp<=0: fallen[ally.id]=_reaction_foot(ally)+Vector2(camera_x,0)
+		super._release_skill(h,id)
+		for ally in heroes:
+			if fallen.has(ally.id) and ally.hp>0:
+				ally.pos=fallen[ally.id]
+				ally.death_landing_fx=false
+				reaction_animations[ally.id]={"kind":"revive","elapsed":0.0,"duration":0.65}
+		return
 	var role: int=Rules.RESPONSES[h.hero_index]
 	var response: bool=id==h.hero_index*2+Rules.RESPONSE_SLOT[h.hero_index]
 	if response and role==1:
@@ -783,7 +796,7 @@ func _tick_reactions(dt: float) -> void:
 		h.pose_time=maxf(0,h.pose_time-dt)
 		h.recent_time=maxf(0,h.recent_time-dt)
 		if h.recent_time<=0: h.recent_loss=0
-		if h.charges<2:
+		if Rules.RESPONSES[h.hero_index]>=0 and h.charges<2:
 			h.recharge-=dt
 			if h.recharge<=0:
 				h.charges+=1
@@ -843,8 +856,10 @@ func _auto_cast() -> void:
 	var healer := _response_hero(2)
 	if healer>=0 and not target.is_empty() and (target.hp<=0 or float(target.hp)/target.max_hp<0.68):
 		use_skill(healer,_response_slot(healer),false)
+	if _auto_frost_cast(): return
 	if road.phase=="travel": return
 	for hero in range(heroes.size()):
+		if heroes[hero].hero_index >= Frost.HERO_OFFSET: continue
 		# Cleric's remaining skill is a shield, useful when the party is injured.
 		if heroes[hero].hero_index==2 and _party_hp()>=_party_max()*0.75: continue
 		if heroes[hero].hero_index==10 and _party_hp()>=_party_max()*0.82: continue
@@ -914,6 +929,8 @@ func _step(dt: float) -> void:
 	for h in heroes:
 		if h["hp"] > 0:
 			h["mp"] = minf(hero_max_mp[h["id"]],h["mp"] + 5.0*dt)
+	for h in heroes:
+		if h.get("valor_time",0.0)>0: h.valor_time=maxf(0,h.valor_time-dt)
 	for u in heroes + enemies:
 		if Fighter.tick(u,dt):
 			_release_action(u)
@@ -981,7 +998,7 @@ func _draw_cards() -> void:
 		draw_rect(Rect2(x + 8, 1083, 88, 138), Color("#122642"))
 		var portrait: Dictionary = Fighter.portrait(h["kind"])
 		draw_texture_rect_region(portrait["texture"],Rect2(x + 9,1084,85,136),portrait["region"],Color.WHITE if h["hp"] > 0 else Color(0.4,0.4,0.5))
-		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11,14] else (18 if h.hero_index >= 8 else 20), GOLD)
+		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11,14,17] else (18 if h.hero_index >= 8 else 20), GOLD)
 		_text("Lv. %d" % hero_levels[i], Vector2(x + 109, 1139), 20, PALE)
 		_bar(Rect2(x + 108, 1150, 89, 18), h["hp"], hero_max_hp[i], Color("#51df3d"), true)
 		_text("HP", Vector2(x + 108, 1194), 17, Color("#b3e8f9"))
@@ -990,7 +1007,7 @@ func _draw_cards() -> void:
 		_text("%d/%d" % [floori(h["mp"]), hero_max_mp[i]], Vector2(x + 135, 1217), 16, PALE)
 		for slot in range(2):
 			var id: int = h["hero_index"] * 2 + slot
-			if slot==_response_slot(i):
+			if _response_role(i)>=0 and slot==_response_slot(i):
 				_draw_response_card(i,slot)
 				continue
 			var rect := _skill_rect(i, slot)
@@ -1146,6 +1163,10 @@ func _awakening_progress(u: Dictionary) -> float:
 	return clampf(float(shot.age)/float(shot.duration),0.0,1.0)
 
 func _actor_motion(u: Dictionary) -> Dictionary:
+	if FrostMotion.applies(u):
+		var winter := _frost_motion(u)
+		winter["lift"]=0.0
+		return winter
 	var awakening := _awakening_progress(u)
 	if awakening>=0.0: return WolfMotion.awakening_sample(awakening,Progress.reduce_motion)
 	if WolfMotion.matches(u): return WolfMotion.sample(u,_reaction_animation(u),Progress.reduce_motion)
@@ -1204,7 +1225,11 @@ func _draw_actors() -> void:
 		var tint := Color.WHITE
 		if u.hp<=0: tint=Color(0.65,0.65,0.75,0.65 if u.hero else clampf(1.3-u.dead_time,0,1))
 		elif u.flash>0: tint=Color(1.35,1.35,1.35)
-		_shadow(pos,62 if u.boss else 39)
+		if FrostMotion.applies(u):
+			var winter := _frost_motion(u)
+			_shadow(pos+winter.ground_offset,(62.0 if u.boss else 39.0)*winter.shadow_scale)
+		else:
+			_shadow(pos,62 if u.boss else 39)
 		_draw_actor_sprite(u,data,pos,tint)
 		_draw_weapon_trail(u,pos)
 		if u.hp>0 and u.shield>0: _draw_shield(pos+Vector2(0,-u.height*0.45),52,Color(1,0.85,0.4,0.5))
@@ -1223,6 +1248,10 @@ func _draw_actors() -> void:
 			if u.get("vulnerable",0)>0:
 				# Weapon sparks and recoil, no floating response labels.
 				for j in range(3): draw_line(pos+Vector2(-22+j*20,-u.height-8),pos+Vector2(-28+j*24,-u.height-20),GOLD,3)
+		if u.hp>0 and u.get("valor_time",0.0)>0:
+			_center("ATK +%d%%" % roundi(u.get("valor_bonus",0.25)*100),Rect2(pos.x-48,pos.y-u.height-48,96,24),15,GOLD)
+		if u.hp>0 and u.get("root",0.0)>0:
+			_center("ROOT",Rect2(pos.x-42,pos.y-u.height-50,84,26),17,Color("#acff76"))
 		if u.hp>0 and not u.boss: _bar(Rect2(pos.x-35,pos.y-u.height-19,70,11),u.hp,u.max_hp,Color("#63e969") if u.hero else Color("#ed6170"))
 	response_fx.draw_pass(self,true)
 	response_particles.draw_pass(self,camera_x,true)
@@ -1236,13 +1265,15 @@ func _draw() -> void:
 	if state=="ready" and not paused:
 		_frame(Rect2(66,291,732,617),GOLD,Color(0.02,0.045,0.08,0.97))
 		_center(Progress.STAGES[stage_id].name.to_upper() if campaign_mode else "REACTION TRIAL",Rect2(90,315,684,49),38,GOLD)
-		_center("Your selected party • permanent upgrades apply" if campaign_mode else "Four original heroes • fixed test stats",Rect2(92,374,680,32),22,PALE)
+		_center(("Winter party • fixed base stats • no rewards" if practice_run else "Your selected party • permanent upgrades apply") if campaign_mode else "Four original heroes • fixed test stats",Rect2(92,374,680,32),22,PALE)
+		var winter_skills := false
+		for h in heroes: winter_skills = winter_skills or h.hero_index >= Frost.HERO_OFFSET
 		var lessons := ["Raised weapon: Warrior / Guard", "Gathering magic: Wizard / Disrupt", "Low crouch: Ranger / Sidestep", "After injury: Cleric / Recover"]
 		if campaign_mode:
 			for i in range(4): lessons[i]="%s / %s • key %d" % [HERO_NAMES[heroes[i].hero_index],_response_name(i),i*2+2]
 		for i in range(4):
 			_center(lessons[i],Rect2(92,446+i*60,680,37),25,PALE)
-		_center("Responses always on the RIGHT • keys 2 / 4 / 6 / 8",Rect2(92,706,680,35),23,GOLD)
+		_center("Winter skills: MP / cooldown • responses: right side" if winter_skills else "Responses always on the RIGHT • keys 2 / 4 / 6 / 8",Rect2(92,706,680,35),23,GOLD)
 		_center("Watch the warning. Prepare, then act on NOW.",Rect2(92,754,680,33),24,PALE)
 		_center("Successful responses show immediate feedback.",Rect2(92,797,680,30),21,PALE)
 		_center("Press START JOURNEY below.",Rect2(92,851,680,30),24,GOLD)
@@ -1298,6 +1329,7 @@ func _draw_result() -> void:
 	_center("★".repeat(run_stars)+"☆".repeat(3-run_stars) if campaign_mode and state=="won" else "Use the button below to return.",Rect2(103,665,658,28),26 if campaign_mode else 21,PALE)
 
 func _save_progress() -> void:
+	if practice_run: return
 	if campaign_mode:
 		super._save_progress()
 		return

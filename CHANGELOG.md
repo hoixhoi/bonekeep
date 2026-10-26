@@ -1,3 +1,30 @@
+# v27.2.0 — restore v26 continuity
+
+- Integrated the complete v26 history, retaining Boss effects, wolf fire/awakening, campaign reactions, Inferno Bastion and Sky Ruins.
+- Appended Frostfall as stages 25–30, with Frostfall Keep at chapter 28 and winter heroes at IDs 16–19. Existing v26 hero, skill and stage IDs remain intact; totals are thirty stages, twenty heroes and forty skill slots.
+- Added explicit migration for published 27.0.0/27.1.0 schema-4 saves, while preserving v26 save entries and padding new winter slots. Wallet, preferences and the save directory remain unchanged.
+- Combined campaign/training navigation and party selection across all five regions. Retained both winter MP skills alongside existing heroes' charge-based right responses.
+- Retained the refined sixteen-pose winter art, motion, menu sizing and layered snow scenery. Corrected evidence uses docs/qa/v27_corrected and previews/v27_corrected; see VALIDATION.md for actual results.
+
+- Validation: all 21 suites pass 5,368 assertions; 32 desktop PNGs pass draw/save checks. Inferno/Sky journey outcomes match the final v26 logs exactly.
+
+# v27.1.0 — Frostfall animation and scenery refinement
+
+- Expanded all ten winter actors from five to sixteen authored poses, with distinct walks, attack/cast phases, hurt, fall, defeat and victory. Existing portraits, skill icons and original artwork are retained.
+- Added foot-anchored breathing, walking weight, floating creature motion, attack anticipation/recovery and a Sky Vault arc. These are render-only transforms; combat positions, release timing, damage and saves retain their existing behavior.
+- Replaced the six winter panorama crops with individual high-resolution scenes, a dedicated snow road and transparent foreground. Aspect-preserving layers, bounded landmark parallax and two depths of snowfall improve scene depth.
+- Corrected menu hero sizing using reviewed visible bounds, keeping animation gutters from shrinking camp, training and party previews.
+- Reduce Motion disables decorative body transforms and freezes snow. All fourteen suites pass 3,159 assertions, with 224 targeted follow-up assertions and thirty desktop PNGs. Original v27 QA history is retained; see `VALIDATION.md` for scope.
+
+# v27.0.0 — Frostfall expansion
+
+- Added chapters 13–18, including chapter 16 Frostfall Keep, explicit encounter waves, six boss encounters, rewards and sequential unlocks.
+- Added Dragoon, Rune Witch, Bard and Trapper with eight functional skills, upgrades, Auto support, revival, frost control and a scaling party attack buff.
+- Added original winter sprite atlases, portraits, skill icons, six panoramas and scrolling snow scenery; retained every original artwork file unchanged.
+- Expanded hero training and party selection to twelve heroes and campaign navigation to three chapters. Camp now offers a reward-free Frostfall practice run and the existing Stage 1 trial.
+- Preserved save schema, wallet, old upgrades, party and preferences while extending hero/skill/stage arrays. Practice leaves saved bytes untouched.
+- Godot 4.7.2 validation: 1,571 assertions across twelve suites, asset consistency/source preservation and fourteen desktop-rendered PNGs. Mobile/Web exports were not tested.
+
 # v26.0.0 — Sky Ruins
 
 - Added stages 19–24: Cloudstep Approach, Harpy Aerie, Astral Observatory, Gale Bridge, Aegis Foundry and Sky Ruins, with authored waves, six bosses, rewards and sequential unlocks.

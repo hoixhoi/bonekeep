@@ -1,0 +1,2851 @@
+{
+  "passed": true,
+  "baselines": [
+    {
+      "ref": "origin/v26",
+      "image_count": 383,
+      "all_unchanged": true,
+      "files": [
+        {
+          "path": "art_source/inferno/beast_tamer.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/fire_drake.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/flame_imp.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/frost_mage.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/hellhound.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/infernal_tyrant.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/inferno_floor.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/inferno_scenes.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/inferno_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/lava_slime.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/priest.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/samurai.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/inferno/spirit_wolf.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/legacy/crystal_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/legacy/crystal_monsters.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/alchemist.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/arcane_eye.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/brass_automaton.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/gargoyle.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/harpy.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/monk.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/retired/alchemist_first.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/retired/arcane_eye_first.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/retired/gargoyle_first.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/retired/harpy_first.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/retired/sniper_first.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/retired/valkyrie_first.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/sky_ruins_floor.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/sky_ruins_scenes.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/sky_ruins_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/sniper.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/storm_dragon.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/valkyrie.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/sky_ruins/whirlwind.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/ui/cave_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/ui/core_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/bat.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/crystal_regent.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/drowned_oracle.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/echo_queen.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/golem.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/lantern_warden.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/mushroom.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/shardbreaker.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/spore_matriarch.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/bat.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/crystal_regent.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/drowned_oracle.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/echo_queen.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/golem.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/lantern_warden.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/mushroom.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/shardbreaker.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/spore_matriarch.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/previews/v7_animation_review.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/windridge/composite_background.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/bone_king.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/crystal_regent.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/drowned_oracle.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/echo_queen.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/infernal_tyrant.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/lantern_warden.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/shardbreaker.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/spore_matriarch.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/storm_dragon.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/arcane_eye.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/bat.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/brass_automaton.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/fire_drake.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/flame_imp.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/gargoyle.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/golem.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/harpy.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/hellhound.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/lava_slime.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/mushroom.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/whirlwind.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/windridge_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/windridge_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/alchemist.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/beast_tamer.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/core_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/frost_mage.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/monk.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/priest.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/samurai.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/sniper.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/valkyrie.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/shared/camp_cast.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/effects/spirit_wolf.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/cavern.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/chasm.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/floor.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/fungal.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/heart.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/near.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/ruins.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/sanctum.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/inferno/approach.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/inferno/bastion.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/inferno/bridge.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/inferno/floor.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/inferno/gate.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/inferno/gorge.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/inferno/sanctum.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/sky_ruins/aerie.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/sky_ruins/approach.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/sky_ruins/bridge.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/sky_ruins/citadel.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/sky_ruins/floor.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/sky_ruins/foundry.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/sky_ruins/observatory.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/castle.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/foreground.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/mountains.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/road.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/sky.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/woodland.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/alchemist.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/beast_tamer.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/cleric.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/frost_mage.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/monk.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/priest.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/ranger.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/samurai.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/sniper.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/valkyrie.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/warrior.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/wizard.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/acid_flask.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/aegis_wing.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/blade_storm.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/blizzard.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/buckshot.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/chi_guard.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/divine_barrier.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/elixir_mist.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/fireball.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/grenade.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/guard_stance.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/heal.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/holy_light.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/holy_shield.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/holy_smite.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/ice_lance.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/meteor_fist.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/multi_shot.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/natures_wrath.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/piercing_shot.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/power_slash.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/rain_arrow.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/rejuvenate.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/sanctuary.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/shadow_step.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/shield_bash.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/sky_pierce.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/summon_fang.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/suppress_fire.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/swift_strike.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/thunder.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/whip_lash.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_07.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_08.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_09.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_10.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_11.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_12.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_briefing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_camp.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_campaign.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_party.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_recover_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_bosses.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_reaction.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_stages.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_07.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_08.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_09.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_10.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_11.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_12.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_detail.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_success_guard.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_success_recover.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_and_success.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_boss.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_cast.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_now.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_prepare.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_boss_disrupt_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_boss_disrupt_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_briefing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_contact_1.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_contact_2.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_death_during_evade.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_death_during_stun.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_hit.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_standing_up.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_preserves_recover.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_return.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_step_back.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_hit.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_standing_up.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fatal_fail_body.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_guard_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_guard_stun.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_now_right_guard.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_pause_during_evade.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_prepare_right_buttons.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_revive_body_position.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_revive_complete.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_revive_return.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_right_edge_disrupt.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_wrong_response_party_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_x2_disrupt.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/retreat_comparison.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/travel_comparison.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_enemy_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_enemy_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_hero_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_hero_failed_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_party_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_party_evade_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_full.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave2_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave2_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave2_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_enemy_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_enemy_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_hero_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_hero_failed_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_party_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_party_evade_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_full.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave2_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave2_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave2_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/disrupt_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/disrupt_shatter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/failed_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/guard_contact.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/party_sidestep.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/standing_at_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/disrupt_monster_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/failed_landing_dust.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/recover_and_sidestep.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/recover_seal.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/reduce_motion_recover.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/revive_rising.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/revive_standing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/sidestep_wind_whiff.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/arrival_paused.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_arrival.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_defeated.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_enrage.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_howl.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_pounce.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_rend.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_slam.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/perfect_guard_hold.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/reduced_motion_arrival.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/reduced_motion_enrage.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/stage_result.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/boss_death_clear.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/enrage_awakening.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/enrage_persistent.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/guard_unavailable.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/perfect_guard_contact.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/perfect_guard_shockwave.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/reduced_motion_enrage.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/reduced_motion_perfect.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/reduced_motion_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/warning_now.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/warning_paused.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v21/warning_prepare.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/awakened_persistent_aura.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/awakened_slam_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/awakening_ignition.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/awakening_outward_sweep.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/awakening_roar.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/defeat_clears_awakening.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/paused_awakening.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/awakening/reduced_motion_awakening.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/disrupt_cancels_fire.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/enraged_fire_plumes.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/howl_charge.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/howl_fire_release_late.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/howl_release.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/paused_charge.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/perfect_guard_fire.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/pounce_charge.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/pounce_fire_release_late.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/pounce_release.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/reduced_motion_ground_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/reduced_motion_release_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/regular_wolf_charge.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/rend_charge.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/rend_fire_release_late.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/rend_release.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/slam_charge_early.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/slam_charge_peak.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/slam_charge_rising.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/slam_fire_shockwave.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v23/slam_release.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v24/stage02_mixed_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v24/stage07_reordered_party_briefing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v24/stage07_shardbreaker_guard_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v24/stage07_shardbreaker_perfect_guard.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v24/stage12_crystal_regent_enraged.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v24/stage12_crystal_regent_intro.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v24/stage12_three_star_result.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/inferno_campaign.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/inferno_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/inferno_party_effects.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/inferno_reduce_motion.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/inferno_tyrant_enraged.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/inferno_tyrant_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/inferno_victory.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/stage13_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/stage14_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/stage15_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/stage16_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/stage17_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v25/stage18_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_aegis_wing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_campaign.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_chi_guard.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_double_speed.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_elixir_revive.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_party_picker.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_party_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_paused.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_reduce_motion.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_suppress_fire.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/sky_victory.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/stage19_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/stage20_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/stage21_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/stage22_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/stage23_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/stage24_encounter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/storm_dragon_enraged.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v26/storm_dragon_warning.png",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "ref": "8fb13c4",
+      "image_count": 325,
+      "all_unchanged": true,
+      "files": [
+        {
+          "path": "art_source/frostfall/landscapes.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/legion.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/party.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_enemies/frost_drake.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_enemies/frost_king.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_enemies/ice_slime.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_enemies/ice_wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_enemies/snow_wolf.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_enemies/snow_yeti.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/approach.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/causeway.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/foreground.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/keep.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/pines.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/snow.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/summit.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_environment/throne.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/bard_draft01.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/bard_draft02.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/bard_reference.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/dragoon_draft01.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/dragoon_draft02.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/dragoon_reference.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/rune_witch_draft01.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/rune_witch_draft02.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/rune_witch_reference.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/trapper_draft01.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/trapper_draft02.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/refined_heroes/trapper_reference.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/frostfall/skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/legacy/crystal_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/legacy/crystal_monsters.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/ui/cave_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/ui/core_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/bat.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/crystal_regent.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/drowned_oracle.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/echo_queen.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/golem.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/lantern_warden.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/mushroom.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/shardbreaker.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/spore_matriarch.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/generated/wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/bat.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/crystal_regent.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/drowned_oracle.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/echo_queen.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/golem.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/lantern_warden.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/mushroom.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/shardbreaker.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/spore_matriarch.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/animations/source/wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/v10/previews/v7_animation_review.png",
+          "unchanged": true
+        },
+        {
+          "path": "art_source/windridge/composite_background.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/bone_king.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/crystal_regent.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/drowned_oracle.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/echo_queen.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/lantern_warden.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/shardbreaker.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/bosses/spore_matriarch.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/bat.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/frostfall_legion.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/frostfall_refined/frost_drake.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/frostfall_refined/frost_king.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/frostfall_refined/ice_slime.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/frostfall_refined/ice_wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/frostfall_refined/snow_wolf.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/frostfall_refined/snow_yeti.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/golem.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/mushroom.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/windridge_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/windridge_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/enemies/wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/core_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/frostfall_party.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/frostfall_refined/bard.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/frostfall_refined/dragoon.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/frostfall_refined/rune_witch.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/frostfall_refined/trapper.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/heroes/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/characters/shared/camp_cast.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/cavern.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/chasm.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/floor.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/fungal.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/heart.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/near.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/ruins.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/crystal_caverns/sanctum.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/approach.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/causeway.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/keep.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/pines.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/approach.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/causeway.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/foreground.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/keep.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/pines.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/snow.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/summit.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/refined/throne.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/snow.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/summit.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/frostfall/throne.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/castle.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/foreground.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/mountains.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/road.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/sky.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/environments/windridge/woodland.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/bard.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/cleric.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/dragoon.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/ranger.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/rune_witch.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/trapper.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/warrior.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/portraits/wizard.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/buckshot.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/divine_barrier.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/fireball.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/frost_sigil.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/frost_snare.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/glacier_thrust.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/grenade.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/heal.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/healing_hymn.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/hex_burst.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/holy_shield.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/holy_smite.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/multi_shot.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/natures_wrath.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/piercing_bolt.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/power_slash.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/rain_arrow.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/rejuvenate.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/shadow_step.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/shield_bash.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/sky_vault.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/swift_strike.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/thunder.png",
+          "unchanged": true
+        },
+        {
+          "path": "assets/ui/skills/valor_anthem.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_07.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_08.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_09.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_10.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_11.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_boss_12.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_briefing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_camp.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_campaign.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_druid.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_gunner.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_paladin.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_hero_rogue.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_party.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_recover_warning.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_bosses.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_heroes.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_reaction.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_review_stages.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_07.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_08.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_09.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_10.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_11.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_12.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_stage_detail.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_success_guard.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_success_recover.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_and_success.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_boss.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_cast.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_now.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v11_warning_prepare.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_boss_disrupt_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_boss_disrupt_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_briefing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_contact_1.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_contact_2.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_death_during_evade.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_death_during_stun.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_hit.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_disrupt_standing_up.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_preserves_recover.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_return.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_evade_step_back.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_hit.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fail_standing_up.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_fatal_fail_body.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_guard_recovered.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_guard_stun.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_now_right_guard.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_pause_during_evade.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_prepare_right_buttons.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_revive_body_position.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_revive_complete.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_revive_return.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_right_edge_disrupt.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_wrong_response_party_down.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v13/v13_x2_disrupt.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/retreat_comparison.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/travel_comparison.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_enemy_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_enemy_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_hero_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_hero_failed_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_party_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_party_evade_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_full.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave1_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave2_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave2_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v13_wave2_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_enemy_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_enemy_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_hero_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_hero_failed_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_party_before.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_party_evade_retreat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_full.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave1_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave2_march_a.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave2_march_b.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v14/v14_wave2_march_start.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/disrupt_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/disrupt_shatter.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/failed_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/guard_contact.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/party_sidestep.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v18/standing_at_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/disrupt_monster_landing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/failed_landing_dust.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/recover_and_sidestep.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/recover_seal.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/reduce_motion_recover.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/revive_rising.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/revive_standing.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v19/sidestep_wind_whiff.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/arrival_paused.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_arrival.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_defeated.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_enrage.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_howl.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_pounce.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_rend.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/boss_windup_slam.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/perfect_guard_hold.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/reduced_motion_arrival.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/reduced_motion_enrage.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v20/stage_result.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/camp.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/chapter_13_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/chapter_14_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/chapter_15_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/chapter_16_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/chapter_17_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/chapter_18_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/frost_king_battle.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/frostfall_details.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/frostfall_paused.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/frostfall_reduced_motion.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/rune_witch_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/twelve_hero_party.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27/winter_campaign.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/camp.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/chapter_13_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/chapter_14_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/chapter_15_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/chapter_16_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/chapter_17_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/chapter_18_combat.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/frost_king_battle.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/frostfall_details.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/frostfall_paused.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/frostfall_reduced_motion.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_bard.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_dragoon.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_frost_drake.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_frost_king.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_ice_slime.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_ice_wraith.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_rune_witch.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_snow_wolf.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_snow_yeti.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/poses_trapper.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/rune_witch_skills.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/scenery_13_scroll.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/scenery_14_scroll.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/scenery_15_scroll.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/scenery_16_scroll.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/scenery_17_scroll.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/scenery_18_scroll.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/twelve_hero_party.png",
+          "unchanged": true
+        },
+        {
+          "path": "previews/v27_refined/winter_campaign.png",
+          "unchanged": true
+        }
+      ]
+    }
+  ]
+}

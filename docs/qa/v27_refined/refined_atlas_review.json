@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "actors": [
+    {
+      "actor": "dragoon",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "rune_witch",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "bard",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "trapper",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "snow_yeti",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "ice_wraith",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "frost_drake",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 2,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "snow_wolf",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "ice_slime",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    },
+    {
+      "actor": "frost_king",
+      "unique_frames": 16,
+      "maximum_boundary_alpha": 1,
+      "source_bytes_match": true
+    }
+  ],
+  "notes": "Reviewed source crops preserve complete silhouettes. Boundary residual alpha is at most 2/255."
+}

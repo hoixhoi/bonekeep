@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "comparisons": [
+    {
+      "suite": "inferno_v25_check",
+      "baseline_log": "docs/qa/v26/inferno_v25_check.log",
+      "identical": true,
+      "v26": [
+        "INFERNO STAGE 13: won in 89.3s; HP 5133; specials 2",
+        "INFERNO STAGE 14: won in 89.6s; HP 4991; specials 2",
+        "INFERNO STAGE 15: won in 97.8s; HP 5139; specials 2",
+        "INFERNO STAGE 16: won in 122.4s; HP 5208; specials 2",
+        "INFERNO STAGE 17: won in 134.5s; HP 5112; specials 2",
+        "INFERNO STAGE 18: won in 163.8s; HP 5359; specials 2"
+      ],
+      "corrected_v27": [
+        "INFERNO STAGE 13: won in 89.3s; HP 5133; specials 2",
+        "INFERNO STAGE 14: won in 89.6s; HP 4991; specials 2",
+        "INFERNO STAGE 15: won in 97.8s; HP 5139; specials 2",
+        "INFERNO STAGE 16: won in 122.4s; HP 5208; specials 2",
+        "INFERNO STAGE 17: won in 134.5s; HP 5112; specials 2",
+        "INFERNO STAGE 18: won in 163.8s; HP 5359; specials 2"
+      ]
+    },
+    {
+      "suite": "sky_ruins_v26_check",
+      "baseline_log": "docs/qa/v26/final_checks/sky_ruins_v26_check.log",
+      "identical": true,
+      "v26": [
+        "SKY STAGE 19: won in 93.2s; HP 5568; specials 2",
+        "SKY STAGE 20: won in 99.3s; HP 5195; specials 2",
+        "SKY STAGE 21: won in 113.9s; HP 5388; specials 2",
+        "SKY STAGE 22: won in 123.4s; HP 5334; specials 2",
+        "SKY STAGE 23: won in 133.5s; HP 5265; specials 3",
+        "SKY STAGE 24: won in 167.1s; HP 4947; specials 3"
+      ],
+      "corrected_v27": [
+        "SKY STAGE 19: won in 93.2s; HP 5568; specials 2",
+        "SKY STAGE 20: won in 99.3s; HP 5195; specials 2",
+        "SKY STAGE 21: won in 113.9s; HP 5388; specials 2",
+        "SKY STAGE 22: won in 123.4s; HP 5334; specials 2",
+        "SKY STAGE 23: won in 133.5s; HP 5265; specials 3",
+        "SKY STAGE 24: won in 167.1s; HP 4947; specials 3"
+      ]
+    }
+  ]
+}

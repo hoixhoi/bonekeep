@@ -36,3 +36,22 @@ const SKY_RUINS = {
     "foundry": preload("res://assets/environments/sky_ruins/foundry.png"),
     "observatory": preload("res://assets/environments/sky_ruins/observatory.png")
 }
+const FROSTFALL = {
+    "approach": preload("res://assets/environments/frostfall/approach.png"),
+    "causeway": preload("res://assets/environments/frostfall/causeway.png"),
+    "keep": preload("res://assets/environments/frostfall/keep.png"),
+    "pines": preload("res://assets/environments/frostfall/pines.png"),
+    "snow": preload("res://assets/environments/frostfall/snow.png"),
+    "summit": preload("res://assets/environments/frostfall/summit.png"),
+    "throne": preload("res://assets/environments/frostfall/throne.png")
+}
+const FROSTFALL_REFINED = {
+    "approach": preload("res://assets/environments/frostfall/refined/approach.png"),
+    "causeway": preload("res://assets/environments/frostfall/refined/causeway.png"),
+    "foreground": preload("res://assets/environments/frostfall/refined/foreground.png"),
+    "keep": preload("res://assets/environments/frostfall/refined/keep.png"),
+    "pines": preload("res://assets/environments/frostfall/refined/pines.png"),
+    "snow": preload("res://assets/environments/frostfall/refined/snow.png"),
+    "summit": preload("res://assets/environments/frostfall/refined/summit.png"),
+    "throne": preload("res://assets/environments/frostfall/refined/throne.png")
+}
