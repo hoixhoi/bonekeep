@@ -1296,7 +1296,7 @@ func _input(event: InputEvent) -> void:
 		var sorted := enemies.duplicate()
 		sorted.sort_custom(func(a,b): return a["pos"].y > b["pos"].y)
 		for e in sorted:
-			if e["hp"] > 0 and _sprite_rect(e).has_point(pos):
+			if e["hp"] > 0 and _selection_rect(e).has_point(pos):
 				selected_id = e["id"]
 				_notice("FOCUS • " + (RoadStage.BOSSES[stage_id]["name"] if e["boss"] else str(e["kind"]).capitalize()),1)
 				break
@@ -1369,6 +1369,23 @@ func _frost_motion(u: Dictionary) -> Dictionary:
 			motion["ground_offset"] = (landing-u["pos"])*motion["vault_progress"]
 			motion["offset"] += motion["ground_offset"]
 	return motion
+
+func _selection_rect(u: Dictionary) -> Rect2:
+	# The legacy scene accepts target clicks. Artwork repairs must not change
+	# which enemy an existing click selects, including overlapping silhouettes.
+	var actor: Dictionary = Fighter.atlas[u.get("skin",u["kind"])]
+	var reference: Dictionary = actor.get("visibility_reference",{})
+	if reference.is_empty(): return _sprite_rect(u)
+	var index := Fighter.frame(u,Progress.reduce_motion,reference.poses)
+	var box: Array = actor.derivation.original_frames[index]
+	var anchor: Array = actor.derivation.original_pivots[index]
+	var scale_factor: float = u.height/float(reference.base_height)
+	var pivot := Vector2(anchor[0],anchor[1])
+	var local := Rect2(-pivot*scale_factor,Vector2(box[2],box[3])*scale_factor)
+	var foot := _screen(u["pos"])
+	if FrostMotion.applies(u):
+		return FrostMotion.transform(foot,_frost_motion(u))*local
+	return Rect2(foot+local.position,local.size)
 
 func _sprite_rect(u: Dictionary) -> Rect2:
 	var data: Dictionary = Fighter.sprite(u.get("skin",u["kind"]),Fighter.frame(u,Progress.reduce_motion))

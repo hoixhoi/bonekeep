@@ -66,10 +66,10 @@ static func tick(unit: Dictionary, dt: float) -> bool:
 static func busy(unit: Dictionary) -> bool:
 	return unit["state"] in ["attack", "cast", "special", "revive", "stun", "down", "dead", "victory"]
 
-static func frame(unit: Dictionary, reduced_idle: bool = false) -> int:
+static func frame(unit: Dictionary, reduced_idle: bool = false, poses_override: Dictionary = {}) -> int:
 	# Boss AI kind and visual skin are independent; use the skin's pose map.
 	var data: Dictionary = atlas[unit.get("skin",unit["kind"])]
-	var poses: Dictionary = data["poses"]
+	var poses: Dictionary = data["poses"] if poses_override.is_empty() else poses_override
 	match unit["state"]:
 		"down", "dead": return poses["falling"] if unit["anim"] < 0.20 else poses["down"]
 		"revive": return poses["down"] if unit["anim"] < 0.18 else (poses["falling"] if unit["anim"] < 0.40 else poses["idle"][0])

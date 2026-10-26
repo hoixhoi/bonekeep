@@ -1,0 +1,222 @@
+{
+  "generator": "OpenAI image generation",
+  "review": "Reviewed all eleven replacement silhouettes: full equipment, consistent identity and facing, no neighboring pose fragments. Reviewed windows exclude alpha1-8 generation dust outside visible art. Original PNGs remain unchanged.",
+  "corrections": {
+    "warrior": {
+      "6": {
+        "path": "art_source/animation_repairs/legacy_crops/warrior.png",
+        "crop": [
+          110,
+          223,
+          841,
+          536
+        ],
+        "pivot": [
+          280,
+          535
+        ],
+        "scale": 0.291044776119403
+      },
+      "7": {
+        "path": "art_source/animation_repairs/legacy_crops/warrior.png",
+        "crop": [
+          1097,
+          230,
+          569,
+          529
+        ],
+        "pivot": [
+          296.5,
+          528
+        ],
+        "scale": 0.2892249527410208
+      }
+    },
+    "wolf": {
+      "1": {
+        "path": "art_source/animation_repairs/legacy_crops/wolf.png",
+        "crop": [
+          86,
+          208,
+          605,
+          343
+        ],
+        "pivot": [
+          339,
+          342
+        ],
+        "scale": 0.3673469387755102
+      },
+      "2": {
+        "path": "art_source/animation_repairs/legacy_crops/wolf.png",
+        "crop": [
+          804,
+          210,
+          567,
+          341
+        ],
+        "pivot": [
+          274,
+          340
+        ],
+        "scale": 0.36363636363636365
+      },
+      "3": {
+        "path": "art_source/animation_repairs/legacy_crops/wolf.png",
+        "crop": [
+          1528,
+          210,
+          595,
+          340
+        ],
+        "pivot": [
+          365.5,
+          339
+        ],
+        "scale": 0.36470588235294116
+      }
+    },
+    "necromancer": {
+      "5": {
+        "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+        "crop": [
+          240,
+          222,
+          207,
+          298
+        ],
+        "pivot": [
+          118,
+          297
+        ],
+        "scale": 0.8
+      },
+      "6": {
+        "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+        "crop": [
+          729,
+          340,
+          319,
+          184
+        ],
+        "pivot": [
+          233.5,
+          183
+        ],
+        "scale": 0.93
+      },
+      "8": {
+        "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+        "crop": [
+          213,
+          956,
+          269,
+          121
+        ],
+        "pivot": [
+          117,
+          120
+        ],
+        "scale": 0.8
+      },
+      "9": {
+        "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+        "crop": [
+          826,
+          796,
+          212,
+          272
+        ],
+        "pivot": [
+          107,
+          271
+        ],
+        "scale": 0.8
+      }
+    },
+    "brass_automaton": {
+      "4": {
+        "path": "art_source/animation_repairs/legacy_crops/brass_automaton.png",
+        "crop": [
+          141,
+          121,
+          460,
+          659
+        ],
+        "pivot": [
+          229.5,
+          658
+        ],
+        "scale": 0.44461305007587254
+      },
+      "5": {
+        "path": "art_source/animation_repairs/legacy_crops/brass_automaton.png",
+        "crop": [
+          903,
+          224,
+          754,
+          567
+        ],
+        "pivot": [
+          508,
+          566
+        ],
+        "scale": 0.4656084656084656
+      }
+    }
+  },
+  "sources": [
+    {
+      "path": "art_source/animation_repairs/legacy_crops/warrior.png",
+      "sha256": "f46367ece3086aa6e7e0d78cc7a175988e1c0adc79fe59838c261c03d49c6da9",
+      "reference": "assets/characters/heroes/core_heroes.png",
+      "reference_sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b",
+      "repaired_indices": [
+        6,
+        7
+      ],
+      "status": "reviewed"
+    },
+    {
+      "path": "art_source/animation_repairs/legacy_crops/wolf.png",
+      "sha256": "58e0c7a220a08eb24dcbb1e58d5cae7ca965e84c647ab2055dfa02f4584357cf",
+      "reference": "assets/characters/enemies/windridge_b.png",
+      "reference_sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e",
+      "repaired_indices": [
+        1,
+        2,
+        3
+      ],
+      "status": "reviewed"
+    },
+    {
+      "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+      "sha256": "7cb6f606ee13b11fde25f7b65212e972322ee0e06cc60b7e5742965611127f1f",
+      "reference": "assets/characters/enemies/windridge_b.png",
+      "reference_sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e",
+      "repaired_indices": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "status": "reviewed"
+    },
+    {
+      "path": "art_source/animation_repairs/legacy_crops/brass_automaton.png",
+      "sha256": "9386087213dcd6d63d0d830ddce36c48348a05e54cd5d8fa8d15576568074b4b",
+      "reference": "assets/characters/enemies/brass_automaton.png",
+      "reference_sha256": "3b5698df2e47173bacae6a5fee9421599b36f42cc01e984c9403779312d601da",
+      "repaired_indices": [
+        4,
+        5
+      ],
+      "status": "reviewed"
+    },
+    {
+      "path": "art_source/animation_repairs/legacy_crops/necromancer_rejected_glow.png",
+      "sha256": "0c1b0f82ec4f14c7057c695e40a641e1edd2a6d30f2b670111fbbff2f0c8275d",
+      "status": "rejected: bloom extends outside pose cells and upper flame touches image boundary"
+    }
+  ]
+}

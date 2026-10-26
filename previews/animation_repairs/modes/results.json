@@ -1,0 +1,118 @@
+{
+	"cases": [
+		{
+			"boss_height": 161.0,
+			"captures": [
+				"01_wolf_normal.png",
+				"01_wolf_paused_before.png",
+				"01_wolf_paused_after.png",
+				"01_wolf_x2.png",
+				"01_wolf_reduced_motion.png"
+			],
+			"heroes": [
+				"warrior",
+				"wizard",
+				"cleric",
+				"ranger"
+			],
+			"logical_kind": "wolf",
+			"pause_pixels_identical": true,
+			"skin": "wolf",
+			"stage": 1,
+			"x2_elapsed": 0.1
+		},
+		{
+			"boss_height": 234.0,
+			"captures": [
+				"07_shardbreaker_normal.png",
+				"07_shardbreaker_paused_before.png",
+				"07_shardbreaker_paused_after.png",
+				"07_shardbreaker_x2.png",
+				"07_shardbreaker_reduced_motion.png"
+			],
+			"heroes": [
+				"paladin",
+				"rogue",
+				"druid",
+				"gunner"
+			],
+			"logical_kind": "golem",
+			"pause_pixels_identical": true,
+			"skin": "shardbreaker",
+			"stage": 7,
+			"x2_elapsed": 0.1
+		},
+		{
+			"boss_height": 334.0,
+			"captures": [
+				"18_infernal_tyrant_normal.png",
+				"18_infernal_tyrant_paused_before.png",
+				"18_infernal_tyrant_paused_after.png",
+				"18_infernal_tyrant_x2.png",
+				"18_infernal_tyrant_reduced_motion.png"
+			],
+			"heroes": [
+				"samurai",
+				"frost_mage",
+				"priest",
+				"beast_tamer"
+			],
+			"logical_kind": "infernal_tyrant",
+			"pause_pixels_identical": true,
+			"skin": "infernal_tyrant",
+			"stage": 18,
+			"x2_elapsed": 0.1
+		},
+		{
+			"boss_height": 344.0,
+			"captures": [
+				"24_storm_dragon_normal.png",
+				"24_storm_dragon_paused_before.png",
+				"24_storm_dragon_paused_after.png",
+				"24_storm_dragon_x2.png",
+				"24_storm_dragon_reduced_motion.png"
+			],
+			"heroes": [
+				"valkyrie",
+				"monk",
+				"alchemist",
+				"sniper"
+			],
+			"logical_kind": "storm_dragon",
+			"pause_pixels_identical": true,
+			"skin": "storm_dragon",
+			"stage": 24,
+			"x2_elapsed": 0.1
+		},
+		{
+			"boss_height": 315.0,
+			"captures": [
+				"30_frost_king_normal.png",
+				"30_frost_king_paused_before.png",
+				"30_frost_king_paused_after.png",
+				"30_frost_king_x2.png",
+				"30_frost_king_reduced_motion.png"
+			],
+			"heroes": [
+				"dragoon",
+				"rune_witch",
+				"bard",
+				"trapper"
+			],
+			"logical_kind": "frost_king",
+			"pause_pixels_identical": true,
+			"skin": "frost_king",
+			"stage": 30,
+			"x2_elapsed": 0.1
+		}
+	],
+	"checks": 138,
+	"overview_columns": [
+		"normal",
+		"paused",
+		"x2",
+		"Reduce Motion"
+	],
+	"passed": true,
+	"renderer": "llvmpipe (LLVM 19.1.7, 256 bits)"
+}

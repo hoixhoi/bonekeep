@@ -51,8 +51,9 @@ save directory remain unchanged. Saves written by the earlier 27.0.0/27.1.0
 releases receive an explicit Frostfall ID migration. See
 [the integration notes](docs/v27_v26_integration.md) for its scope and limits.
 
-The ten winter actors retain their sixteen-pose animation sheets, foot-anchored
-movement and Sky Vault arc. Six detailed panoramas, a proportioned snow road,
+All 54 visual actors use eighteen isolated poses with actor-specific atlas sizes;
+their original source sheets remain preserved. Winter actors retain foot-anchored
+movement and the Sky Vault arc. Six detailed panoramas, a proportioned snow road,
 foreground crystals and two depths of snowfall provide the winter scenery.
 Reduce Motion disables decorative body transforms and freezes snow. Existing
 artwork and source-image hashes are preserved.
@@ -78,6 +79,10 @@ No gameplay recording is required by these tools.
 UI and environment maps through `tools/build_assets.py`. Sources and provenance
 remain under `art_source/`; exclude `.godot`/`.import` caches, saves and builds
 from Git. `MANIFEST.json` still describes the original v20 package.
+
+See [the display asset repair notes](docs/art/animation_repairs.md) for the
+972-frame atlas contract, opaque floors, preserved gameplay geometry, and
+reproduction commands.
 
 See [Frostfall mechanics](docs/frostfall_v27.md),
 [Sky Ruins mechanics](docs/sky_ruins_v26.md),

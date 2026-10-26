@@ -1,0 +1,98 @@
+{
+  "corrections": {
+    "infernal_tyrant": {
+      "8": {
+        "path": "art_source/animation_repairs/tyrant_crops/actions_4_9.png",
+        "crop": [
+          521,
+          558,
+          510,
+          382
+        ],
+        "pivot": [
+          286.0,
+          414.72222222222223
+        ],
+        "scale": 0.72,
+        "reason": "cast impact previously shared fire pixels with the adjacent hurt pose",
+        "sha256": "6833471f1a93d0104c3a37cc99e7ccdcaf89ae83e4f05ba2928d8569b4392777",
+        "generator": "OpenAI image generation",
+        "ground_gap_native": 25
+      },
+      "9": {
+        "path": "art_source/animation_repairs/tyrant_crops/actions_4_9.png",
+        "crop": [
+          1089,
+          557,
+          422,
+          383
+        ],
+        "pivot": [
+          266.0,
+          415.72222222222223
+        ],
+        "scale": 0.72,
+        "reason": "hurt crop included the preceding fire breath",
+        "sha256": "6833471f1a93d0104c3a37cc99e7ccdcaf89ae83e4f05ba2928d8569b4392777",
+        "generator": "OpenAI image generation",
+        "ground_gap_native": 25
+      },
+      "12": {
+        "path": "art_source/animation_repairs/tyrant_crops/actions_10_15.png",
+        "crop": [
+          1068,
+          24,
+          443,
+          459
+        ],
+        "pivot": [
+          208.0,
+          493.8787878787879
+        ],
+        "scale": 0.66,
+        "reason": "victory horns and pose extended above the original final-row boundary",
+        "sha256": "47f096a9e91f5d525a7727153e6642742a9e5b4a53ffbd13334966991ca447ba",
+        "generator": "OpenAI image generation",
+        "ground_gap_native": 25
+      },
+      "14": {
+        "path": "art_source/animation_repairs/tyrant_crops/actions_10_15.png",
+        "crop": [
+          531,
+          593,
+          514,
+          367
+        ],
+        "pivot": [
+          275.0,
+          400.8787878787879
+        ],
+        "scale": 0.66,
+        "reason": "special impact lava extended into left/top neighboring source cells",
+        "sha256": "47f096a9e91f5d525a7727153e6642742a9e5b4a53ffbd13334966991ca447ba",
+        "generator": "OpenAI image generation",
+        "ground_gap_native": 25
+      },
+      "10": {
+        "path": "art_source/animation_repairs/tyrant_crops/actions_10_15.png",
+        "crop": [
+          29,
+          65,
+          457,
+          407
+        ],
+        "pivot": [
+          228.5,
+          443.8787878787879
+        ],
+        "scale": 0.66,
+        "reason": "falling crop contained a detached 966-pixel fragment from the next-row special impact at original source [826,921,912,940]",
+        "sha256": "47f096a9e91f5d525a7727153e6642742a9e5b4a53ffbd13334966991ca447ba",
+        "generator": "OpenAI image generation",
+        "ground_gap_native": 25
+      }
+    }
+  },
+  "reference": "art_source/inferno/infernal_tyrant.png",
+  "review": "Both six-pose raw outputs retained. Five confirmed contaminated original poses replaced:8,9,10,12,14. Generated pivots retain original idle visible-body ground gap of25 native pixels. All other original frame pixels/pivots and immutable visibility_reference retained."
+}

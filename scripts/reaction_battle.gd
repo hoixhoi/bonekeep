@@ -268,10 +268,26 @@ func _reaction_foot(u: Dictionary) -> Vector2:
 	# Keep an on-screen reacting actor visible. Knockdown ticks commit this
 	# bounded foot to the combat position so standing up cannot reveal an old anchor.
 	if (u.hp<=0 or not _reaction_animation(u).is_empty()) and anchor.x>=0 and anchor.x<=864:
-		var data: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))
-		var scale_factor: float=u.height/data.base_height
-		var left: float=data.pivot.x*scale_factor
-		var right: float=(data.region.size.x-data.pivot.x)*scale_factor
+		var actor: Dictionary=Fighter.atlas[u.get("skin",u.kind)]
+		var reference: Dictionary=actor.get("visibility_reference",{})
+		var left: float
+		var right: float
+		if reference.is_empty():
+			var data: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))
+			var scale_factor: float=u.height/data.base_height
+			left=data.pivot.x*scale_factor
+			right=(data.region.size.x-data.pivot.x)*scale_factor
+		else:
+			# This clamp can change u.pos. Keep its original pose cadence and extents
+			# independent of repaired crops and newly authored display frames.
+			var extents: Array=reference.extents[_reaction_frame(u,reference.poses)]
+			var scale_factor: float=u.height/float(reference.base_height)
+			# Match the original Vector2/Rect2 single-precision component rounding
+			# before scalar arithmetic, including fractional authored foot pivots.
+			var original_pivot: float=Vector2(float(extents[0]),0).x
+			var original_width: float=Vector2(float(extents[0])+float(extents[1]),0).x
+			left=original_pivot*scale_factor
+			right=(original_width-original_pivot)*scale_factor
 		foot.x=clampf(foot.x,8.0+left,856.0-right)
 	return foot
 
@@ -1084,8 +1100,8 @@ func _draw_reaction_prompts() -> void:
 		_center(response_feedback,Rect2(112,y+3,640,27 if compact else 33),25 if compact else 29,color)
 		_center(response_detail,Rect2(112,y+(30 if compact else 43),640,23),17 if compact else 20,PALE)
 
-func _reaction_frame(u: Dictionary) -> int:
-	var poses: Dictionary=Fighter.atlas[u.get("skin",u.kind)].poses
+func _reaction_frame(u: Dictionary, poses_override: Dictionary = {}) -> int:
+	var poses: Dictionary=Fighter.atlas[u.get("skin",u.kind)].poses if poses_override.is_empty() else poses_override
 	# Death always takes priority over temporary walking or stun animations.
 	if u.hp<=0: return poses.falling if u.dead_time<0.20 else poses.down
 	var awakening := _awakening_progress(u)
@@ -1096,7 +1112,7 @@ func _reaction_frame(u: Dictionary) -> int:
 		var duration: float=animation.duration
 		match animation.kind:
 			"revive":
-				return Fighter.frame(u,Progress.reduce_motion)
+				return Fighter.frame(u,Progress.reduce_motion,poses)
 			"disrupt", "failed":
 				if elapsed<0.10: return poses.hurt
 				if elapsed<0.18: return poses.falling
@@ -1128,7 +1144,7 @@ func _reaction_frame(u: Dictionary) -> int:
 		if u.move_key=="howl": return poses.cast_windup
 		if u.move_key=="pounce": return poses.walk[1%poses.walk.size()]
 		return poses.special_windup
-	return Fighter.frame(u,Progress.reduce_motion)
+	return Fighter.frame(u,Progress.reduce_motion,poses)
 
 func _sprite_rect(u: Dictionary) -> Rect2:
 	var d: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))

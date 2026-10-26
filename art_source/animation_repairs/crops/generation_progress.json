@@ -1,0 +1,91 @@
+{
+  "status": "generation-complete-for-five-actors; explicit crop/anchor review pending",
+  "jobs": {
+    "samurai": {
+      "0": {
+        "path": "/workspace/generated_images/exec-a3fbfbcd-e881-46bf-b9ba-3d2e7dc79971.png",
+        "prompt": "Create exactly SIX isolated sprite poses of the SAME black-haired samurai in black red gold armor with a crimson scarf and katana, using the reference ONLY for exact character identity and pixel-art style. This is a NEW six-pose layout, NOT the original sixteen-pose sheet. A landscape canvas with THREE equally spaced columns and TWO equally spaced rows. The six poses, strictly row-major, are: top left attack anticipation; top middle attack impact; top right recovery; bottom left spell anticipation; bottom middle spell impact; bottom right hurt recoil. Match the corresponding existing poses in the reference as closely as possible, preserve all weapons and original colored effects. All face RIGHT. Make EACH sprite and its entire effect SMALL: only central 60% of its cell, at least20% clear transparent gutters to every cell edge. Complete full bodies, weapons and effects, no clipped silhouettes, no overlapping neighboring sprites. Consistent body proportions and body scale across all six. High quality detailed crisp pixel RPG art with dark outlines. Transparent background throughout. EXACTLY SIX figures. No labels, no numbers, no cell borders, no floor or shadows, no checkerboard, no scene.",
+        "retained_path": "art_source/animation_repairs/crops/samurai_0.png"
+      },
+      "1": {
+        "path": "/workspace/generated_images/exec-2bb75414-2175-43d8-8106-5f92c59e161c.png",
+        "prompt": "Create exactly SIX isolated sprite poses of the SAME black-haired samurai in black red gold armor with a crimson scarf and katana, using the reference ONLY for exact character identity and pixel-art style. This is a NEW six-pose layout, NOT the original sixteen-pose sheet. A landscape canvas with THREE equally spaced columns and TWO equally spaced rows. The six poses, strictly row-major, are: top left falling backwards; top middle lying defeated; top right victory; bottom left special attack charging; bottom middle special attack impact; bottom right defensive guard. Match the corresponding existing poses in the reference as closely as possible, preserve all weapons and original colored effects. All face RIGHT. Make EACH sprite and its entire effect SMALL: only central 60% of its cell, at least20% clear transparent gutters to every cell edge. Complete full bodies, weapons and effects, no clipped silhouettes, no overlapping neighboring sprites. Consistent body proportions and body scale across all six. High quality detailed crisp pixel RPG art with dark outlines. Transparent background throughout. EXACTLY SIX figures. No labels, no numbers, no cell borders, no floor or shadows, no checkerboard, no scene.",
+        "retained_path": "art_source/animation_repairs/crops/samurai_1.png"
+      },
+      "extra": {
+        "path": "/workspace/generated_images/exec-904b5008-c869-4898-a0e2-aa85879710b5.png",
+        "prompt": "Create exactly TWO isolated sprites of this SAME reference character. Preserve precise clothing, hair, face, equipment, proportions and pixel art style. TWO columns,ONE row. LEFT: cast impact, low forward katana strike with a complete red crescent arc swirling around his body, legs braced. RIGHT: standing hurt recoil, leaning backwards clutching chest, eyes shut in pain, BOTH FEET ON GROUND, no floating or falling. Right-facing character in both poses. Full bodies and all weapons/effects entirely inside each half, keep central60% of each half occupied and wide clear transparent padding. These are separate sprites. Truly transparent background, NO soft glow/bloom, no shadow, no scene, no labels. Keep body scale same across both. NOT an atlas of16, only2 poses.",
+        "retained_path": "art_source/animation_repairs/crops/samurai_extra.png"
+      }
+    },
+    "frost_mage": {
+      "0": {
+        "path": "/workspace/generated_images/exec-e1accc84-c5f3-47de-a39e-de1e77cc339c.png",
+        "prompt": "Create exactly SIX isolated sprite poses of the SAME silver-haired female frost mage in a blue hood and blue white gold robes with a crystal staff, using the reference ONLY for exact character identity and pixel-art style. This is a NEW six-pose layout, NOT the original sixteen-pose sheet. A landscape canvas with THREE equally spaced columns and TWO equally spaced rows. The six poses, strictly row-major, are: top left attack anticipation; top middle attack impact; top right recovery; bottom left spell anticipation; bottom middle spell impact; bottom right hurt recoil. Match the corresponding existing poses in the reference as closely as possible, preserve all weapons and original colored effects. All face RIGHT. Make EACH sprite and its entire effect SMALL: only central 60% of its cell, at least20% clear transparent gutters to every cell edge. Complete full bodies, weapons and effects, no clipped silhouettes, no overlapping neighboring sprites. Consistent body proportions and body scale across all six. High quality detailed crisp pixel RPG art with dark outlines. Transparent background throughout. EXACTLY SIX figures. No labels, no numbers, no cell borders, no floor or shadows, no checkerboard, no scene.",
+        "retained_path": "art_source/animation_repairs/crops/frost_mage_0.png"
+      },
+      "1": {
+        "path": "/workspace/generated_images/exec-c79630ff-3c99-41ef-9f15-db0446ede11a.png",
+        "prompt": "Create exactly SIX isolated game sprites of this SAME character using reference for exact identity, original pose designs, equipment and pixel-art style. NEW six-pose layout with THREE equally spaced columns, TWO equally spaced rows. Strict row-major order: top left falling backwards from original row3col3; top middle lying defeated from row3col4; top right victory from row4col1; bottom left special charging from row4col2; bottom middle special impact from row4col3; bottom right defensive guard from row4col4. Preserve the character's proportions and RIGHT-facing direction. Every pose has a COMPLETE intact silhouette and weapon/effect. Each body AND effect fit into central60% of its cell; leave very generous empty transparent margins. Do not recreate the16pose originalsheet. NO background glow, NO blurred bloom, NO gradients outside sprites, NO scene, NO floor, NO labels or gridlines. All empty space fully transparent. Effects use compact hard-edged pixel clusters close to body. Six independent figures, no overlapping and no cutoffs. Same body scale across all six.",
+        "retained_path": "art_source/animation_repairs/crops/frost_mage_1.png"
+      },
+      "extra": {
+        "path": "/workspace/generated_images/exec-f9711218-ed67-47cc-b337-87d341b88edd.png",
+        "prompt": "Create exactly TWO isolated sprites of this SAME reference character. Preserve precise clothing, hair, face, equipment, proportions and pixel art style. TWO columns,ONE row. LEFT: cast impact, forcefully thrusting crystal staff forward to the RIGHT, a compact icy starburst at staff tip, feet firmly planted. RIGHT: standing hurt recoil, bent torso clutching chest, eyes shut in pain, staff beside her, BOTH FEET ON GROUND, no falling. Right-facing character in both poses. Full bodies and all weapons/effects entirely inside each half, keep central60% of each half occupied and wide clear transparent padding. These are separate sprites. Truly transparent background, NO soft glow/bloom, no shadow, no scene, no labels. Keep body scale same across both. NOT an atlas of16, only2 poses.",
+        "retained_path": "art_source/animation_repairs/crops/frost_mage_extra.png"
+      }
+    },
+    "priest": {
+      "0": {
+        "path": "/workspace/generated_images/exec-d696c4d6-f517-422d-a591-3a66aa236f66.png",
+        "prompt": "Create exactly SIX isolated game sprites of this SAME character using reference for exact identity, original pose designs, equipment and pixel-art style. NEW six-pose layout with THREE equally spaced columns, TWO equally spaced rows. Strict row-major order: top left attack anticipation pose from original row2col1; top middle attack impact from row2col2; top right recovery from row2col3; bottom left spell anticipation from row2col4; bottom middle spell impact from row3col1; bottom right standing hurt recoil from row3col2, FEET STILL ON GROUND. Preserve the character's proportions and RIGHT-facing direction. Every pose has a COMPLETE intact silhouette and weapon/effect. Each body AND effect fit into central60% of its cell; leave very generous empty transparent margins. Do not recreate the16pose originalsheet. NO background glow, NO blurred bloom, NO gradients outside sprites, NO scene, NO floor, NO labels or gridlines. All empty space fully transparent. Effects use compact hard-edged pixel clusters close to body. Six independent figures, no overlapping and no cutoffs. Same body scale across all six.",
+        "retained_path": "art_source/animation_repairs/crops/priest_0.png"
+      },
+      "1": {
+        "path": "/workspace/generated_images/exec-f2fd89d7-569e-4c12-9dcc-441199e26d70.png",
+        "prompt": "Create exactly SIX isolated game sprites of this SAME character using reference for exact identity, original pose designs, equipment and pixel-art style. NEW six-pose layout with THREE equally spaced columns, TWO equally spaced rows. Strict row-major order: top left falling backwards from original row3col3; top middle lying defeated from row3col4; top right victory from row4col1; bottom left special charging from row4col2; bottom middle special impact from row4col3; bottom right defensive guard from row4col4. Preserve the character's proportions and RIGHT-facing direction. Every pose has a COMPLETE intact silhouette and weapon/effect. Each body AND effect fit into central60% of its cell; leave very generous empty transparent margins. Do not recreate the16pose originalsheet. NO background glow, NO blurred bloom, NO gradients outside sprites, NO scene, NO floor, NO labels or gridlines. All empty space fully transparent. Effects use compact hard-edged pixel clusters close to body. Six independent figures, no overlapping and no cutoffs. Same body scale across all six.",
+        "retained_path": "art_source/animation_repairs/crops/priest_1.png"
+      }
+    },
+    "beast_tamer": {
+      "0": {
+        "path": "/workspace/generated_images/exec-43dac871-873f-4f9a-9e52-a10d0ec807dd.png",
+        "prompt": "Draw exactly SIX separately isolated sprites matching the attached beast tamer character. Use the original design, colors, facing RIGHT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: attack anticipation; attack impact; recovery; spell anticipation; spell impact; standing hurt recoil, feet still touching ground. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep whip whole, separate green-cloaked hero and blue spectral-wolf effect together within same cell. Hurt pose clutches torso standing, not falling.",
+        "retained_path": "art_source/animation_repairs/crops/beast_tamer_0.png"
+      },
+      "1": {
+        "path": "/workspace/generated_images/exec-a7421ddd-2272-49dd-84bf-e04977002fc5.png",
+        "prompt": "Draw exactly SIX separately isolated sprites matching the attached beast tamer character. Use the original design, colors, facing RIGHT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: falling; lying defeated; victory; special charging; special impact; defensive guard. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep whip whole, separate green-cloaked hero and blue spectral-wolf effect together within same cell. Hurt pose clutches torso standing, not falling.",
+        "retained_path": "art_source/animation_repairs/crops/beast_tamer_1.png"
+      }
+    },
+    "flame_imp": {
+      "0": {
+        "path": "/workspace/generated_images/exec-125cf6f6-f11f-40a1-8c94-6787182a13af.png",
+        "prompt": "Draw exactly SIX separately isolated sprites matching the attached flame imp character. Use the original design, colors, facing LEFT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: attack anticipation; attack impact; recovery; spell anticipation; spell impact; standing hurt recoil, feet still touching ground. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep entire wings, tail and fire within own cell; compact effects rather than giant flame clouds. Hurt pose stands or crouches on own feet, not upside down.",
+        "retained_path": "art_source/animation_repairs/crops/flame_imp_0.png"
+      },
+      "1": {
+        "path": "/workspace/generated_images/exec-04d4647d-139e-4606-b6b7-933484fef6e1.png",
+        "prompt": "Draw exactly SIX separately isolated sprites matching the attached flame imp character. Use the original design, colors, facing LEFT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: falling; lying defeated; victory; special charging; special impact; defensive guard. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep entire wings, tail and fire within own cell; compact effects rather than giant flame clouds. Hurt pose stands or crouches on own feet, not upside down.",
+        "retained_path": "art_source/animation_repairs/crops/flame_imp_1.png"
+      }
+    }
+  },
+  "review_notes": {
+    "samurai": "part0 slots0,1,2,3 are windup/impact/recovery/castwindup; slots4,5 unsuitable castimpact/hurt and replaced by extra2pose. part1 covers10..15. Single guard also exists exec-633a9a8f-3466-4338-bca0-cc71956df39f.png.",
+    "frost_mage": "part0 slots1,2 usableimpact/recovery; slots4,5 wrongcastimpact/hurt replacedbyextra2pose. Originalcastwindup7cleanretain. part1 covers10..15.",
+    "priest": "part0 semantic cast slots3/4 effectively reversed: original7 prayingwindup should use part0slot4. Original8 cleanretain. Otherrolesmatch.",
+    "beast_tamer": "part0 covers4..9,part1covers10..15; matchingvisualroles. Preferkeeporiginal4,7,10,11whenfine;confirmedlargefragments6,9,12,15 andclippedeffects5,8,13,14.",
+    "flame_imp": "part0covers4..9 andpart1covers10..15; matchingvisualroles.Confirmedbad5,6,8,9,14,15; othersreview."
+  },
+  "remaining_generation": [
+    "lava_slime",
+    "fire_drake",
+    "hellhound",
+    "infernal_tyrant"
+  ],
+  "baseline_catalog": "/tmp/bonekeep-display-baseline/assets/catalog.json",
+  "audit_stats": "/tmp/bonekeep-crop-audit/stats.json",
+  "inferno_flags": "/tmp/bonekeep-crop-audit/inferno_flags.json"
+}

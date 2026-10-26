@@ -1,117 +1,172 @@
 extends RefCounted
 ## Generated from assets/catalog.json by tools/build_assets.py. Do not edit.
 const SHEETS = {
-    "assets/characters/bosses/bone_king.png": preload("res://assets/characters/bosses/bone_king.png"),
-    "assets/characters/bosses/crystal_regent.png": preload("res://assets/characters/bosses/crystal_regent.png"),
-    "assets/characters/bosses/drowned_oracle.png": preload("res://assets/characters/bosses/drowned_oracle.png"),
-    "assets/characters/bosses/echo_queen.png": preload("res://assets/characters/bosses/echo_queen.png"),
-    "assets/characters/bosses/infernal_tyrant.png": preload("res://assets/characters/bosses/infernal_tyrant.png"),
-    "assets/characters/bosses/lantern_warden.png": preload("res://assets/characters/bosses/lantern_warden.png"),
-    "assets/characters/bosses/shardbreaker.png": preload("res://assets/characters/bosses/shardbreaker.png"),
-    "assets/characters/bosses/spore_matriarch.png": preload("res://assets/characters/bosses/spore_matriarch.png"),
-    "assets/characters/bosses/storm_dragon.png": preload("res://assets/characters/bosses/storm_dragon.png"),
-    "assets/characters/enemies/arcane_eye.png": preload("res://assets/characters/enemies/arcane_eye.png"),
-    "assets/characters/enemies/bat.png": preload("res://assets/characters/enemies/bat.png"),
-    "assets/characters/enemies/brass_automaton.png": preload("res://assets/characters/enemies/brass_automaton.png"),
-    "assets/characters/enemies/fire_drake.png": preload("res://assets/characters/enemies/fire_drake.png"),
-    "assets/characters/enemies/flame_imp.png": preload("res://assets/characters/enemies/flame_imp.png"),
-    "assets/characters/enemies/frostfall_refined/frost_drake.png": preload("res://assets/characters/enemies/frostfall_refined/frost_drake.png"),
-    "assets/characters/enemies/frostfall_refined/frost_king.png": preload("res://assets/characters/enemies/frostfall_refined/frost_king.png"),
-    "assets/characters/enemies/frostfall_refined/ice_slime.png": preload("res://assets/characters/enemies/frostfall_refined/ice_slime.png"),
-    "assets/characters/enemies/frostfall_refined/ice_wraith.png": preload("res://assets/characters/enemies/frostfall_refined/ice_wraith.png"),
-    "assets/characters/enemies/frostfall_refined/snow_wolf.png": preload("res://assets/characters/enemies/frostfall_refined/snow_wolf.png"),
-    "assets/characters/enemies/frostfall_refined/snow_yeti.png": preload("res://assets/characters/enemies/frostfall_refined/snow_yeti.png"),
-    "assets/characters/enemies/gargoyle.png": preload("res://assets/characters/enemies/gargoyle.png"),
-    "assets/characters/enemies/golem.png": preload("res://assets/characters/enemies/golem.png"),
-    "assets/characters/enemies/harpy.png": preload("res://assets/characters/enemies/harpy.png"),
-    "assets/characters/enemies/hellhound.png": preload("res://assets/characters/enemies/hellhound.png"),
-    "assets/characters/enemies/lava_slime.png": preload("res://assets/characters/enemies/lava_slime.png"),
-    "assets/characters/enemies/mushroom.png": preload("res://assets/characters/enemies/mushroom.png"),
-    "assets/characters/enemies/whirlwind.png": preload("res://assets/characters/enemies/whirlwind.png"),
-    "assets/characters/enemies/windridge_a.png": preload("res://assets/characters/enemies/windridge_a.png"),
-    "assets/characters/enemies/windridge_b.png": preload("res://assets/characters/enemies/windridge_b.png"),
-    "assets/characters/enemies/wraith.png": preload("res://assets/characters/enemies/wraith.png"),
-    "assets/characters/heroes/alchemist.png": preload("res://assets/characters/heroes/alchemist.png"),
-    "assets/characters/heroes/beast_tamer.png": preload("res://assets/characters/heroes/beast_tamer.png"),
-    "assets/characters/heroes/core_heroes.png": preload("res://assets/characters/heroes/core_heroes.png"),
-    "assets/characters/heroes/druid.png": preload("res://assets/characters/heroes/druid.png"),
-    "assets/characters/heroes/frost_mage.png": preload("res://assets/characters/heroes/frost_mage.png"),
-    "assets/characters/heroes/frostfall_refined/bard.png": preload("res://assets/characters/heroes/frostfall_refined/bard.png"),
-    "assets/characters/heroes/frostfall_refined/dragoon.png": preload("res://assets/characters/heroes/frostfall_refined/dragoon.png"),
-    "assets/characters/heroes/frostfall_refined/rune_witch.png": preload("res://assets/characters/heroes/frostfall_refined/rune_witch.png"),
-    "assets/characters/heroes/frostfall_refined/trapper.png": preload("res://assets/characters/heroes/frostfall_refined/trapper.png"),
-    "assets/characters/heroes/gunner.png": preload("res://assets/characters/heroes/gunner.png"),
-    "assets/characters/heroes/monk.png": preload("res://assets/characters/heroes/monk.png"),
-    "assets/characters/heroes/paladin.png": preload("res://assets/characters/heroes/paladin.png"),
-    "assets/characters/heroes/priest.png": preload("res://assets/characters/heroes/priest.png"),
-    "assets/characters/heroes/rogue.png": preload("res://assets/characters/heroes/rogue.png"),
-    "assets/characters/heroes/samurai.png": preload("res://assets/characters/heroes/samurai.png"),
-    "assets/characters/heroes/sniper.png": preload("res://assets/characters/heroes/sniper.png"),
-    "assets/characters/heroes/valkyrie.png": preload("res://assets/characters/heroes/valkyrie.png")
+    "assets/characters/bosses/actions/bone_king.png": preload("res://assets/characters/bosses/actions/bone_king.png"),
+    "assets/characters/bosses/actions/crystal_regent.png": preload("res://assets/characters/bosses/actions/crystal_regent.png"),
+    "assets/characters/bosses/actions/drowned_oracle.png": preload("res://assets/characters/bosses/actions/drowned_oracle.png"),
+    "assets/characters/bosses/actions/echo_queen.png": preload("res://assets/characters/bosses/actions/echo_queen.png"),
+    "assets/characters/bosses/actions/frost_king.png": preload("res://assets/characters/bosses/actions/frost_king.png"),
+    "assets/characters/bosses/actions/infernal_tyrant.png": preload("res://assets/characters/bosses/actions/infernal_tyrant.png"),
+    "assets/characters/bosses/actions/lantern_warden.png": preload("res://assets/characters/bosses/actions/lantern_warden.png"),
+    "assets/characters/bosses/actions/shardbreaker.png": preload("res://assets/characters/bosses/actions/shardbreaker.png"),
+    "assets/characters/bosses/actions/spore_matriarch.png": preload("res://assets/characters/bosses/actions/spore_matriarch.png"),
+    "assets/characters/bosses/actions/storm_dragon.png": preload("res://assets/characters/bosses/actions/storm_dragon.png"),
+    "assets/characters/enemies/actions/arcane_eye.png": preload("res://assets/characters/enemies/actions/arcane_eye.png"),
+    "assets/characters/enemies/actions/bat.png": preload("res://assets/characters/enemies/actions/bat.png"),
+    "assets/characters/enemies/actions/brass_automaton.png": preload("res://assets/characters/enemies/actions/brass_automaton.png"),
+    "assets/characters/enemies/actions/fire_drake.png": preload("res://assets/characters/enemies/actions/fire_drake.png"),
+    "assets/characters/enemies/actions/flame_imp.png": preload("res://assets/characters/enemies/actions/flame_imp.png"),
+    "assets/characters/enemies/actions/frost_drake.png": preload("res://assets/characters/enemies/actions/frost_drake.png"),
+    "assets/characters/enemies/actions/gargoyle.png": preload("res://assets/characters/enemies/actions/gargoyle.png"),
+    "assets/characters/enemies/actions/goblin.png": preload("res://assets/characters/enemies/actions/goblin.png"),
+    "assets/characters/enemies/actions/golem.png": preload("res://assets/characters/enemies/actions/golem.png"),
+    "assets/characters/enemies/actions/harpy.png": preload("res://assets/characters/enemies/actions/harpy.png"),
+    "assets/characters/enemies/actions/hellhound.png": preload("res://assets/characters/enemies/actions/hellhound.png"),
+    "assets/characters/enemies/actions/ice_slime.png": preload("res://assets/characters/enemies/actions/ice_slime.png"),
+    "assets/characters/enemies/actions/ice_wraith.png": preload("res://assets/characters/enemies/actions/ice_wraith.png"),
+    "assets/characters/enemies/actions/lava_slime.png": preload("res://assets/characters/enemies/actions/lava_slime.png"),
+    "assets/characters/enemies/actions/mushroom.png": preload("res://assets/characters/enemies/actions/mushroom.png"),
+    "assets/characters/enemies/actions/necromancer.png": preload("res://assets/characters/enemies/actions/necromancer.png"),
+    "assets/characters/enemies/actions/orc.png": preload("res://assets/characters/enemies/actions/orc.png"),
+    "assets/characters/enemies/actions/skeleton.png": preload("res://assets/characters/enemies/actions/skeleton.png"),
+    "assets/characters/enemies/actions/slime.png": preload("res://assets/characters/enemies/actions/slime.png"),
+    "assets/characters/enemies/actions/snow_wolf.png": preload("res://assets/characters/enemies/actions/snow_wolf.png"),
+    "assets/characters/enemies/actions/snow_yeti.png": preload("res://assets/characters/enemies/actions/snow_yeti.png"),
+    "assets/characters/enemies/actions/whirlwind.png": preload("res://assets/characters/enemies/actions/whirlwind.png"),
+    "assets/characters/enemies/actions/wolf.png": preload("res://assets/characters/enemies/actions/wolf.png"),
+    "assets/characters/enemies/actions/wraith.png": preload("res://assets/characters/enemies/actions/wraith.png"),
+    "assets/characters/heroes/actions/alchemist.png": preload("res://assets/characters/heroes/actions/alchemist.png"),
+    "assets/characters/heroes/actions/bard.png": preload("res://assets/characters/heroes/actions/bard.png"),
+    "assets/characters/heroes/actions/beast_tamer.png": preload("res://assets/characters/heroes/actions/beast_tamer.png"),
+    "assets/characters/heroes/actions/cleric.png": preload("res://assets/characters/heroes/actions/cleric.png"),
+    "assets/characters/heroes/actions/dragoon.png": preload("res://assets/characters/heroes/actions/dragoon.png"),
+    "assets/characters/heroes/actions/druid.png": preload("res://assets/characters/heroes/actions/druid.png"),
+    "assets/characters/heroes/actions/frost_mage.png": preload("res://assets/characters/heroes/actions/frost_mage.png"),
+    "assets/characters/heroes/actions/gunner.png": preload("res://assets/characters/heroes/actions/gunner.png"),
+    "assets/characters/heroes/actions/monk.png": preload("res://assets/characters/heroes/actions/monk.png"),
+    "assets/characters/heroes/actions/paladin.png": preload("res://assets/characters/heroes/actions/paladin.png"),
+    "assets/characters/heroes/actions/priest.png": preload("res://assets/characters/heroes/actions/priest.png"),
+    "assets/characters/heroes/actions/ranger.png": preload("res://assets/characters/heroes/actions/ranger.png"),
+    "assets/characters/heroes/actions/rogue.png": preload("res://assets/characters/heroes/actions/rogue.png"),
+    "assets/characters/heroes/actions/rune_witch.png": preload("res://assets/characters/heroes/actions/rune_witch.png"),
+    "assets/characters/heroes/actions/samurai.png": preload("res://assets/characters/heroes/actions/samurai.png"),
+    "assets/characters/heroes/actions/sniper.png": preload("res://assets/characters/heroes/actions/sniper.png"),
+    "assets/characters/heroes/actions/trapper.png": preload("res://assets/characters/heroes/actions/trapper.png"),
+    "assets/characters/heroes/actions/valkyrie.png": preload("res://assets/characters/heroes/actions/valkyrie.png"),
+    "assets/characters/heroes/actions/warrior.png": preload("res://assets/characters/heroes/actions/warrior.png"),
+    "assets/characters/heroes/actions/wizard.png": preload("res://assets/characters/heroes/actions/wizard.png")
 }
 const DATA = {
   "warrior": {
-    "sheet": "assets/characters/heroes/core_heroes.png",
+    "sheet": "assets/characters/heroes/actions/warrior.png",
     "frames": [
       [
-        10,
-        51,
+        40,
+        33,
         184,
         158
       ],
       [
-        208,
-        52,
+        327,
+        33,
         137,
         157
       ],
       [
-        386,
-        50,
+        592,
+        32,
         135,
         159
       ],
       [
-        561,
-        52,
+        837,
+        34,
         173,
         156
       ],
       [
-        758,
-        51,
+        1100,
+        33,
         175,
         158
       ],
       [
-        965,
-        12,
+        1376,
+        13,
         152,
         197
       ],
       [
-        1162,
-        53,
-        240,
+        9,
+        258,
+        245,
         156
       ],
       [
-        1397,
-        56,
-        155,
+        313,
+        259,
+        165,
         153
       ],
       [
-        1570,
-        133,
+        541,
+        296,
         237,
         79
       ],
       [
-        1814,
-        1,
+        853,
+        232,
         141,
         208
+      ],
+      [
+        1090,
+        257,
+        195,
+        158
+      ],
+      [
+        1361,
+        258,
+        182,
+        156
+      ],
+      [
+        50,
+        481,
+        164,
+        157
+      ],
+      [
+        272,
+        487,
+        248,
+        145
+      ],
+      [
+        566,
+        501,
+        187,
+        117
+      ],
+      [
+        843,
+        479,
+        162,
+        162
+      ],
+      [
+        1066,
+        487,
+        243,
+        145
+      ],
+      [
+        1367,
+        486,
+        170,
+        148
       ]
     ],
     "base_height": 158,
@@ -141,12 +196,12 @@ const DATA = {
         197
       ],
       [
-        104.0,
-        156
+        81.49253731343283,
+        155.7089552238806
       ],
       [
-        101.0,
-        153
+        85.75519848771266,
+        152.71077504725898
       ],
       [
         120.0,
@@ -155,13 +210,46 @@ const DATA = {
       [
         57.0,
         208
+      ],
+      [
+        94.3344709897611,
+        158.0
+      ],
+      [
+        102.72696245733789,
+        155.8430034129693
+      ],
+      [
+        90.05460750853243,
+        156.38225255972696
+      ],
+      [
+        90.86348122866895,
+        143.97952218430035
+      ],
+      [
+        96.79522184300342,
+        116.4778156996587
+      ],
+      [
+        86.81911262798636,
+        161.77474402730377
+      ],
+      [
+        88.16723549488056,
+        143.97952218430035
+      ],
+      [
+        84.12286689419795,
+        147.21501706484642
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "heroes",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -171,84 +259,571 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/heroes.png",
-      "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      "path": "assets/characters/heroes/actions/warrior.png",
+      "sha256": "03e1f4b5d43509f5a81ffecb57de4c45117285366680e27ddbd9c909933fd452"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        264,
+        224
+      ],
+      [
+        264,
+        0,
+        264,
+        224
+      ],
+      [
+        528,
+        0,
+        264,
+        224
+      ],
+      [
+        792,
+        0,
+        264,
+        224
+      ],
+      [
+        1056,
+        0,
+        264,
+        224
+      ],
+      [
+        1320,
+        0,
+        264,
+        224
+      ],
+      [
+        0,
+        224,
+        264,
+        224
+      ],
+      [
+        264,
+        224,
+        264,
+        224
+      ],
+      [
+        528,
+        224,
+        264,
+        224
+      ],
+      [
+        792,
+        224,
+        264,
+        224
+      ],
+      [
+        1056,
+        224,
+        264,
+        224
+      ],
+      [
+        1320,
+        224,
+        264,
+        224
+      ],
+      [
+        0,
+        448,
+        264,
+        224
+      ],
+      [
+        264,
+        448,
+        264,
+        224
+      ],
+      [
+        528,
+        448,
+        264,
+        224
+      ],
+      [
+        792,
+        448,
+        264,
+        224
+      ],
+      [
+        1056,
+        448,
+        264,
+        224
+      ],
+      [
+        1320,
+        448,
+        264,
+        224
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 158,
+      "extents": [
+        [
+          89.0,
+          95.0
+        ],
+        [
+          101.0,
+          36.0
+        ],
+        [
+          96.0,
+          39.0
+        ],
+        [
+          105.0,
+          68.0
+        ],
+        [
+          95.0,
+          80.0
+        ],
+        [
+          69.0,
+          83.0
+        ],
+        [
+          104.0,
+          136.0
+        ],
+        [
+          101.0,
+          54.0
+        ],
+        [
+          120.0,
+          117.0
+        ],
+        [
+          57.0,
+          84.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/core_heroes.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/heroes.png",
+        "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      },
+      "original_frames": [
+        [
+          10,
+          51,
+          184,
+          158
+        ],
+        [
+          208,
+          52,
+          137,
+          157
+        ],
+        [
+          386,
+          50,
+          135,
+          159
+        ],
+        [
+          561,
+          52,
+          173,
+          156
+        ],
+        [
+          758,
+          51,
+          175,
+          158
+        ],
+        [
+          965,
+          12,
+          152,
+          197
+        ],
+        [
+          1162,
+          53,
+          240,
+          156
+        ],
+        [
+          1397,
+          56,
+          155,
+          153
+        ],
+        [
+          1570,
+          133,
+          237,
+          79
+        ],
+        [
+          1814,
+          1,
+          141,
+          208
+        ]
+      ],
+      "original_pivots": [
+        [
+          89.0,
+          158
+        ],
+        [
+          101.0,
+          157
+        ],
+        [
+          96.0,
+          159
+        ],
+        [
+          105.0,
+          156
+        ],
+        [
+          95.0,
+          158
+        ],
+        [
+          69.0,
+          197
+        ],
+        [
+          104.0,
+          156
+        ],
+        [
+          101.0,
+          153
+        ],
+        [
+          120.0,
+          79
+        ],
+        [
+          57.0,
+          208
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/warrior.png",
+      "generated_sha256": "cd1cf216beefc272814484b7893ab55810c48286513f35f7069a7f2d2f2bc555",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/warrior.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              51,
+              109,
+              361,
+              293
+            ],
+            "pivot": [
+              174.9367088607595,
+              293.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              497,
+              111,
+              338,
+              290
+            ],
+            "pivot": [
+              190.5,
+              289
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              909,
+              111,
+              305,
+              291
+            ],
+            "pivot": [
+              167.0,
+              290
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1304,
+              134,
+              459,
+              268
+            ],
+            "pivot": [
+              168.5,
+              267
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              66,
+              584,
+              346,
+              217
+            ],
+            "pivot": [
+              179.5,
+              216
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              478,
+              499,
+              300,
+              301
+            ],
+            "pivot": [
+              161.0,
+              300
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              877,
+              530,
+              450,
+              268
+            ],
+            "pivot": [
+              163.5,
+              267
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1369,
+              526,
+              316,
+              274
+            ],
+            "pivot": [
+              156.0,
+              273
+            ]
+          }
+        ],
+        "scale": 0.5392491467576792,
+        "source_sha256": "cd1cf216beefc272814484b7893ab55810c48286513f35f7069a7f2d2f2bc555",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/heroes/core_heroes.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {
+        "6": {
+          "path": "art_source/animation_repairs/legacy_crops/warrior.png",
+          "crop": [
+            110,
+            223,
+            841,
+            536
+          ],
+          "pivot": [
+            280,
+            535
+          ],
+          "scale": 0.291044776119403,
+          "sha256": "f46367ece3086aa6e7e0d78cc7a175988e1c0adc79fe59838c261c03d49c6da9"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/legacy_crops/warrior.png",
+          "crop": [
+            1097,
+            230,
+            569,
+            529
+          ],
+          "pivot": [
+            296.5,
+            528
+          ],
+          "scale": 0.2892249527410208,
+          "sha256": "f46367ece3086aa6e7e0d78cc7a175988e1c0adc79fe59838c261c03d49c6da9"
+        }
+      }
     }
   },
   "wizard": {
-    "sheet": "assets/characters/heroes/core_heroes.png",
+    "sheet": "assets/characters/heroes/actions/wizard.png",
     "frames": [
       [
-        16,
-        235,
+        55,
+        15,
         178,
         173
       ],
       [
-        218,
-        240,
+        367,
+        18,
         130,
         168
       ],
       [
-        398,
-        235,
+        630,
+        15,
         180,
         173
       ],
       [
-        599,
-        240,
+        944,
+        18,
         127,
         168
       ],
       [
-        783,
-        240,
+        1223,
+        18,
         146,
         168
       ],
       [
-        991,
-        226,
+        1518,
+        11,
         132,
         182
       ],
       [
-        1168,
-        252,
+        27,
+        228,
         234,
         156
       ],
       [
-        1417,
-        250,
+        363,
+        227,
         138,
         158
       ],
       [
-        1572,
-        324,
+        594,
+        261,
         252,
         90
       ],
       [
-        1830,
-        220,
+        933,
+        212,
         149,
         188
+      ],
+      [
+        1207,
+        219,
+        178,
+        173
+      ],
+      [
+        1498,
+        220,
+        171,
+        172
+      ],
+      [
+        75,
+        428,
+        138,
+        164
+      ],
+      [
+        311,
+        429,
+        242,
+        162
+      ],
+      [
+        627,
+        446,
+        185,
+        127
+      ],
+      [
+        921,
+        436,
+        173,
+        148
+      ],
+      [
+        1160,
+        437,
+        272,
+        146
+      ],
+      [
+        1501,
+        435,
+        166,
+        149
       ]
     ],
     "base_height": 173,
@@ -292,13 +867,46 @@ const DATA = {
       [
         58.0,
         188
+      ],
+      [
+        67.97142857142858,
+        173.0
+      ],
+      [
+        62.77428571428571,
+        171.02285714285713
+      ],
+      [
+        64.75142857142858,
+        163.60857142857142
+      ],
+      [
+        76.36714285714285,
+        161.13714285714286
+      ],
+      [
+        51.652857142857144,
+        126.53714285714285
+      ],
+      [
+        71.91857142857143,
+        147.29714285714286
+      ],
+      [
+        73.64857142857143,
+        145.81428571428572
+      ],
+      [
+        68.21142857142857,
+        148.28571428571428
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "heroes",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -308,84 +916,540 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/heroes.png",
-      "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      "path": "assets/characters/heroes/actions/wizard.png",
+      "sha256": "4fb8f9401cebc8483b592f6d57051e9f5b8d22a292ddeebe58635af5b399fc52"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        288,
+        204
+      ],
+      [
+        288,
+        0,
+        288,
+        204
+      ],
+      [
+        576,
+        0,
+        288,
+        204
+      ],
+      [
+        864,
+        0,
+        288,
+        204
+      ],
+      [
+        1152,
+        0,
+        288,
+        204
+      ],
+      [
+        1440,
+        0,
+        288,
+        204
+      ],
+      [
+        0,
+        204,
+        288,
+        204
+      ],
+      [
+        288,
+        204,
+        288,
+        204
+      ],
+      [
+        576,
+        204,
+        288,
+        204
+      ],
+      [
+        864,
+        204,
+        288,
+        204
+      ],
+      [
+        1152,
+        204,
+        288,
+        204
+      ],
+      [
+        1440,
+        204,
+        288,
+        204
+      ],
+      [
+        0,
+        408,
+        288,
+        204
+      ],
+      [
+        288,
+        408,
+        288,
+        204
+      ],
+      [
+        576,
+        408,
+        288,
+        204
+      ],
+      [
+        864,
+        408,
+        288,
+        204
+      ],
+      [
+        1152,
+        408,
+        288,
+        204
+      ],
+      [
+        1440,
+        408,
+        288,
+        204
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 173,
+      "extents": [
+        [
+          68.0,
+          110.0
+        ],
+        [
+          64.0,
+          66.0
+        ],
+        [
+          70.0,
+          110.0
+        ],
+        [
+          61.0,
+          66.0
+        ],
+        [
+          76.0,
+          70.0
+        ],
+        [
+          64.0,
+          68.0
+        ],
+        [
+          71.0,
+          163.0
+        ],
+        [
+          54.0,
+          84.0
+        ],
+        [
+          148.0,
+          104.0
+        ],
+        [
+          58.0,
+          91.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/core_heroes.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/heroes.png",
+        "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      },
+      "original_frames": [
+        [
+          16,
+          235,
+          178,
+          173
+        ],
+        [
+          218,
+          240,
+          130,
+          168
+        ],
+        [
+          398,
+          235,
+          180,
+          173
+        ],
+        [
+          599,
+          240,
+          127,
+          168
+        ],
+        [
+          783,
+          240,
+          146,
+          168
+        ],
+        [
+          991,
+          226,
+          132,
+          182
+        ],
+        [
+          1168,
+          252,
+          234,
+          156
+        ],
+        [
+          1417,
+          250,
+          138,
+          158
+        ],
+        [
+          1572,
+          324,
+          252,
+          90
+        ],
+        [
+          1830,
+          220,
+          149,
+          188
+        ]
+      ],
+      "original_pivots": [
+        [
+          68.0,
+          173
+        ],
+        [
+          64.0,
+          168
+        ],
+        [
+          70.0,
+          173
+        ],
+        [
+          61.0,
+          168
+        ],
+        [
+          76.0,
+          168
+        ],
+        [
+          64.0,
+          182
+        ],
+        [
+          71.0,
+          156
+        ],
+        [
+          54.0,
+          158
+        ],
+        [
+          148.0,
+          90
+        ],
+        [
+          58.0,
+          188
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/wizard.png",
+      "generated_sha256": "83f343c122eb7674592cd8bbdf89e62137f26a7f14c48055755e7e91980865d9",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/wizard.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              57,
+              99,
+              360,
+              350
+            ],
+            "pivot": [
+              137.51445086705203,
+              350.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              504,
+              102,
+              345,
+              347
+            ],
+            "pivot": [
+              127.0,
+              346
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              911,
+              117,
+              280,
+              332
+            ],
+            "pivot": [
+              131.0,
+              331
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1264,
+              122,
+              489,
+              327
+            ],
+            "pivot": [
+              154.5,
+              326
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              50,
+              556,
+              374,
+              257
+            ],
+            "pivot": [
+              104.5,
+              256
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              484,
+              512,
+              350,
+              299
+            ],
+            "pivot": [
+              145.5,
+              298
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              850,
+              517,
+              551,
+              296
+            ],
+            "pivot": [
+              149.0,
+              295
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1404,
+              512,
+              335,
+              301
+            ],
+            "pivot": [
+              138.0,
+              300
+            ]
+          }
+        ],
+        "scale": 0.4942857142857143,
+        "source_sha256": "83f343c122eb7674592cd8bbdf89e62137f26a7f14c48055755e7e91980865d9",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/heroes/core_heroes.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {}
     }
   },
   "cleric": {
-    "sheet": "assets/characters/heroes/core_heroes.png",
+    "sheet": "assets/characters/heroes/actions/cleric.png",
     "frames": [
       [
-        16,
-        444,
+        65,
+        23,
         162,
         163
       ],
       [
-        212,
-        444,
+        354,
+        23,
         170,
         162
       ],
       [
-        398,
-        444,
+        649,
+        23,
         166,
         162
       ],
       [
-        587,
-        447,
+        943,
+        25,
         164,
         158
       ],
       [
-        782,
-        444,
+        1236,
+        23,
         164,
         162
       ],
       [
-        966,
-        420,
+        1529,
+        11,
         165,
         187
       ],
       [
-        1154,
-        446,
+        30,
+        233,
         232,
         160
       ],
       [
-        1403,
-        448,
+        375,
+        234,
         128,
         158
       ],
       [
-        1571,
-        522,
+        606,
+        266,
         253,
         95
       ],
       [
-        1831,
-        414,
+        952,
+        217,
         146,
         193
+      ],
+      [
+        1238,
+        232,
+        160,
+        163
+      ],
+      [
+        1521,
+        236,
+        180,
+        154
+      ],
+      [
+        70,
+        443,
+        153,
+        158
+      ],
+      [
+        317,
+        446,
+        244,
+        153
+      ],
+      [
+        642,
+        458,
+        180,
+        129
+      ],
+      [
+        931,
+        451,
+        189,
+        142
+      ],
+      [
+        1180,
+        448,
+        277,
+        148
+      ],
+      [
+        1533,
+        443,
+        156,
+        158
       ]
     ],
     "base_height": 163,
@@ -429,13 +1493,46 @@ const DATA = {
       [
         55.0,
         193
+      ],
+      [
+        58.89672131147542,
+        163.0
+      ],
+      [
+        87.11147540983607,
+        153.91475409836067
+      ],
+      [
+        64.9327868852459,
+        157.65573770491804
+      ],
+      [
+        73.21639344262296,
+        152.31147540983608
+      ],
+      [
+        67.07049180327868,
+        128.7967213114754
+      ],
+      [
+        82.3016393442623,
+        141.08852459016393
+      ],
+      [
+        84.70655737704918,
+        146.96721311475412
+      ],
+      [
+        70.54426229508196,
+        157.12131147540984
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "heroes",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -445,84 +1542,540 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/heroes.png",
-      "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      "path": "assets/characters/heroes/actions/cleric.png",
+      "sha256": "eb65b4d39cfc5e35ca6049d291086ee78376602a1c174ac076f40d5e1597ddcf"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        293,
+        209
+      ],
+      [
+        293,
+        0,
+        293,
+        209
+      ],
+      [
+        586,
+        0,
+        293,
+        209
+      ],
+      [
+        879,
+        0,
+        293,
+        209
+      ],
+      [
+        1172,
+        0,
+        293,
+        209
+      ],
+      [
+        1465,
+        0,
+        293,
+        209
+      ],
+      [
+        0,
+        209,
+        293,
+        209
+      ],
+      [
+        293,
+        209,
+        293,
+        209
+      ],
+      [
+        586,
+        209,
+        293,
+        209
+      ],
+      [
+        879,
+        209,
+        293,
+        209
+      ],
+      [
+        1172,
+        209,
+        293,
+        209
+      ],
+      [
+        1465,
+        209,
+        293,
+        209
+      ],
+      [
+        0,
+        418,
+        293,
+        209
+      ],
+      [
+        293,
+        418,
+        293,
+        209
+      ],
+      [
+        586,
+        418,
+        293,
+        209
+      ],
+      [
+        879,
+        418,
+        293,
+        209
+      ],
+      [
+        1172,
+        418,
+        293,
+        209
+      ],
+      [
+        1465,
+        418,
+        293,
+        209
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 163,
+      "extents": [
+        [
+          60.0,
+          102.0
+        ],
+        [
+          64.0,
+          106.0
+        ],
+        [
+          61.0,
+          105.0
+        ],
+        [
+          63.0,
+          101.0
+        ],
+        [
+          61.0,
+          103.0
+        ],
+        [
+          69.0,
+          96.0
+        ],
+        [
+          70.0,
+          162.0
+        ],
+        [
+          62.0,
+          66.0
+        ],
+        [
+          217.0,
+          36.0
+        ],
+        [
+          55.0,
+          91.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/core_heroes.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/heroes.png",
+        "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      },
+      "original_frames": [
+        [
+          16,
+          444,
+          162,
+          163
+        ],
+        [
+          212,
+          444,
+          170,
+          162
+        ],
+        [
+          398,
+          444,
+          166,
+          162
+        ],
+        [
+          587,
+          447,
+          164,
+          158
+        ],
+        [
+          782,
+          444,
+          164,
+          162
+        ],
+        [
+          966,
+          420,
+          165,
+          187
+        ],
+        [
+          1154,
+          446,
+          232,
+          160
+        ],
+        [
+          1403,
+          448,
+          128,
+          158
+        ],
+        [
+          1571,
+          522,
+          253,
+          95
+        ],
+        [
+          1831,
+          414,
+          146,
+          193
+        ]
+      ],
+      "original_pivots": [
+        [
+          60.0,
+          163
+        ],
+        [
+          64.0,
+          162
+        ],
+        [
+          61.0,
+          162
+        ],
+        [
+          63.0,
+          158
+        ],
+        [
+          61.0,
+          162
+        ],
+        [
+          69.0,
+          187
+        ],
+        [
+          70.0,
+          160
+        ],
+        [
+          62.0,
+          158
+        ],
+        [
+          217.0,
+          95
+        ],
+        [
+          55.0,
+          193
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/cleric.png",
+      "generated_sha256": "bbaf30970ac7088628243ab93bcfc1bb3e589f46caa33782900dd3f63c5399bb",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/cleric.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              72,
+              115,
+              299,
+              305
+            ],
+            "pivot": [
+              110.20552147239265,
+              305.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              499,
+              131,
+              336,
+              289
+            ],
+            "pivot": [
+              163.0,
+              288
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              925,
+              124,
+              287,
+              296
+            ],
+            "pivot": [
+              121.5,
+              295
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1292,
+              134,
+              457,
+              286
+            ],
+            "pivot": [
+              137.0,
+              285
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              57,
+              563,
+              336,
+              242
+            ],
+            "pivot": [
+              125.5,
+              241
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              478,
+              540,
+              354,
+              265
+            ],
+            "pivot": [
+              154.0,
+              264
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              878,
+              529,
+              519,
+              276
+            ],
+            "pivot": [
+              158.5,
+              275
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1417,
+              512,
+              291,
+              295
+            ],
+            "pivot": [
+              132.0,
+              294
+            ]
+          }
+        ],
+        "scale": 0.5344262295081967,
+        "source_sha256": "bbaf30970ac7088628243ab93bcfc1bb3e589f46caa33782900dd3f63c5399bb",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/heroes/core_heroes.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {}
     }
   },
   "ranger": {
-    "sheet": "assets/characters/heroes/core_heroes.png",
+    "sheet": "assets/characters/heroes/actions/ranger.png",
     "frames": [
       [
-        25,
-        634,
+        75,
+        17,
         138,
         153
       ],
       [
-        210,
-        634,
+        357,
+        17,
         153,
         153
       ],
       [
-        394,
-        632,
+        656,
+        16,
         132,
         154
       ],
       [
-        580,
-        631,
+        933,
+        16,
         156,
         155
       ],
       [
-        782,
-        632,
+        1225,
+        16,
         151,
         154
       ],
       [
-        973,
-        629,
+        1514,
+        14,
         150,
         158
       ],
       [
-        1166,
-        630,
+        41,
+        201,
         207,
         158
       ],
       [
-        1407,
-        639,
+        372,
+        206,
         123,
         149
       ],
       [
-        1570,
-        698,
+        604,
+        236,
         237,
         89
       ],
       [
-        1817,
-        617,
+        937,
+        195,
         149,
         171
+      ],
+      [
+        1228,
+        204,
+        144,
+        153
+      ],
+      [
+        1515,
+        205,
+        149,
+        150
+      ],
+      [
+        62,
+        389,
+        164,
+        156
+      ],
+      [
+        317,
+        389,
+        232,
+        157
+      ],
+      [
+        635,
+        407,
+        174,
+        121
+      ],
+      [
+        926,
+        400,
+        170,
+        134
+      ],
+      [
+        1164,
+        388,
+        273,
+        158
+      ],
+      [
+        1519,
+        393,
+        140,
+        149
       ]
     ],
     "base_height": 153,
@@ -566,13 +2119,46 @@ const DATA = {
       [
         49.0,
         171
+      ],
+      [
+        79.80034129692832,
+        153.0
+      ],
+      [
+        68.66723549488054,
+        149.34470989761093
+      ],
+      [
+        68.66723549488054,
+        155.08873720136518
+      ],
+      [
+        72.58361774744027,
+        156.65529010238907
+      ],
+      [
+        65.01194539249147,
+        120.62457337883959
+      ],
+      [
+        83.28839590443685,
+        133.679180887372
+      ],
+      [
+        96.08191126279863,
+        157.69965870307166
+      ],
+      [
+        68.9283276450512,
+        148.30034129692834
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "heroes",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -582,84 +2168,540 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/heroes.png",
-      "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      "path": "assets/characters/heroes/actions/ranger.png",
+      "sha256": "9d8f3a7c05376ea62ed3f100d886c8f0751bf1b6bb08d0bc62b26f44e401020e"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        289,
+        187
+      ],
+      [
+        289,
+        0,
+        289,
+        187
+      ],
+      [
+        578,
+        0,
+        289,
+        187
+      ],
+      [
+        867,
+        0,
+        289,
+        187
+      ],
+      [
+        1156,
+        0,
+        289,
+        187
+      ],
+      [
+        1445,
+        0,
+        289,
+        187
+      ],
+      [
+        0,
+        187,
+        289,
+        187
+      ],
+      [
+        289,
+        187,
+        289,
+        187
+      ],
+      [
+        578,
+        187,
+        289,
+        187
+      ],
+      [
+        867,
+        187,
+        289,
+        187
+      ],
+      [
+        1156,
+        187,
+        289,
+        187
+      ],
+      [
+        1445,
+        187,
+        289,
+        187
+      ],
+      [
+        0,
+        374,
+        289,
+        187
+      ],
+      [
+        289,
+        374,
+        289,
+        187
+      ],
+      [
+        578,
+        374,
+        289,
+        187
+      ],
+      [
+        867,
+        374,
+        289,
+        187
+      ],
+      [
+        1156,
+        374,
+        289,
+        187
+      ],
+      [
+        1445,
+        374,
+        289,
+        187
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 153,
+      "extents": [
+        [
+          77.0,
+          61.0
+        ],
+        [
+          99.0,
+          54.0
+        ],
+        [
+          51.0,
+          81.0
+        ],
+        [
+          58.0,
+          98.0
+        ],
+        [
+          89.0,
+          62.0
+        ],
+        [
+          54.0,
+          96.0
+        ],
+        [
+          102.0,
+          105.0
+        ],
+        [
+          54.0,
+          69.0
+        ],
+        [
+          128.0,
+          109.0
+        ],
+        [
+          49.0,
+          100.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/core_heroes.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/heroes.png",
+        "sha256": "b96ea719f56b6aac1f1c20f885d0a7d7ffbb915235194a07232a842b44316c7b"
+      },
+      "original_frames": [
+        [
+          25,
+          634,
+          138,
+          153
+        ],
+        [
+          210,
+          634,
+          153,
+          153
+        ],
+        [
+          394,
+          632,
+          132,
+          154
+        ],
+        [
+          580,
+          631,
+          156,
+          155
+        ],
+        [
+          782,
+          632,
+          151,
+          154
+        ],
+        [
+          973,
+          629,
+          150,
+          158
+        ],
+        [
+          1166,
+          630,
+          207,
+          158
+        ],
+        [
+          1407,
+          639,
+          123,
+          149
+        ],
+        [
+          1570,
+          698,
+          237,
+          89
+        ],
+        [
+          1817,
+          617,
+          149,
+          171
+        ]
+      ],
+      "original_pivots": [
+        [
+          77.0,
+          153
+        ],
+        [
+          99.0,
+          153
+        ],
+        [
+          51.0,
+          154
+        ],
+        [
+          58.0,
+          155
+        ],
+        [
+          89.0,
+          154
+        ],
+        [
+          54.0,
+          158
+        ],
+        [
+          102.0,
+          158
+        ],
+        [
+          54.0,
+          149
+        ],
+        [
+          128.0,
+          89
+        ],
+        [
+          49.0,
+          171
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/ranger.png",
+      "generated_sha256": "39b272a62f1e6325f0486b063448d5a76cf9b73d8f6234bfc11190a67f2e40db",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/ranger.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              100,
+              118,
+              275,
+              293
+            ],
+            "pivot": [
+              152.8202614379085,
+              293.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              524,
+              124,
+              285,
+              287
+            ],
+            "pivot": [
+              131.5,
+              286
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              936,
+              113,
+              314,
+              298
+            ],
+            "pivot": [
+              131.5,
+              297
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1317,
+              110,
+              444,
+              301
+            ],
+            "pivot": [
+              139.0,
+              300
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              74,
+              565,
+              333,
+              232
+            ],
+            "pivot": [
+              124.5,
+              231
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              496,
+              544,
+              326,
+              257
+            ],
+            "pivot": [
+              159.5,
+              256
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              875,
+              500,
+              522,
+              303
+            ],
+            "pivot": [
+              184.0,
+              302
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1451,
+              517,
+              269,
+              285
+            ],
+            "pivot": [
+              132.0,
+              284
+            ]
+          }
+        ],
+        "scale": 0.5221843003412969,
+        "source_sha256": "39b272a62f1e6325f0486b063448d5a76cf9b73d8f6234bfc11190a67f2e40db",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/heroes/core_heroes.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {}
     }
   },
   "orc": {
-    "sheet": "assets/characters/enemies/windridge_a.png",
+    "sheet": "assets/characters/enemies/actions/orc.png",
     "frames": [
       [
-        36,
-        138,
+        58,
+        45,
         149,
         141
       ],
       [
-        230,
-        138,
+        332,
+        45,
         134,
         140
       ],
       [
-        420,
-        137,
+        601,
+        44,
         127,
         143
       ],
       [
-        610,
-        134,
+        866,
+        42,
         129,
         147
       ],
       [
-        786,
-        137,
+        1126,
+        44,
         142,
         143
       ],
       [
-        999,
-        75,
+        1402,
+        12,
         122,
         206
       ],
       [
-        1165,
-        122,
+        48,
+        267,
         169,
         159
       ],
       [
-        1384,
-        142,
+        333,
+        277,
         131,
         138
       ],
       [
-        1562,
-        195,
+        569,
+        305,
         191,
         83
       ],
       [
-        1813,
-        66,
+        866,
+        239,
         130,
         215
+      ],
+      [
+        1123,
+        276,
+        148,
+        141
+      ],
+      [
+        1375,
+        272,
+        175,
+        148
+      ],
+      [
+        63,
+        476,
+        140,
+        202
+      ],
+      [
+        288,
+        505,
+        222,
+        145
+      ],
+      [
+        571,
+        504,
+        187,
+        146
+      ],
+      [
+        846,
+        486,
+        169,
+        182
+      ],
+      [
+        1072,
+        506,
+        250,
+        143
+      ],
+      [
+        1376,
+        515,
+        174,
+        125
       ]
     ],
     "base_height": 141,
@@ -703,13 +2745,46 @@ const DATA = {
       [
         54.0,
         215
+      ],
+      [
+        75.3448905109489,
+        141.0
+      ],
+      [
+        97.00182481751824,
+        147.6897810218978
+      ],
+      [
+        75.64598540145985,
+        201.72262773722628
+      ],
+      [
+        161.06934306569343,
+        144.6021897810219
+      ],
+      [
+        89.54014598540145,
+        145.1167883211679
+      ],
+      [
+        94.17153284671532,
+        181.13868613138686
+      ],
+      [
+        196.31934306569343,
+        142.02919708029196
+      ],
+      [
+        100.86131386861314,
+        124.53284671532846
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "enemies",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -719,84 +2794,540 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/enemies_a.png",
-      "sha256": "e753c55f3c88f47ca02cb5d5eec10d226302311667ab124201fb73442b513f69"
+      "path": "assets/characters/enemies/actions/orc.png",
+      "sha256": "0f086c9ba8a53e23336eeaffb77981b55a82a97461bdea67a7cff0d43f404528"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        266,
+        231
+      ],
+      [
+        266,
+        0,
+        266,
+        231
+      ],
+      [
+        532,
+        0,
+        266,
+        231
+      ],
+      [
+        798,
+        0,
+        266,
+        231
+      ],
+      [
+        1064,
+        0,
+        266,
+        231
+      ],
+      [
+        1330,
+        0,
+        266,
+        231
+      ],
+      [
+        0,
+        231,
+        266,
+        231
+      ],
+      [
+        266,
+        231,
+        266,
+        231
+      ],
+      [
+        532,
+        231,
+        266,
+        231
+      ],
+      [
+        798,
+        231,
+        266,
+        231
+      ],
+      [
+        1064,
+        231,
+        266,
+        231
+      ],
+      [
+        1330,
+        231,
+        266,
+        231
+      ],
+      [
+        0,
+        462,
+        266,
+        231
+      ],
+      [
+        266,
+        462,
+        266,
+        231
+      ],
+      [
+        532,
+        462,
+        266,
+        231
+      ],
+      [
+        798,
+        462,
+        266,
+        231
+      ],
+      [
+        1064,
+        462,
+        266,
+        231
+      ],
+      [
+        1330,
+        462,
+        266,
+        231
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 141,
+      "extents": [
+        [
+          76.0,
+          73.0
+        ],
+        [
+          72.0,
+          62.0
+        ],
+        [
+          60.0,
+          67.0
+        ],
+        [
+          55.0,
+          74.0
+        ],
+        [
+          70.0,
+          72.0
+        ],
+        [
+          54.0,
+          68.0
+        ],
+        [
+          92.0,
+          77.0
+        ],
+        [
+          58.0,
+          73.0
+        ],
+        [
+          100.0,
+          91.0
+        ],
+        [
+          54.0,
+          76.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/windridge_a.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/enemies_a.png",
+        "sha256": "e753c55f3c88f47ca02cb5d5eec10d226302311667ab124201fb73442b513f69"
+      },
+      "original_frames": [
+        [
+          36,
+          138,
+          149,
+          141
+        ],
+        [
+          230,
+          138,
+          134,
+          140
+        ],
+        [
+          420,
+          137,
+          127,
+          143
+        ],
+        [
+          610,
+          134,
+          129,
+          147
+        ],
+        [
+          786,
+          137,
+          142,
+          143
+        ],
+        [
+          999,
+          75,
+          122,
+          206
+        ],
+        [
+          1165,
+          122,
+          169,
+          159
+        ],
+        [
+          1384,
+          142,
+          131,
+          138
+        ],
+        [
+          1562,
+          195,
+          191,
+          83
+        ],
+        [
+          1813,
+          66,
+          130,
+          215
+        ]
+      ],
+      "original_pivots": [
+        [
+          76.0,
+          141
+        ],
+        [
+          72.0,
+          140
+        ],
+        [
+          60.0,
+          143
+        ],
+        [
+          55.0,
+          147
+        ],
+        [
+          70.0,
+          143
+        ],
+        [
+          54.0,
+          206
+        ],
+        [
+          92.0,
+          159
+        ],
+        [
+          58.0,
+          138
+        ],
+        [
+          100.0,
+          83
+        ],
+        [
+          54.0,
+          215
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/orc.png",
+      "generated_sha256": "137597cfcdee5ec0f06af9a97ec9fd7938c0cd58bd1d119cd959818dd67dab3c",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/orc.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              60,
+              162,
+              287,
+              274
+            ],
+            "pivot": [
+              146.41489361702128,
+              274.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              459,
+              148,
+              340,
+              288
+            ],
+            "pivot": [
+              188.5,
+              287
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              963,
+              45,
+              273,
+              393
+            ],
+            "pivot": [
+              147.0,
+              392
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1313,
+              154,
+              431,
+              282
+            ],
+            "pivot": [
+              313.0,
+              281
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              61,
+              546,
+              364,
+              283
+            ],
+            "pivot": [
+              174.0,
+              282
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              505,
+              472,
+              329,
+              353
+            ],
+            "pivot": [
+              183.0,
+              352
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              855,
+              547,
+              485,
+              277
+            ],
+            "pivot": [
+              381.5,
+              276
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1401,
+              582,
+              338,
+              243
+            ],
+            "pivot": [
+              196.0,
+              242
+            ]
+          }
+        ],
+        "scale": 0.5145985401459854,
+        "source_sha256": "137597cfcdee5ec0f06af9a97ec9fd7938c0cd58bd1d119cd959818dd67dab3c",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/enemies/windridge_a.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {}
     }
   },
   "goblin": {
-    "sheet": "assets/characters/enemies/windridge_a.png",
+    "sheet": "assets/characters/enemies/actions/goblin.png",
     "frames": [
       [
-        44,
-        405,
+        47,
+        28,
         129,
         114
       ],
       [
-        236,
-        407,
+        272,
+        29,
         125,
         113
       ],
       [
-        411,
-        406,
+        493,
+        28,
         128,
         114
       ],
       [
-        599,
-        405,
+        716,
+        27,
         129,
         116
       ],
       [
-        794,
-        406,
+        940,
+        28,
         126,
         114
       ],
       [
-        994,
-        391,
+        1167,
+        20,
         119,
         130
       ],
       [
-        1173,
-        396,
+        38,
+        194,
         146,
         125
       ],
       [
-        1387,
-        400,
+        272,
+        196,
         124,
         121
       ],
       [
-        1592,
-        454,
+        468,
+        224,
         178,
         65
       ],
       [
-        1829,
-        392,
+        720,
+        192,
         121,
         129
+      ],
+      [
+        940,
+        199,
+        126,
+        114
+      ],
+      [
+        1155,
+        197,
+        143,
+        119
+      ],
+      [
+        36,
+        377,
+        151,
+        100
+      ],
+      [
+        251,
+        363,
+        167,
+        128
+      ],
+      [
+        489,
+        363,
+        136,
+        128
+      ],
+      [
+        718,
+        350,
+        124,
+        155
+      ],
+      [
+        900,
+        359,
+        207,
+        136
+      ],
+      [
+        1155,
+        376,
+        142,
+        103
       ]
     ],
     "base_height": 114,
@@ -840,13 +3371,46 @@ const DATA = {
       [
         56.0,
         129
+      ],
+      [
+        61.37892376681615,
+        114.00000000000001
+      ],
+      [
+        76.42600896860986,
+        118.60089686098655
+      ],
+      [
+        88.43946188340807,
+        99.68609865470853
+      ],
+      [
+        113.7443946188341,
+        127.80269058295966
+      ],
+      [
+        51.12107623318386,
+        127.80269058295966
+      ],
+      [
+        66.71300448430493,
+        154.8968609865471
+      ],
+      [
+        149.27354260089686,
+        135.98206278026908
+      ],
+      [
+        83.58295964125561,
+        102.75336322869956
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "enemies",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -856,84 +3420,540 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/enemies_a.png",
-      "sha256": "e753c55f3c88f47ca02cb5d5eec10d226302311667ab124201fb73442b513f69"
+      "path": "assets/characters/enemies/actions/goblin.png",
+      "sha256": "aec397c6fb8f4d060fec4c58b8d81cabd67786d5c0871e60cafb548debafaa16"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        223,
+        171
+      ],
+      [
+        223,
+        0,
+        223,
+        171
+      ],
+      [
+        446,
+        0,
+        223,
+        171
+      ],
+      [
+        669,
+        0,
+        223,
+        171
+      ],
+      [
+        892,
+        0,
+        223,
+        171
+      ],
+      [
+        1115,
+        0,
+        223,
+        171
+      ],
+      [
+        0,
+        171,
+        223,
+        171
+      ],
+      [
+        223,
+        171,
+        223,
+        171
+      ],
+      [
+        446,
+        171,
+        223,
+        171
+      ],
+      [
+        669,
+        171,
+        223,
+        171
+      ],
+      [
+        892,
+        171,
+        223,
+        171
+      ],
+      [
+        1115,
+        171,
+        223,
+        171
+      ],
+      [
+        0,
+        342,
+        223,
+        171
+      ],
+      [
+        223,
+        342,
+        223,
+        171
+      ],
+      [
+        446,
+        342,
+        223,
+        171
+      ],
+      [
+        669,
+        342,
+        223,
+        171
+      ],
+      [
+        892,
+        342,
+        223,
+        171
+      ],
+      [
+        1115,
+        342,
+        223,
+        171
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 114,
+      "extents": [
+        [
+          63.0,
+          66.0
+        ],
+        [
+          57.0,
+          68.0
+        ],
+        [
+          64.0,
+          64.0
+        ],
+        [
+          62.0,
+          67.0
+        ],
+        [
+          57.0,
+          69.0
+        ],
+        [
+          49.0,
+          70.0
+        ],
+        [
+          77.0,
+          69.0
+        ],
+        [
+          65.0,
+          59.0
+        ],
+        [
+          81.5,
+          96.5
+        ],
+        [
+          56.0,
+          65.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/windridge_a.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/enemies_a.png",
+        "sha256": "e753c55f3c88f47ca02cb5d5eec10d226302311667ab124201fb73442b513f69"
+      },
+      "original_frames": [
+        [
+          44,
+          405,
+          129,
+          114
+        ],
+        [
+          236,
+          407,
+          125,
+          113
+        ],
+        [
+          411,
+          406,
+          128,
+          114
+        ],
+        [
+          599,
+          405,
+          129,
+          116
+        ],
+        [
+          794,
+          406,
+          126,
+          114
+        ],
+        [
+          994,
+          391,
+          119,
+          130
+        ],
+        [
+          1173,
+          396,
+          146,
+          125
+        ],
+        [
+          1387,
+          400,
+          124,
+          121
+        ],
+        [
+          1592,
+          454,
+          178,
+          65
+        ],
+        [
+          1829,
+          392,
+          121,
+          129
+        ]
+      ],
+      "original_pivots": [
+        [
+          63.0,
+          114
+        ],
+        [
+          57.0,
+          113
+        ],
+        [
+          64.0,
+          114
+        ],
+        [
+          62.0,
+          116
+        ],
+        [
+          57.0,
+          114
+        ],
+        [
+          49.0,
+          130
+        ],
+        [
+          77.0,
+          125
+        ],
+        [
+          65.0,
+          121
+        ],
+        [
+          81.5,
+          65
+        ],
+        [
+          56.0,
+          129
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/goblin.png",
+      "generated_sha256": "e063d70f139504d1eae8074849b967f24c81d27824cfb158409154f992bf7f85",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/goblin.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              93,
+              181,
+              246,
+              223
+            ],
+            "pivot": [
+              120.06578947368422,
+              223.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              526,
+              171,
+              279,
+              233
+            ],
+            "pivot": [
+              149.5,
+              232
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              946,
+              211,
+              295,
+              196
+            ],
+            "pivot": [
+              173.0,
+              195
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1354,
+              156,
+              326,
+              251
+            ],
+            "pivot": [
+              222.5,
+              250
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              78,
+              569,
+              267,
+              251
+            ],
+            "pivot": [
+              100.0,
+              250
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              550,
+              517,
+              242,
+              304
+            ],
+            "pivot": [
+              130.5,
+              303
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              905,
+              556,
+              404,
+              267
+            ],
+            "pivot": [
+              292.0,
+              266
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1424,
+              621,
+              277,
+              202
+            ],
+            "pivot": [
+              163.5,
+              201
+            ]
+          }
+        ],
+        "scale": 0.5112107623318386,
+        "source_sha256": "e063d70f139504d1eae8074849b967f24c81d27824cfb158409154f992bf7f85",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/enemies/windridge_a.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {}
     }
   },
   "skeleton": {
-    "sheet": "assets/characters/enemies/windridge_a.png",
+    "sheet": "assets/characters/enemies/actions/skeleton.png",
     "frames": [
       [
-        57,
-        618,
+        50,
+        29,
         125,
         120
       ],
       [
-        242,
-        618,
+        276,
+        29,
         122,
         120
       ],
       [
-        422,
-        619,
+        500,
+        29,
         125,
         120
       ],
       [
-        611,
-        618,
+        725,
+        29,
         124,
         121
       ],
       [
-        799,
-        617,
+        950,
+        28,
         125,
         122
       ],
       [
-        1004,
-        577,
+        1178,
+        8,
         118,
         163
       ],
       [
-        1169,
-        611,
+        34,
+        203,
         156,
         130
       ],
       [
-        1390,
-        624,
+        277,
+        209,
         121,
         118
       ],
       [
-        1577,
-        672,
+        466,
+        236,
         193,
         65
       ],
       [
-        1838,
-        609,
+        730,
+        204,
         114,
         129
+      ],
+      [
+        952,
+        208,
+        121,
+        120
+      ],
+      [
+        1175,
+        208,
+        125,
+        120
+      ],
+      [
+        63,
+        374,
+        99,
+        146
+      ],
+      [
+        245,
+        389,
+        185,
+        117
+      ],
+      [
+        485,
+        399,
+        154,
+        96
+      ],
+      [
+        730,
+        369,
+        114,
+        157
+      ],
+      [
+        908,
+        385,
+        209,
+        125
+      ],
+      [
+        1173,
+        394,
+        128,
+        107
       ]
     ],
     "base_height": 120,
@@ -977,13 +3997,46 @@ const DATA = {
       [
         42.5,
         129
+      ],
+      [
+        54.96153846153847,
+        120.0
+      ],
+      [
+        74.07692307692308,
+        119.53846153846155
+      ],
+      [
+        48.92307692307693,
+        145.3846153846154
+      ],
+      [
+        140.76923076923077,
+        116.30769230769232
+      ],
+      [
+        102.92307692307693,
+        96.0
+      ],
+      [
+        61.15384615384616,
+        156.92307692307693
+      ],
+      [
+        151.84615384615387,
+        124.61538461538463
+      ],
+      [
+        80.53846153846155,
+        106.61538461538463
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "enemies",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -993,84 +4046,540 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/enemies_a.png",
-      "sha256": "e753c55f3c88f47ca02cb5d5eec10d226302311667ab124201fb73442b513f69"
+      "path": "assets/characters/enemies/actions/skeleton.png",
+      "sha256": "6abed4df9e64aa0fba28717847fcf9a0d7fda236a6cc92d0ca27d3c2b1cda2fa"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        225,
+        179
+      ],
+      [
+        225,
+        0,
+        225,
+        179
+      ],
+      [
+        450,
+        0,
+        225,
+        179
+      ],
+      [
+        675,
+        0,
+        225,
+        179
+      ],
+      [
+        900,
+        0,
+        225,
+        179
+      ],
+      [
+        1125,
+        0,
+        225,
+        179
+      ],
+      [
+        0,
+        179,
+        225,
+        179
+      ],
+      [
+        225,
+        179,
+        225,
+        179
+      ],
+      [
+        450,
+        179,
+        225,
+        179
+      ],
+      [
+        675,
+        179,
+        225,
+        179
+      ],
+      [
+        900,
+        179,
+        225,
+        179
+      ],
+      [
+        1125,
+        179,
+        225,
+        179
+      ],
+      [
+        0,
+        358,
+        225,
+        179
+      ],
+      [
+        225,
+        358,
+        225,
+        179
+      ],
+      [
+        450,
+        358,
+        225,
+        179
+      ],
+      [
+        675,
+        358,
+        225,
+        179
+      ],
+      [
+        900,
+        358,
+        225,
+        179
+      ],
+      [
+        1125,
+        358,
+        225,
+        179
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 120,
+      "extents": [
+        [
+          57.0,
+          68.0
+        ],
+        [
+          54.0,
+          68.0
+        ],
+        [
+          53.0,
+          72.0
+        ],
+        [
+          55.0,
+          69.0
+        ],
+        [
+          59.0,
+          66.0
+        ],
+        [
+          50.0,
+          68.0
+        ],
+        [
+          89.0,
+          67.0
+        ],
+        [
+          68.0,
+          53.0
+        ],
+        [
+          81.0,
+          112.0
+        ],
+        [
+          42.5,
+          71.5
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/windridge_a.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/enemies_a.png",
+        "sha256": "e753c55f3c88f47ca02cb5d5eec10d226302311667ab124201fb73442b513f69"
+      },
+      "original_frames": [
+        [
+          57,
+          618,
+          125,
+          120
+        ],
+        [
+          242,
+          618,
+          122,
+          120
+        ],
+        [
+          422,
+          619,
+          125,
+          120
+        ],
+        [
+          611,
+          618,
+          124,
+          121
+        ],
+        [
+          799,
+          617,
+          125,
+          122
+        ],
+        [
+          1004,
+          577,
+          118,
+          163
+        ],
+        [
+          1169,
+          611,
+          156,
+          130
+        ],
+        [
+          1390,
+          624,
+          121,
+          118
+        ],
+        [
+          1577,
+          672,
+          193,
+          65
+        ],
+        [
+          1838,
+          609,
+          114,
+          129
+        ]
+      ],
+      "original_pivots": [
+        [
+          57.0,
+          120
+        ],
+        [
+          54.0,
+          120
+        ],
+        [
+          53.0,
+          120
+        ],
+        [
+          55.0,
+          121
+        ],
+        [
+          59.0,
+          122
+        ],
+        [
+          50.0,
+          163
+        ],
+        [
+          89.0,
+          130
+        ],
+        [
+          68.0,
+          118
+        ],
+        [
+          81.0,
+          65
+        ],
+        [
+          42.5,
+          129
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/skeleton.png",
+      "generated_sha256": "31bc71965121d45ff7a4473b52a84192a78e97ecb3dce58f8387da190c4a5d60",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/skeleton.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              76,
+              115,
+              262,
+              260
+            ],
+            "pivot": [
+              119.08333333333334,
+              260.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              486,
+              115,
+              271,
+              260
+            ],
+            "pivot": [
+              160.5,
+              259
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              963,
+              60,
+              214,
+              316
+            ],
+            "pivot": [
+              106.0,
+              315
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1305,
+              122,
+              401,
+              253
+            ],
+            "pivot": [
+              305.0,
+              252
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              74,
+              595,
+              334,
+              209
+            ],
+            "pivot": [
+              223.0,
+              208
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              519,
+              463,
+              248,
+              341
+            ],
+            "pivot": [
+              132.5,
+              340
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              870,
+              533,
+              452,
+              271
+            ],
+            "pivot": [
+              329.0,
+              270
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1431,
+              572,
+              277,
+              232
+            ],
+            "pivot": [
+              174.5,
+              231
+            ]
+          }
+        ],
+        "scale": 0.46153846153846156,
+        "source_sha256": "31bc71965121d45ff7a4473b52a84192a78e97ecb3dce58f8387da190c4a5d60",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/enemies/windridge_a.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {}
     }
   },
   "wolf": {
-    "sheet": "assets/characters/enemies/windridge_b.png",
+    "sheet": "assets/characters/enemies/actions/wolf.png",
     "frames": [
       [
-        25,
-        189,
+        53,
+        34,
         188,
         123
       ],
       [
-        229,
-        187,
-        200,
+        330,
+        33,
+        222,
         126
       ],
       [
-        422,
-        188,
-        195,
+        632,
+        34,
+        206,
         124
       ],
       [
-        614,
-        188,
-        179,
+        920,
+        34,
+        217,
         124
       ],
       [
-        804,
-        190,
+        1231,
+        35,
         184,
         122
       ],
       [
-        995,
-        194,
+        1531,
+        37,
         172,
         118
       ],
       [
-        1180,
-        158,
+        41,
+        211,
         211,
         154
       ],
       [
-        1405,
-        168,
+        359,
+        216,
         163,
         144
       ],
       [
-        1581,
-        222,
+        635,
+        243,
         199,
         90
       ],
       [
-        1794,
-        141,
+        945,
+        202,
         168,
         171
+      ],
+      [
+        1216,
+        226,
+        214,
+        123
+      ],
+      [
+        1504,
+        224,
+        225,
+        128
+      ],
+      [
+        40,
+        403,
+        214,
+        154
+      ],
+      [
+        319,
+        400,
+        243,
+        159
+      ],
+      [
+        622,
+        421,
+        225,
+        117
+      ],
+      [
+        920,
+        392,
+        217,
+        176
+      ],
+      [
+        1184,
+        414,
+        278,
+        131
+      ],
+      [
+        1510,
+        404,
+        214,
+        151
       ]
     ],
     "base_height": 123,
@@ -1080,16 +4589,16 @@ const DATA = {
         123
       ],
       [
-        92.0,
-        126
+        124.53061224489797,
+        125.6326530612245
       ],
       [
-        90.0,
-        124
+        99.63636363636364,
+        123.63636363636364
       ],
       [
-        74.0,
-        124
+        133.29999999999998,
+        123.63529411764705
       ],
       [
         76.0,
@@ -1114,13 +4623,46 @@ const DATA = {
       [
         72.0,
         171
+      ],
+      [
+        89.11004784688994,
+        122.99999999999999
+      ],
+      [
+        112.70095693779903,
+        127.70813397129186
+      ],
+      [
+        137.41866028708134,
+        153.60287081339712
+      ],
+      [
+        141.83253588516746,
+        158.89952153110048
+      ],
+      [
+        144.48086124401914,
+        116.52631578947367
+      ],
+      [
+        118.88038277511961,
+        175.377990430622
+      ],
+      [
+        243.64593301435406,
+        130.65071770334927
+      ],
+      [
+        127.41387559808612,
+        150.6602870813397
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "enemies",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -1130,84 +4672,586 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/enemies_b.png",
-      "sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e"
+      "path": "assets/characters/enemies/actions/wolf.png",
+      "sha256": "5f5afba9de66ba5162065240643998fd4330598d40ef9b2383c7f7287e9c4c2b"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        294,
+        192
+      ],
+      [
+        294,
+        0,
+        294,
+        192
+      ],
+      [
+        588,
+        0,
+        294,
+        192
+      ],
+      [
+        882,
+        0,
+        294,
+        192
+      ],
+      [
+        1176,
+        0,
+        294,
+        192
+      ],
+      [
+        1470,
+        0,
+        294,
+        192
+      ],
+      [
+        0,
+        192,
+        294,
+        192
+      ],
+      [
+        294,
+        192,
+        294,
+        192
+      ],
+      [
+        588,
+        192,
+        294,
+        192
+      ],
+      [
+        882,
+        192,
+        294,
+        192
+      ],
+      [
+        1176,
+        192,
+        294,
+        192
+      ],
+      [
+        1470,
+        192,
+        294,
+        192
+      ],
+      [
+        0,
+        384,
+        294,
+        192
+      ],
+      [
+        294,
+        384,
+        294,
+        192
+      ],
+      [
+        588,
+        384,
+        294,
+        192
+      ],
+      [
+        882,
+        384,
+        294,
+        192
+      ],
+      [
+        1176,
+        384,
+        294,
+        192
+      ],
+      [
+        1470,
+        384,
+        294,
+        192
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 123,
+      "extents": [
+        [
+          76.0,
+          112.0
+        ],
+        [
+          92.0,
+          108.0
+        ],
+        [
+          90.0,
+          105.0
+        ],
+        [
+          74.0,
+          105.0
+        ],
+        [
+          76.0,
+          108.0
+        ],
+        [
+          72.0,
+          100.0
+        ],
+        [
+          187.0,
+          24.0
+        ],
+        [
+          71.0,
+          92.0
+        ],
+        [
+          89.0,
+          110.0
+        ],
+        [
+          72.0,
+          96.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/windridge_b.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/enemies_b.png",
+        "sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e"
+      },
+      "original_frames": [
+        [
+          25,
+          189,
+          188,
+          123
+        ],
+        [
+          229,
+          187,
+          200,
+          126
+        ],
+        [
+          422,
+          188,
+          195,
+          124
+        ],
+        [
+          614,
+          188,
+          179,
+          124
+        ],
+        [
+          804,
+          190,
+          184,
+          122
+        ],
+        [
+          995,
+          194,
+          172,
+          118
+        ],
+        [
+          1180,
+          158,
+          211,
+          154
+        ],
+        [
+          1405,
+          168,
+          163,
+          144
+        ],
+        [
+          1581,
+          222,
+          199,
+          90
+        ],
+        [
+          1794,
+          141,
+          168,
+          171
+        ]
+      ],
+      "original_pivots": [
+        [
+          76.0,
+          123
+        ],
+        [
+          92.0,
+          126
+        ],
+        [
+          90.0,
+          124
+        ],
+        [
+          74.0,
+          124
+        ],
+        [
+          76.0,
+          122
+        ],
+        [
+          72.0,
+          118
+        ],
+        [
+          187.0,
+          154
+        ],
+        [
+          71.0,
+          144
+        ],
+        [
+          89.0,
+          90
+        ],
+        [
+          72.0,
+          171
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/wolf.png",
+      "generated_sha256": "e89e9cfea1c0af70a98190a9351614d7e855afd4d73a9b322195430c740541e1",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/wolf.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              22,
+              204,
+              364,
+              209
+            ],
+            "pivot": [
+              151.41463414634146,
+              209.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              457,
+              192,
+              382,
+              218
+            ],
+            "pivot": [
+              191.5,
+              217
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              931,
+              151,
+              364,
+              262
+            ],
+            "pivot": [
+              233.5,
+              261
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1342,
+              141,
+              413,
+              271
+            ],
+            "pivot": [
+              241.0,
+              270
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              48,
+              608,
+              382,
+              199
+            ],
+            "pivot": [
+              245.5,
+              198
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              469,
+              512,
+              369,
+              299
+            ],
+            "pivot": [
+              202.0,
+              298
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              882,
+              546,
+              472,
+              223
+            ],
+            "pivot": [
+              414.0,
+              222
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1386,
+              556,
+              363,
+              257
+            ],
+            "pivot": [
+              216.5,
+              256
+            ]
+          }
+        ],
+        "scale": 0.5885167464114832,
+        "source_sha256": "e89e9cfea1c0af70a98190a9351614d7e855afd4d73a9b322195430c740541e1",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/enemies/windridge_b.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {
+        "1": {
+          "path": "art_source/animation_repairs/legacy_crops/wolf.png",
+          "crop": [
+            86,
+            208,
+            605,
+            343
+          ],
+          "pivot": [
+            339,
+            342
+          ],
+          "scale": 0.3673469387755102,
+          "sha256": "58e0c7a220a08eb24dcbb1e58d5cae7ca965e84c647ab2055dfa02f4584357cf"
+        },
+        "2": {
+          "path": "art_source/animation_repairs/legacy_crops/wolf.png",
+          "crop": [
+            804,
+            210,
+            567,
+            341
+          ],
+          "pivot": [
+            274,
+            340
+          ],
+          "scale": 0.36363636363636365,
+          "sha256": "58e0c7a220a08eb24dcbb1e58d5cae7ca965e84c647ab2055dfa02f4584357cf"
+        },
+        "3": {
+          "path": "art_source/animation_repairs/legacy_crops/wolf.png",
+          "crop": [
+            1528,
+            210,
+            595,
+            340
+          ],
+          "pivot": [
+            365.5,
+            339
+          ],
+          "scale": 0.36470588235294116,
+          "sha256": "58e0c7a220a08eb24dcbb1e58d5cae7ca965e84c647ab2055dfa02f4584357cf"
+        }
+      }
     }
   },
   "necromancer": {
-    "sheet": "assets/characters/enemies/windridge_b.png",
+    "sheet": "assets/characters/enemies/actions/necromancer.png",
     "frames": [
       [
-        34,
-        342,
+        95,
+        31,
         175,
         217
       ],
       [
-        234,
-        342,
+        462,
+        30,
         171,
         220
       ],
       [
-        425,
-        340,
+        825,
+        29,
         174,
         222
       ],
       [
-        614,
-        342,
+        1189,
+        29,
         177,
         221
       ],
       [
-        814,
-        346,
+        1559,
+        32,
         166,
         216
       ],
       [
-        1005,
-        331,
-        164,
-        231
+        1924,
+        21,
+        166,
+        238
       ],
       [
-        1167,
-        377,
-        221,
-        186
+        34,
+        334,
+        297,
+        171
       ],
       [
-        1401,
-        370,
+        461,
+        324,
         172,
         192
       ],
       [
-        1581,
-        473,
-        225,
+        805,
+        371,
+        215,
         97
       ],
       [
-        1793,
-        333,
-        177,
-        228
+        1192,
+        311,
+        170,
+        218
+      ],
+      [
+        1558,
+        311,
+        169,
+        217
+      ],
+      [
+        1922,
+        305,
+        171,
+        230
+      ],
+      [
+        94,
+        593,
+        176,
+        214
+      ],
+      [
+        384,
+        613,
+        326,
+        173
+      ],
+      [
+        796,
+        597,
+        232,
+        206
+      ],
+      [
+        1188,
+        568,
+        178,
+        264
+      ],
+      [
+        1468,
+        597,
+        349,
+        206
+      ],
+      [
+        1892,
+        592,
+        231,
+        216
       ]
     ],
     "base_height": 217,
@@ -1233,31 +5277,64 @@ const DATA = {
         216
       ],
       [
-        95.0,
-        231
+        94.4,
+        237.60000000000002
       ],
       [
-        143.0,
-        186
+        217.155,
+        170.19
       ],
       [
         110.0,
         192
       ],
       [
-        98.0,
-        97
+        93.60000000000001,
+        96.0
       ],
       [
-        96.0,
-        228
+        85.60000000000001,
+        216.8
+      ],
+      [
+        98.00155763239874,
+        217.0
+      ],
+      [
+        86.19158878504672,
+        229.1682242990654
+      ],
+      [
+        97.00778816199376,
+        212.94392523364485
+      ],
+      [
+        236.6043613707165,
+        172.38317757009344
+      ],
+      [
+        119.99221183800623,
+        205.50778816199374
+      ],
+      [
+        87.2056074766355,
+        262.9688473520249
+      ],
+      [
+        237.28037383177568,
+        204.83177570093457
+      ],
+      [
+        143.31464174454828,
+        214.97196261682242
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "enemies",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -1267,84 +5344,601 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/enemies_b.png",
-      "sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e"
+      "path": "assets/characters/enemies/actions/necromancer.png",
+      "sha256": "398f13d0aaf2357e90595082024ad704b6bb67d9f84b1e96cc6988c48428b58e"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        365,
+        280
+      ],
+      [
+        365,
+        0,
+        365,
+        280
+      ],
+      [
+        730,
+        0,
+        365,
+        280
+      ],
+      [
+        1095,
+        0,
+        365,
+        280
+      ],
+      [
+        1460,
+        0,
+        365,
+        280
+      ],
+      [
+        1825,
+        0,
+        365,
+        280
+      ],
+      [
+        0,
+        280,
+        365,
+        280
+      ],
+      [
+        365,
+        280,
+        365,
+        280
+      ],
+      [
+        730,
+        280,
+        365,
+        280
+      ],
+      [
+        1095,
+        280,
+        365,
+        280
+      ],
+      [
+        1460,
+        280,
+        365,
+        280
+      ],
+      [
+        1825,
+        280,
+        365,
+        280
+      ],
+      [
+        0,
+        560,
+        365,
+        280
+      ],
+      [
+        365,
+        560,
+        365,
+        280
+      ],
+      [
+        730,
+        560,
+        365,
+        280
+      ],
+      [
+        1095,
+        560,
+        365,
+        280
+      ],
+      [
+        1460,
+        560,
+        365,
+        280
+      ],
+      [
+        1825,
+        560,
+        365,
+        280
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 217,
+      "extents": [
+        [
+          101.0,
+          74.0
+        ],
+        [
+          94.0,
+          77.0
+        ],
+        [
+          98.0,
+          76.0
+        ],
+        [
+          94.0,
+          83.0
+        ],
+        [
+          92.0,
+          74.0
+        ],
+        [
+          95.0,
+          69.0
+        ],
+        [
+          143.0,
+          78.0
+        ],
+        [
+          110.0,
+          62.0
+        ],
+        [
+          98.0,
+          127.0
+        ],
+        [
+          96.0,
+          81.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/windridge_b.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/enemies_b.png",
+        "sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e"
+      },
+      "original_frames": [
+        [
+          34,
+          342,
+          175,
+          217
+        ],
+        [
+          234,
+          342,
+          171,
+          220
+        ],
+        [
+          425,
+          340,
+          174,
+          222
+        ],
+        [
+          614,
+          342,
+          177,
+          221
+        ],
+        [
+          814,
+          346,
+          166,
+          216
+        ],
+        [
+          1005,
+          331,
+          164,
+          231
+        ],
+        [
+          1167,
+          377,
+          221,
+          186
+        ],
+        [
+          1401,
+          370,
+          172,
+          192
+        ],
+        [
+          1581,
+          473,
+          225,
+          97
+        ],
+        [
+          1793,
+          333,
+          177,
+          228
+        ]
+      ],
+      "original_pivots": [
+        [
+          101.0,
+          217
+        ],
+        [
+          94.0,
+          220
+        ],
+        [
+          98.0,
+          222
+        ],
+        [
+          94.0,
+          221
+        ],
+        [
+          92.0,
+          216
+        ],
+        [
+          95.0,
+          231
+        ],
+        [
+          143.0,
+          186
+        ],
+        [
+          110.0,
+          192
+        ],
+        [
+          98.0,
+          97
+        ],
+        [
+          96.0,
+          228
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/necromancer.png",
+      "generated_sha256": "ceba9e22b91695aa02eee155d187a9a5fdeae1a9d1c0f646321e318b96a5e603",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/necromancer.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              93,
+              96,
+              250,
+              321
+            ],
+            "pivot": [
+              144.9700460829493,
+              321.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              514,
+              77,
+              253,
+              340
+            ],
+            "pivot": [
+              127.5,
+              339
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              943,
+              101,
+              261,
+              316
+            ],
+            "pivot": [
+              143.5,
+              315
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1241,
+              161,
+              482,
+              256
+            ],
+            "pivot": [
+              350.0,
+              255
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              64,
+              518,
+              343,
+              305
+            ],
+            "pivot": [
+              177.5,
+              304
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              510,
+              433,
+              263,
+              390
+            ],
+            "pivot": [
+              129.0,
+              389
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              820,
+              518,
+              516,
+              304
+            ],
+            "pivot": [
+              351.0,
+              303
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1390,
+              503,
+              342,
+              319
+            ],
+            "pivot": [
+              212.0,
+              318
+            ]
+          }
+        ],
+        "scale": 0.67601246105919,
+        "source_sha256": "ceba9e22b91695aa02eee155d187a9a5fdeae1a9d1c0f646321e318b96a5e603",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/enemies/windridge_b.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+          "crop": [
+            240,
+            222,
+            207,
+            298
+          ],
+          "pivot": [
+            118,
+            297
+          ],
+          "scale": 0.8,
+          "sha256": "7cb6f606ee13b11fde25f7b65212e972322ee0e06cc60b7e5742965611127f1f"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+          "crop": [
+            729,
+            340,
+            319,
+            184
+          ],
+          "pivot": [
+            233.5,
+            183
+          ],
+          "scale": 0.93,
+          "sha256": "7cb6f606ee13b11fde25f7b65212e972322ee0e06cc60b7e5742965611127f1f"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+          "crop": [
+            213,
+            956,
+            269,
+            121
+          ],
+          "pivot": [
+            117,
+            120
+          ],
+          "scale": 0.8,
+          "sha256": "7cb6f606ee13b11fde25f7b65212e972322ee0e06cc60b7e5742965611127f1f"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/legacy_crops/necromancer.png",
+          "crop": [
+            826,
+            796,
+            212,
+            272
+          ],
+          "pivot": [
+            107,
+            271
+          ],
+          "scale": 0.8,
+          "sha256": "7cb6f606ee13b11fde25f7b65212e972322ee0e06cc60b7e5742965611127f1f"
+        }
+      }
     }
   },
   "slime": {
-    "sheet": "assets/characters/enemies/windridge_b.png",
+    "sheet": "assets/characters/enemies/actions/slime.png",
     "frames": [
       [
-        35,
-        652,
+        91,
+        39,
         153,
         105
       ],
       [
-        247,
-        648,
+        425,
+        42,
         155,
         99
       ],
       [
-        436,
-        617,
+        764,
+        28,
         146,
         128
       ],
       [
-        622,
-        665,
+        1093,
+        46,
         159,
         92
       ],
       [
-        826,
-        648,
+        1431,
+        40,
         153,
         104
       ],
       [
-        1008,
-        665,
+        1767,
+        46,
         150,
         91
       ],
       [
-        1170,
-        638,
+        61,
+        217,
         213,
         118
       ],
       [
-        1416,
-        662,
+        427,
+        227,
         150,
         97
       ],
       [
-        1582,
-        688,
+        740,
+        241,
         194,
         70
       ],
       [
-        1797,
-        590,
+        1095,
+        192,
         154,
         168
+      ],
+      [
+        1407,
+        223,
+        201,
+        105
+      ],
+      [
+        1755,
+        215,
+        175,
+        121
+      ],
+      [
+        76,
+        401,
+        182,
+        117
+      ],
+      [
+        343,
+        396,
+        319,
+        128
+      ],
+      [
+        753,
+        396,
+        168,
+        127
+      ],
+      [
+        1075,
+        376,
+        194,
+        167
+      ],
+      [
+        1362,
+        387,
+        291,
+        146
+      ],
+      [
+        1724,
+        392,
+        237,
+        136
       ]
     ],
     "base_height": 105,
@@ -1388,13 +5982,46 @@ const DATA = {
       [
         76.0,
         168
+      ],
+      [
+        100.125,
+        105.0
+      ],
+      [
+        125.0,
+        120.625
+      ],
+      [
+        91.5625,
+        116.25
+      ],
+      [
+        84.0625,
+        127.5
+      ],
+      [
+        25.625,
+        126.25
+      ],
+      [
+        108.125,
+        166.25
+      ],
+      [
+        165.3125,
+        145.0
+      ],
+      [
+        115.625,
+        135.625
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "enemies",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -1404,84 +6031,540 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/enemies_b.png",
-      "sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e"
+      "path": "assets/characters/enemies/actions/slime.png",
+      "sha256": "a8a5c01b942b6a17cad53d24d49f689b5a99c5a3a4308bbb8ff7dad9a3c27b8e"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        335,
+        184
+      ],
+      [
+        335,
+        0,
+        335,
+        184
+      ],
+      [
+        670,
+        0,
+        335,
+        184
+      ],
+      [
+        1005,
+        0,
+        335,
+        184
+      ],
+      [
+        1340,
+        0,
+        335,
+        184
+      ],
+      [
+        1675,
+        0,
+        335,
+        184
+      ],
+      [
+        0,
+        184,
+        335,
+        184
+      ],
+      [
+        335,
+        184,
+        335,
+        184
+      ],
+      [
+        670,
+        184,
+        335,
+        184
+      ],
+      [
+        1005,
+        184,
+        335,
+        184
+      ],
+      [
+        1340,
+        184,
+        335,
+        184
+      ],
+      [
+        1675,
+        184,
+        335,
+        184
+      ],
+      [
+        0,
+        368,
+        335,
+        184
+      ],
+      [
+        335,
+        368,
+        335,
+        184
+      ],
+      [
+        670,
+        368,
+        335,
+        184
+      ],
+      [
+        1005,
+        368,
+        335,
+        184
+      ],
+      [
+        1340,
+        368,
+        335,
+        184
+      ],
+      [
+        1675,
+        368,
+        335,
+        184
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 105,
+      "extents": [
+        [
+          76.0,
+          77.0
+        ],
+        [
+          27.0,
+          128.0
+        ],
+        [
+          128.0,
+          18.0
+        ],
+        [
+          78.5,
+          80.5
+        ],
+        [
+          43.0,
+          110.0
+        ],
+        [
+          70.0,
+          80.0
+        ],
+        [
+          143.0,
+          70.0
+        ],
+        [
+          74.0,
+          76.0
+        ],
+        [
+          84.0,
+          110.0
+        ],
+        [
+          76.0,
+          78.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/windridge_b.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/enemies_b.png",
+        "sha256": "3433844b50daa06f855c533afa86100eda05d499b11096fd417f182fd1acf10e"
+      },
+      "original_frames": [
+        [
+          35,
+          652,
+          153,
+          105
+        ],
+        [
+          247,
+          648,
+          155,
+          99
+        ],
+        [
+          436,
+          617,
+          146,
+          128
+        ],
+        [
+          622,
+          665,
+          159,
+          92
+        ],
+        [
+          826,
+          648,
+          153,
+          104
+        ],
+        [
+          1008,
+          665,
+          150,
+          91
+        ],
+        [
+          1170,
+          638,
+          213,
+          118
+        ],
+        [
+          1416,
+          662,
+          150,
+          97
+        ],
+        [
+          1582,
+          688,
+          194,
+          70
+        ],
+        [
+          1797,
+          590,
+          154,
+          168
+        ]
+      ],
+      "original_pivots": [
+        [
+          76.0,
+          105
+        ],
+        [
+          27.0,
+          99
+        ],
+        [
+          128.0,
+          128
+        ],
+        [
+          78.5,
+          92
+        ],
+        [
+          43.0,
+          104
+        ],
+        [
+          70.0,
+          91
+        ],
+        [
+          143.0,
+          118
+        ],
+        [
+          74.0,
+          97
+        ],
+        [
+          84.0,
+          70
+        ],
+        [
+          76.0,
+          168
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/slime.png",
+      "generated_sha256": "8fb6818ae123ac8a934dc8c1d251a3964a3bc73a386c5cf447929afd3215db72",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/slime.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              83,
+              268,
+              322,
+              168
+            ],
+            "pivot": [
+              160.2,
+              168.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              490,
+              242,
+              280,
+              194
+            ],
+            "pivot": [
+              200.0,
+              193
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              894,
+              249,
+              292,
+              187
+            ],
+            "pivot": [
+              146.5,
+              186
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1242,
+              242,
+              511,
+              205
+            ],
+            "pivot": [
+              134.5,
+              204
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              103,
+              615,
+              269,
+              203
+            ],
+            "pivot": [
+              41.0,
+              202
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              474,
+              556,
+              311,
+              267
+            ],
+            "pivot": [
+              173.0,
+              266
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              852,
+              587,
+              466,
+              233
+            ],
+            "pivot": [
+              264.5,
+              232
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1348,
+              597,
+              379,
+              218
+            ],
+            "pivot": [
+              185.0,
+              217
+            ]
+          }
+        ],
+        "scale": 0.625,
+        "source_sha256": "8fb6818ae123ac8a934dc8c1d251a3964a3bc73a386c5cf447929afd3215db72",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/enemies/windridge_b.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+      },
+      "corrections": {}
     }
   },
   "bone_king": {
-    "sheet": "assets/characters/bosses/bone_king.png",
+    "sheet": "assets/characters/bosses/actions/bone_king.png",
     "frames": [
       [
-        93,
-        126,
+        67,
+        36,
         231,
         241
       ],
       [
-        464,
-        125,
+        409,
+        35,
         277,
         242
       ],
       [
-        847,
-        132,
+        783,
+        38,
         259,
         237
       ],
       [
-        1233,
-        131,
+        1145,
+        37,
         264,
         238
       ],
       [
-        1640,
-        131,
+        1508,
+        37,
         268,
         238
       ],
       [
-        54,
-        450,
+        1882,
+        25,
         251,
         262
       ],
       [
-        410,
-        496,
+        15,
+        361,
         335,
         216
       ],
       [
-        871,
-        486,
+        422,
+        354,
         250,
         231
       ],
       [
-        1221,
-        597,
+        753,
+        406,
         318,
         126
       ],
       [
-        1657,
-        429,
+        1147,
+        327,
         260,
         285
+      ],
+      [
+        1523,
+        349,
+        238,
+        241
+      ],
+      [
+        1862,
+        352,
+        290,
+        235
+      ],
+      [
+        71,
+        659,
+        222,
+        247
+      ],
+      [
+        398,
+        664,
+        298,
+        237
+      ],
+      [
+        740,
+        680,
+        345,
+        204
+      ],
+      [
+        1149,
+        634,
+        256,
+        297
+      ],
+      [
+        1468,
+        689,
+        349,
+        187
+      ],
+      [
+        1883,
+        656,
+        248,
+        253
       ]
     ],
     "base_height": 241,
@@ -1525,13 +6608,46 @@ const DATA = {
       [
         132.0,
         285
+      ],
+      [
+        77.59883720930233,
+        241.0
+      ],
+      [
+        163.00193798449612,
+        234.46124031007753
+      ],
+      [
+        89.20736434108527,
+        245.6705426356589
+      ],
+      [
+        155.52906976744185,
+        236.3294573643411
+      ],
+      [
+        141.5174418604651,
+        202.7015503875969
+      ],
+      [
+        113.02713178294573,
+        296.11240310077517
+      ],
+      [
+        205.97093023255815,
+        185.8875968992248
+      ],
+      [
+        106.48837209302326,
+        252.2093023255814
       ]
     ],
-    "layout": "legacy10",
+    "layout": "actions18",
     "category": "bosses",
     "poses": {
       "idle": [
-        0
+        0,
+        10
       ],
       "walk": [
         1,
@@ -1541,121 +6657,547 @@ const DATA = {
       ],
       "attack_windup": 5,
       "attack_impact": 6,
-      "recovery": 6,
-      "cast_windup": 5,
-      "cast_impact": 6,
+      "recovery": 11,
+      "cast_windup": 12,
+      "cast_impact": 13,
       "hurt": 7,
-      "falling": 8,
+      "falling": 14,
       "down": 8,
       "victory": 9,
-      "special_windup": 9,
-      "special_impact": 6
+      "special_windup": 15,
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "10.0.0-test1",
-      "path": "bonekeep/assets/animations/bone_king.png",
-      "sha256": "4c41193d0aade9456f44dec2990b637597752d0e6ba87e7359e916d5c518bb55"
+      "path": "assets/characters/bosses/actions/bone_king.png",
+      "sha256": "5a67a1e0531069c08cdba47bec164e14b4c47ffd5310c59e72497ed78d7ed74e"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        365,
+        313
+      ],
+      [
+        365,
+        0,
+        365,
+        313
+      ],
+      [
+        730,
+        0,
+        365,
+        313
+      ],
+      [
+        1095,
+        0,
+        365,
+        313
+      ],
+      [
+        1460,
+        0,
+        365,
+        313
+      ],
+      [
+        1825,
+        0,
+        365,
+        313
+      ],
+      [
+        0,
+        313,
+        365,
+        313
+      ],
+      [
+        365,
+        313,
+        365,
+        313
+      ],
+      [
+        730,
+        313,
+        365,
+        313
+      ],
+      [
+        1095,
+        313,
+        365,
+        313
+      ],
+      [
+        1460,
+        313,
+        365,
+        313
+      ],
+      [
+        1825,
+        313,
+        365,
+        313
+      ],
+      [
+        0,
+        626,
+        365,
+        313
+      ],
+      [
+        365,
+        626,
+        365,
+        313
+      ],
+      [
+        730,
+        626,
+        365,
+        313
+      ],
+      [
+        1095,
+        626,
+        365,
+        313
+      ],
+      [
+        1460,
+        626,
+        365,
+        313
+      ],
+      [
+        1825,
+        626,
+        365,
+        313
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack_windup": 5,
+        "attack_impact": 6,
+        "recovery": 6,
+        "cast_windup": 5,
+        "cast_impact": 6,
+        "hurt": 7,
+        "falling": 8,
+        "down": 8,
+        "victory": 9,
+        "special_windup": 9,
+        "special_impact": 6
+      },
+      "base_height": 241,
+      "extents": [
+        [
+          74.0,
+          157.0
+        ],
+        [
+          132.0,
+          145.0
+        ],
+        [
+          96.0,
+          163.0
+        ],
+        [
+          99.0,
+          165.0
+        ],
+        [
+          95.0,
+          173.0
+        ],
+        [
+          100.0,
+          151.0
+        ],
+        [
+          183.0,
+          152.0
+        ],
+        [
+          130.0,
+          120.0
+        ],
+        [
+          170.0,
+          148.0
+        ],
+        [
+          132.0,
+          128.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/bone_king.png",
+      "original_source": {
+        "release": "10.0.0-test1",
+        "path": "bonekeep/assets/animations/bone_king.png",
+        "sha256": "4c41193d0aade9456f44dec2990b637597752d0e6ba87e7359e916d5c518bb55"
+      },
+      "original_frames": [
+        [
+          93,
+          126,
+          231,
+          241
+        ],
+        [
+          464,
+          125,
+          277,
+          242
+        ],
+        [
+          847,
+          132,
+          259,
+          237
+        ],
+        [
+          1233,
+          131,
+          264,
+          238
+        ],
+        [
+          1640,
+          131,
+          268,
+          238
+        ],
+        [
+          54,
+          450,
+          251,
+          262
+        ],
+        [
+          410,
+          496,
+          335,
+          216
+        ],
+        [
+          871,
+          486,
+          250,
+          231
+        ],
+        [
+          1221,
+          597,
+          318,
+          126
+        ],
+        [
+          1657,
+          429,
+          260,
+          285
+        ]
+      ],
+      "original_pivots": [
+        [
+          74.0,
+          241
+        ],
+        [
+          132.0,
+          242
+        ],
+        [
+          96.0,
+          237
+        ],
+        [
+          99.0,
+          238
+        ],
+        [
+          95.0,
+          238
+        ],
+        [
+          100.0,
+          262
+        ],
+        [
+          183.0,
+          216
+        ],
+        [
+          130.0,
+          231
+        ],
+        [
+          170.0,
+          126
+        ],
+        [
+          132.0,
+          285
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/legacy/bone_king.png",
+      "generated_sha256": "6a3ba80ed57a4ff0478145d2f57c6eda4baf925f343eb7c6344073206588ae16",
+      "extension": {
+        "path": "art_source/animation_repairs/legacy/bone_king.png",
+        "frames": [
+          {
+            "role": "idle_2",
+            "crop": [
+              117,
+              145,
+              255,
+              258
+            ],
+            "pivot": [
+              83.07261410788382,
+              258.0
+            ]
+          },
+          {
+            "role": "recovery",
+            "crop": [
+              491,
+              149,
+              310,
+              252
+            ],
+            "pivot": [
+              174.5,
+              251
+            ]
+          },
+          {
+            "role": "cast_windup",
+            "crop": [
+              996,
+              136,
+              238,
+              264
+            ],
+            "pivot": [
+              95.5,
+              263
+            ]
+          },
+          {
+            "role": "cast_impact",
+            "crop": [
+              1395,
+              148,
+              319,
+              254
+            ],
+            "pivot": [
+              166.5,
+              253
+            ]
+          },
+          {
+            "role": "falling",
+            "crop": [
+              76,
+              605,
+              369,
+              218
+            ],
+            "pivot": [
+              151.5,
+              217
+            ]
+          },
+          {
+            "role": "special_windup",
+            "crop": [
+              557,
+              490,
+              274,
+              318
+            ],
+            "pivot": [
+              121.0,
+              317
+            ]
+          },
+          {
+            "role": "special_impact",
+            "crop": [
+              909,
+              611,
+              374,
+              200
+            ],
+            "pivot": [
+              220.5,
+              199
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1439,
+              540,
+              265,
+              271
+            ],
+            "pivot": [
+              114.0,
+              270
+            ]
+          }
+        ],
+        "scale": 0.9341085271317829,
+        "source_sha256": "6a3ba80ed57a4ff0478145d2f57c6eda4baf925f343eb7c6344073206588ae16",
+        "generator": "OpenAI image generation",
+        "reference": "assets/characters/bosses/bone_king.png",
+        "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump.",
+        "rejected_sources": [
+          {
+            "path": "art_source/animation_repairs/legacy/bone_king_rejected_overlap.png",
+            "reason": "Casting effect crossed adjacent pose window; regenerated without detached effects."
+          }
+        ]
+      },
+      "corrections": {}
     }
   },
   "paladin": {
-    "sheet": "assets/characters/heroes/paladin.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/paladin.png",
+    "layout": "actions18",
     "frames": [
       [
-        64,
-        107,
+        74,
+        38,
         173,
         166
       ],
       [
-        377,
-        106,
+        396,
+        38,
         174,
         167
       ],
       [
-        678,
-        106,
+        701,
+        38,
         208,
         167
       ],
       [
-        1000,
-        109,
+        1028,
+        39,
         197,
         164
       ],
       [
-        64,
-        417,
+        1351,
+        39,
         195,
         165
       ],
       [
-        384,
-        416,
+        1685,
+        38,
         172,
         166
       ],
       [
-        684,
-        380,
+        70,
+        263,
         181,
         202
       ],
       [
-        962,
-        404,
+        358,
+        275,
         249,
         178
       ],
       [
-        60,
-        725,
+        715,
+        279,
         179,
         170
       ],
       [
-        369,
-        667,
+        1039,
+        251,
         176,
         227
       ],
       [
-        655,
-        712,
+        1321,
+        273,
         255,
         182
       ],
       [
-        1013,
-        737,
+        1680,
+        285,
         181,
         159
       ],
       [
-        63,
-        1046,
+        75,
+        539,
         172,
         137
       ],
       [
-        352,
-        1108,
+        363,
+        569,
         240,
         77
       ],
       [
-        696,
-        976,
+        718,
+        503,
         174,
         209
       ],
       [
-        993,
-        990,
+        1019,
+        510,
         216,
         195
+      ],
+      [
+        1296,
+        524,
+        306,
+        167
+      ],
+      [
+        1663,
+        525,
+        216,
+        164
       ]
     ],
     "pivots": [
@@ -1722,6 +7264,14 @@ const DATA = {
       [
         108.90000000000009,
         194
+      ],
+      [
+        105.9634703196347,
+        162.87671232876713
+      ],
+      [
+        107.83561643835615,
+        163.2511415525114
       ]
     ],
     "base_height": 164,
@@ -1753,114 +7303,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/paladin.png",
-      "sha256": "a76c59246d5c3f64e5dce7067d26e3c1a1228f539b402166d3252284e7913c46"
+      "path": "assets/characters/heroes/actions/paladin.png",
+      "sha256": "a4e181d2fda8240a1294571818a07c64bfa4df4d5aeb35bccb95390e01f35333"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        322,
+        243
+      ],
+      [
+        322,
+        0,
+        322,
+        243
+      ],
+      [
+        644,
+        0,
+        322,
+        243
+      ],
+      [
+        966,
+        0,
+        322,
+        243
+      ],
+      [
+        1288,
+        0,
+        322,
+        243
+      ],
+      [
+        1610,
+        0,
+        322,
+        243
+      ],
+      [
+        0,
+        243,
+        322,
+        243
+      ],
+      [
+        322,
+        243,
+        322,
+        243
+      ],
+      [
+        644,
+        243,
+        322,
+        243
+      ],
+      [
+        966,
+        243,
+        322,
+        243
+      ],
+      [
+        1288,
+        243,
+        322,
+        243
+      ],
+      [
+        1610,
+        243,
+        322,
+        243
+      ],
+      [
+        0,
+        486,
+        322,
+        243
+      ],
+      [
+        322,
+        486,
+        322,
+        243
+      ],
+      [
+        644,
+        486,
+        322,
+        243
+      ],
+      [
+        966,
+        486,
+        322,
+        243
+      ],
+      [
+        1288,
+        486,
+        322,
+        243
+      ],
+      [
+        1610,
+        486,
+        322,
+        243
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 164,
+      "extents": [
+        [
+          95.9,
+          77.1
+        ],
+        [
+          101.60000000000002,
+          72.39999999999998
+        ],
+        [
+          106.29999999999995,
+          101.70000000000005
+        ],
+        [
+          105.0,
+          92.0
+        ],
+        [
+          99.1,
+          95.9
+        ],
+        [
+          103.80000000000001,
+          68.19999999999999
+        ],
+        [
+          93.60000000000002,
+          87.39999999999998
+        ],
+        [
+          104.09999999999991,
+          144.9000000000001
+        ],
+        [
+          95.4,
+          83.6
+        ],
+        [
+          96.10000000000002,
+          79.89999999999998
+        ],
+        [
+          88.20000000000005,
+          166.79999999999995
+        ],
+        [
+          90.40000000000009,
+          90.59999999999991
+        ],
+        [
+          90.30000000000001,
+          81.69999999999999
+        ],
+        [
+          121.19999999999999,
+          118.80000000000001
+        ],
+        [
+          99.29999999999995,
+          74.70000000000005
+        ],
+        [
+          108.90000000000009,
+          107.09999999999991
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/paladin.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/paladin.png",
+        "sha256": "a76c59246d5c3f64e5dce7067d26e3c1a1228f539b402166d3252284e7913c46"
+      },
+      "original_frames": [
+        [
+          64,
+          107,
+          173,
+          166
+        ],
+        [
+          377,
+          106,
+          174,
+          167
+        ],
+        [
+          678,
+          106,
+          208,
+          167
+        ],
+        [
+          1000,
+          109,
+          197,
+          164
+        ],
+        [
+          64,
+          417,
+          195,
+          165
+        ],
+        [
+          384,
+          416,
+          172,
+          166
+        ],
+        [
+          684,
+          380,
+          181,
+          202
+        ],
+        [
+          962,
+          404,
+          249,
+          178
+        ],
+        [
+          60,
+          725,
+          179,
+          170
+        ],
+        [
+          369,
+          667,
+          176,
+          227
+        ],
+        [
+          655,
+          712,
+          255,
+          182
+        ],
+        [
+          1013,
+          737,
+          181,
+          159
+        ],
+        [
+          63,
+          1046,
+          172,
+          137
+        ],
+        [
+          352,
+          1108,
+          240,
+          77
+        ],
+        [
+          696,
+          976,
+          174,
+          209
+        ],
+        [
+          993,
+          990,
+          216,
+          195
+        ]
+      ],
+      "original_pivots": [
+        [
+          95.9,
+          165
+        ],
+        [
+          101.60000000000002,
+          166
+        ],
+        [
+          106.29999999999995,
+          166
+        ],
+        [
+          105.0,
+          163
+        ],
+        [
+          99.1,
+          164
+        ],
+        [
+          103.80000000000001,
+          165
+        ],
+        [
+          93.60000000000002,
+          201
+        ],
+        [
+          104.09999999999991,
+          177
+        ],
+        [
+          95.4,
+          169
+        ],
+        [
+          96.10000000000002,
+          226
+        ],
+        [
+          88.20000000000005,
+          181
+        ],
+        [
+          90.40000000000009,
+          158
+        ],
+        [
+          90.30000000000001,
+          136
+        ],
+        [
+          121.19999999999999,
+          76
+        ],
+        [
+          99.29999999999995,
+          208
+        ],
+        [
+          108.90000000000009,
+          194
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/paladin.png",
+      "generated_sha256": "9abbe54075d92e5e379bbc4ec54e02148c0be70298220cc5d4ca00a14f1087cb",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/paladin.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              177,
+              239,
+              817,
+              445
+            ],
+            "pivot": [
+              283,
+              435
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1222,
+              239,
+              578,
+              438
+            ],
+            "pivot": [
+              288,
+              436
+            ]
+          }
+        ],
+        "scale": 0.3744292237442922,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/paladin.png"
+        ],
+        "sha256": "9abbe54075d92e5e379bbc4ec54e02148c0be70298220cc5d4ca00a14f1087cb",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "rogue": {
-    "sheet": "assets/characters/heroes/rogue.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/rogue.png",
+    "layout": "actions18",
     "frames": [
       [
-        83,
-        113,
+        69,
+        26,
         151,
         148
       ],
       [
-        396,
-        114,
+        358,
+        26,
         151,
         149
       ],
       [
-        702,
-        117,
+        640,
+        27,
         164,
         146
       ],
       [
-        1019,
-        114,
+        936,
+        26,
         151,
         149
       ],
       [
-        82,
-        421,
+        1223,
+        28,
         154,
         144
       ],
       [
-        401,
-        422,
+        1516,
+        29,
         146,
         143
       ],
       [
-        703,
-        416,
+        60,
+        227,
         168,
         149
       ],
       [
-        1013,
-        433,
+        348,
+        236,
         171,
         131
       ],
       [
-        85,
-        733,
+        643,
+        236,
         158,
         130
       ],
       [
-        380,
-        727,
+        925,
+        234,
         173,
         134
       ],
       [
-        692,
-        727,
+        1191,
+        233,
         218,
         136
       ],
       [
-        1023,
-        726,
+        1515,
+        233,
         149,
         137
       ],
       [
-        70,
-        1046,
+        66,
+        440,
         157,
         125
       ],
       [
-        382,
-        1097,
+        326,
+        465,
         215,
         74
       ],
       [
-        709,
-        986,
+        643,
+        410,
         158,
         185
       ],
       [
-        1012,
-        1015,
+        922,
+        426,
         179,
         152
+      ],
+      [
+        1164,
+        429,
+        273,
+        146
+      ],
+      [
+        1500,
+        429,
+        179,
+        146
       ]
     ],
     "pivots": [
@@ -1927,6 +7907,14 @@ const DATA = {
       [
         98.20000000000005,
         151
+      ],
+      [
+        96.23970037453184,
+        145.45318352059925
+      ],
+      [
+        102.25468164794007,
+        145.45318352059925
       ]
     ],
     "base_height": 146,
@@ -1958,114 +7946,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/rogue.png",
-      "sha256": "7f2fc30936eb0d47eafaf12352dbf8f20c24d920a8517606a4d07723c8dfdc04"
+      "path": "assets/characters/heroes/actions/rogue.png",
+      "sha256": "755c00ba07739ce05ebf9d9112c6095e3864984eaa9f35eb96907f3133e576bd"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        289,
+        201
+      ],
+      [
+        289,
+        0,
+        289,
+        201
+      ],
+      [
+        578,
+        0,
+        289,
+        201
+      ],
+      [
+        867,
+        0,
+        289,
+        201
+      ],
+      [
+        1156,
+        0,
+        289,
+        201
+      ],
+      [
+        1445,
+        0,
+        289,
+        201
+      ],
+      [
+        0,
+        201,
+        289,
+        201
+      ],
+      [
+        289,
+        201,
+        289,
+        201
+      ],
+      [
+        578,
+        201,
+        289,
+        201
+      ],
+      [
+        867,
+        201,
+        289,
+        201
+      ],
+      [
+        1156,
+        201,
+        289,
+        201
+      ],
+      [
+        1445,
+        201,
+        289,
+        201
+      ],
+      [
+        0,
+        402,
+        289,
+        201
+      ],
+      [
+        289,
+        402,
+        289,
+        201
+      ],
+      [
+        578,
+        402,
+        289,
+        201
+      ],
+      [
+        867,
+        402,
+        289,
+        201
+      ],
+      [
+        1156,
+        402,
+        289,
+        201
+      ],
+      [
+        1445,
+        402,
+        289,
+        201
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 146,
+      "extents": [
+        [
+          83.9,
+          67.1
+        ],
+        [
+          80.60000000000002,
+          70.39999999999998
+        ],
+        [
+          88.79999999999995,
+          75.20000000000005
+        ],
+        [
+          88.09999999999991,
+          62.90000000000009
+        ],
+        [
+          88.30000000000001,
+          65.69999999999999
+        ],
+        [
+          81.10000000000002,
+          64.89999999999998
+        ],
+        [
+          95.0,
+          73.0
+        ],
+        [
+          95.0,
+          76.0
+        ],
+        [
+          91.0,
+          67.0
+        ],
+        [
+          98.89999999999998,
+          74.10000000000002
+        ],
+        [
+          113.10000000000002,
+          104.89999999999998
+        ],
+        [
+          77.20000000000005,
+          71.79999999999995
+        ],
+        [
+          86.19999999999999,
+          70.80000000000001
+        ],
+        [
+          109.0,
+          106.0
+        ],
+        [
+          83.60000000000002,
+          74.39999999999998
+        ],
+        [
+          98.20000000000005,
+          80.79999999999995
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/rogue.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/rogue.png",
+        "sha256": "7f2fc30936eb0d47eafaf12352dbf8f20c24d920a8517606a4d07723c8dfdc04"
+      },
+      "original_frames": [
+        [
+          83,
+          113,
+          151,
+          148
+        ],
+        [
+          396,
+          114,
+          151,
+          149
+        ],
+        [
+          702,
+          117,
+          164,
+          146
+        ],
+        [
+          1019,
+          114,
+          151,
+          149
+        ],
+        [
+          82,
+          421,
+          154,
+          144
+        ],
+        [
+          401,
+          422,
+          146,
+          143
+        ],
+        [
+          703,
+          416,
+          168,
+          149
+        ],
+        [
+          1013,
+          433,
+          171,
+          131
+        ],
+        [
+          85,
+          733,
+          158,
+          130
+        ],
+        [
+          380,
+          727,
+          173,
+          134
+        ],
+        [
+          692,
+          727,
+          218,
+          136
+        ],
+        [
+          1023,
+          726,
+          149,
+          137
+        ],
+        [
+          70,
+          1046,
+          157,
+          125
+        ],
+        [
+          382,
+          1097,
+          215,
+          74
+        ],
+        [
+          709,
+          986,
+          158,
+          185
+        ],
+        [
+          1012,
+          1015,
+          179,
+          152
+        ]
+      ],
+      "original_pivots": [
+        [
+          83.9,
+          147
+        ],
+        [
+          80.60000000000002,
+          148
+        ],
+        [
+          88.79999999999995,
+          145
+        ],
+        [
+          88.09999999999991,
+          148
+        ],
+        [
+          88.30000000000001,
+          143
+        ],
+        [
+          81.10000000000002,
+          142
+        ],
+        [
+          95.0,
+          148
+        ],
+        [
+          95.0,
+          130
+        ],
+        [
+          91.0,
+          129
+        ],
+        [
+          98.89999999999998,
+          133
+        ],
+        [
+          113.10000000000002,
+          135
+        ],
+        [
+          77.20000000000005,
+          136
+        ],
+        [
+          86.19999999999999,
+          124
+        ],
+        [
+          109.0,
+          73
+        ],
+        [
+          83.60000000000002,
+          184
+        ],
+        [
+          98.20000000000005,
+          151
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_heroes.png",
+      "generated_sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_heroes.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              129,
+              132,
+              500,
+              267
+            ],
+            "pivot": [
+              176,
+              266
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              758,
+              132,
+              327,
+              267
+            ],
+            "pivot": [
+              187,
+              266
+            ]
+          }
+        ],
+        "scale": 0.5468164794007491,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/rogue.png"
+        ],
+        "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "druid": {
-    "sheet": "assets/characters/heroes/druid.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/druid.png",
+    "layout": "actions18",
     "frames": [
       [
         73,
-        96,
+        23,
         181,
         189
       ],
       [
-        388,
-        96,
+        400,
+        23,
         180,
         189
       ],
       [
-        692,
-        96,
+        719,
+        22,
         197,
         190
       ],
       [
-        1003,
-        100,
+        1052,
+        24,
         185,
         186
       ],
       [
-        73,
-        395,
+        1372,
+        21,
         199,
         192
       ],
       [
-        388,
-        393,
+        1703,
+        19,
         191,
         196
       ],
       [
-        687,
-        391,
+        64,
+        253,
         198,
         198
       ],
       [
-        987,
-        404,
+        368,
+        261,
         244,
         183
       ],
       [
-        66,
-        691,
+        714,
+        256,
         207,
         193
       ],
       [
-        389,
-        687,
+        1057,
+        254,
         174,
         197
       ],
       [
-        691,
-        688,
+        1366,
+        253,
         210,
         198
       ],
       [
-        1009,
-        697,
+        1700,
+        259,
         196,
         187
       ],
       [
-        65,
-        987,
+        67,
+        499,
         193,
         177
       ],
       [
-        351,
-        1080,
+        357,
+        539,
         267,
         97
       ],
       [
-        695,
-        952,
+        715,
+        478,
         204,
         219
       ],
       [
-        998,
-        984,
+        1046,
+        494,
         197,
         186
+      ],
+      [
+        1316,
+        490,
+        311,
+        194
+      ],
+      [
+        1700,
+        494,
+        196,
+        187
       ]
     ],
     "pivots": [
@@ -2132,6 +8550,14 @@ const DATA = {
       [
         106,
         185
+      ],
+      [
+        102.96130952380953,
+        184.77380952380952
+      ],
+      [
+        109.08333333333334,
+        185.33035714285714
       ]
     ],
     "base_height": 187,
@@ -2163,114 +8589,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/druid.png",
-      "sha256": "9dfb998c67785c05d5f5fcb9babab81c90ed86014264109c96e3712992b74c5e"
+      "path": "assets/characters/heroes/actions/druid.png",
+      "sha256": "d822538bdcdfc0d718534f1185fa9bce69dd9123c6a3b61a61cf525e2d7abe95"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        327,
+        235
+      ],
+      [
+        327,
+        0,
+        327,
+        235
+      ],
+      [
+        654,
+        0,
+        327,
+        235
+      ],
+      [
+        981,
+        0,
+        327,
+        235
+      ],
+      [
+        1308,
+        0,
+        327,
+        235
+      ],
+      [
+        1635,
+        0,
+        327,
+        235
+      ],
+      [
+        0,
+        235,
+        327,
+        235
+      ],
+      [
+        327,
+        235,
+        327,
+        235
+      ],
+      [
+        654,
+        235,
+        327,
+        235
+      ],
+      [
+        981,
+        235,
+        327,
+        235
+      ],
+      [
+        1308,
+        235,
+        327,
+        235
+      ],
+      [
+        1635,
+        235,
+        327,
+        235
+      ],
+      [
+        0,
+        470,
+        327,
+        235
+      ],
+      [
+        327,
+        470,
+        327,
+        235
+      ],
+      [
+        654,
+        470,
+        327,
+        235
+      ],
+      [
+        981,
+        470,
+        327,
+        235
+      ],
+      [
+        1308,
+        470,
+        327,
+        235
+      ],
+      [
+        1635,
+        470,
+        327,
+        235
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 187,
+      "extents": [
+        [
+          104,
+          77
+        ],
+        [
+          101,
+          79
+        ],
+        [
+          101,
+          96
+        ],
+        [
+          97,
+          88
+        ],
+        [
+          107,
+          92
+        ],
+        [
+          104,
+          87
+        ],
+        [
+          103,
+          95
+        ],
+        [
+          103,
+          141
+        ],
+        [
+          109,
+          98
+        ],
+        [
+          95,
+          79
+        ],
+        [
+          104,
+          106
+        ],
+        [
+          99,
+          97
+        ],
+        [
+          102,
+          91
+        ],
+        [
+          134,
+          133
+        ],
+        [
+          95,
+          109
+        ],
+        [
+          106,
+          91
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/druid.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/druid.png",
+        "sha256": "9dfb998c67785c05d5f5fcb9babab81c90ed86014264109c96e3712992b74c5e"
+      },
+      "original_frames": [
+        [
+          73,
+          96,
+          181,
+          189
+        ],
+        [
+          388,
+          96,
+          180,
+          189
+        ],
+        [
+          692,
+          96,
+          197,
+          190
+        ],
+        [
+          1003,
+          100,
+          185,
+          186
+        ],
+        [
+          73,
+          395,
+          199,
+          192
+        ],
+        [
+          388,
+          393,
+          191,
+          196
+        ],
+        [
+          687,
+          391,
+          198,
+          198
+        ],
+        [
+          987,
+          404,
+          244,
+          183
+        ],
+        [
+          66,
+          691,
+          207,
+          193
+        ],
+        [
+          389,
+          687,
+          174,
+          197
+        ],
+        [
+          691,
+          688,
+          210,
+          198
+        ],
+        [
+          1009,
+          697,
+          196,
+          187
+        ],
+        [
+          65,
+          987,
+          193,
+          177
+        ],
+        [
+          351,
+          1080,
+          267,
+          97
+        ],
+        [
+          695,
+          952,
+          204,
+          219
+        ],
+        [
+          998,
+          984,
+          197,
+          186
+        ]
+      ],
+      "original_pivots": [
+        [
+          104,
+          188
+        ],
+        [
+          101,
+          188
+        ],
+        [
+          101,
+          189
+        ],
+        [
+          97,
+          185
+        ],
+        [
+          107,
+          191
+        ],
+        [
+          104,
+          195
+        ],
+        [
+          103,
+          197
+        ],
+        [
+          103,
+          182
+        ],
+        [
+          109,
+          192
+        ],
+        [
+          95,
+          196
+        ],
+        [
+          104,
+          197
+        ],
+        [
+          99,
+          186
+        ],
+        [
+          102,
+          176
+        ],
+        [
+          134,
+          96
+        ],
+        [
+          95,
+          218
+        ],
+        [
+          106,
+          185
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_heroes.png",
+      "generated_sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_heroes.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              115,
+              474,
+              559,
+              348
+            ],
+            "pivot": [
+              185,
+              332
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              764,
+              480,
+              352,
+              336
+            ],
+            "pivot": [
+              196,
+              333
+            ]
+          }
+        ],
+        "scale": 0.5565476190476191,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/druid.png"
+        ],
+        "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "gunner": {
-    "sheet": "assets/characters/heroes/gunner.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/gunner.png",
+    "layout": "actions18",
     "frames": [
       [
-        101,
-        128,
+        74,
+        20,
         151,
         150
       ],
       [
-        411,
-        129,
+        372,
+        20,
         152,
         149
       ],
       [
-        714,
-        128,
+        672,
+        20,
         150,
         150
       ],
       [
-        1029,
-        126,
+        972,
+        19,
         149,
         152
       ],
       [
-        98,
-        427,
+        1266,
+        18,
         159,
         153
       ],
       [
-        413,
-        423,
+        1563,
+        16,
         163,
         158
       ],
       [
-        710,
-        424,
+        69,
+        207,
         160,
         156
       ],
       [
-        1013,
-        426,
+        362,
+        207,
         172,
         156
       ],
       [
-        97,
-        720,
+        665,
+        208,
         164,
         154
       ],
       [
-        407,
-        718,
+        962,
+        206,
         169,
         157
       ],
       [
-        696,
-        728,
+        1255,
+        211,
         181,
         147
       ],
       [
-        1015,
-        716,
+        1558,
+        204,
         173,
         161
       ],
       [
-        90,
-        1029,
+        69,
+        415,
         161,
         119
       ],
       [
-        384,
-        1079,
+        342,
+        440,
         213,
         70
       ],
       [
-        705,
-        974,
+        663,
+        388,
         169,
         174
       ],
       [
-        1026,
-        1015,
+        961,
+        408,
         171,
         133
+      ],
+      [
+        1204,
+        407,
+        283,
+        135
+      ],
+      [
+        1555,
+        401,
+        178,
+        148
       ]
     ],
     "pivots": [
@@ -2337,6 +9193,14 @@ const DATA = {
       [
         89.29999999999995,
         132
+      ],
+      [
+        113.36170212765957,
+        134.354609929078
+      ],
+      [
+        97.09219858156028,
+        146.4255319148936
       ]
     ],
     "base_height": 148,
@@ -2368,114 +9232,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/gunner.png",
-      "sha256": "691640080fa86eab21c65096a26aee53b4a51cc5db6844a8257946910676b861"
+      "path": "assets/characters/heroes/actions/gunner.png",
+      "sha256": "1b17c1ce011b98da544d0e776c4c9f0a4e0bada2eb4b224072e7a821d17d1310"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        299,
+        190
+      ],
+      [
+        299,
+        0,
+        299,
+        190
+      ],
+      [
+        598,
+        0,
+        299,
+        190
+      ],
+      [
+        897,
+        0,
+        299,
+        190
+      ],
+      [
+        1196,
+        0,
+        299,
+        190
+      ],
+      [
+        1495,
+        0,
+        299,
+        190
+      ],
+      [
+        0,
+        190,
+        299,
+        190
+      ],
+      [
+        299,
+        190,
+        299,
+        190
+      ],
+      [
+        598,
+        190,
+        299,
+        190
+      ],
+      [
+        897,
+        190,
+        299,
+        190
+      ],
+      [
+        1196,
+        190,
+        299,
+        190
+      ],
+      [
+        1495,
+        190,
+        299,
+        190
+      ],
+      [
+        0,
+        380,
+        299,
+        190
+      ],
+      [
+        299,
+        380,
+        299,
+        190
+      ],
+      [
+        598,
+        380,
+        299,
+        190
+      ],
+      [
+        897,
+        380,
+        299,
+        190
+      ],
+      [
+        1196,
+        380,
+        299,
+        190
+      ],
+      [
+        1495,
+        380,
+        299,
+        190
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 148,
+      "extents": [
+        [
+          70.69999999999999,
+          80.30000000000001
+        ],
+        [
+          72.30000000000001,
+          79.69999999999999
+        ],
+        [
+          68.79999999999995,
+          81.20000000000005
+        ],
+        [
+          68.59999999999991,
+          80.40000000000009
+        ],
+        [
+          73.19999999999999,
+          85.80000000000001
+        ],
+        [
+          72.60000000000002,
+          90.39999999999998
+        ],
+        [
+          76.89999999999998,
+          83.10000000000002
+        ],
+        [
+          79.20000000000005,
+          92.79999999999995
+        ],
+        [
+          75.69999999999999,
+          88.30000000000001
+        ],
+        [
+          90.19999999999999,
+          78.80000000000001
+        ],
+        [
+          88.39999999999998,
+          92.60000000000002
+        ],
+        [
+          88.0,
+          85.0
+        ],
+        [
+          77.69999999999999,
+          83.30000000000001
+        ],
+        [
+          107.39999999999998,
+          105.60000000000002
+        ],
+        [
+          79.60000000000002,
+          89.39999999999998
+        ],
+        [
+          89.29999999999995,
+          81.70000000000005
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/gunner.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/gunner.png",
+        "sha256": "691640080fa86eab21c65096a26aee53b4a51cc5db6844a8257946910676b861"
+      },
+      "original_frames": [
+        [
+          101,
+          128,
+          151,
+          150
+        ],
+        [
+          411,
+          129,
+          152,
+          149
+        ],
+        [
+          714,
+          128,
+          150,
+          150
+        ],
+        [
+          1029,
+          126,
+          149,
+          152
+        ],
+        [
+          98,
+          427,
+          159,
+          153
+        ],
+        [
+          413,
+          423,
+          163,
+          158
+        ],
+        [
+          710,
+          424,
+          160,
+          156
+        ],
+        [
+          1013,
+          426,
+          172,
+          156
+        ],
+        [
+          97,
+          720,
+          164,
+          154
+        ],
+        [
+          407,
+          718,
+          169,
+          157
+        ],
+        [
+          696,
+          728,
+          181,
+          147
+        ],
+        [
+          1015,
+          716,
+          173,
+          161
+        ],
+        [
+          90,
+          1029,
+          161,
+          119
+        ],
+        [
+          384,
+          1079,
+          213,
+          70
+        ],
+        [
+          705,
+          974,
+          169,
+          174
+        ],
+        [
+          1026,
+          1015,
+          171,
+          133
+        ]
+      ],
+      "original_pivots": [
+        [
+          70.69999999999999,
+          149
+        ],
+        [
+          72.30000000000001,
+          148
+        ],
+        [
+          68.79999999999995,
+          149
+        ],
+        [
+          68.59999999999991,
+          151
+        ],
+        [
+          73.19999999999999,
+          152
+        ],
+        [
+          72.60000000000002,
+          157
+        ],
+        [
+          76.89999999999998,
+          155
+        ],
+        [
+          79.20000000000005,
+          155
+        ],
+        [
+          75.69999999999999,
+          153
+        ],
+        [
+          90.19999999999999,
+          156
+        ],
+        [
+          88.39999999999998,
+          146
+        ],
+        [
+          88.0,
+          160
+        ],
+        [
+          77.69999999999999,
+          118
+        ],
+        [
+          107.39999999999998,
+          69
+        ],
+        [
+          79.60000000000002,
+          173
+        ],
+        [
+          89.29999999999995,
+          132
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_heroes.png",
+      "generated_sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_heroes.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              134,
+              921,
+              539,
+              258
+            ],
+            "pivot": [
+              216,
+              256
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              770,
+              902,
+              340,
+              282
+            ],
+            "pivot": [
+              185,
+              279
+            ]
+          }
+        ],
+        "scale": 0.524822695035461,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/gunner.png"
+        ],
+        "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "golem": {
-    "sheet": "assets/characters/enemies/golem.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/golem.png",
+    "layout": "actions18",
     "frames": [
       [
-        69,
-        110,
+        47,
+        19,
         200,
         186
       ],
       [
-        378,
-        115,
+        341,
+        21,
         202,
         182
       ],
       [
-        669,
-        122,
+        630,
+        24,
         215,
         177
       ],
       [
-        1007,
-        125,
+        936,
+        26,
         192,
         173
       ],
       [
-        64,
-        424,
+        1219,
+        20,
         217,
         185
       ],
       [
-        390,
-        425,
+        1523,
+        20,
         198,
         184
       ],
       [
-        696,
-        409,
+        53,
+        237,
         188,
         200
       ],
       [
-        955,
-        447,
+        318,
+        256,
         249,
         163
       ],
       [
-        63,
-        733,
+        631,
+        253,
         212,
         168
       ],
       [
-        391,
-        701,
+        933,
+        237,
         198,
         200
       ],
       [
-        674,
-        732,
+        1222,
+        253,
         211,
         169
       ],
       [
-        1015,
-        737,
+        1535,
+        255,
         174,
         164
       ],
       [
-        60,
-        1047,
+        42,
+        494,
         211,
         137
       ],
       [
-        353,
-        1102,
+        315,
+        521,
         254,
         83
       ],
       [
-        700,
-        984,
+        641,
+        463,
         192,
         199
       ],
       [
-        980,
-        1005,
+        918,
+        473,
         228,
         178
+      ],
+      [
+        1188,
+        458,
+        279,
+        209
+      ],
+      [
+        1513,
+        471,
+        219,
+        182
       ]
     ],
     "pivots": [
@@ -2542,6 +9836,14 @@ const DATA = {
       [
         124.29999999999995,
         177
+      ],
+      [
+        167.27272727272725,
+        202.58585858585857
+      ],
+      [
+        113.99326599326598,
+        179.66329966329965
       ]
     ],
     "base_height": 184,
@@ -2567,114 +9869,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/golem.png",
-      "sha256": "d1744eac6d3a0961f7040f2013921ac0c98543f3b74fa1a69b1dd18dbcd764f7"
+      "path": "assets/characters/enemies/actions/golem.png",
+      "sha256": "ea739665c7596864d9a2678f58246a0cc443d0d39923c76c71b29456dd4c06d0"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        295,
+        225
+      ],
+      [
+        295,
+        0,
+        295,
+        225
+      ],
+      [
+        590,
+        0,
+        295,
+        225
+      ],
+      [
+        885,
+        0,
+        295,
+        225
+      ],
+      [
+        1180,
+        0,
+        295,
+        225
+      ],
+      [
+        1475,
+        0,
+        295,
+        225
+      ],
+      [
+        0,
+        225,
+        295,
+        225
+      ],
+      [
+        295,
+        225,
+        295,
+        225
+      ],
+      [
+        590,
+        225,
+        295,
+        225
+      ],
+      [
+        885,
+        225,
+        295,
+        225
+      ],
+      [
+        1180,
+        225,
+        295,
+        225
+      ],
+      [
+        1475,
+        225,
+        295,
+        225
+      ],
+      [
+        0,
+        450,
+        295,
+        225
+      ],
+      [
+        295,
+        450,
+        295,
+        225
+      ],
+      [
+        590,
+        450,
+        295,
+        225
+      ],
+      [
+        885,
+        450,
+        295,
+        225
+      ],
+      [
+        1180,
+        450,
+        295,
+        225
+      ],
+      [
+        1475,
+        450,
+        295,
+        225
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 184,
+      "extents": [
+        [
+          96.80000000000001,
+          103.19999999999999
+        ],
+        [
+          100.19999999999999,
+          101.80000000000001
+        ],
+        [
+          109.89999999999998,
+          105.10000000000002
+        ],
+        [
+          95.59999999999991,
+          96.40000000000009
+        ],
+        [
+          105.69999999999999,
+          111.30000000000001
+        ],
+        [
+          99.39999999999998,
+          98.60000000000002
+        ],
+        [
+          95.20000000000005,
+          92.79999999999995
+        ],
+        [
+          144.0999999999999,
+          104.90000000000009
+        ],
+        [
+          99.6,
+          112.4
+        ],
+        [
+          99.80000000000001,
+          98.19999999999999
+        ],
+        [
+          111.5,
+          99.5
+        ],
+        [
+          89.59999999999991,
+          84.40000000000009
+        ],
+        [
+          108.80000000000001,
+          102.19999999999999
+        ],
+        [
+          130.7,
+          123.30000000000001
+        ],
+        [
+          105.20000000000005,
+          86.79999999999995
+        ],
+        [
+          124.29999999999995,
+          103.70000000000005
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/golem.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/golem.png",
+        "sha256": "d1744eac6d3a0961f7040f2013921ac0c98543f3b74fa1a69b1dd18dbcd764f7"
+      },
+      "original_frames": [
+        [
+          69,
+          110,
+          200,
+          186
+        ],
+        [
+          378,
+          115,
+          202,
+          182
+        ],
+        [
+          669,
+          122,
+          215,
+          177
+        ],
+        [
+          1007,
+          125,
+          192,
+          173
+        ],
+        [
+          64,
+          424,
+          217,
+          185
+        ],
+        [
+          390,
+          425,
+          198,
+          184
+        ],
+        [
+          696,
+          409,
+          188,
+          200
+        ],
+        [
+          955,
+          447,
+          249,
+          163
+        ],
+        [
+          63,
+          733,
+          212,
+          168
+        ],
+        [
+          391,
+          701,
+          198,
+          200
+        ],
+        [
+          674,
+          732,
+          211,
+          169
+        ],
+        [
+          1015,
+          737,
+          174,
+          164
+        ],
+        [
+          60,
+          1047,
+          211,
+          137
+        ],
+        [
+          353,
+          1102,
+          254,
+          83
+        ],
+        [
+          700,
+          984,
+          192,
+          199
+        ],
+        [
+          980,
+          1005,
+          228,
+          178
+        ]
+      ],
+      "original_pivots": [
+        [
+          96.80000000000001,
+          185
+        ],
+        [
+          100.19999999999999,
+          181
+        ],
+        [
+          109.89999999999998,
+          176
+        ],
+        [
+          95.59999999999991,
+          172
+        ],
+        [
+          105.69999999999999,
+          184
+        ],
+        [
+          99.39999999999998,
+          183
+        ],
+        [
+          95.20000000000005,
+          199
+        ],
+        [
+          144.0999999999999,
+          162
+        ],
+        [
+          99.6,
+          167
+        ],
+        [
+          99.80000000000001,
+          199
+        ],
+        [
+          111.5,
+          168
+        ],
+        [
+          89.59999999999991,
+          163
+        ],
+        [
+          108.80000000000001,
+          136
+        ],
+        [
+          130.7,
+          82
+        ],
+        [
+          105.20000000000005,
+          198
+        ],
+        [
+          124.29999999999995,
+          177
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_enemies.png",
+      "generated_sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              70,
+              91,
+              451,
+              337
+            ],
+            "pivot": [
+              270,
+              327.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              591,
+              127,
+              353,
+              293
+            ],
+            "pivot": [
+              184,
+              290.0
+            ]
+          }
+        ],
+        "scale": 0.6195286195286195,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/golem.png"
+        ],
+        "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "bat": {
-    "sheet": "assets/characters/enemies/bat.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/bat.png",
+    "layout": "actions18",
     "frames": [
       [
-        50,
-        116,
+        45,
+        34,
         237,
         164
       ],
       [
-        364,
-        121,
+        380,
+        36,
         220,
         160
       ],
       [
-        637,
-        148,
+        674,
+        51,
         286,
         130
       ],
       [
-        951,
-        141,
+        1008,
+        47,
         273,
         137
       ],
       [
-        59,
-        446,
+        1362,
+        43,
         218,
         145
       ],
       [
-        359,
-        420,
+        1678,
+        35,
         240,
         162
       ],
       [
-        689,
-        372,
+        55,
+        240,
         217,
         215
       ],
       [
-        918,
-        428,
+        335,
+        270,
         311,
         156
       ],
       [
-        46,
-        731,
+        688,
+        275,
         258,
         145
       ],
       [
-        377,
-        683,
+        1042,
+        251,
         204,
         194
       ],
       [
-        635,
-        677,
+        1327,
+        252,
         288,
         191
       ],
       [
-        986,
-        724,
+        1697,
+        273,
         202,
         150
       ],
       [
-        70,
-        1028,
+        67,
+        511,
         192,
         137
       ],
       [
-        368,
-        1073,
+        370,
+        534,
         241,
         92
       ],
       [
-        649,
-        975,
+        682,
+        487,
         270,
         186
       ],
       [
-        993,
-        974,
+        1038,
+        489,
         212,
         181
+      ],
+      [
+        1329,
+        472,
+        285,
+        216
+      ],
+      [
+        1697,
+        495,
+        203,
+        170
       ]
     ],
     "pivots": [
@@ -2741,6 +10473,14 @@ const DATA = {
       [
         107,
         206
+      ],
+      [
+        156.97674418604652,
+        213.83720930232556
+      ],
+      [
+        106.11627906976744,
+        171.7674418604651
       ]
     ],
     "base_height": 162,
@@ -2766,114 +10506,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/bat.png",
-      "sha256": "61672850d562bc49ab2d90b3dcad6bbea88ebded660b9f05e4e857b474554bd9"
+      "path": "assets/characters/enemies/actions/bat.png",
+      "sha256": "921111f1aab037099e8842306619b95073f1660aa0a521c7adb36400825d0622"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        327,
+        232
+      ],
+      [
+        327,
+        0,
+        327,
+        232
+      ],
+      [
+        654,
+        0,
+        327,
+        232
+      ],
+      [
+        981,
+        0,
+        327,
+        232
+      ],
+      [
+        1308,
+        0,
+        327,
+        232
+      ],
+      [
+        1635,
+        0,
+        327,
+        232
+      ],
+      [
+        0,
+        232,
+        327,
+        232
+      ],
+      [
+        327,
+        232,
+        327,
+        232
+      ],
+      [
+        654,
+        232,
+        327,
+        232
+      ],
+      [
+        981,
+        232,
+        327,
+        232
+      ],
+      [
+        1308,
+        232,
+        327,
+        232
+      ],
+      [
+        1635,
+        232,
+        327,
+        232
+      ],
+      [
+        0,
+        464,
+        327,
+        232
+      ],
+      [
+        327,
+        464,
+        327,
+        232
+      ],
+      [
+        654,
+        464,
+        327,
+        232
+      ],
+      [
+        981,
+        464,
+        327,
+        232
+      ],
+      [
+        1308,
+        464,
+        327,
+        232
+      ],
+      [
+        1635,
+        464,
+        327,
+        232
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 162,
+      "extents": [
+        [
+          115.0,
+          122.0
+        ],
+        [
+          105.0,
+          115.0
+        ],
+        [
+          132.0,
+          154.0
+        ],
+        [
+          130.0,
+          143.0
+        ],
+        [
+          106.0,
+          112.0
+        ],
+        [
+          111.0,
+          129.0
+        ],
+        [
+          97,
+          120
+        ],
+        [
+          172,
+          139
+        ],
+        [
+          124,
+          134
+        ],
+        [
+          93,
+          111
+        ],
+        [
+          151,
+          137
+        ],
+        [
+          108,
+          94
+        ],
+        [
+          95,
+          97
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          144,
+          126
+        ],
+        [
+          107,
+          105
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/bat.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/bat.png",
+        "sha256": "61672850d562bc49ab2d90b3dcad6bbea88ebded660b9f05e4e857b474554bd9"
+      },
+      "original_frames": [
+        [
+          50,
+          116,
+          237,
+          164
+        ],
+        [
+          364,
+          121,
+          220,
+          160
+        ],
+        [
+          637,
+          148,
+          286,
+          130
+        ],
+        [
+          951,
+          141,
+          273,
+          137
+        ],
+        [
+          59,
+          446,
+          218,
+          145
+        ],
+        [
+          359,
+          420,
+          240,
+          162
+        ],
+        [
+          689,
+          372,
+          217,
+          215
+        ],
+        [
+          918,
+          428,
+          311,
+          156
+        ],
+        [
+          46,
+          731,
+          258,
+          145
+        ],
+        [
+          377,
+          683,
+          204,
+          194
+        ],
+        [
+          635,
+          677,
+          288,
+          191
+        ],
+        [
+          986,
+          724,
+          202,
+          150
+        ],
+        [
+          70,
+          1028,
+          192,
+          137
+        ],
+        [
+          368,
+          1073,
+          241,
+          92
+        ],
+        [
+          649,
+          975,
+          270,
+          186
+        ],
+        [
+          993,
+          974,
+          212,
+          181
+        ]
+      ],
+      "original_pivots": [
+        [
+          115.0,
+          170.0
+        ],
+        [
+          105.0,
+          165.0
+        ],
+        [
+          132.0,
+          142.0
+        ],
+        [
+          130.0,
+          146.0
+        ],
+        [
+          106.0,
+          129.0
+        ],
+        [
+          111.0,
+          168.0
+        ],
+        [
+          97,
+          230
+        ],
+        [
+          172,
+          172
+        ],
+        [
+          124,
+          163
+        ],
+        [
+          93,
+          207
+        ],
+        [
+          151,
+          222
+        ],
+        [
+          108,
+          160
+        ],
+        [
+          95,
+          136
+        ],
+        [
+          118,
+          91
+        ],
+        [
+          144,
+          207
+        ],
+        [
+          107,
+          206
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_enemies.png",
+      "generated_sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              80,
+              459,
+              454,
+              344
+            ],
+            "pivot": [
+              250,
+              340.55555555555554
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              626,
+              534,
+              324,
+              270
+            ],
+            "pivot": [
+              169,
+              273.55555555555554
+            ]
+          }
+        ],
+        "scale": 0.627906976744186,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/bat.png"
+        ],
+        "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "mushroom": {
-    "sheet": "assets/characters/enemies/mushroom.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/mushroom.png",
+    "layout": "actions18",
     "frames": [
       [
-        52,
-        227,
+        70,
+        21,
         231,
         187
       ],
       [
-        362,
-        223,
+        442,
+        19,
         232,
         191
       ],
       [
-        656,
-        234,
-        247,
+        807,
+        24,
+        246,
         181
       ],
       [
-        973,
-        234,
+        1178,
+        24,
         248,
         180
       ],
       [
-        34,
-        511,
+        1547,
+        22,
         254,
         184
       ],
       [
-        359,
-        510,
+        1924,
+        23,
         243,
         183
       ],
       [
-        675,
-        482,
+        73,
+        237,
         225,
         213
       ],
       [
-        950,
-        525,
+        420,
+        260,
         275,
         167
       ],
       [
-        45,
-        805,
+        809,
+        262,
         242,
         162
       ],
       [
-        354,
-        755,
+        1175,
+        237,
         253,
         212
       ],
       [
-        651,
-        769,
+        1537,
+        243,
         273,
         201
       ],
       [
-        976,
-        791,
+        1927,
+        255,
         238,
         176
       ],
       [
-        36,
-        1087,
+        60,
+        507,
         251,
         130
       ],
       [
-        330,
-        1110,
+        417,
+        523,
         282,
         99
       ],
       [
-        653,
-        1034,
+        800,
+        482,
         259,
         180
       ],
       [
-        962,
-        1014,
+        1175,
+        471,
         253,
         202
+      ],
+      [
+        1496,
+        469,
+        356,
+        207
+      ],
+      [
+        1929,
+        476,
+        234,
+        192
       ]
     ],
     "pivots": [
@@ -2940,6 +11110,14 @@ const DATA = {
       [
         133,
         201
+      ],
+      [
+        247.38372093023258,
+        202.9263565891473
+      ],
+      [
+        116.87984496124032,
+        187.86821705426357
       ]
     ],
     "base_height": 185,
@@ -2965,114 +11143,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/mushroom.png",
-      "sha256": "f215b7388c06cade9c79e74d792c15d7b0f802081d39a15b67f42dac6070bc43"
+      "path": "assets/characters/enemies/actions/mushroom.png",
+      "sha256": "8bea7574473a200eb59806f654bcf3c41d77dbab8a2af3e7d836b89577465009"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        372,
+        229
+      ],
+      [
+        372,
+        0,
+        372,
+        229
+      ],
+      [
+        744,
+        0,
+        372,
+        229
+      ],
+      [
+        1116,
+        0,
+        372,
+        229
+      ],
+      [
+        1488,
+        0,
+        372,
+        229
+      ],
+      [
+        1860,
+        0,
+        372,
+        229
+      ],
+      [
+        0,
+        229,
+        372,
+        229
+      ],
+      [
+        372,
+        229,
+        372,
+        229
+      ],
+      [
+        744,
+        229,
+        372,
+        229
+      ],
+      [
+        1116,
+        229,
+        372,
+        229
+      ],
+      [
+        1488,
+        229,
+        372,
+        229
+      ],
+      [
+        1860,
+        229,
+        372,
+        229
+      ],
+      [
+        0,
+        458,
+        372,
+        229
+      ],
+      [
+        372,
+        458,
+        372,
+        229
+      ],
+      [
+        744,
+        458,
+        372,
+        229
+      ],
+      [
+        1116,
+        458,
+        372,
+        229
+      ],
+      [
+        1488,
+        458,
+        372,
+        229
+      ],
+      [
+        1860,
+        458,
+        372,
+        229
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 185,
+      "extents": [
+        [
+          116,
+          115
+        ],
+        [
+          115,
+          117
+        ],
+        [
+          124,
+          123
+        ],
+        [
+          122,
+          126
+        ],
+        [
+          129,
+          125
+        ],
+        [
+          121,
+          122
+        ],
+        [
+          115,
+          110
+        ],
+        [
+          146,
+          129
+        ],
+        [
+          123,
+          119
+        ],
+        [
+          125,
+          128
+        ],
+        [
+          138,
+          135
+        ],
+        [
+          119,
+          119
+        ],
+        [
+          127,
+          124
+        ],
+        [
+          144,
+          138
+        ],
+        [
+          134,
+          125
+        ],
+        [
+          133,
+          120
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/mushroom.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/mushroom.png",
+        "sha256": "f215b7388c06cade9c79e74d792c15d7b0f802081d39a15b67f42dac6070bc43"
+      },
+      "original_frames": [
+        [
+          52,
+          227,
+          231,
+          187
+        ],
+        [
+          362,
+          223,
+          232,
+          191
+        ],
+        [
+          656,
+          234,
+          247,
+          181
+        ],
+        [
+          973,
+          234,
+          248,
+          180
+        ],
+        [
+          34,
+          511,
+          254,
+          184
+        ],
+        [
+          359,
+          510,
+          243,
+          183
+        ],
+        [
+          675,
+          482,
+          225,
+          213
+        ],
+        [
+          950,
+          525,
+          275,
+          167
+        ],
+        [
+          45,
+          805,
+          242,
+          162
+        ],
+        [
+          354,
+          755,
+          253,
+          212
+        ],
+        [
+          651,
+          769,
+          273,
+          201
+        ],
+        [
+          976,
+          791,
+          238,
+          176
+        ],
+        [
+          36,
+          1087,
+          251,
+          130
+        ],
+        [
+          330,
+          1110,
+          282,
+          99
+        ],
+        [
+          653,
+          1034,
+          259,
+          180
+        ],
+        [
+          962,
+          1014,
+          253,
+          202
+        ]
+      ],
+      "original_pivots": [
+        [
+          116,
+          186
+        ],
+        [
+          115,
+          190
+        ],
+        [
+          124,
+          180
+        ],
+        [
+          122,
+          179
+        ],
+        [
+          129,
+          183
+        ],
+        [
+          121,
+          182
+        ],
+        [
+          115,
+          212
+        ],
+        [
+          146,
+          166
+        ],
+        [
+          123,
+          161
+        ],
+        [
+          125,
+          211
+        ],
+        [
+          138,
+          200
+        ],
+        [
+          119,
+          175
+        ],
+        [
+          127,
+          129
+        ],
+        [
+          144,
+          98
+        ],
+        [
+          134,
+          179
+        ],
+        [
+          133,
+          201
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_enemies.png",
+      "generated_sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              55,
+              852,
+              497,
+              289
+            ],
+            "pivot": [
+              345,
+              283.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              637,
+              878,
+              326,
+              268
+            ],
+            "pivot": [
+              163,
+              262.0
+            ]
+          }
+        ],
+        "scale": 0.7170542635658915,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/mushroom.png"
+        ],
+        "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "wraith": {
-    "sheet": "assets/characters/enemies/wraith.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/wraith.png",
+    "layout": "actions18",
     "frames": [
       [
-        56,
-        115,
+        71,
+        27,
         233,
         191
       ],
       [
-        366,
-        112,
+        446,
+        21,
         232,
         203
       ],
       [
-        664,
-        112,
+        815,
+        22,
         245,
         200
       ],
       [
-        971,
-        116,
+        1190,
+        22,
         244,
         200
       ],
       [
-        46,
-        408,
+        1564,
+        29,
         247,
         186
       ],
       [
-        370,
-        408,
+        1944,
+        28,
         236,
         189
       ],
       [
-        683,
-        381,
+        72,
+        253,
         230,
         229
       ],
       [
-        958,
-        419,
+        429,
+        280,
         267,
         174
       ],
       [
-        52,
-        703,
+        814,
+        273,
         246,
         188
       ],
       [
-        384,
-        701,
+        1215,
+        267,
         195,
         200
       ],
       [
-        647,
-        714,
+        1547,
+        279,
         280,
         177
       ],
       [
-        1010,
-        715,
+        1957,
+        271,
         210,
         192
       ],
       [
-        58,
-        1043,
+        69,
+        541,
         236,
         142
       ],
       [
-        352,
-        1103,
+        403,
+        572,
         319,
         81
       ],
       [
-        671,
-        967,
+        816,
+        504,
         243,
         217
       ],
       [
-        993,
-        982,
+        1200,
+        511,
         224,
         203
+      ],
+      [
+        1508,
+        512,
+        359,
+        201
+      ],
+      [
+        1961,
+        512,
+        202,
+        200
       ]
     ],
     "pivots": [
@@ -3139,6 +11747,14 @@ const DATA = {
       [
         112.90000000000009,
         217.4000000000001
+      ],
+      [
+        210.50689655172414,
+        208.8931034482759
+      ],
+      [
+        95.80344827586207,
+        201.07241379310346
       ]
     ],
     "base_height": 189,
@@ -3164,114 +11780,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/wraith.png",
-      "sha256": "a5aa1a7ad6d5fdf170e22542e8f2d1edb0b290d786cbb03849e16accf6555dee"
+      "path": "assets/characters/enemies/actions/wraith.png",
+      "sha256": "2bc7138447a9d53f7344563097558098fd82961bab9f5d320685728cca015078"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        375,
+        245
+      ],
+      [
+        375,
+        0,
+        375,
+        245
+      ],
+      [
+        750,
+        0,
+        375,
+        245
+      ],
+      [
+        1125,
+        0,
+        375,
+        245
+      ],
+      [
+        1500,
+        0,
+        375,
+        245
+      ],
+      [
+        1875,
+        0,
+        375,
+        245
+      ],
+      [
+        0,
+        245,
+        375,
+        245
+      ],
+      [
+        375,
+        245,
+        375,
+        245
+      ],
+      [
+        750,
+        245,
+        375,
+        245
+      ],
+      [
+        1125,
+        245,
+        375,
+        245
+      ],
+      [
+        1500,
+        245,
+        375,
+        245
+      ],
+      [
+        1875,
+        245,
+        375,
+        245
+      ],
+      [
+        0,
+        490,
+        375,
+        245
+      ],
+      [
+        375,
+        490,
+        375,
+        245
+      ],
+      [
+        750,
+        490,
+        375,
+        245
+      ],
+      [
+        1125,
+        490,
+        375,
+        245
+      ],
+      [
+        1500,
+        490,
+        375,
+        245
+      ],
+      [
+        1875,
+        490,
+        375,
+        245
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 189,
+      "extents": [
+        [
+          113.0,
+          120.0
+        ],
+        [
+          118.89999999999998,
+          113.10000000000002
+        ],
+        [
+          123.0,
+          122.0
+        ],
+        [
+          132.70000000000005,
+          111.29999999999995
+        ],
+        [
+          123.5,
+          123.5
+        ],
+        [
+          115.10000000000002,
+          120.89999999999998
+        ],
+        [
+          110.0,
+          120.0
+        ],
+        [
+          150.4000000000001,
+          116.59999999999991
+        ],
+        [
+          119.69999999999999,
+          126.30000000000001
+        ],
+        [
+          97.5,
+          97.5
+        ],
+        [
+          144.60000000000002,
+          135.39999999999998
+        ],
+        [
+          99.70000000000005,
+          110.29999999999995
+        ],
+        [
+          114.19999999999999,
+          121.80000000000001
+        ],
+        [
+          152.0,
+          167.0
+        ],
+        [
+          119.20000000000005,
+          123.79999999999995
+        ],
+        [
+          112.90000000000009,
+          111.09999999999991
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/wraith.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/wraith.png",
+        "sha256": "a5aa1a7ad6d5fdf170e22542e8f2d1edb0b290d786cbb03849e16accf6555dee"
+      },
+      "original_frames": [
+        [
+          56,
+          115,
+          233,
+          191
+        ],
+        [
+          366,
+          112,
+          232,
+          203
+        ],
+        [
+          664,
+          112,
+          245,
+          200
+        ],
+        [
+          971,
+          116,
+          244,
+          200
+        ],
+        [
+          46,
+          408,
+          247,
+          186
+        ],
+        [
+          370,
+          408,
+          236,
+          189
+        ],
+        [
+          683,
+          381,
+          230,
+          229
+        ],
+        [
+          958,
+          419,
+          267,
+          174
+        ],
+        [
+          52,
+          703,
+          246,
+          188
+        ],
+        [
+          384,
+          701,
+          195,
+          200
+        ],
+        [
+          647,
+          714,
+          280,
+          177
+        ],
+        [
+          1010,
+          715,
+          210,
+          192
+        ],
+        [
+          58,
+          1043,
+          236,
+          142
+        ],
+        [
+          352,
+          1103,
+          319,
+          81
+        ],
+        [
+          671,
+          967,
+          243,
+          217
+        ],
+        [
+          993,
+          982,
+          224,
+          203
+        ]
+      ],
+      "original_pivots": [
+        [
+          113.0,
+          194.60000000000002
+        ],
+        [
+          118.89999999999998,
+          202.89999999999998
+        ],
+        [
+          123.0,
+          209.5
+        ],
+        [
+          132.70000000000005,
+          202.8
+        ],
+        [
+          123.5,
+          201.70000000000005
+        ],
+        [
+          115.10000000000002,
+          193.29999999999995
+        ],
+        [
+          110.0,
+          228.0
+        ],
+        [
+          150.4000000000001,
+          196.89999999999998
+        ],
+        [
+          119.69999999999999,
+          202.70000000000005
+        ],
+        [
+          97.5,
+          206.29999999999995
+        ],
+        [
+          144.60000000000002,
+          192.20000000000005
+        ],
+        [
+          99.70000000000005,
+          198.5
+        ],
+        [
+          114.19999999999999,
+          141
+        ],
+        [
+          152.0,
+          80
+        ],
+        [
+          119.20000000000005,
+          230.20000000000005
+        ],
+        [
+          112.90000000000009,
+          217.4000000000001
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_enemies.png",
+      "generated_sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              47,
+              1170,
+              551,
+              309
+            ],
+            "pivot": [
+              323,
+              320.5238095238096
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              663,
+              1187,
+              310,
+              307
+            ],
+            "pivot": [
+              147,
+              308.5238095238096
+            ]
+          }
+        ],
+        "scale": 0.6517241379310345,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/wraith.png"
+        ],
+        "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "shardbreaker": {
-    "sheet": "assets/characters/bosses/shardbreaker.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/shardbreaker.png",
+    "layout": "actions18",
     "frames": [
       [
-        28,
-        50,
+        61,
+        16,
         257,
         248
       ],
       [
-        341,
-        50,
+        441,
+        16,
         257,
         248
       ],
       [
-        649,
-        59,
+        814,
+        20,
         271,
         240
       ],
       [
-        971,
-        50,
+        1203,
+        16,
         253,
         249
       ],
       [
-        23,
-        356,
+        1581,
+        13,
         257,
         255
       ],
       [
-        337,
-        361,
+        1954,
+        15,
         272,
         250
       ],
       [
-        634,
-        347,
+        47,
+        289,
         285,
         265
       ],
       [
-        926,
-        402,
+        413,
+        316,
         314,
         210
       ],
       [
-        31,
-        699,
+        821,
+        310,
         258,
         223
       ],
       [
-        312,
-        669,
+        1174,
+        295,
         311,
         253
       ],
       [
-        636,
-        703,
+        1556,
+        309,
         308,
         225
       ],
       [
-        986,
-        705,
+        1973,
+        312,
         234,
         218
       ],
       [
-        40,
-        1021,
+        64,
+        609,
         252,
         186
       ],
       [
-        313,
-        1077,
+        415,
+        628,
         310,
         148
       ],
       [
-        625,
-        965,
+        803,
+        575,
         293,
         254
       ],
       [
-        951,
-        996,
+        1187,
+        591,
         285,
         223
+      ],
+      [
+        1528,
+        573,
+        364,
+        258
+      ],
+      [
+        1963,
+        576,
+        253,
+        253
       ]
     ],
     "pivots": [
@@ -3338,6 +12384,14 @@ const DATA = {
       [
         154,
         222
+      ],
+      [
+        188.73015873015873,
+        247.95238095238096
+      ],
+      [
+        133.4126984126984,
+        249.25396825396825
       ]
     ],
     "base_height": 246,
@@ -3363,114 +12417,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/shardbreaker.png",
-      "sha256": "bc7d33ccae1d35d2aaf2ee5bbb2fa2eb722dd383b515bb0022ea0bf3607106b9"
+      "path": "assets/characters/bosses/actions/shardbreaker.png",
+      "sha256": "8d9c5f4af1f390780af85c73da7b08cafb819550395f739a3936d9e9cf07cb70"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        380,
+        281
+      ],
+      [
+        380,
+        0,
+        380,
+        281
+      ],
+      [
+        760,
+        0,
+        380,
+        281
+      ],
+      [
+        1140,
+        0,
+        380,
+        281
+      ],
+      [
+        1520,
+        0,
+        380,
+        281
+      ],
+      [
+        1900,
+        0,
+        380,
+        281
+      ],
+      [
+        0,
+        281,
+        380,
+        281
+      ],
+      [
+        380,
+        281,
+        380,
+        281
+      ],
+      [
+        760,
+        281,
+        380,
+        281
+      ],
+      [
+        1140,
+        281,
+        380,
+        281
+      ],
+      [
+        1520,
+        281,
+        380,
+        281
+      ],
+      [
+        1900,
+        281,
+        380,
+        281
+      ],
+      [
+        0,
+        562,
+        380,
+        281
+      ],
+      [
+        380,
+        562,
+        380,
+        281
+      ],
+      [
+        760,
+        562,
+        380,
+        281
+      ],
+      [
+        1140,
+        562,
+        380,
+        281
+      ],
+      [
+        1520,
+        562,
+        380,
+        281
+      ],
+      [
+        1900,
+        562,
+        380,
+        281
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 246,
+      "extents": [
+        [
+          137,
+          120
+        ],
+        [
+          136,
+          121
+        ],
+        [
+          141,
+          130
+        ],
+        [
+          134,
+          119
+        ],
+        [
+          141,
+          116
+        ],
+        [
+          140,
+          132
+        ],
+        [
+          156,
+          129
+        ],
+        [
+          169,
+          145
+        ],
+        [
+          137,
+          121
+        ],
+        [
+          168,
+          143
+        ],
+        [
+          154,
+          154
+        ],
+        [
+          119,
+          115
+        ],
+        [
+          125,
+          127
+        ],
+        [
+          160,
+          150
+        ],
+        [
+          165,
+          128
+        ],
+        [
+          154,
+          131
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/shardbreaker.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/shardbreaker.png",
+        "sha256": "bc7d33ccae1d35d2aaf2ee5bbb2fa2eb722dd383b515bb0022ea0bf3607106b9"
+      },
+      "original_frames": [
+        [
+          28,
+          50,
+          257,
+          248
+        ],
+        [
+          341,
+          50,
+          257,
+          248
+        ],
+        [
+          649,
+          59,
+          271,
+          240
+        ],
+        [
+          971,
+          50,
+          253,
+          249
+        ],
+        [
+          23,
+          356,
+          257,
+          255
+        ],
+        [
+          337,
+          361,
+          272,
+          250
+        ],
+        [
+          634,
+          347,
+          285,
+          265
+        ],
+        [
+          926,
+          402,
+          314,
+          210
+        ],
+        [
+          31,
+          699,
+          258,
+          223
+        ],
+        [
+          312,
+          669,
+          311,
+          253
+        ],
+        [
+          636,
+          703,
+          308,
+          225
+        ],
+        [
+          986,
+          705,
+          234,
+          218
+        ],
+        [
+          40,
+          1021,
+          252,
+          186
+        ],
+        [
+          313,
+          1077,
+          310,
+          148
+        ],
+        [
+          625,
+          965,
+          293,
+          254
+        ],
+        [
+          951,
+          996,
+          285,
+          223
+        ]
+      ],
+      "original_pivots": [
+        [
+          137,
+          247
+        ],
+        [
+          136,
+          247
+        ],
+        [
+          141,
+          239
+        ],
+        [
+          134,
+          248
+        ],
+        [
+          141,
+          254
+        ],
+        [
+          140,
+          249
+        ],
+        [
+          156,
+          264
+        ],
+        [
+          169,
+          209
+        ],
+        [
+          137,
+          222
+        ],
+        [
+          168,
+          252
+        ],
+        [
+          154,
+          224
+        ],
+        [
+          119,
+          217
+        ],
+        [
+          125,
+          185
+        ],
+        [
+          160,
+          147
+        ],
+        [
+          165,
+          253
+        ],
+        [
+          154,
+          222
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+      "generated_sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              30,
+              111,
+              559,
+              397
+            ],
+            "pivot": [
+              290,
+              381.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              610,
+              104,
+              389,
+              388
+            ],
+            "pivot": [
+              205,
+              383.0
+            ]
+          }
+        ],
+        "scale": 0.6507936507936508,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/bosses/shardbreaker.png"
+        ],
+        "sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "spore_matriarch": {
-    "sheet": "assets/characters/bosses/spore_matriarch.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/spore_matriarch.png",
+    "layout": "actions18",
     "frames": [
       [
-        82,
-        119,
+        69,
+        16,
         188,
         176
       ],
       [
-        386,
-        119,
+        396,
+        16,
         188,
         176
       ],
       [
-        701,
-        118,
+        719,
+        15,
         197,
         178
       ],
       [
-        998,
-        121,
+        1048,
+        17,
         192,
         174
       ],
       [
-        84,
-        408,
+        1375,
+        12,
         193,
         184
       ],
       [
-        391,
-        407,
+        1698,
+        11,
         200,
         187
       ],
       [
-        699,
-        406,
+        61,
+        219,
         204,
         189
       ],
       [
-        980,
-        410,
+        379,
+        221,
         222,
         184
       ],
       [
-        79,
-        690,
+        714,
+        217,
         206,
         193
       ],
       [
-        379,
-        700,
+        1038,
+        221,
         213,
         185
       ],
       [
-        693,
-        698,
+        1354,
+        219,
         234,
         189
       ],
       [
-        1004,
-        705,
+        1703,
+        225,
         191,
         177
       ],
       [
-        77,
-        1032,
+        64,
+        457,
         199,
         131
       ],
       [
-        374,
-        1060,
+        372,
+        473,
         237,
         98
       ],
       [
-        695,
-        982,
+        716,
+        430,
         203,
         184
       ],
       [
-        1003,
-        985,
+        1046,
+        432,
         197,
         181
+      ],
+      [
+        1316,
+        429,
+        311,
+        187
+      ],
+      [
+        1700,
+        432,
+        197,
+        180
       ]
     ],
     "pivots": [
@@ -3537,6 +13021,14 @@ const DATA = {
       [
         102,
         180
+      ],
+      [
+        204.7058823529412,
+        175.61609907120743
+      ],
+      [
+        98.58204334365325,
+        175.61609907120743
       ]
     ],
     "base_height": 174,
@@ -3562,114 +13054,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/spore_matriarch.png",
-      "sha256": "e63ec47a8b45f349f25a3b86597b65ede793b5446809d1ada342bca364c593b7"
+      "path": "assets/characters/bosses/actions/spore_matriarch.png",
+      "sha256": "2bc1026555d5e46d1d3632fb56ceace8a3db732f00b648bdef489a0cdca4beb9"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        327,
+        209
+      ],
+      [
+        327,
+        0,
+        327,
+        209
+      ],
+      [
+        654,
+        0,
+        327,
+        209
+      ],
+      [
+        981,
+        0,
+        327,
+        209
+      ],
+      [
+        1308,
+        0,
+        327,
+        209
+      ],
+      [
+        1635,
+        0,
+        327,
+        209
+      ],
+      [
+        0,
+        209,
+        327,
+        209
+      ],
+      [
+        327,
+        209,
+        327,
+        209
+      ],
+      [
+        654,
+        209,
+        327,
+        209
+      ],
+      [
+        981,
+        209,
+        327,
+        209
+      ],
+      [
+        1308,
+        209,
+        327,
+        209
+      ],
+      [
+        1635,
+        209,
+        327,
+        209
+      ],
+      [
+        0,
+        418,
+        327,
+        209
+      ],
+      [
+        327,
+        418,
+        327,
+        209
+      ],
+      [
+        654,
+        418,
+        327,
+        209
+      ],
+      [
+        981,
+        418,
+        327,
+        209
+      ],
+      [
+        1308,
+        418,
+        327,
+        209
+      ],
+      [
+        1635,
+        418,
+        327,
+        209
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 174,
+      "extents": [
+        [
+          94,
+          94
+        ],
+        [
+          94,
+          94
+        ],
+        [
+          99,
+          98
+        ],
+        [
+          103,
+          89
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          101,
+          103
+        ],
+        [
+          123,
+          99
+        ],
+        [
+          99,
+          107
+        ],
+        [
+          106,
+          107
+        ],
+        [
+          112,
+          122
+        ],
+        [
+          100,
+          91
+        ],
+        [
+          102,
+          97
+        ],
+        [
+          116,
+          121
+        ],
+        [
+          106,
+          97
+        ],
+        [
+          102,
+          95
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/spore_matriarch.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/spore_matriarch.png",
+        "sha256": "e63ec47a8b45f349f25a3b86597b65ede793b5446809d1ada342bca364c593b7"
+      },
+      "original_frames": [
+        [
+          82,
+          119,
+          188,
+          176
+        ],
+        [
+          386,
+          119,
+          188,
+          176
+        ],
+        [
+          701,
+          118,
+          197,
+          178
+        ],
+        [
+          998,
+          121,
+          192,
+          174
+        ],
+        [
+          84,
+          408,
+          193,
+          184
+        ],
+        [
+          391,
+          407,
+          200,
+          187
+        ],
+        [
+          699,
+          406,
+          204,
+          189
+        ],
+        [
+          980,
+          410,
+          222,
+          184
+        ],
+        [
+          79,
+          690,
+          206,
+          193
+        ],
+        [
+          379,
+          700,
+          213,
+          185
+        ],
+        [
+          693,
+          698,
+          234,
+          189
+        ],
+        [
+          1004,
+          705,
+          191,
+          177
+        ],
+        [
+          77,
+          1032,
+          199,
+          131
+        ],
+        [
+          374,
+          1060,
+          237,
+          98
+        ],
+        [
+          695,
+          982,
+          203,
+          184
+        ],
+        [
+          1003,
+          985,
+          197,
+          181
+        ]
+      ],
+      "original_pivots": [
+        [
+          94,
+          175
+        ],
+        [
+          94,
+          175
+        ],
+        [
+          99,
+          177
+        ],
+        [
+          103,
+          173
+        ],
+        [
+          96,
+          183
+        ],
+        [
+          100,
+          186
+        ],
+        [
+          101,
+          188
+        ],
+        [
+          123,
+          183
+        ],
+        [
+          99,
+          192
+        ],
+        [
+          106,
+          184
+        ],
+        [
+          112,
+          188
+        ],
+        [
+          100,
+          176
+        ],
+        [
+          102,
+          130
+        ],
+        [
+          116,
+          97
+        ],
+        [
+          106,
+          183
+        ],
+        [
+          102,
+          180
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+      "generated_sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              25,
+              603,
+              578,
+              348
+            ],
+            "pivot": [
+              380,
+              326.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              632,
+              605,
+              365,
+              334
+            ],
+            "pivot": [
+              183,
+              326.0
+            ]
+          }
+        ],
+        "scale": 0.5386996904024768,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/bosses/spore_matriarch.png"
+        ],
+        "sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "drowned_oracle": {
-    "sheet": "assets/characters/bosses/drowned_oracle.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/drowned_oracle.png",
+    "layout": "actions18",
     "frames": [
       [
-        64,
-        121,
+        41,
+        31,
         198,
         184
       ],
       [
-        372,
-        115,
+        316,
+        26,
         210,
         194
       ],
       [
-        674,
-        115,
+        601,
+        26,
         202,
         195
       ],
       [
-        988,
-        115,
+        873,
+        25,
         221,
         196
       ],
       [
-        66,
-        402,
+        1160,
+        28,
         209,
         190
       ],
       [
-        376,
-        403,
+        1435,
+        26,
         221,
         194
       ],
       [
-        700,
-        396,
+        55,
+        266,
         170,
         208
       ],
       [
-        968,
-        405,
+        296,
+        271,
         251,
         199
       ],
       [
-        65,
-        690,
+        594,
+        270,
         217,
         200
       ],
       [
-        393,
-        672,
+        883,
+        255,
         201,
         231
       ],
       [
-        653,
-        694,
+        1134,
+        268,
         260,
         205
       ],
       [
-        1008,
-        702,
+        1442,
+        277,
         206,
         186
       ],
       [
-        62,
-        1032,
+        28,
+        544,
         225,
         147
       ],
       [
-        362,
-        1091,
+        289,
+        571,
         265,
         93
       ],
       [
-        714,
-        979,
+        613,
+        516,
         178,
         202
       ],
       [
-        1022,
-        981,
+        891,
+        512,
         185,
         210
+      ],
+      [
+        1148,
+        523,
+        232,
+        188
+      ],
+      [
+        1472,
+        524,
+        146,
+        187
       ]
     ],
     "pivots": [
@@ -3736,6 +13658,14 @@ const DATA = {
       [
         88,
         209
+      ],
+      [
+        150.5929203539823,
+        176.36283185840708
+      ],
+      [
+        72.07522123893806,
+        184.0132743362832
       ]
     ],
     "base_height": 182,
@@ -3761,114 +13691,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/drowned_oracle.png",
-      "sha256": "499a76ee40339e808a6d92ce5f270d6173a17b2a501b1403124595b677d80488"
+      "path": "assets/characters/bosses/actions/drowned_oracle.png",
+      "sha256": "af81dd0c5e058d221e259925640d2013030a251e2ade4419ea8affc8985a62f0"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        281,
+        247
+      ],
+      [
+        281,
+        0,
+        281,
+        247
+      ],
+      [
+        562,
+        0,
+        281,
+        247
+      ],
+      [
+        843,
+        0,
+        281,
+        247
+      ],
+      [
+        1124,
+        0,
+        281,
+        247
+      ],
+      [
+        1405,
+        0,
+        281,
+        247
+      ],
+      [
+        0,
+        247,
+        281,
+        247
+      ],
+      [
+        281,
+        247,
+        281,
+        247
+      ],
+      [
+        562,
+        247,
+        281,
+        247
+      ],
+      [
+        843,
+        247,
+        281,
+        247
+      ],
+      [
+        1124,
+        247,
+        281,
+        247
+      ],
+      [
+        1405,
+        247,
+        281,
+        247
+      ],
+      [
+        0,
+        494,
+        281,
+        247
+      ],
+      [
+        281,
+        494,
+        281,
+        247
+      ],
+      [
+        562,
+        494,
+        281,
+        247
+      ],
+      [
+        843,
+        494,
+        281,
+        247
+      ],
+      [
+        1124,
+        494,
+        281,
+        247
+      ],
+      [
+        1405,
+        494,
+        281,
+        247
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 182,
+      "extents": [
+        [
+          99,
+          99
+        ],
+        [
+          106,
+          104
+        ],
+        [
+          106,
+          96
+        ],
+        [
+          112,
+          109
+        ],
+        [
+          101,
+          108
+        ],
+        [
+          107,
+          114
+        ],
+        [
+          93,
+          77
+        ],
+        [
+          142,
+          109
+        ],
+        [
+          106,
+          111
+        ],
+        [
+          93,
+          108
+        ],
+        [
+          137,
+          123
+        ],
+        [
+          102,
+          104
+        ],
+        [
+          111,
+          114
+        ],
+        [
+          128,
+          137
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          88,
+          97
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/drowned_oracle.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/drowned_oracle.png",
+        "sha256": "499a76ee40339e808a6d92ce5f270d6173a17b2a501b1403124595b677d80488"
+      },
+      "original_frames": [
+        [
+          64,
+          121,
+          198,
+          184
+        ],
+        [
+          372,
+          115,
+          210,
+          194
+        ],
+        [
+          674,
+          115,
+          202,
+          195
+        ],
+        [
+          988,
+          115,
+          221,
+          196
+        ],
+        [
+          66,
+          402,
+          209,
+          190
+        ],
+        [
+          376,
+          403,
+          221,
+          194
+        ],
+        [
+          700,
+          396,
+          170,
+          208
+        ],
+        [
+          968,
+          405,
+          251,
+          199
+        ],
+        [
+          65,
+          690,
+          217,
+          200
+        ],
+        [
+          393,
+          672,
+          201,
+          231
+        ],
+        [
+          653,
+          694,
+          260,
+          205
+        ],
+        [
+          1008,
+          702,
+          206,
+          186
+        ],
+        [
+          62,
+          1032,
+          225,
+          147
+        ],
+        [
+          362,
+          1091,
+          265,
+          93
+        ],
+        [
+          714,
+          979,
+          178,
+          202
+        ],
+        [
+          1022,
+          981,
+          185,
+          210
+        ]
+      ],
+      "original_pivots": [
+        [
+          99,
+          183
+        ],
+        [
+          106,
+          193
+        ],
+        [
+          106,
+          194
+        ],
+        [
+          112,
+          195
+        ],
+        [
+          101,
+          189
+        ],
+        [
+          107,
+          193
+        ],
+        [
+          93,
+          207
+        ],
+        [
+          142,
+          198
+        ],
+        [
+          106,
+          199
+        ],
+        [
+          93,
+          230
+        ],
+        [
+          137,
+          204
+        ],
+        [
+          102,
+          185
+        ],
+        [
+          111,
+          146
+        ],
+        [
+          128,
+          92
+        ],
+        [
+          88,
+          201
+        ],
+        [
+          88,
+          209
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+      "generated_sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              24,
+              1022,
+              575,
+              467
+            ],
+            "pivot": [
+              374,
+              438.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              633,
+              1022,
+              363,
+              465
+            ],
+            "pivot": [
+              179,
+              457.0
+            ]
+          }
+        ],
+        "scale": 0.4026548672566372,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/bosses/drowned_oracle.png"
+        ],
+        "sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "echo_queen": {
-    "sheet": "assets/characters/bosses/echo_queen.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/echo_queen.png",
+    "layout": "actions18",
     "frames": [
       [
-        70,
-        114,
+        47,
+        10,
         201,
         158
       ],
       [
-        366,
-        114,
+        334,
+        10,
         216,
         158
       ],
       [
-        660,
-        141,
+        620,
+        24,
         234,
         131
       ],
       [
-        974,
-        154,
+        913,
+        32,
         239,
         114
       ],
       [
-        51,
-        465,
+        1199,
+        37,
         256,
         104
       ],
       [
-        354,
-        457,
+        1491,
+        32,
         263,
         114
       ],
       [
-        679,
-        432,
+        46,
+        196,
         203,
         144
       ],
       [
-        977,
-        433,
+        326,
+        198,
         233,
         140
       ],
       [
-        52,
-        740,
+        623,
+        200,
         229,
         136
       ],
       [
-        368,
-        714,
+        924,
+        187,
         216,
         163
       ],
       [
-        637,
-        723,
+        1188,
+        191,
         279,
         154
       ],
       [
-        996,
-        750,
+        1516,
+        206,
         212,
         124
       ],
       [
-        57,
-        1068,
+        39,
+        400,
         216,
         95
       ],
       [
-        344,
-        1098,
+        310,
+        414,
         264,
         67
       ],
       [
-        650,
-        1023,
+        604,
+        376,
         267,
         142
       ],
       [
-        977,
-        1016,
+        921,
+        369,
         223,
         157
+      ],
+      [
+        1201,
+        366,
+        252,
+        163
+      ],
+      [
+        1523,
+        367,
+        199,
+        161
       ]
     ],
     "pivots": [
@@ -3935,6 +14295,14 @@ const DATA = {
       [
         123,
         156
+      ],
+      [
+        147.04054054054052,
+        167.2162162162162
+      ],
+      [
+        108.04054054054053,
+        165.1081081081081
       ]
     ],
     "base_height": 156,
@@ -3960,114 +14328,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/echo_queen.png",
-      "sha256": "e22d8316adb7a672dd2542a6468c476c42ca376f7916ddf55886fd29a838a9d5"
+      "path": "assets/characters/bosses/actions/echo_queen.png",
+      "sha256": "cf931538f6556dc65027baead26a48dddb9abafbdf9f70955a4d7ebc1f48c55a"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        295,
+        179
+      ],
+      [
+        295,
+        0,
+        295,
+        179
+      ],
+      [
+        590,
+        0,
+        295,
+        179
+      ],
+      [
+        885,
+        0,
+        295,
+        179
+      ],
+      [
+        1180,
+        0,
+        295,
+        179
+      ],
+      [
+        1475,
+        0,
+        295,
+        179
+      ],
+      [
+        0,
+        179,
+        295,
+        179
+      ],
+      [
+        295,
+        179,
+        295,
+        179
+      ],
+      [
+        590,
+        179,
+        295,
+        179
+      ],
+      [
+        885,
+        179,
+        295,
+        179
+      ],
+      [
+        1180,
+        179,
+        295,
+        179
+      ],
+      [
+        1475,
+        179,
+        295,
+        179
+      ],
+      [
+        0,
+        358,
+        295,
+        179
+      ],
+      [
+        295,
+        358,
+        295,
+        179
+      ],
+      [
+        590,
+        358,
+        295,
+        179
+      ],
+      [
+        885,
+        358,
+        295,
+        179
+      ],
+      [
+        1180,
+        358,
+        295,
+        179
+      ],
+      [
+        1475,
+        358,
+        295,
+        179
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 156,
+      "extents": [
+        [
+          88,
+          113
+        ],
+        [
+          98,
+          118
+        ],
+        [
+          112,
+          122
+        ],
+        [
+          126,
+          113
+        ],
+        [
+          120,
+          136
+        ],
+        [
+          122,
+          141
+        ],
+        [
+          97,
+          106
+        ],
+        [
+          129,
+          104
+        ],
+        [
+          110,
+          119
+        ],
+        [
+          106,
+          110
+        ],
+        [
+          137,
+          142
+        ],
+        [
+          113,
+          99
+        ],
+        [
+          102,
+          114
+        ],
+        [
+          136,
+          128
+        ],
+        [
+          126,
+          141
+        ],
+        [
+          123,
+          100
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/echo_queen.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/echo_queen.png",
+        "sha256": "e22d8316adb7a672dd2542a6468c476c42ca376f7916ddf55886fd29a838a9d5"
+      },
+      "original_frames": [
+        [
+          70,
+          114,
+          201,
+          158
+        ],
+        [
+          366,
+          114,
+          216,
+          158
+        ],
+        [
+          660,
+          141,
+          234,
+          131
+        ],
+        [
+          974,
+          154,
+          239,
+          114
+        ],
+        [
+          51,
+          465,
+          256,
+          104
+        ],
+        [
+          354,
+          457,
+          263,
+          114
+        ],
+        [
+          679,
+          432,
+          203,
+          144
+        ],
+        [
+          977,
+          433,
+          233,
+          140
+        ],
+        [
+          52,
+          740,
+          229,
+          136
+        ],
+        [
+          368,
+          714,
+          216,
+          163
+        ],
+        [
+          637,
+          723,
+          279,
+          154
+        ],
+        [
+          996,
+          750,
+          212,
+          124
+        ],
+        [
+          57,
+          1068,
+          216,
+          95
+        ],
+        [
+          344,
+          1098,
+          264,
+          67
+        ],
+        [
+          650,
+          1023,
+          267,
+          142
+        ],
+        [
+          977,
+          1016,
+          223,
+          157
+        ]
+      ],
+      "original_pivots": [
+        [
+          88,
+          165
+        ],
+        [
+          98,
+          165
+        ],
+        [
+          112,
+          138
+        ],
+        [
+          126,
+          121
+        ],
+        [
+          120,
+          113
+        ],
+        [
+          122,
+          121
+        ],
+        [
+          97,
+          143
+        ],
+        [
+          129,
+          139
+        ],
+        [
+          110,
+          135
+        ],
+        [
+          106,
+          162
+        ],
+        [
+          137,
+          153
+        ],
+        [
+          113,
+          123
+        ],
+        [
+          102,
+          94
+        ],
+        [
+          136,
+          66
+        ],
+        [
+          126,
+          141
+        ],
+        [
+          123,
+          156
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+      "generated_sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              51,
+              160,
+              478,
+              310
+            ],
+            "pivot": [
+              279,
+              317.28205128205127
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              615,
+              166,
+              377,
+              305
+            ],
+            "pivot": [
+              205,
+              313.28205128205127
+            ]
+          }
+        ],
+        "scale": 0.527027027027027,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/bosses/echo_queen.png"
+        ],
+        "sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "lantern_warden": {
-    "sheet": "assets/characters/bosses/lantern_warden.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/lantern_warden.png",
+    "layout": "actions18",
     "frames": [
       [
-        32,
-        23,
+        58,
+        16,
         311,
         240
       ],
       [
-        384,
-        23,
+        484,
+        16,
         316,
         239
       ],
       [
-        752,
-        23,
+        910,
+        16,
         319,
         240
       ],
       [
-        1108,
-        25,
+        1334,
+        17,
         327,
         238
       ],
       [
-        25,
-        293,
+        1770,
+        15,
         311,
         241
       ],
       [
-        376,
-        293,
+        2188,
+        15,
         331,
         241
       ],
       [
-        754,
-        287,
+        61,
+        284,
         306,
         247
       ],
       [
-        1076,
-        328,
+        462,
+        305,
         360,
         206
       ],
       [
-        25,
-        577,
+        905,
+        299,
         330,
         217
       ],
       [
-        462,
-        562,
+        1386,
+        289,
         223,
         237
       ],
       [
-        705,
-        570,
+        1720,
+        295,
         412,
         226
       ],
       [
-        1137,
-        579,
+        2204,
+        301,
         299,
         214
       ],
       [
-        26,
-        854,
+        66,
+        586,
         296,
         187
       ],
       [
-        372,
-        926,
+        462,
+        614,
         360,
         132
       ],
       [
-        776,
-        811,
+        929,
+        562,
         282,
         236
       ],
       [
-        1112,
-        809,
+        1337,
+        556,
         321,
         247
+      ],
+      [
+        1739,
+        575,
+        374,
+        209
+      ],
+      [
+        2222,
+        552,
+        264,
+        256
       ]
     ],
     "pivots": [
@@ -4134,6 +14932,14 @@ const DATA = {
       [
         173,
         246
+      ],
+      [
+        241.89100817438694,
+        199.0899182561308
+      ],
+      [
+        133.59128065395095,
+        253.5640326975477
       ]
     ],
     "base_height": 238,
@@ -4159,114 +14965,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/lantern_warden.png",
-      "sha256": "1a9a03e0d8c6a212d3f5530888d51085e613bb59389e7ebb98889d8783ded3c4"
+      "path": "assets/characters/bosses/actions/lantern_warden.png",
+      "sha256": "150ddf5dc45c7f533a1fffb902234e2c5f855f8898c561d393f3d56093093d78"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        428,
+        272
+      ],
+      [
+        428,
+        0,
+        428,
+        272
+      ],
+      [
+        856,
+        0,
+        428,
+        272
+      ],
+      [
+        1284,
+        0,
+        428,
+        272
+      ],
+      [
+        1712,
+        0,
+        428,
+        272
+      ],
+      [
+        2140,
+        0,
+        428,
+        272
+      ],
+      [
+        0,
+        272,
+        428,
+        272
+      ],
+      [
+        428,
+        272,
+        428,
+        272
+      ],
+      [
+        856,
+        272,
+        428,
+        272
+      ],
+      [
+        1284,
+        272,
+        428,
+        272
+      ],
+      [
+        1712,
+        272,
+        428,
+        272
+      ],
+      [
+        2140,
+        272,
+        428,
+        272
+      ],
+      [
+        0,
+        544,
+        428,
+        272
+      ],
+      [
+        428,
+        544,
+        428,
+        272
+      ],
+      [
+        856,
+        544,
+        428,
+        272
+      ],
+      [
+        1284,
+        544,
+        428,
+        272
+      ],
+      [
+        1712,
+        544,
+        428,
+        272
+      ],
+      [
+        2140,
+        544,
+        428,
+        272
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 238,
+      "extents": [
+        [
+          179,
+          132
+        ],
+        [
+          181,
+          135
+        ],
+        [
+          179,
+          140
+        ],
+        [
+          182,
+          145
+        ],
+        [
+          183,
+          128
+        ],
+        [
+          188,
+          143
+        ],
+        [
+          167,
+          139
+        ],
+        [
+          244,
+          116
+        ],
+        [
+          184,
+          146
+        ],
+        [
+          93,
+          130
+        ],
+        [
+          226,
+          186
+        ],
+        [
+          164,
+          135
+        ],
+        [
+          158,
+          138
+        ],
+        [
+          177,
+          183
+        ],
+        [
+          152,
+          130
+        ],
+        [
+          173,
+          148
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/lantern_warden.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/lantern_warden.png",
+        "sha256": "1a9a03e0d8c6a212d3f5530888d51085e613bb59389e7ebb98889d8783ded3c4"
+      },
+      "original_frames": [
+        [
+          32,
+          23,
+          311,
+          240
+        ],
+        [
+          384,
+          23,
+          316,
+          239
+        ],
+        [
+          752,
+          23,
+          319,
+          240
+        ],
+        [
+          1108,
+          25,
+          327,
+          238
+        ],
+        [
+          25,
+          293,
+          311,
+          241
+        ],
+        [
+          376,
+          293,
+          331,
+          241
+        ],
+        [
+          754,
+          287,
+          306,
+          247
+        ],
+        [
+          1076,
+          328,
+          360,
+          206
+        ],
+        [
+          25,
+          577,
+          330,
+          217
+        ],
+        [
+          462,
+          562,
+          223,
+          237
+        ],
+        [
+          705,
+          570,
+          412,
+          226
+        ],
+        [
+          1137,
+          579,
+          299,
+          214
+        ],
+        [
+          26,
+          854,
+          296,
+          187
+        ],
+        [
+          372,
+          926,
+          360,
+          132
+        ],
+        [
+          776,
+          811,
+          282,
+          236
+        ],
+        [
+          1112,
+          809,
+          321,
+          247
+        ]
+      ],
+      "original_pivots": [
+        [
+          179,
+          239
+        ],
+        [
+          181,
+          238
+        ],
+        [
+          179,
+          239
+        ],
+        [
+          182,
+          237
+        ],
+        [
+          183,
+          240
+        ],
+        [
+          188,
+          240
+        ],
+        [
+          167,
+          246
+        ],
+        [
+          244,
+          205
+        ],
+        [
+          184,
+          216
+        ],
+        [
+          93,
+          236
+        ],
+        [
+          226,
+          225
+        ],
+        [
+          164,
+          213
+        ],
+        [
+          158,
+          186
+        ],
+        [
+          177,
+          131
+        ],
+        [
+          152,
+          235
+        ],
+        [
+          173,
+          246
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+      "generated_sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              12,
+              651,
+              577,
+              323
+            ],
+            "pivot": [
+              373,
+              307.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              609,
+              569,
+              407,
+              394
+            ],
+            "pivot": [
+              206,
+              391.0
+            ]
+          }
+        ],
+        "scale": 0.6485013623978202,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/bosses/lantern_warden.png"
+        ],
+        "sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "crystal_regent": {
-    "sheet": "assets/characters/bosses/crystal_regent.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/crystal_regent.png",
+    "layout": "actions18",
     "frames": [
       [
-        76,
-        118,
+        70,
+        34,
         185,
         176
       ],
       [
-        385,
-        119,
+        396,
+        35,
         186,
         175
       ],
       [
-        677,
-        120,
+        715,
+        35,
         199,
         174
       ],
       [
-        984,
-        124,
+        1040,
+        37,
         201,
         171
       ],
       [
-        71,
-        404,
+        1363,
+        33,
         208,
         179
       ],
       [
-        385,
-        404,
+        1689,
+        33,
         207,
         179
       ],
       [
-        706,
-        403,
+        76,
+        275,
         174,
         184
       ],
       [
-        968,
-        441,
+        370,
+        295,
         238,
         144
       ],
       [
-        70,
-        703,
+        711,
+        286,
         207,
         163
       ],
       [
-        377,
-        689,
+        1033,
+        279,
         215,
         176
       ],
       [
-        666,
-        690,
+        1357,
+        278,
         219,
         179
       ],
       [
-        996,
-        698,
+        1692,
+        282,
         201,
         170
       ],
       [
-        68,
-        1027,
+        60,
+        547,
         205,
         131
       ],
       [
-        371,
-        1100,
+        369,
+        577,
         240,
         70
       ],
       [
-        716,
-        941,
+        728,
+        502,
         173,
         220
       ],
       [
-        991,
-        981,
+        1037,
+        521,
         207,
         182
+      ],
+      [
+        1312,
+        514,
+        310,
+        197
+      ],
+      [
+        1695,
+        498,
+        195,
+        229
       ]
     ],
     "pivots": [
@@ -4333,6 +15569,14 @@ const DATA = {
       [
         109,
         181
+      ],
+      [
+        202.7289719626168,
+        192.42990654205605
+      ],
+      [
+        96.48598130841121,
+        223.86915887850466
       ]
     ],
     "base_height": 174,
@@ -4358,114 +15602,544 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "7.0.0",
       "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
-      "path": "bonekeep/assets/animations/v7/crystal_regent.png",
-      "sha256": "28401f3b339d89679a4fd64eaf35d28e8a89822c72c0b186f7a37cd809c7f3bb"
+      "path": "assets/characters/bosses/actions/crystal_regent.png",
+      "sha256": "d57cd5462f146ce8459bf75d07e694b9cea242a9560c922fdfbaaa7c5a06ab33"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        326,
+        245
+      ],
+      [
+        326,
+        0,
+        326,
+        245
+      ],
+      [
+        652,
+        0,
+        326,
+        245
+      ],
+      [
+        978,
+        0,
+        326,
+        245
+      ],
+      [
+        1304,
+        0,
+        326,
+        245
+      ],
+      [
+        1630,
+        0,
+        326,
+        245
+      ],
+      [
+        0,
+        245,
+        326,
+        245
+      ],
+      [
+        326,
+        245,
+        326,
+        245
+      ],
+      [
+        652,
+        245,
+        326,
+        245
+      ],
+      [
+        978,
+        245,
+        326,
+        245
+      ],
+      [
+        1304,
+        245,
+        326,
+        245
+      ],
+      [
+        1630,
+        245,
+        326,
+        245
+      ],
+      [
+        0,
+        490,
+        326,
+        245
+      ],
+      [
+        326,
+        490,
+        326,
+        245
+      ],
+      [
+        652,
+        490,
+        326,
+        245
+      ],
+      [
+        978,
+        490,
+        326,
+        245
+      ],
+      [
+        1304,
+        490,
+        326,
+        245
+      ],
+      [
+        1630,
+        490,
+        326,
+        245
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 174,
+      "extents": [
+        [
+          107,
+          78
+        ],
+        [
+          100,
+          86
+        ],
+        [
+          102,
+          97
+        ],
+        [
+          116,
+          85
+        ],
+        [
+          113,
+          95
+        ],
+        [
+          105,
+          102
+        ],
+        [
+          84,
+          90
+        ],
+        [
+          155,
+          83
+        ],
+        [
+          117,
+          90
+        ],
+        [
+          111,
+          104
+        ],
+        [
+          117,
+          102
+        ],
+        [
+          124,
+          77
+        ],
+        [
+          112,
+          93
+        ],
+        [
+          119,
+          121
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          109,
+          98
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/crystal_regent.png",
+      "original_source": {
+        "release": "7.0.0",
+        "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
+        "path": "bonekeep/assets/animations/v7/crystal_regent.png",
+        "sha256": "28401f3b339d89679a4fd64eaf35d28e8a89822c72c0b186f7a37cd809c7f3bb"
+      },
+      "original_frames": [
+        [
+          76,
+          118,
+          185,
+          176
+        ],
+        [
+          385,
+          119,
+          186,
+          175
+        ],
+        [
+          677,
+          120,
+          199,
+          174
+        ],
+        [
+          984,
+          124,
+          201,
+          171
+        ],
+        [
+          71,
+          404,
+          208,
+          179
+        ],
+        [
+          385,
+          404,
+          207,
+          179
+        ],
+        [
+          706,
+          403,
+          174,
+          184
+        ],
+        [
+          968,
+          441,
+          238,
+          144
+        ],
+        [
+          70,
+          703,
+          207,
+          163
+        ],
+        [
+          377,
+          689,
+          215,
+          176
+        ],
+        [
+          666,
+          690,
+          219,
+          179
+        ],
+        [
+          996,
+          698,
+          201,
+          170
+        ],
+        [
+          68,
+          1027,
+          205,
+          131
+        ],
+        [
+          371,
+          1100,
+          240,
+          70
+        ],
+        [
+          716,
+          941,
+          173,
+          220
+        ],
+        [
+          991,
+          981,
+          207,
+          182
+        ]
+      ],
+      "original_pivots": [
+        [
+          107,
+          175
+        ],
+        [
+          100,
+          174
+        ],
+        [
+          102,
+          173
+        ],
+        [
+          116,
+          170
+        ],
+        [
+          113,
+          178
+        ],
+        [
+          105,
+          178
+        ],
+        [
+          84,
+          183
+        ],
+        [
+          155,
+          143
+        ],
+        [
+          117,
+          162
+        ],
+        [
+          111,
+          175
+        ],
+        [
+          117,
+          178
+        ],
+        [
+          124,
+          169
+        ],
+        [
+          112,
+          130
+        ],
+        [
+          119,
+          69
+        ],
+        [
+          86,
+          219
+        ],
+        [
+          109,
+          181
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+      "generated_sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              26,
+              1105,
+              572,
+              363
+            ],
+            "pivot": [
+              374,
+              355.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              647,
+              1047,
+              360,
+              422
+            ],
+            "pivot": [
+              178,
+              413.0
+            ]
+          }
+        ],
+        "scale": 0.5420560747663551,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/bosses/crystal_regent.png"
+        ],
+        "sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "samurai": {
-    "sheet": "assets/characters/heroes/samurai.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/samurai.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        9,
+        75,
+        58,
         314,
         305
       ],
       [
-        314,
-        24,
+        541,
+        66,
         313,
         290
       ],
       [
-        640,
-        25,
+        1012,
+        66,
         300,
         289
       ],
       [
-        940,
-        11,
+        1480,
+        59,
         294,
         303
       ],
       [
-        15,
-        314,
+        1944,
+        54,
         297,
         313
       ],
       [
-        314,
-        314,
-        313,
-        301
+        2347,
+        53,
+        420,
+        315
       ],
       [
-        627,
-        314,
-        313,
-        313
+        56,
+        435,
+        352,
+        396
       ],
       [
-        940,
-        314,
-        300,
-        313
+        510,
+        430,
+        374,
+        406
       ],
       [
-        0,
-        627,
-        314,
-        313
+        938,
+        440,
+        449,
+        386
       ],
       [
-        314,
-        632,
-        313,
-        308
+        1465,
+        453,
+        325,
+        360
       ],
       [
-        627,
-        628,
-        313,
-        312
+        1902,
+        461,
+        380,
+        343
       ],
       [
-        940,
-        642,
-        313,
-        298
+        2374,
+        471,
+        367,
+        324
       ],
       [
-        13,
-        940,
-        301,
-        286
+        114,
+        880,
+        236,
+        350
       ],
       [
-        314,
-        940,
-        313,
-        314
+        505,
+        859,
+        385,
+        391
       ],
       [
-        627,
-        940,
-        313,
-        314
+        954,
+        903,
+        417,
+        304
       ],
       [
-        940,
-        940,
-        314,
-        314
+        1456,
+        887,
+        342,
+        336
+      ],
+      [
+        1974,
+        918,
+        236,
+        274
+      ],
+      [
+        2438,
+        917,
+        238,
+        276
       ]
     ],
     "pivots": [
@@ -4490,48 +16164,56 @@ const DATA = {
         312
       ],
       [
-        156.5,
-        300
+        159.20000000000002,
+        298.2
       ],
       [
-        156.5,
-        312
+        123.2,
+        363.8
       ],
       [
-        157.0,
-        312
+        208.0,
+        321.40000000000003
       ],
       [
-        157.0,
-        312
+        173.2,
+        342.51998399999997
       ],
       [
-        156.5,
-        307
+        202.07999999999998,
+        317.759984
       ],
       [
-        156.5,
-        311
+        197.60000000000002,
+        363.40000000000003
       ],
       [
-        157.0,
-        297
+        192.8,
+        327.40000000000003
       ],
       [
-        144.0,
-        285
+        117.60000000000001,
+        350.20000000000005
       ],
       [
-        156.5,
-        313
+        159.60000000000002,
+        327.0
       ],
       [
-        156.5,
-        313
+        144.8,
+        303.8
       ],
       [
-        157.0,
-        313
+        167.20000000000002,
+        323.0
+      ],
+      [
+        130.33324160588205,
+        279.9258469742992
+      ],
+      [
+        127.67965383334446,
+        281.8603515421142
       ]
     ],
     "base_height": 305,
@@ -4543,7 +16225,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -4560,116 +16244,760 @@ const DATA = {
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/samurai.png",
+      "path": "assets/characters/heroes/actions/samurai.png",
       "generator": "OpenAI image generation",
-      "sha256": "2aef4fc6a4fe4d92858412b8855863a4ba80b51e5627535da5ad089fbb8d4567"
+      "sha256": "5ae976f3d82a0aa0c94fd5a9afe543f14f57749d8f5581e1713535883ff7ebb8"
     },
     "portrait": [
       94,
       28,
       135,
       216
-    ]
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        465,
+        422
+      ],
+      [
+        465,
+        0,
+        465,
+        422
+      ],
+      [
+        930,
+        0,
+        465,
+        422
+      ],
+      [
+        1395,
+        0,
+        465,
+        422
+      ],
+      [
+        1860,
+        0,
+        465,
+        422
+      ],
+      [
+        2325,
+        0,
+        465,
+        422
+      ],
+      [
+        0,
+        422,
+        465,
+        422
+      ],
+      [
+        465,
+        422,
+        465,
+        422
+      ],
+      [
+        930,
+        422,
+        465,
+        422
+      ],
+      [
+        1395,
+        422,
+        465,
+        422
+      ],
+      [
+        1860,
+        422,
+        465,
+        422
+      ],
+      [
+        2325,
+        422,
+        465,
+        422
+      ],
+      [
+        0,
+        844,
+        465,
+        422
+      ],
+      [
+        465,
+        844,
+        465,
+        422
+      ],
+      [
+        930,
+        844,
+        465,
+        422
+      ],
+      [
+        1395,
+        844,
+        465,
+        422
+      ],
+      [
+        1860,
+        844,
+        465,
+        422
+      ],
+      [
+        2325,
+        844,
+        465,
+        422
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "base_height": 305,
+      "extents": [
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          143.5,
+          156.5
+        ],
+        [
+          157.0,
+          137.0
+        ],
+        [
+          142.0,
+          155.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          143.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          156.0
+        ],
+        [
+          144.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/samurai.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/samurai.png",
+        "generator": "OpenAI image generation",
+        "sha256": "2aef4fc6a4fe4d92858412b8855863a4ba80b51e5627535da5ad089fbb8d4567"
+      },
+      "original_frames": [
+        [
+          0,
+          9,
+          314,
+          305
+        ],
+        [
+          314,
+          24,
+          313,
+          290
+        ],
+        [
+          640,
+          25,
+          300,
+          289
+        ],
+        [
+          940,
+          11,
+          294,
+          303
+        ],
+        [
+          15,
+          314,
+          297,
+          313
+        ],
+        [
+          314,
+          314,
+          313,
+          301
+        ],
+        [
+          627,
+          314,
+          313,
+          313
+        ],
+        [
+          940,
+          314,
+          300,
+          313
+        ],
+        [
+          0,
+          627,
+          314,
+          313
+        ],
+        [
+          314,
+          632,
+          313,
+          308
+        ],
+        [
+          627,
+          628,
+          313,
+          312
+        ],
+        [
+          940,
+          642,
+          313,
+          298
+        ],
+        [
+          13,
+          940,
+          301,
+          286
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          940,
+          314,
+          314
+        ]
+      ],
+      "original_pivots": [
+        [
+          157.0,
+          304
+        ],
+        [
+          156.5,
+          289
+        ],
+        [
+          143.5,
+          288
+        ],
+        [
+          157.0,
+          302
+        ],
+        [
+          142.0,
+          312
+        ],
+        [
+          156.5,
+          300
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          307
+        ],
+        [
+          156.5,
+          311
+        ],
+        [
+          157.0,
+          297
+        ],
+        [
+          144.0,
+          285
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          313
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/samurai.png",
+      "generated_sha256": "527e73e33ec8e203e277d4167040c8c1fd1b3458ba550fd2c6b56ef277dc50bd",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/samurai.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              143,
+              103,
+              611,
+              709
+            ],
+            "pivot": [
+              336.864652,
+              723.507847
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              957,
+              100,
+              614,
+              714
+            ],
+            "pivot": [
+              330.00608,
+              728.507847
+            ]
+          }
+        ],
+        "scale": 0.386900913563,
+        "sha256": "527e73e33ec8e203e277d4167040c8c1fd1b3458ba550fd2c6b56ef277dc50bd",
+        "reference": "assets/characters/heroes/samurai.png",
+        "generator": "image_gen",
+        "generation_source": "exec-820a05d2-2e68-4867-96ab-592eddcb8280.png",
+        "reference_sha256": "2aef4fc6a4fe4d92858412b8855863a4ba80b51e5627535da5ad089fbb8d4567",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.4160224877020379,
+            "uniform_body_scale_correction": 0.93,
+            "reference_body_centroid_offset_x": 8.332378,
+            "reference_visible_foot_gap_y": 6.0,
+            "generated_pivots_before_review": [
+              [
+                437.0,
+                708
+              ],
+              [
+                421.0,
+                713
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/crops/samurai_0.png",
+          "crop": [
+            512,
+            0,
+            537,
+            512
+          ],
+          "pivot": [
+            210,
+            463.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "1d96ae62ae28bbadb09d38c7359774b2262e2e7c51535fe530ebe51863b185ac"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/samurai_0.png",
+          "crop": [
+            1049,
+            0,
+            487,
+            512
+          ],
+          "pivot": [
+            186,
+            463.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "1d96ae62ae28bbadb09d38c7359774b2262e2e7c51535fe530ebe51863b185ac"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/crops/samurai_0.png",
+          "crop": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            260,
+            406.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "1d96ae62ae28bbadb09d38c7359774b2262e2e7c51535fe530ebe51863b185ac"
+        },
+        "10": {
+          "path": "art_source/animation_repairs/crops/samurai_1.png",
+          "crop": [
+            0,
+            0,
+            512,
+            520
+          ],
+          "pivot": [
+            280,
+            508.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+        },
+        "11": {
+          "path": "art_source/animation_repairs/crops/samurai_1.png",
+          "crop": [
+            512,
+            0,
+            512,
+            520
+          ],
+          "pivot": [
+            288,
+            523.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/crops/samurai_1.png",
+          "crop": [
+            1024,
+            0,
+            512,
+            520
+          ],
+          "pivot": [
+            251,
+            500.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/crops/samurai_1.png",
+          "crop": [
+            0,
+            520,
+            529,
+            504
+          ],
+          "pivot": [
+            247,
+            423.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/samurai_1.png",
+          "crop": [
+            529,
+            520,
+            565,
+            504
+          ],
+          "pivot": [
+            225,
+            426.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/samurai_1.png",
+          "crop": [
+            1094,
+            520,
+            442,
+            504
+          ],
+          "pivot": [
+            210,
+            424.75
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/crops/samurai_extra.png",
+          "crop": [
+            0,
+            0,
+            1029,
+            887
+          ],
+          "pivot": [
+            415,
+            780.5833
+          ],
+          "scale": 0.48,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "20290328fcaff3ecccf5d1087b4392ad2eb399c583a85c5a8a0416eb6ad7da4e"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/samurai_extra.png",
+          "crop": [
+            1029,
+            0,
+            745,
+            887
+          ],
+          "pivot": [
+            441,
+            780.5833
+          ],
+          "scale": 0.48,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 7,
+          "sha256": "20290328fcaff3ecccf5d1087b4392ad2eb399c583a85c5a8a0416eb6ad7da4e"
+        }
+      }
+    }
   },
   "frost_mage": {
-    "sheet": "assets/characters/heroes/frost_mage.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/frost_mage.png",
+    "layout": "actions18",
     "frames": [
       [
-        25,
-        19,
+        119,
+        63,
         279,
         295
       ],
       [
-        314,
-        31,
+        620,
+        69,
         313,
         283
       ],
       [
-        628,
-        17,
+        1139,
+        62,
         312,
         297
       ],
       [
-        940,
-        17,
+        1671,
+        62,
         284,
         297
       ],
       [
-        13,
-        314,
-        301,
-        313
+        2128,
+        15,
+        405,
+        391
       ],
       [
-        314,
-        314,
-        313,
-        313
+        2624,
+        17,
+        450,
+        388
       ],
       [
-        627,
-        314,
-        313,
-        313
+        82,
+        437,
+        353,
+        391
       ],
       [
-        940,
-        314,
-        314,
-        313
-      ],
-      [
-        0,
-        627,
+        620,
+        476,
         314,
         313
       ],
       [
-        314,
-        627,
-        313,
-        313
+        1052,
+        444,
+        486,
+        377
       ],
       [
-        628,
-        627,
+        1653,
+        434,
+        320,
+        397
+      ],
+      [
+        2175,
+        476,
         312,
         313
       ],
       [
-        940,
-        627,
+        2692,
+        476,
         314,
         313
       ],
       [
-        0,
-        940,
-        314,
-        314
+        67,
+        857,
+        383,
+        396
       ],
       [
-        314,
-        940,
-        313,
-        314
+        592,
+        853,
+        369,
+        404
       ],
       [
-        627,
-        940,
-        313,
-        314
+        1044,
+        854,
+        502,
+        402
       ],
       [
-        940,
-        940,
-        314,
-        314
+        1644,
+        852,
+        337,
+        406
+      ],
+      [
+        2218,
+        923,
+        225,
+        264
+      ],
+      [
+        2732,
+        922,
+        233,
+        265
       ]
     ],
     "pivots": [
@@ -4690,28 +17018,28 @@ const DATA = {
         296
       ],
       [
-        144.0,
-        312
+        200.0,
+        338.6
       ],
       [
-        156.5,
-        312
+        169.60000000000002,
+        351.40000000000003
       ],
       [
-        156.5,
-        312
-      ],
-      [
-        157.0,
-        312
+        172.8,
+        351.40000000000003
       ],
       [
         157.0,
         312
       ],
       [
-        156.5,
-        312
+        175.16,
+        326.840016
+      ],
+      [
+        175.88,
+        344.360016
       ],
       [
         155.5,
@@ -4722,20 +17050,28 @@ const DATA = {
         312
       ],
       [
-        157.0,
-        313
+        199.20000000000002,
+        378.6
       ],
       [
-        156.5,
-        313
+        180.0,
+        363.40000000000003
       ],
       [
-        156.5,
-        313
+        203.20000000000002,
+        360.20000000000005
       ],
       [
-        157.0,
-        313
+        136.0,
+        371.40000000000003
+      ],
+      [
+        106.17420806999999,
+        268.72799983650003
+      ],
+      [
+        109.7949503475,
+        270.3299998365
       ]
     ],
     "base_height": 295,
@@ -4747,7 +17083,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -4764,116 +17102,726 @@ const DATA = {
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/frost_mage.png",
+      "path": "assets/characters/heroes/actions/frost_mage.png",
       "generator": "OpenAI image generation",
-      "sha256": "b8c673d1c36f5df49effc43d1d544e2ff26a390ea4560a739d4d380dfbf5a8c5"
+      "sha256": "494696814612062024e75864ee72b42b118ee7a8eb3d22a17ab39d1c2c6c89b4"
     },
     "portrait": [
       94,
       28,
       135,
       216
-    ]
-  },
-  "priest": {
-    "sheet": "assets/characters/heroes/priest.png",
-    "layout": "actions16",
-    "frames": [
+    ],
+    "frame_cells": [
       [
         0,
-        15,
+        0,
+        518,
+        422
+      ],
+      [
+        518,
+        0,
+        518,
+        422
+      ],
+      [
+        1036,
+        0,
+        518,
+        422
+      ],
+      [
+        1554,
+        0,
+        518,
+        422
+      ],
+      [
+        2072,
+        0,
+        518,
+        422
+      ],
+      [
+        2590,
+        0,
+        518,
+        422
+      ],
+      [
+        0,
+        422,
+        518,
+        422
+      ],
+      [
+        518,
+        422,
+        518,
+        422
+      ],
+      [
+        1036,
+        422,
+        518,
+        422
+      ],
+      [
+        1554,
+        422,
+        518,
+        422
+      ],
+      [
+        2072,
+        422,
+        518,
+        422
+      ],
+      [
+        2590,
+        422,
+        518,
+        422
+      ],
+      [
+        0,
+        844,
+        518,
+        422
+      ],
+      [
+        518,
+        844,
+        518,
+        422
+      ],
+      [
+        1036,
+        844,
+        518,
+        422
+      ],
+      [
+        1554,
+        844,
+        518,
+        422
+      ],
+      [
+        2072,
+        844,
+        518,
+        422
+      ],
+      [
+        2590,
+        844,
+        518,
+        422
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "base_height": 295,
+      "extents": [
+        [
+          132.0,
+          147.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          155.5,
+          156.5
+        ],
+        [
+          157.0,
+          127.0
+        ],
+        [
+          144.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          155.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/frost_mage.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/frost_mage.png",
+        "generator": "OpenAI image generation",
+        "sha256": "b8c673d1c36f5df49effc43d1d544e2ff26a390ea4560a739d4d380dfbf5a8c5"
+      },
+      "original_frames": [
+        [
+          25,
+          19,
+          279,
+          295
+        ],
+        [
+          314,
+          31,
+          313,
+          283
+        ],
+        [
+          628,
+          17,
+          312,
+          297
+        ],
+        [
+          940,
+          17,
+          284,
+          297
+        ],
+        [
+          13,
+          314,
+          301,
+          313
+        ],
+        [
+          314,
+          314,
+          313,
+          313
+        ],
+        [
+          627,
+          314,
+          313,
+          313
+        ],
+        [
+          940,
+          314,
+          314,
+          313
+        ],
+        [
+          0,
+          627,
+          314,
+          313
+        ],
+        [
+          314,
+          627,
+          313,
+          313
+        ],
+        [
+          628,
+          627,
+          312,
+          313
+        ],
+        [
+          940,
+          627,
+          314,
+          313
+        ],
+        [
+          0,
+          940,
+          314,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          940,
+          314,
+          314
+        ]
+      ],
+      "original_pivots": [
+        [
+          132.0,
+          294
+        ],
+        [
+          156.5,
+          282
+        ],
+        [
+          155.5,
+          296
+        ],
+        [
+          157.0,
+          296
+        ],
+        [
+          144.0,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          155.5,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          157.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          313
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/frost_mage.png",
+      "generated_sha256": "6693e27e9068b4187ada2fd4158204658ec57e3ebd57dde8aef9e91ec03e3973",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/frost_mage.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              227,
+              130,
+              561,
+              658
+            ],
+            "pivot": [
+              265.10414,
+              670.981273
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              987,
+              126,
+              581,
+              662
+            ],
+            "pivot": [
+              274.144695,
+              674.981273
+            ]
+          }
+        ],
+        "scale": 0.4005,
+        "sha256": "6693e27e9068b4187ada2fd4158204658ec57e3ebd57dde8aef9e91ec03e3973",
+        "reference": "assets/characters/heroes/frost_mage.png",
+        "generator": "image_gen",
+        "generation_source": "exec-4c572c8f-6f0f-4f9b-b76d-43225582bd88.png",
+        "reference_sha256": "b8c673d1c36f5df49effc43d1d544e2ff26a390ea4560a739d4d380dfbf5a8c5",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.45,
+            "uniform_body_scale_correction": 0.89,
+            "reference_body_centroid_offset_x": 4.26485,
+            "reference_visible_foot_gap_y": 6.0,
+            "generated_pivots_before_review": [
+              [
+                307.0,
+                657
+              ],
+              [
+                311.5,
+                661
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+          "crop": [
+            512,
+            0,
+            564,
+            512
+          ],
+          "pivot": [
+            213,
+            448.25
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "fb34538e1f7d63f6fca19542824afa83b4611572c3cc452353e0d46636cf7b40"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+          "crop": [
+            1076,
+            0,
+            460,
+            512
+          ],
+          "pivot": [
+            219,
+            462.25
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "fb34538e1f7d63f6fca19542824afa83b4611572c3cc452353e0d46636cf7b40"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+          "crop": [
+            1040,
+            0,
+            496,
+            514
+          ],
+          "pivot": [
+            250,
+            492.25
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+          "crop": [
+            0,
+            514,
+            486,
+            510
+          ],
+          "pivot": [
+            250,
+            459.25
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+          "crop": [
+            486,
+            514,
+            628,
+            510
+          ],
+          "pivot": [
+            254,
+            457.25
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+          "crop": [
+            1114,
+            514,
+            422,
+            510
+          ],
+          "pivot": [
+            171,
+            467.25
+          ],
+          "scale": 0.8,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/crops/frost_mage_extra.png",
+          "crop": [
+            0,
+            0,
+            1038,
+            887
+          ],
+          "pivot": [
+            390,
+            766.4167
+          ],
+          "scale": 0.48,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "31d7fc3b5106f727fceefc0c0e0b1981f02691f9e9e02938a4df8b8d8319d6c1"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/frost_mage_extra.png",
+          "crop": [
+            1038,
+            0,
+            736,
+            887
+          ],
+          "pivot": [
+            382,
+            766.4167
+          ],
+          "scale": 0.48,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 5,
+          "sha256": "31d7fc3b5106f727fceefc0c0e0b1981f02691f9e9e02938a4df8b8d8319d6c1"
+        },
+        "4": {
+          "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+          "crop": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            250,
+            446.25
+          ],
+          "scale": 0.8,
+          "standing_foot_gap": 5,
+          "reason": "Final enlarged crop review confirmed the adjacent pose cape/hair at the original crop right edge. Replaced with isolated generated attack windup, retaining complete staff/whip and reviewed actor scale/anchor.",
+          "sha256": "fb34538e1f7d63f6fca19542824afa83b4611572c3cc452353e0d46636cf7b40"
+        }
+      }
+    }
+  },
+  "priest": {
+    "sheet": "assets/characters/heroes/actions/priest.png",
+    "layout": "actions18",
+    "frames": [
+      [
+        115,
+        84,
         312,
         295
       ],
       [
-        318,
-        15,
+        658,
+        82,
         309,
         299
       ],
       [
-        627,
-        16,
+        1202,
+        83,
         306,
         298
       ],
       [
-        941,
-        15,
+        1750,
+        82,
         293,
         299
       ],
       [
-        0,
-        328,
-        314,
-        299
+        2242,
+        44,
+        394,
+        375
       ],
       [
+        2747,
+        44,
+        467,
+        376
+      ],
+      [
+        72,
+        501,
+        398,
+        390
+      ],
+      [
+        550,
+        472,
+        526,
+        448
+      ],
+      [
+        1198,
+        539,
         314,
-        314,
-        313,
         313
       ],
       [
-        627,
-        314,
-        313,
-        313
+        1719,
+        472,
+        356,
+        448
       ],
       [
-        940,
-        314,
-        311,
-        313
-      ],
-      [
-        0,
-        627,
-        314,
-        313
-      ],
-      [
-        314,
-        627,
-        313,
-        313
-      ],
-      [
-        627,
-        627,
-        313,
-        313
-      ],
-      [
-        940,
-        642,
-        314,
+        2292,
+        547,
+        293,
         298
       ],
       [
-        0,
-        940,
-        314,
-        314
+        2769,
+        512,
+        424,
+        368
       ],
       [
-        314,
-        940,
-        313,
-        314
+        73,
+        966,
+        396,
+        387
       ],
       [
-        627,
-        940,
-        313,
-        314
+        610,
+        945,
+        405,
+        429
       ],
       [
-        940,
-        940,
-        314,
-        314
+        1124,
+        945,
+        462,
+        430
+      ],
+      [
+        1709,
+        959,
+        375,
+        401
+      ],
+      [
+        2323,
+        1021,
+        232,
+        278
+      ],
+      [
+        2862,
+        1021,
+        237,
+        278
       ]
     ],
     "pivots": [
@@ -4894,52 +17842,60 @@ const DATA = {
         298
       ],
       [
+        192.7,
+        371.520024
+      ],
+      [
+        187.78,
+        373.98002399999996
+      ],
+      [
+        179.57999999999998,
+        387.10002399999996
+      ],
+      [
+        259.12,
+        395.30002399999995
+      ],
+      [
         157.0,
-        298
+        312
+      ],
+      [
+        142.67999999999998,
+        395.30002399999995
       ],
       [
         156.5,
         312
       ],
       [
-        156.5,
-        312
+        227.14,
+        349.380024
       ],
       [
-        157.0,
-        312
+        200.07999999999998,
+        370.700024
       ],
       [
-        157.0,
-        312
+        213.2,
+        366.42002399999996
       ],
       [
-        156.5,
-        312
+        209.1,
+        367.42002399999996
       ],
       [
-        156.5,
-        312
+        173.01999999999998,
+        359.22002399999997
       ],
       [
-        157.0,
-        297
+        120.74060917329969,
+        292.22523935641055
       ],
       [
-        157.0,
-        313
-      ],
-      [
-        156.5,
-        313
-      ],
-      [
-        156.5,
-        313
-      ],
-      [
-        157.0,
-        313
+        118.56541677741156,
+        292.22523935641055
       ]
     ],
     "base_height": 295,
@@ -4951,7 +17907,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -4968,116 +17926,758 @@ const DATA = {
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/priest.png",
+      "path": "assets/characters/heroes/actions/priest.png",
       "generator": "OpenAI image generation",
-      "sha256": "2de0b8dadf91184d0ce4074f233a5fb24592d1a7817038f6de66377fe97a9b77"
+      "sha256": "53614a8130c2ca98549488018ace762f4b2246714ef05ca9e855b5ced6b6613e"
     },
     "portrait": [
       94,
       28,
       135,
       216
-    ]
-  },
-  "beast_tamer": {
-    "sheet": "assets/characters/heroes/beast_tamer.png",
-    "layout": "actions16",
-    "frames": [
+    ],
+    "frame_cells": [
       [
         0,
-        15,
+        0,
+        542,
+        464
+      ],
+      [
+        542,
+        0,
+        542,
+        464
+      ],
+      [
+        1084,
+        0,
+        542,
+        464
+      ],
+      [
+        1626,
+        0,
+        542,
+        464
+      ],
+      [
+        2168,
+        0,
+        542,
+        464
+      ],
+      [
+        2710,
+        0,
+        542,
+        464
+      ],
+      [
+        0,
+        464,
+        542,
+        464
+      ],
+      [
+        542,
+        464,
+        542,
+        464
+      ],
+      [
+        1084,
+        464,
+        542,
+        464
+      ],
+      [
+        1626,
+        464,
+        542,
+        464
+      ],
+      [
+        2168,
+        464,
+        542,
+        464
+      ],
+      [
+        2710,
+        464,
+        542,
+        464
+      ],
+      [
+        0,
+        928,
+        542,
+        464
+      ],
+      [
+        542,
+        928,
+        542,
+        464
+      ],
+      [
+        1084,
+        928,
+        542,
+        464
+      ],
+      [
+        1626,
+        928,
+        542,
+        464
+      ],
+      [
+        2168,
+        928,
+        542,
+        464
+      ],
+      [
+        2710,
+        928,
+        542,
+        464
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "base_height": 295,
+      "extents": [
+        [
+          157.0,
+          155.0
+        ],
+        [
+          152.5,
+          156.5
+        ],
+        [
+          156.5,
+          149.5
+        ],
+        [
+          156.0,
+          137.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          154.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/priest.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/priest.png",
+        "generator": "OpenAI image generation",
+        "sha256": "2de0b8dadf91184d0ce4074f233a5fb24592d1a7817038f6de66377fe97a9b77"
+      },
+      "original_frames": [
+        [
+          0,
+          15,
+          312,
+          295
+        ],
+        [
+          318,
+          15,
+          309,
+          299
+        ],
+        [
+          627,
+          16,
+          306,
+          298
+        ],
+        [
+          941,
+          15,
+          293,
+          299
+        ],
+        [
+          0,
+          328,
+          314,
+          299
+        ],
+        [
+          314,
+          314,
+          313,
+          313
+        ],
+        [
+          627,
+          314,
+          313,
+          313
+        ],
+        [
+          940,
+          314,
+          311,
+          313
+        ],
+        [
+          0,
+          627,
+          314,
+          313
+        ],
+        [
+          314,
+          627,
+          313,
+          313
+        ],
+        [
+          627,
+          627,
+          313,
+          313
+        ],
+        [
+          940,
+          642,
+          314,
+          298
+        ],
+        [
+          0,
+          940,
+          314,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          940,
+          314,
+          314
+        ]
+      ],
+      "original_pivots": [
+        [
+          157.0,
+          294
+        ],
+        [
+          152.5,
+          298
+        ],
+        [
+          156.5,
+          297
+        ],
+        [
+          156.0,
+          298
+        ],
+        [
+          157.0,
+          298
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          297
+        ],
+        [
+          157.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          313
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/priest.png",
+      "generated_sha256": "20f7513b757a7a5912eb15594515531cab0360f5d34a53eefca3c9fb12c5f2da",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/priest.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              172,
+              80,
+              612,
+              731
+            ],
+            "pivot": [
+              317.938745,
+              769.498568
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1022,
+              80,
+              623,
+              731
+            ],
+            "pivot": [
+              312.210946,
+              769.498568
+            ]
+          }
+        ],
+        "scale": 0.379760601915,
+        "sha256": "20f7513b757a7a5912eb15594515531cab0360f5d34a53eefca3c9fb12c5f2da",
+        "reference": "assets/characters/heroes/priest.png",
+        "generator": "image_gen",
+        "generation_source": "exec-c4e04810-6fbf-4b2e-84bd-025b46951470.png",
+        "reference_sha256": "2de0b8dadf91184d0ce4074f233a5fb24592d1a7817038f6de66377fe97a9b77",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.40834473324213405,
+            "uniform_body_scale_correction": 0.93,
+            "reference_body_centroid_offset_x": -1.265601,
+            "reference_visible_foot_gap_y": 15.0,
+            "generated_pivots_before_review": [
+              [
+                367.5,
+                730
+              ],
+              [
+                334.5,
+                730
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/crops/priest_0.png",
+          "crop": [
+            480,
+            0,
+            570,
+            478
+          ],
+          "pivot": [
+            230,
+            475.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "c0b4151f3cd0aa54ad86760aa2b847644863cdc0d93b11353331672ee1cb44e0"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/priest_0.png",
+          "crop": [
+            1050,
+            0,
+            486,
+            478
+          ],
+          "pivot": [
+            220,
+            475.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "c0b4151f3cd0aa54ad86760aa2b847644863cdc0d93b11353331672ee1cb44e0"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/crops/priest_0.png",
+          "crop": [
+            454,
+            478,
+            642,
+            546
+          ],
+          "pivot": [
+            316,
+            482.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "c0b4151f3cd0aa54ad86760aa2b847644863cdc0d93b11353331672ee1cb44e0"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/priest_0.png",
+          "crop": [
+            1096,
+            478,
+            440,
+            546
+          ],
+          "pivot": [
+            174,
+            482.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "c0b4151f3cd0aa54ad86760aa2b847644863cdc0d93b11353331672ee1cb44e0"
+        },
+        "11": {
+          "path": "art_source/animation_repairs/crops/priest_1.png",
+          "crop": [
+            512,
+            0,
+            518,
+            498
+          ],
+          "pivot": [
+            278,
+            475.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "fefae84f874026827df3a2ad8ae42447c924da6ddd2f3be7ccb09cc2155e674a"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/crops/priest_1.png",
+          "crop": [
+            1030,
+            0,
+            506,
+            498
+          ],
+          "pivot": [
+            245,
+            477.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "fefae84f874026827df3a2ad8ae42447c924da6ddd2f3be7ccb09cc2155e674a"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/crops/priest_1.png",
+          "crop": [
+            0,
+            498,
+            494,
+            526
+          ],
+          "pivot": [
+            260,
+            449.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "fefae84f874026827df3a2ad8ae42447c924da6ddd2f3be7ccb09cc2155e674a"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/priest_1.png",
+          "crop": [
+            494,
+            498,
+            564,
+            526
+          ],
+          "pivot": [
+            256,
+            449.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "fefae84f874026827df3a2ad8ae42447c924da6ddd2f3be7ccb09cc2155e674a"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/priest_1.png",
+          "crop": [
+            1058,
+            498,
+            478,
+            526
+          ],
+          "pivot": [
+            212,
+            447.0732
+          ],
+          "scale": 0.82,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 14,
+          "sha256": "fefae84f874026827df3a2ad8ae42447c924da6ddd2f3be7ccb09cc2155e674a"
+        },
+        "4": {
+          "path": "art_source/animation_repairs/crops/priest_0.png",
+          "crop": [
+            0,
+            0,
+            480,
+            478
+          ],
+          "pivot": [
+            235,
+            474.0732
+          ],
+          "scale": 0.82,
+          "standing_foot_gap": 14,
+          "reason": "Final enlarged crop review confirmed the adjacent pose cape/hair at the original crop right edge. Replaced with isolated generated attack windup, retaining complete staff/whip and reviewed actor scale/anchor.",
+          "sha256": "c0b4151f3cd0aa54ad86760aa2b847644863cdc0d93b11353331672ee1cb44e0"
+        },
+        "10": {
+          "path": "assets/characters/heroes/priest.png",
+          "crop": [
+            627,
+            627,
+            293,
+            298
+          ],
+          "pivot": [
+            156.5,
+            312
+          ],
+          "scale": 1.0,
+          "reason": "Original falling crop includes the next down pose gold edge at right and a faint tip of the following row special effect. Crop ends in empty source gaps; complete falling body, thrown staff and its legitimate trail are retained."
+        }
+      }
+    }
+  },
+  "beast_tamer": {
+    "sheet": "assets/characters/heroes/actions/beast_tamer.png",
+    "layout": "actions18",
+    "frames": [
+      [
+        67,
+        55,
         314,
         299
       ],
       [
-        314,
-        19,
+        517,
+        57,
         313,
         295
       ],
       [
-        628,
-        21,
+        970,
+        58,
         305,
         293
       ],
       [
-        941,
-        0,
+        1433,
+        48,
         277,
         313
       ],
       [
-        0,
-        314,
-        314,
-        313
+        1823,
+        17,
+        394,
+        375
       ],
       [
-        314,
-        328,
-        313,
-        297
+        2262,
+        21,
+        415,
+        367
       ],
       [
-        627,
-        314,
-        313,
-        310
+        61,
+        420,
+        327,
+        387
       ],
       [
-        940,
-        315,
+        521,
+        462,
         304,
         302
       ],
       [
-        0,
-        627,
-        314,
-        313
+        911,
+        440,
+        423,
+        347
       ],
       [
-        314,
-        636,
-        313,
-        304
+        1390,
+        417,
+        363,
+        393
       ],
       [
-        627,
-        630,
+        1864,
+        458,
         313,
         310
       ],
       [
-        940,
-        636,
+        2315,
+        461,
         308,
         304
       ],
       [
-        0,
-        940,
-        314,
-        314
+        44,
+        831,
+        360,
+        382
       ],
       [
-        314,
-        940,
-        313,
-        314
+        489,
+        857,
+        368,
+        330
       ],
       [
-        627,
-        940,
-        313,
-        314
+        906,
+        876,
+        433,
+        292
       ],
       [
-        940,
-        940,
-        302,
-        314
+        1418,
+        876,
+        307,
+        293
+      ],
+      [
+        1915,
+        886,
+        211,
+        273
+      ],
+      [
+        2361,
+        887,
+        216,
+        270
       ]
     ],
     "pivots": [
@@ -5098,28 +18698,28 @@ const DATA = {
         312
       ],
       [
-        157.0,
-        312
+        192.5,
+        382.51998399999997
       ],
       [
-        156.5,
-        296
+        151.69,
+        372.509984
       ],
       [
-        156.5,
-        309
+        154.0,
+        390.989984
       ],
       [
         157.0,
         301
       ],
       [
-        157.0,
-        312
+        168.63,
+        330.159984
       ],
       [
-        156.5,
-        303
+        173.25,
+        354.799984
       ],
       [
         156.5,
@@ -5130,20 +18730,28 @@ const DATA = {
         303
       ],
       [
-        157.0,
-        313
+        186.15,
+        390.489994
       ],
       [
-        156.5,
-        313
+        171.54999999999998,
+        279.399994
       ],
       [
-        156.5,
-        313
+        156.22,
+        283.639994
       ],
       [
-        157.0,
-        313
+        124.1,
+        262.009994
+      ],
+      [
+        130.76892786627815,
+        286.81966511415544
+      ],
+      [
+        130.23619798242902,
+        283.7938910555794
       ]
     ],
     "base_height": 299,
@@ -5155,7 +18763,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -5173,116 +18783,727 @@ const DATA = {
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/beast_tamer.png",
+      "path": "assets/characters/heroes/actions/beast_tamer.png",
       "generator": "OpenAI image generation",
-      "sha256": "8e3d2d10fee1d315f26d41597ba027ad60d65c9c1a8cc1c1271a652237659e69"
+      "sha256": "be256703c1e78731b8e779c9479956eea7fc27f05b44e93ed56bd432425a1baa"
     },
     "portrait": [
       94,
       28,
       135,
       216
-    ]
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        449,
+        409
+      ],
+      [
+        449,
+        0,
+        449,
+        409
+      ],
+      [
+        898,
+        0,
+        449,
+        409
+      ],
+      [
+        1347,
+        0,
+        449,
+        409
+      ],
+      [
+        1796,
+        0,
+        449,
+        409
+      ],
+      [
+        2245,
+        0,
+        449,
+        409
+      ],
+      [
+        0,
+        409,
+        449,
+        409
+      ],
+      [
+        449,
+        409,
+        449,
+        409
+      ],
+      [
+        898,
+        409,
+        449,
+        409
+      ],
+      [
+        1347,
+        409,
+        449,
+        409
+      ],
+      [
+        1796,
+        409,
+        449,
+        409
+      ],
+      [
+        2245,
+        409,
+        449,
+        409
+      ],
+      [
+        0,
+        818,
+        449,
+        409
+      ],
+      [
+        449,
+        818,
+        449,
+        409
+      ],
+      [
+        898,
+        818,
+        449,
+        409
+      ],
+      [
+        1347,
+        818,
+        449,
+        409
+      ],
+      [
+        1796,
+        818,
+        449,
+        409
+      ],
+      [
+        2245,
+        818,
+        449,
+        409
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15,
+        "evade": 13
+      },
+      "base_height": 299,
+      "extents": [
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          155.5,
+          149.5
+        ],
+        [
+          156.0,
+          121.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          147.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          151.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          145.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/beast_tamer.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/beast_tamer.png",
+        "generator": "OpenAI image generation",
+        "sha256": "8e3d2d10fee1d315f26d41597ba027ad60d65c9c1a8cc1c1271a652237659e69"
+      },
+      "original_frames": [
+        [
+          0,
+          15,
+          314,
+          299
+        ],
+        [
+          314,
+          19,
+          313,
+          295
+        ],
+        [
+          628,
+          21,
+          305,
+          293
+        ],
+        [
+          941,
+          0,
+          277,
+          313
+        ],
+        [
+          0,
+          314,
+          314,
+          313
+        ],
+        [
+          314,
+          328,
+          313,
+          297
+        ],
+        [
+          627,
+          314,
+          313,
+          310
+        ],
+        [
+          940,
+          315,
+          304,
+          302
+        ],
+        [
+          0,
+          627,
+          314,
+          313
+        ],
+        [
+          314,
+          636,
+          313,
+          304
+        ],
+        [
+          627,
+          630,
+          313,
+          310
+        ],
+        [
+          940,
+          636,
+          308,
+          304
+        ],
+        [
+          0,
+          940,
+          314,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          940,
+          302,
+          314
+        ]
+      ],
+      "original_pivots": [
+        [
+          157.0,
+          298
+        ],
+        [
+          156.5,
+          294
+        ],
+        [
+          155.5,
+          292
+        ],
+        [
+          156.0,
+          312
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          296
+        ],
+        [
+          156.5,
+          309
+        ],
+        [
+          157.0,
+          301
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          303
+        ],
+        [
+          156.5,
+          309
+        ],
+        [
+          157.0,
+          303
+        ],
+        [
+          157.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          313
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/beast_tamer.png",
+      "generated_sha256": "f4c1af22dd59ac54348bd6bc737c688be8b4b4bf5bb7cd80b2476a1890694f67",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/beast_tamer.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              183,
+              93,
+              559,
+              721
+            ],
+            "pivot": [
+              345.746709,
+              758.337297
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              981,
+              101,
+              571,
+              713
+            ],
+            "pivot": [
+              344.338197,
+              750.337297
+            ]
+          }
+        ],
+        "scale": 0.378221757322,
+        "sha256": "f4c1af22dd59ac54348bd6bc737c688be8b4b4bf5bb7cd80b2476a1890694f67",
+        "reference": "assets/characters/heroes/beast_tamer.png",
+        "generator": "image_gen",
+        "generation_source": "exec-61e5b981-b47a-4169-91ec-b0053e6d506c.png",
+        "reference_sha256": "8e3d2d10fee1d315f26d41597ba027ad60d65c9c1a8cc1c1271a652237659e69",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.4225941422594142,
+            "uniform_body_scale_correction": 0.895,
+            "reference_body_centroid_offset_x": -6.297562,
+            "reference_visible_foot_gap_y": 14.5,
+            "generated_pivots_before_review": [
+              [
+                411.0,
+                720
+              ],
+              [
+                360.5,
+                712
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+          "crop": [
+            512,
+            0,
+            550,
+            512
+          ],
+          "pivot": [
+            208,
+            516.7792
+          ],
+          "scale": 0.77,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "794b461795b7a208407a4045a642a5722b338c5481aba791c0b6542971a74faa"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+          "crop": [
+            1062,
+            0,
+            474,
+            512
+          ],
+          "pivot": [
+            203,
+            516.7792
+          ],
+          "scale": 0.77,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "794b461795b7a208407a4045a642a5722b338c5481aba791c0b6542971a74faa"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+          "crop": [
+            510,
+            512,
+            550,
+            512
+          ],
+          "pivot": [
+            220,
+            461.7792
+          ],
+          "scale": 0.77,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "794b461795b7a208407a4045a642a5722b338c5481aba791c0b6542971a74faa"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+          "crop": [
+            1060,
+            512,
+            476,
+            512
+          ],
+          "pivot": [
+            230,
+            461.7792
+          ],
+          "scale": 0.77,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "794b461795b7a208407a4045a642a5722b338c5481aba791c0b6542971a74faa"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+          "crop": [
+            1024,
+            0,
+            512,
+            542
+          ],
+          "pivot": [
+            256,
+            537.9178
+          ],
+          "scale": 0.73,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "dcede9b8ffbaae277b9ca26f07a18afd60903632151b880bf0cd842500d51bb8"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+          "crop": [
+            0,
+            542,
+            512,
+            482
+          ],
+          "pivot": [
+            235,
+            412.9178
+          ],
+          "scale": 0.73,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "dcede9b8ffbaae277b9ca26f07a18afd60903632151b880bf0cd842500d51bb8"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+          "crop": [
+            512,
+            542,
+            602,
+            482
+          ],
+          "pivot": [
+            223,
+            412.9178
+          ],
+          "scale": 0.73,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "dcede9b8ffbaae277b9ca26f07a18afd60903632151b880bf0cd842500d51bb8"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+          "crop": [
+            1114,
+            542,
+            422,
+            482
+          ],
+          "pivot": [
+            171,
+            413.9178
+          ],
+          "scale": 0.73,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 16,
+          "sha256": "dcede9b8ffbaae277b9ca26f07a18afd60903632151b880bf0cd842500d51bb8"
+        },
+        "4": {
+          "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+          "crop": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            250,
+            515.7792
+          ],
+          "scale": 0.77,
+          "standing_foot_gap": 16,
+          "reason": "Final enlarged crop review confirmed the adjacent pose cape/hair at the original crop right edge. Replaced with isolated generated attack windup, retaining complete staff/whip and reviewed actor scale/anchor.",
+          "sha256": "794b461795b7a208407a4045a642a5722b338c5481aba791c0b6542971a74faa"
+        }
+      }
+    }
   },
   "flame_imp": {
-    "sheet": "assets/characters/enemies/flame_imp.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/flame_imp.png",
+    "layout": "actions18",
     "frames": [
       [
-        31,
-        11,
+        68,
+        56,
         279,
         303
       ],
       [
-        316,
-        11,
+        468,
+        56,
         311,
         303
       ],
       [
-        627,
-        9,
+        886,
+        55,
         307,
         305
       ],
       [
-        949,
-        17,
+        1304,
+        59,
         304,
         297
       ],
       [
-        0,
-        314,
+        1715,
+        51,
         314,
         313
       ],
       [
-        314,
-        314,
-        313,
-        311
+        2095,
+        29,
+        386,
+        358
       ],
       [
-        627,
-        314,
-        313,
-        297
+        26,
+        448,
+        364,
+        352
       ],
       [
-        940,
-        314,
+        472,
+        467,
         303,
         313
       ],
       [
-        0,
-        630,
-        314,
-        310
+        847,
+        424,
+        386,
+        400
       ],
       [
-        314,
-        630,
-        313,
-        310
+        1266,
+        424,
+        380,
+        400
       ],
       [
-        627,
-        627,
+        1715,
+        467,
         313,
         313
       ],
       [
-        940,
-        628,
+        2131,
+        471,
         313,
         305
       ],
       [
-        21,
-        940,
+        61,
+        883,
         293,
         314
       ],
       [
-        314,
-        940,
-        313,
-        314
+        432,
+        844,
+        384,
+        392
       ],
       [
-        627,
-        940,
-        313,
-        314
+        840,
+        844,
+        400,
+        392
       ],
       [
-        940,
-        943,
-        314,
-        311
+        1279,
+        844,
+        353,
+        391
+      ],
+      [
+        1743,
+        911,
+        257,
+        258
+      ],
+      [
+        2160,
+        910,
+        256,
+        259
       ]
     ],
     "pivots": [
@@ -5307,24 +19528,24 @@ const DATA = {
         312
       ],
       [
-        156.5,
-        310
+        200.25,
+        358.749975
       ],
       [
-        156.5,
-        296
+        192.75,
+        352.749975
       ],
       [
         157.0,
         312
       ],
       [
-        157.0,
-        309
+        198.0,
+        361.749975
       ],
       [
-        156.5,
-        309
+        197.25,
+        363.249975
       ],
       [
         156.5,
@@ -5339,16 +19560,24 @@ const DATA = {
         313
       ],
       [
-        156.5,
-        313
+        202.5,
+        326.499975
       ],
       [
-        156.5,
-        313
+        207.75,
+        326.499975
       ],
       [
-        157.0,
-        310
+        182.25,
+        324.999975
+      ],
+      [
+        118.72563624944578,
+        287.3995767811094
+      ],
+      [
+        113.17947787042803,
+        288.4948941294884
       ]
     ],
     "base_height": 303,
@@ -5360,7 +19589,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -5372,114 +19603,690 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/flame_imp.png",
+      "path": "assets/characters/enemies/actions/flame_imp.png",
       "generator": "OpenAI image generation",
-      "sha256": "3defa93b151075ebfd47948e39941c11535364802bdf976a9d7b5af2900bd6d5"
+      "sha256": "e94d01569eecd7408fb635e2b6e31d5767b5cbc1b75c248df4ada45563448eda"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        416,
+        416
+      ],
+      [
+        416,
+        0,
+        416,
+        416
+      ],
+      [
+        832,
+        0,
+        416,
+        416
+      ],
+      [
+        1248,
+        0,
+        416,
+        416
+      ],
+      [
+        1664,
+        0,
+        416,
+        416
+      ],
+      [
+        2080,
+        0,
+        416,
+        416
+      ],
+      [
+        0,
+        416,
+        416,
+        416
+      ],
+      [
+        416,
+        416,
+        416,
+        416
+      ],
+      [
+        832,
+        416,
+        416,
+        416
+      ],
+      [
+        1248,
+        416,
+        416,
+        416
+      ],
+      [
+        1664,
+        416,
+        416,
+        416
+      ],
+      [
+        2080,
+        416,
+        416,
+        416
+      ],
+      [
+        0,
+        832,
+        416,
+        416
+      ],
+      [
+        416,
+        832,
+        416,
+        416
+      ],
+      [
+        832,
+        832,
+        416,
+        416
+      ],
+      [
+        1248,
+        832,
+        416,
+        416
+      ],
+      [
+        1664,
+        832,
+        416,
+        416
+      ],
+      [
+        2080,
+        832,
+        416,
+        416
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 303,
+      "extents": [
+        [
+          126.0,
+          153.0
+        ],
+        [
+          154.5,
+          156.5
+        ],
+        [
+          156.5,
+          150.5
+        ],
+        [
+          148.0,
+          156.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          146.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          156.0
+        ],
+        [
+          136.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/flame_imp.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/flame_imp.png",
+        "generator": "OpenAI image generation",
+        "sha256": "3defa93b151075ebfd47948e39941c11535364802bdf976a9d7b5af2900bd6d5"
+      },
+      "original_frames": [
+        [
+          31,
+          11,
+          279,
+          303
+        ],
+        [
+          316,
+          11,
+          311,
+          303
+        ],
+        [
+          627,
+          9,
+          307,
+          305
+        ],
+        [
+          949,
+          17,
+          304,
+          297
+        ],
+        [
+          0,
+          314,
+          314,
+          313
+        ],
+        [
+          314,
+          314,
+          313,
+          311
+        ],
+        [
+          627,
+          314,
+          313,
+          297
+        ],
+        [
+          940,
+          314,
+          303,
+          313
+        ],
+        [
+          0,
+          630,
+          314,
+          310
+        ],
+        [
+          314,
+          630,
+          313,
+          310
+        ],
+        [
+          627,
+          627,
+          313,
+          313
+        ],
+        [
+          940,
+          628,
+          313,
+          305
+        ],
+        [
+          21,
+          940,
+          293,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          943,
+          314,
+          311
+        ]
+      ],
+      "original_pivots": [
+        [
+          126.0,
+          302
+        ],
+        [
+          154.5,
+          302
+        ],
+        [
+          156.5,
+          304
+        ],
+        [
+          148.0,
+          296
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          310
+        ],
+        [
+          156.5,
+          296
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          157.0,
+          309
+        ],
+        [
+          156.5,
+          309
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          304
+        ],
+        [
+          136.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          310
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/flame_imp.png",
+      "generated_sha256": "05623d940fd3967f3ff9f959a2ddfe1c18af7646f8e5fa57d86492b1c45784a5",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/flame_imp.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              119,
+              80,
+              705,
+              708
+            ],
+            "pivot": [
+              325.181473,
+              787.167967
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              992,
+              80,
+              700,
+              710
+            ],
+            "pivot": [
+              309.990921,
+              790.167967
+            ]
+          }
+        ],
+        "scale": 0.365105782793,
+        "sha256": "05623d940fd3967f3ff9f959a2ddfe1c18af7646f8e5fa57d86492b1c45784a5",
+        "reference": "assets/characters/enemies/flame_imp.png",
+        "generator": "image_gen",
+        "generation_source": "exec-80fc4090-4c5a-4555-96df-fa1576803adf.png",
+        "reference_sha256": "3defa93b151075ebfd47948e39941c11535364802bdf976a9d7b5af2900bd6d5",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.4245416078984485,
+            "uniform_body_scale_correction": 0.86,
+            "reference_body_centroid_offset_x": -1.104454,
+            "reference_visible_foot_gap_y": 30.0,
+            "generated_pivots_before_review": [
+              [
+                175.0,
+                707
+              ],
+              [
+                144.5,
+                709
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+          "crop": [
+            512,
+            0,
+            516,
+            490
+          ],
+          "pivot": [
+            268,
+            491.3333
+          ],
+          "scale": 0.75,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 31,
+          "sha256": "7be67bdde8765adb6f242150480ab478dba0eac1e20a682b297182633a3f5621"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+          "crop": [
+            1028,
+            0,
+            508,
+            490
+          ],
+          "pivot": [
+            262,
+            491.3333
+          ],
+          "scale": 0.75,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 31,
+          "sha256": "7be67bdde8765adb6f242150480ab478dba0eac1e20a682b297182633a3f5621"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+          "crop": [
+            510,
+            490,
+            516,
+            534
+          ],
+          "pivot": [
+            265,
+            483.3333
+          ],
+          "scale": 0.75,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 31,
+          "sha256": "7be67bdde8765adb6f242150480ab478dba0eac1e20a682b297182633a3f5621"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+          "crop": [
+            1026,
+            490,
+            510,
+            534
+          ],
+          "pivot": [
+            264,
+            485.3333
+          ],
+          "scale": 0.75,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 31,
+          "sha256": "7be67bdde8765adb6f242150480ab478dba0eac1e20a682b297182633a3f5621"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/crops/flame_imp_1.png",
+          "crop": [
+            0,
+            502,
+            512,
+            522
+          ],
+          "pivot": [
+            270,
+            435.3333
+          ],
+          "scale": 0.75,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 31,
+          "sha256": "ae7d1981ac192b297a6fa76fbd9f11d25d5571deeaf99e21a8e3aefb4f9efda1"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/flame_imp_1.png",
+          "crop": [
+            512,
+            502,
+            534,
+            522
+          ],
+          "pivot": [
+            278,
+            435.3333
+          ],
+          "scale": 0.75,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 31,
+          "sha256": "ae7d1981ac192b297a6fa76fbd9f11d25d5571deeaf99e21a8e3aefb4f9efda1"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/flame_imp_1.png",
+          "crop": [
+            1046,
+            502,
+            490,
+            522
+          ],
+          "pivot": [
+            244,
+            434.3333
+          ],
+          "scale": 0.75,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "standing_foot_gap": 31,
+          "sha256": "ae7d1981ac192b297a6fa76fbd9f11d25d5571deeaf99e21a8e3aefb4f9efda1"
+        }
+      }
     }
   },
   "lava_slime": {
-    "sheet": "assets/characters/enemies/lava_slime.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/lava_slime.png",
+    "layout": "actions18",
     "frames": [
       [
-        23,
-        21,
+        49,
+        50,
         291,
         283
       ],
       [
-        314,
-        36,
+        428,
+        53,
         313,
         278
       ],
       [
-        627,
-        25,
+        821,
+        52,
         307,
         279
       ],
       [
-        945,
-        25,
+        1218,
+        50,
         293,
         283
       ],
       [
-        0,
-        355,
+        1598,
+        64,
         314,
         256
       ],
       [
-        314,
-        314,
-        313,
-        297
+        1958,
+        50,
+        374,
+        283
       ],
       [
-        627,
-        330,
-        293,
-        291
+        33,
+        422,
+        323,
+        307
       ],
       [
-        964,
-        334,
+        449,
+        437,
         271,
         277
       ],
       [
-        0,
-        636,
-        314,
-        304
+        800,
+        392,
+        349,
+        368
       ],
       [
-        314,
-        656,
-        313,
-        284
+        1194,
+        409,
+        341,
+        333
       ],
       [
-        627,
-        638,
-        313,
-        284
+        1570,
+        393,
+        369,
+        366
       ],
       [
-        940,
-        658,
+        1995,
+        442,
         299,
         267
       ],
       [
-        0,
-        940,
-        314,
-        314
+        22,
+        788,
+        345,
+        344
       ],
       [
-        314,
-        940,
-        313,
-        314
+        407,
+        777,
+        355,
+        366
       ],
       [
-        627,
-        943,
-        313,
-        311
+        792,
+        776,
+        366,
+        368
       ],
       [
-        940,
-        964,
-        294,
-        290
+        1194,
+        776,
+        341,
+        368
+      ],
+      [
+        1605,
+        873,
+        299,
+        174
+      ],
+      [
+        2005,
+        844,
+        280,
+        231
       ]
     ],
     "pivots": [
@@ -5504,48 +20311,56 @@ const DATA = {
         255
       ],
       [
-        156.5,
-        296
+        238.32,
+        263.800008
       ],
       [
-        156.5,
-        290
+        180.72,
+        314.920008
       ],
       [
         133.0,
         276
       ],
       [
-        157.0,
-        303
+        223.92,
+        335.08000799999996
       ],
       [
-        156.5,
-        283
+        190.79999999999998,
+        327.16000799999995
       ],
       [
-        156.5,
-        283
+        187.2,
+        369.640008
       ],
       [
         157.0,
         266
       ],
       [
-        157.0,
-        313
+        173.51999999999998,
+        357.400008
       ],
       [
-        156.5,
-        313
+        173.51999999999998,
+        332.920008
       ],
       [
-        156.5,
-        310
+        206.64,
+        341.560008
       ],
       [
-        157.0,
-        289
+        185.04,
+        341.560008
+      ],
+      [
+        144.45720805543723,
+        185.46342788081395
+      ],
+      [
+        127.59436531415501,
+        242.95123723009397
       ]
     ],
     "base_height": 283,
@@ -5557,7 +20372,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -5569,114 +20386,724 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/lava_slime.png",
+      "path": "assets/characters/enemies/actions/lava_slime.png",
       "generator": "OpenAI image generation",
-      "sha256": "e447a1e1be75a778d89f49dadac92b4203545b44ae6d76f036b9fc2959777c79"
+      "sha256": "87d0f69671cdad019487cde5733e9237bf9b83f9f8a463be35ea5572e03a2154"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        390,
+        384
+      ],
+      [
+        390,
+        0,
+        390,
+        384
+      ],
+      [
+        780,
+        0,
+        390,
+        384
+      ],
+      [
+        1170,
+        0,
+        390,
+        384
+      ],
+      [
+        1560,
+        0,
+        390,
+        384
+      ],
+      [
+        1950,
+        0,
+        390,
+        384
+      ],
+      [
+        0,
+        384,
+        390,
+        384
+      ],
+      [
+        390,
+        384,
+        390,
+        384
+      ],
+      [
+        780,
+        384,
+        390,
+        384
+      ],
+      [
+        1170,
+        384,
+        390,
+        384
+      ],
+      [
+        1560,
+        384,
+        390,
+        384
+      ],
+      [
+        1950,
+        384,
+        390,
+        384
+      ],
+      [
+        0,
+        768,
+        390,
+        384
+      ],
+      [
+        390,
+        768,
+        390,
+        384
+      ],
+      [
+        780,
+        768,
+        390,
+        384
+      ],
+      [
+        1170,
+        768,
+        390,
+        384
+      ],
+      [
+        1560,
+        768,
+        390,
+        384
+      ],
+      [
+        1950,
+        768,
+        390,
+        384
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 283,
+      "extents": [
+        [
+          134.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          150.5
+        ],
+        [
+          152.0,
+          141.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          136.5
+        ],
+        [
+          133.0,
+          138.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          142.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          137.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/lava_slime.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/lava_slime.png",
+        "generator": "OpenAI image generation",
+        "sha256": "e447a1e1be75a778d89f49dadac92b4203545b44ae6d76f036b9fc2959777c79"
+      },
+      "original_frames": [
+        [
+          23,
+          21,
+          291,
+          283
+        ],
+        [
+          314,
+          36,
+          313,
+          278
+        ],
+        [
+          627,
+          25,
+          307,
+          279
+        ],
+        [
+          945,
+          25,
+          293,
+          283
+        ],
+        [
+          0,
+          355,
+          314,
+          256
+        ],
+        [
+          314,
+          314,
+          313,
+          297
+        ],
+        [
+          627,
+          330,
+          293,
+          291
+        ],
+        [
+          964,
+          334,
+          271,
+          277
+        ],
+        [
+          0,
+          636,
+          314,
+          304
+        ],
+        [
+          314,
+          656,
+          313,
+          284
+        ],
+        [
+          627,
+          638,
+          313,
+          284
+        ],
+        [
+          940,
+          658,
+          299,
+          267
+        ],
+        [
+          0,
+          940,
+          314,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          943,
+          313,
+          311
+        ],
+        [
+          940,
+          964,
+          294,
+          290
+        ]
+      ],
+      "original_pivots": [
+        [
+          134.0,
+          282
+        ],
+        [
+          156.5,
+          277
+        ],
+        [
+          156.5,
+          278
+        ],
+        [
+          152.0,
+          282
+        ],
+        [
+          157.0,
+          255
+        ],
+        [
+          156.5,
+          296
+        ],
+        [
+          156.5,
+          290
+        ],
+        [
+          133.0,
+          276
+        ],
+        [
+          157.0,
+          303
+        ],
+        [
+          156.5,
+          283
+        ],
+        [
+          156.5,
+          283
+        ],
+        [
+          157.0,
+          266
+        ],
+        [
+          157.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          310
+        ],
+        [
+          157.0,
+          289
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/lava_slime.png",
+      "generated_sha256": "adc6e08bbd9e1809540478ac30ae97e9bca43f3e0a99eaa9b0bb1010f322546f",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/lava_slime.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              89,
+              303,
+              805,
+              468
+            ],
+            "pivot": [
+              389.488963,
+              500.050909
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              984,
+              148,
+              755,
+              623
+            ],
+            "pivot": [
+              344.022965,
+              655.050909
+            ]
+          }
+        ],
+        "scale": 0.370889092576,
+        "sha256": "adc6e08bbd9e1809540478ac30ae97e9bca43f3e0a99eaa9b0bb1010f322546f",
+        "reference": "assets/characters/enemies/lava_slime.png",
+        "generator": "image_gen",
+        "generation_source": "exec-7ec35071-3b95-41d9-bcc1-fff816067154.png",
+        "reference_sha256": "e447a1e1be75a778d89f49dadac92b4203545b44ae6d76f036b9fc2959777c79",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.5151237396883593,
+            "uniform_body_scale_correction": 0.72,
+            "reference_body_centroid_offset_x": 0.599741,
+            "reference_visible_foot_gap_y": 13.0,
+            "generated_pivots_before_review": [
+              [
+                319.5,
+                467
+              ],
+              [
+                354.5,
+                622
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+          "crop": [
+            512,
+            0,
+            527,
+            512
+          ],
+          "pivot": [
+            338,
+            485.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "eed4aec9b2c8be078afe8859932b07c50aabbaf25141db0ccc2eb0cb1b1b398a"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+          "crop": [
+            1039,
+            0,
+            497,
+            512
+          ],
+          "pivot": [
+            251,
+            482.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "eed4aec9b2c8be078afe8859932b07c50aabbaf25141db0ccc2eb0cb1b1b398a"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+          "crop": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            328,
+            466.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "eed4aec9b2c8be078afe8859932b07c50aabbaf25141db0ccc2eb0cb1b1b398a"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+          "crop": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            266,
+            469.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "eed4aec9b2c8be078afe8859932b07c50aabbaf25141db0ccc2eb0cb1b1b398a"
+        },
+        "10": {
+          "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+          "crop": [
+            0,
+            0,
+            512,
+            513
+          ],
+          "pivot": [
+            260,
+            517.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original falling crop contains a clipped neighboring wing fragment at its left boundary; replaced with isolated generated falling pose.",
+          "sha256": "2fee2ed23a83ffe4e06a6cee0c96580c53ebdea6f09af166b3e95f0f36a64523"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+          "crop": [
+            1024,
+            0,
+            512,
+            513
+          ],
+          "pivot": [
+            256,
+            519.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "2fee2ed23a83ffe4e06a6cee0c96580c53ebdea6f09af166b3e95f0f36a64523"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+          "crop": [
+            0,
+            513,
+            512,
+            511
+          ],
+          "pivot": [
+            260,
+            464.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "2fee2ed23a83ffe4e06a6cee0c96580c53ebdea6f09af166b3e95f0f36a64523"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+          "crop": [
+            512,
+            513,
+            512,
+            511
+          ],
+          "pivot": [
+            288,
+            474.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "2fee2ed23a83ffe4e06a6cee0c96580c53ebdea6f09af166b3e95f0f36a64523"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+          "crop": [
+            1024,
+            513,
+            512,
+            511
+          ],
+          "pivot": [
+            266,
+            474.3889
+          ],
+          "scale": 0.72,
+          "standing_foot_gap": 19,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "2fee2ed23a83ffe4e06a6cee0c96580c53ebdea6f09af166b3e95f0f36a64523"
+        }
+      }
     }
   },
   "fire_drake": {
-    "sheet": "assets/characters/enemies/fire_drake.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/fire_drake.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        33,
+        36,
+        41,
         314,
         281
       ],
       [
-        314,
-        23,
+        424,
+        36,
         313,
         291
       ],
       [
-        627,
-        29,
+        811,
+        39,
         313,
         285
       ],
       [
-        940,
-        31,
+        1203,
+        42,
         302,
         279
       ],
       [
-        0,
-        322,
-        314,
-        305
+        1583,
+        15,
+        317,
+        334
       ],
       [
-        314,
-        314,
-        313,
-        313
+        1961,
+        27,
+        335,
+        309
       ],
       [
-        627,
-        314,
-        313,
-        313
+        27,
+        393,
+        333,
+        306
       ],
       [
-        940,
-        322,
-        300,
-        305
+        418,
+        378,
+        325,
+        335
       ],
       [
-        0,
-        627,
-        314,
-        313
+        782,
+        372,
+        371,
+        347
       ],
       [
-        314,
-        627,
-        313,
-        313
+        1190,
+        386,
+        328,
+        320
       ],
       [
-        627,
-        628,
+        1585,
+        390,
         313,
         312
       ],
       [
-        940,
-        628,
-        314,
-        312
+        1961,
+        381,
+        335,
+        330
       ],
       [
-        0,
-        940,
-        314,
-        314
+        24,
+        745,
+        339,
+        330
       ],
       [
-        314,
-        940,
+        406,
+        744,
+        348,
+        332
+      ],
+      [
+        794,
+        746,
+        347,
+        327
+      ],
+      [
+        1188,
+        736,
+        333,
+        348
+      ],
+      [
+        1585,
+        819,
         313,
-        314
+        181
       ],
       [
-        627,
-        940,
-        313,
-        314
-      ],
-      [
-        940,
-        940,
-        308,
-        298
+        1969,
+        795,
+        318,
+        230
       ]
     ],
     "pivots": [
@@ -5697,52 +21124,60 @@ const DATA = {
         278
       ],
       [
-        157.0,
-        304
+        155.72,
+        343.91999599999997
       ],
       [
-        156.5,
-        312
+        172.72,
+        327.959996
       ],
       [
-        156.5,
-        312
+        177.48000000000002,
+        329.439996
       ],
       [
-        157.0,
-        304
+        156.4,
+        298.359996
       ],
       [
-        157.0,
-        312
+        184.96,
+        301.07999600000005
       ],
       [
-        156.5,
-        312
+        160.48000000000002,
+        277.27999600000004
       ],
       [
         156.5,
         311
       ],
       [
-        157.0,
-        311
+        169.32000000000002,
+        330.319996
       ],
       [
-        157.0,
-        313
+        180.20000000000002,
+        327.59999600000003
       ],
       [
-        156.5,
-        313
+        176.8,
+        295.07999600000005
       ],
       [
-        156.5,
-        313
+        181.56,
+        309.59999600000003
       ],
       [
-        157.0,
-        297
+        180.20000000000002,
+        309.239996
+      ],
+      [
+        153.31110076373398,
+        203.10020617618213
+      ],
+      [
+        165.25411818331537,
+        251.9123711246101
       ]
     ],
     "base_height": 281,
@@ -5754,7 +21189,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -5766,114 +21203,758 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/fire_drake.png",
+      "path": "assets/characters/enemies/actions/fire_drake.png",
       "generator": "OpenAI image generation",
-      "sha256": "f94b0d5c62a6a4f0eda2fc30e89a59c87537824bc60c29ad380a4fa9fabb2c5e"
+      "sha256": "c00415d139c0deb9a79790b44f0a7711fe758197f83c6f5f747dcb3d483e5f60"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        387,
+        364
+      ],
+      [
+        387,
+        0,
+        387,
+        364
+      ],
+      [
+        774,
+        0,
+        387,
+        364
+      ],
+      [
+        1161,
+        0,
+        387,
+        364
+      ],
+      [
+        1548,
+        0,
+        387,
+        364
+      ],
+      [
+        1935,
+        0,
+        387,
+        364
+      ],
+      [
+        0,
+        364,
+        387,
+        364
+      ],
+      [
+        387,
+        364,
+        387,
+        364
+      ],
+      [
+        774,
+        364,
+        387,
+        364
+      ],
+      [
+        1161,
+        364,
+        387,
+        364
+      ],
+      [
+        1548,
+        364,
+        387,
+        364
+      ],
+      [
+        1935,
+        364,
+        387,
+        364
+      ],
+      [
+        0,
+        728,
+        387,
+        364
+      ],
+      [
+        387,
+        728,
+        387,
+        364
+      ],
+      [
+        774,
+        728,
+        387,
+        364
+      ],
+      [
+        1161,
+        728,
+        387,
+        364
+      ],
+      [
+        1548,
+        728,
+        387,
+        364
+      ],
+      [
+        1935,
+        728,
+        387,
+        364
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 281,
+      "extents": [
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          145.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          143.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          151.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/fire_drake.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/fire_drake.png",
+        "generator": "OpenAI image generation",
+        "sha256": "f94b0d5c62a6a4f0eda2fc30e89a59c87537824bc60c29ad380a4fa9fabb2c5e"
+      },
+      "original_frames": [
+        [
+          0,
+          33,
+          314,
+          281
+        ],
+        [
+          314,
+          23,
+          313,
+          291
+        ],
+        [
+          627,
+          29,
+          313,
+          285
+        ],
+        [
+          940,
+          31,
+          302,
+          279
+        ],
+        [
+          0,
+          322,
+          314,
+          305
+        ],
+        [
+          314,
+          314,
+          313,
+          313
+        ],
+        [
+          627,
+          314,
+          313,
+          313
+        ],
+        [
+          940,
+          322,
+          300,
+          305
+        ],
+        [
+          0,
+          627,
+          314,
+          313
+        ],
+        [
+          314,
+          627,
+          313,
+          313
+        ],
+        [
+          627,
+          628,
+          313,
+          312
+        ],
+        [
+          940,
+          628,
+          314,
+          312
+        ],
+        [
+          0,
+          940,
+          314,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          940,
+          308,
+          298
+        ]
+      ],
+      "original_pivots": [
+        [
+          157.0,
+          280
+        ],
+        [
+          156.5,
+          290
+        ],
+        [
+          156.5,
+          284
+        ],
+        [
+          157.0,
+          278
+        ],
+        [
+          157.0,
+          304
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          304
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          311
+        ],
+        [
+          157.0,
+          311
+        ],
+        [
+          157.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          297
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/fire_drake.png",
+      "generated_sha256": "1d3847a6a3ecdbaee54a808321562e2e93495dee807b4f268f6b262e6f54f850",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/fire_drake.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              58,
+              152,
+              885,
+              513
+            ],
+            "pivot": [
+              433.435639,
+              574.19761
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1032,
+              60,
+              900,
+              651
+            ],
+            "pivot": [
+              467.200509,
+              712.19761
+            ]
+          }
+        ],
+        "scale": 0.353711340206,
+        "sha256": "1d3847a6a3ecdbaee54a808321562e2e93495dee807b4f268f6b262e6f54f850",
+        "reference": "assets/characters/enemies/fire_drake.png",
+        "generator": "image_gen",
+        "generation_source": "exec-7ed2810c-111c-4982-b276-a91d01ce12a4.png",
+        "reference_sha256": "f94b0d5c62a6a4f0eda2fc30e89a59c87537824bc60c29ad380a4fa9fabb2c5e",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.4845360824742268,
+            "uniform_body_scale_correction": 0.73,
+            "reference_body_centroid_offset_x": -4.896144,
+            "reference_visible_foot_gap_y": 22.0,
+            "generated_pivots_before_review": [
+              [
+                608.0,
+                512
+              ],
+              [
+                515.0,
+                650
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "4": {
+          "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+          "crop": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            260,
+            516.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "be806fbff9ce1ab2c1d19dee8ae978141a6394d8b84ec9069835117cbca5cbac"
+        },
+        "5": {
+          "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+          "crop": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            268,
+            521.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "be806fbff9ce1ab2c1d19dee8ae978141a6394d8b84ec9069835117cbca5cbac"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+          "crop": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            266,
+            513.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "be806fbff9ce1ab2c1d19dee8ae978141a6394d8b84ec9069835117cbca5cbac"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+          "crop": [
+            0,
+            512,
+            508,
+            512
+          ],
+          "pivot": [
+            260,
+            439.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "be806fbff9ce1ab2c1d19dee8ae978141a6394d8b84ec9069835117cbca5cbac"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+          "crop": [
+            508,
+            512,
+            546,
+            512
+          ],
+          "pivot": [
+            272,
+            443.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "be806fbff9ce1ab2c1d19dee8ae978141a6394d8b84ec9069835117cbca5cbac"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+          "crop": [
+            1054,
+            512,
+            482,
+            512
+          ],
+          "pivot": [
+            236,
+            448.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "be806fbff9ce1ab2c1d19dee8ae978141a6394d8b84ec9069835117cbca5cbac"
+        },
+        "11": {
+          "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+          "crop": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            268,
+            508.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "79a3493d6deb5f8e0c2bc2be3561333a315fb2e19a507335d014a3e396d14afb"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+          "crop": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            266,
+            508.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "79a3493d6deb5f8e0c2bc2be3561333a315fb2e19a507335d014a3e396d14afb"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+          "crop": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            260,
+            457.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "79a3493d6deb5f8e0c2bc2be3561333a315fb2e19a507335d014a3e396d14afb"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+          "crop": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            268,
+            486.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "79a3493d6deb5f8e0c2bc2be3561333a315fb2e19a507335d014a3e396d14afb"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+          "crop": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            266,
+            454.7647
+          ],
+          "scale": 0.68,
+          "standing_foot_gap": 25,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "79a3493d6deb5f8e0c2bc2be3561333a315fb2e19a507335d014a3e396d14afb"
+        }
+      }
     }
   },
   "hellhound": {
-    "sheet": "assets/characters/enemies/hellhound.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/hellhound.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        9,
+        15,
+        17,
         314,
         305
       ],
       [
-        314,
-        9,
+        361,
+        17,
         313,
         305
       ],
       [
-        627,
-        27,
+        706,
+        26,
         313,
         287
       ],
       [
-        940,
-        17,
+        1050,
+        23,
         314,
         293
       ],
       [
-        11,
-        314,
+        1401,
+        13,
         303,
         313
       ],
       [
-        314,
-        314,
+        1733,
+        11,
+        329,
+        317
+      ],
+      [
+        16,
+        354,
         313,
-        313
+        308
       ],
       [
-        627,
-        314,
-        313,
-        313
+        378,
+        354,
+        278,
+        308
       ],
       [
-        940,
-        322,
-        314,
-        305
+        710,
+        353,
+        305,
+        311
       ],
       [
-        0,
-        627,
-        314,
-        313
+        1066,
+        347,
+        283,
+        322
       ],
       [
-        314,
-        627,
-        313,
-        313
-      ],
-      [
-        627,
-        633,
+        1396,
+        355,
         313,
         307
       ],
       [
-        940,
-        634,
+        1740,
+        359,
         314,
         299
       ],
       [
-        0,
-        940,
-        314,
-        314
+        18,
+        694,
+        308,
+        306
       ],
       [
-        314,
-        940,
+        361,
+        690,
         313,
         314
       ],
       [
-        627,
-        940,
-        313,
-        314
+        701,
+        686,
+        322,
+        323
       ],
       [
-        940,
-        949,
-        314,
-        305
+        1052,
+        686,
+        310,
+        322
+      ],
+      [
+        1400,
+        742,
+        305,
+        210
+      ],
+      [
+        1734,
+        746,
+        326,
+        202
       ]
     ],
     "pivots": [
@@ -5898,24 +21979,24 @@ const DATA = {
         312
       ],
       [
-        156.5,
-        312
+        186.48,
+        301.459977
       ],
       [
-        156.5,
-        312
+        160.02,
+        294.52997700000003
       ],
       [
-        157.0,
-        304
+        140.87,
+        287.859977
       ],
       [
-        157.0,
-        312
+        160.02,
+        295.159977
       ],
       [
-        156.5,
-        312
+        128.15,
+        290.119977
       ],
       [
         156.5,
@@ -5926,20 +22007,28 @@ const DATA = {
         298
       ],
       [
-        157.0,
-        313
+        166.95,
+        305.239977
       ],
       [
         156.5,
         313
       ],
       [
-        156.5,
-        313
+        168.21,
+        281.299977
       ],
       [
-        157.0,
-        304
+        173.88,
+        279.409977
+      ],
+      [
+        144.66512384180845,
+        227.69733092091042
+      ],
+      [
+        147.76201005355588,
+        220.36992878567042
       ]
     ],
     "base_height": 305,
@@ -5951,7 +22040,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -5963,114 +22054,707 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/hellhound.png",
+      "path": "assets/characters/enemies/actions/hellhound.png",
       "generator": "OpenAI image generation",
-      "sha256": "bc7fb4fad1a4461b88611018da4ea1071e6398882b69a0337f8cafd3dc6c05ba"
+      "sha256": "eae87e5304d87fb02117a3ff2d72eff9bbdb8e6d56d3649da660e2021bcac602"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        345,
+        339
+      ],
+      [
+        345,
+        0,
+        345,
+        339
+      ],
+      [
+        690,
+        0,
+        345,
+        339
+      ],
+      [
+        1035,
+        0,
+        345,
+        339
+      ],
+      [
+        1380,
+        0,
+        345,
+        339
+      ],
+      [
+        1725,
+        0,
+        345,
+        339
+      ],
+      [
+        0,
+        339,
+        345,
+        339
+      ],
+      [
+        345,
+        339,
+        345,
+        339
+      ],
+      [
+        690,
+        339,
+        345,
+        339
+      ],
+      [
+        1035,
+        339,
+        345,
+        339
+      ],
+      [
+        1380,
+        339,
+        345,
+        339
+      ],
+      [
+        1725,
+        339,
+        345,
+        339
+      ],
+      [
+        0,
+        678,
+        345,
+        339
+      ],
+      [
+        345,
+        678,
+        345,
+        339
+      ],
+      [
+        690,
+        678,
+        345,
+        339
+      ],
+      [
+        1035,
+        678,
+        345,
+        339
+      ],
+      [
+        1380,
+        678,
+        345,
+        339
+      ],
+      [
+        1725,
+        678,
+        345,
+        339
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 305,
+      "extents": [
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          146.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/hellhound.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/hellhound.png",
+        "generator": "OpenAI image generation",
+        "sha256": "bc7fb4fad1a4461b88611018da4ea1071e6398882b69a0337f8cafd3dc6c05ba"
+      },
+      "original_frames": [
+        [
+          0,
+          9,
+          314,
+          305
+        ],
+        [
+          314,
+          9,
+          313,
+          305
+        ],
+        [
+          627,
+          27,
+          313,
+          287
+        ],
+        [
+          940,
+          17,
+          314,
+          293
+        ],
+        [
+          11,
+          314,
+          303,
+          313
+        ],
+        [
+          314,
+          314,
+          313,
+          313
+        ],
+        [
+          627,
+          314,
+          313,
+          313
+        ],
+        [
+          940,
+          322,
+          314,
+          305
+        ],
+        [
+          0,
+          627,
+          314,
+          313
+        ],
+        [
+          314,
+          627,
+          313,
+          313
+        ],
+        [
+          627,
+          633,
+          313,
+          307
+        ],
+        [
+          940,
+          634,
+          314,
+          299
+        ],
+        [
+          0,
+          940,
+          314,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          949,
+          314,
+          305
+        ]
+      ],
+      "original_pivots": [
+        [
+          157.0,
+          304
+        ],
+        [
+          156.5,
+          304
+        ],
+        [
+          156.5,
+          286
+        ],
+        [
+          157.0,
+          292
+        ],
+        [
+          146.0,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          304
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          306
+        ],
+        [
+          157.0,
+          298
+        ],
+        [
+          157.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          304
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/hellhound.png",
+      "generated_sha256": "7f863b4037dccbea79eda2d8381506733929e38e33f8758141abbca9112a3748",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/hellhound.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              78,
+              106,
+              833,
+              572
+            ],
+            "pivot": [
+              394.86061,
+              621.495386
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1035,
+              126,
+              891,
+              552
+            ],
+            "pivot": [
+              403.3135,
+              601.495386
+            ]
+          }
+        ],
+        "scale": 0.366370106762,
+        "sha256": "7f863b4037dccbea79eda2d8381506733929e38e33f8758141abbca9112a3748",
+        "reference": "assets/characters/enemies/hellhound.png",
+        "generator": "image_gen",
+        "generation_source": "exec-4efb6633-be5f-48c3-aeaf-f937ef11b329.png",
+        "reference_sha256": "bc7fb4fad1a4461b88611018da4ea1071e6398882b69a0337f8cafd3dc6c05ba",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.5160142348754448,
+            "uniform_body_scale_correction": 0.71,
+            "reference_body_centroid_offset_x": 2.598522,
+            "reference_visible_foot_gap_y": 18.5,
+            "generated_pivots_before_review": [
+              [
+                290.0,
+                571
+              ],
+              [
+                492.0,
+                551
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "art_source/animation_repairs/crops/hellhound_0.png",
+          "crop": [
+            504,
+            0,
+            522,
+            512
+          ],
+          "pivot": [
+            296,
+            487.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "df88638d7445dc1ee9dfd23cdb2552079c40dd589791c78271ac2b664a31eec6"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/crops/hellhound_0.png",
+          "crop": [
+            1026,
+            0,
+            510,
+            512
+          ],
+          "pivot": [
+            254,
+            488.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "df88638d7445dc1ee9dfd23cdb2552079c40dd589791c78271ac2b664a31eec6"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/crops/hellhound_0.png",
+          "crop": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            280,
+            461.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original cast-windup crop contains a clipped neighboring tail flame at its left boundary; replaced with isolated generated cast-windup pose.",
+          "sha256": "df88638d7445dc1ee9dfd23cdb2552079c40dd589791c78271ac2b664a31eec6"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/crops/hellhound_0.png",
+          "crop": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            268,
+            468.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "df88638d7445dc1ee9dfd23cdb2552079c40dd589791c78271ac2b664a31eec6"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/crops/hellhound_0.png",
+          "crop": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            266,
+            461.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "df88638d7445dc1ee9dfd23cdb2552079c40dd589791c78271ac2b664a31eec6"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/crops/hellhound_1.png",
+          "crop": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "pivot": [
+            266,
+            511.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "654e3b3cdc4ee5ccfef129e32a119d5cd3bd4c811ac264b30c14d5d2d2d3dfab"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/crops/hellhound_1.png",
+          "crop": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            268,
+            446.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "654e3b3cdc4ee5ccfef129e32a119d5cd3bd4c811ac264b30c14d5d2d2d3dfab"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/crops/hellhound_1.png",
+          "crop": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "pivot": [
+            276,
+            444.5079
+          ],
+          "scale": 0.63,
+          "standing_foot_gap": 23,
+          "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+          "sha256": "654e3b3cdc4ee5ccfef129e32a119d5cd3bd4c811ac264b30c14d5d2d2d3dfab"
+        }
+      }
     }
   },
   "infernal_tyrant": {
-    "sheet": "assets/characters/bosses/infernal_tyrant.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/infernal_tyrant.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        10,
+        36,
+        13,
         310,
         304
       ],
       [
-        320,
-        0,
+        421,
+        16,
         307,
         298
       ],
       [
-        627,
-        4,
+        801,
+        10,
         313,
         310
       ],
       [
-        941,
+        1184,
         15,
         313,
         299
       ],
       [
-        0,
-        314,
+        1566,
+        8,
         314,
         313
       ],
       [
-        314,
-        316,
+        1950,
+        9,
         313,
         311
       ],
       [
-        627,
-        318,
+        35,
+        340,
         313,
         309
       ],
       [
-        940,
-        314,
+        417,
+        342,
         314,
         306
       ],
       [
-        0,
-        627,
-        314,
-        313
+        774,
+        357,
+        367,
+        275
       ],
       [
-        314,
-        627,
-        313,
-        313
+        1188,
+        357,
+        304,
+        276
       ],
       [
-        627,
-        627,
-        313,
-        313
+        1572,
+        360,
+        302,
+        269
       ],
       [
-        940,
-        628,
+        1949,
+        339,
         314,
         312
       ],
       [
-        0,
-        940,
-        314,
-        314
+        45,
+        673,
+        292,
+        303
       ],
       [
-        314,
-        940,
+        418,
+        668,
         313,
         314
       ],
       [
-        627,
-        940,
-        313,
-        314
+        788,
+        704,
+        339,
+        242
       ],
       [
-        940,
-        940,
+        1183,
+        683,
         314,
         283
+      ],
+      [
+        1565,
+        696,
+        317,
+        257
+      ],
+      [
+        1946,
+        697,
+        320,
+        255
       ]
     ],
     "pivots": [
@@ -6107,36 +22791,44 @@ const DATA = {
         305
       ],
       [
-        157.0,
-        312
+        205.92,
+        298.59999999999997
       ],
       [
-        156.5,
-        312
+        191.51999999999998,
+        299.32
       ],
       [
-        156.5,
-        312
+        150.81,
+        292.96000000000004
       ],
       [
         157.0,
         311
       ],
       [
-        157.0,
-        313
+        137.28,
+        325.96000000000004
       ],
       [
         156.5,
         313
       ],
       [
-        156.5,
-        313
+        181.5,
+        264.58
       ],
       [
         157.0,
         282
+      ],
+      [
+        160.17022022241954,
+        277.18766485191986
+      ],
+      [
+        162.11072959292161,
+        274.28313681785585
       ]
     ],
     "base_height": 304,
@@ -6148,7 +22840,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -6160,114 +22854,661 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "25.0.0",
-      "path": "art_source/inferno/infernal_tyrant.png",
+      "path": "assets/characters/bosses/actions/infernal_tyrant.png",
       "generator": "OpenAI image generation",
-      "sha256": "a938d999792a8457d89720dea3a86daa16f978ff1c838ce3ea1ae265e2bcdba2"
+      "sha256": "b98c883c9ec8685cb8de500194e337e43c31536b34c99cabc4a13a91df59983e"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        383,
+        330
+      ],
+      [
+        383,
+        0,
+        383,
+        330
+      ],
+      [
+        766,
+        0,
+        383,
+        330
+      ],
+      [
+        1149,
+        0,
+        383,
+        330
+      ],
+      [
+        1532,
+        0,
+        383,
+        330
+      ],
+      [
+        1915,
+        0,
+        383,
+        330
+      ],
+      [
+        0,
+        330,
+        383,
+        330
+      ],
+      [
+        383,
+        330,
+        383,
+        330
+      ],
+      [
+        766,
+        330,
+        383,
+        330
+      ],
+      [
+        1149,
+        330,
+        383,
+        330
+      ],
+      [
+        1532,
+        330,
+        383,
+        330
+      ],
+      [
+        1915,
+        330,
+        383,
+        330
+      ],
+      [
+        0,
+        660,
+        383,
+        330
+      ],
+      [
+        383,
+        660,
+        383,
+        330
+      ],
+      [
+        766,
+        660,
+        383,
+        330
+      ],
+      [
+        1149,
+        660,
+        383,
+        330
+      ],
+      [
+        1532,
+        660,
+        383,
+        330
+      ],
+      [
+        1915,
+        660,
+        383,
+        330
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 304,
+      "extents": [
+        [
+          157.0,
+          153.0
+        ],
+        [
+          150.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          157.0,
+          157.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          157.0,
+          157.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/infernal_tyrant.png",
+      "original_source": {
+        "release": "25.0.0",
+        "path": "art_source/inferno/infernal_tyrant.png",
+        "generator": "OpenAI image generation",
+        "sha256": "a938d999792a8457d89720dea3a86daa16f978ff1c838ce3ea1ae265e2bcdba2"
+      },
+      "original_frames": [
+        [
+          0,
+          10,
+          310,
+          304
+        ],
+        [
+          320,
+          0,
+          307,
+          298
+        ],
+        [
+          627,
+          4,
+          313,
+          310
+        ],
+        [
+          941,
+          15,
+          313,
+          299
+        ],
+        [
+          0,
+          314,
+          314,
+          313
+        ],
+        [
+          314,
+          316,
+          313,
+          311
+        ],
+        [
+          627,
+          318,
+          313,
+          309
+        ],
+        [
+          940,
+          314,
+          314,
+          306
+        ],
+        [
+          0,
+          627,
+          314,
+          313
+        ],
+        [
+          314,
+          627,
+          313,
+          313
+        ],
+        [
+          627,
+          627,
+          313,
+          313
+        ],
+        [
+          940,
+          628,
+          314,
+          312
+        ],
+        [
+          0,
+          940,
+          314,
+          314
+        ],
+        [
+          314,
+          940,
+          313,
+          314
+        ],
+        [
+          627,
+          940,
+          313,
+          314
+        ],
+        [
+          940,
+          940,
+          314,
+          283
+        ]
+      ],
+      "original_pivots": [
+        [
+          157.0,
+          303
+        ],
+        [
+          150.5,
+          297
+        ],
+        [
+          156.5,
+          309
+        ],
+        [
+          156.0,
+          298
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          310
+        ],
+        [
+          156.5,
+          308
+        ],
+        [
+          157.0,
+          305
+        ],
+        [
+          157.0,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          156.5,
+          312
+        ],
+        [
+          157.0,
+          311
+        ],
+        [
+          157.0,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          156.5,
+          313
+        ],
+        [
+          157.0,
+          282
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/infernal_tyrant.png",
+      "generated_sha256": "962ae623053254d27f3894e30c30db7d463e777b6244ce9726dce19fc99a1549",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/infernal_tyrant.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              64,
+              28,
+              872,
+              708
+            ],
+            "pivot": [
+              441.16006,
+              763.463562
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1041,
+              36,
+              881,
+              701
+            ],
+            "pivot": [
+              446.504844,
+              755.463562
+            ]
+          }
+        ],
+        "scale": 0.363066004258,
+        "sha256": "962ae623053254d27f3894e30c30db7d463e777b6244ce9726dce19fc99a1549",
+        "reference": "assets/characters/bosses/infernal_tyrant.png",
+        "generator": "image_gen",
+        "generation_source": "exec-6884b8b9-18d6-450b-8569-032a0b1f3888.png",
+        "reference_sha256": "a938d999792a8457d89720dea3a86daa16f978ff1c838ce3ea1ae265e2bcdba2",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.43222143364088006,
+            "uniform_body_scale_correction": 0.84,
+            "reference_body_centroid_offset_x": -3.129004,
+            "reference_visible_foot_gap_y": 20.5,
+            "generated_pivots_before_review": [
+              [
+                352.0,
+                707
+              ],
+              [
+                294.5,
+                700
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "8": {
+          "path": "art_source/animation_repairs/tyrant_crops/actions_4_9.png",
+          "crop": [
+            521,
+            558,
+            510,
+            382
+          ],
+          "pivot": [
+            286.0,
+            414.72222222222223
+          ],
+          "scale": 0.72,
+          "reason": "cast impact previously shared fire pixels with the adjacent hurt pose",
+          "sha256": "6833471f1a93d0104c3a37cc99e7ccdcaf89ae83e4f05ba2928d8569b4392777",
+          "generator": "OpenAI image generation",
+          "ground_gap_native": 25
+        },
+        "9": {
+          "path": "art_source/animation_repairs/tyrant_crops/actions_4_9.png",
+          "crop": [
+            1089,
+            557,
+            422,
+            383
+          ],
+          "pivot": [
+            266.0,
+            415.72222222222223
+          ],
+          "scale": 0.72,
+          "reason": "hurt crop included the preceding fire breath",
+          "sha256": "6833471f1a93d0104c3a37cc99e7ccdcaf89ae83e4f05ba2928d8569b4392777",
+          "generator": "OpenAI image generation",
+          "ground_gap_native": 25
+        },
+        "12": {
+          "path": "art_source/animation_repairs/tyrant_crops/actions_10_15.png",
+          "crop": [
+            1068,
+            24,
+            443,
+            459
+          ],
+          "pivot": [
+            208.0,
+            493.8787878787879
+          ],
+          "scale": 0.66,
+          "reason": "victory horns and pose extended above the original final-row boundary",
+          "sha256": "47f096a9e91f5d525a7727153e6642742a9e5b4a53ffbd13334966991ca447ba",
+          "generator": "OpenAI image generation",
+          "ground_gap_native": 25
+        },
+        "14": {
+          "path": "art_source/animation_repairs/tyrant_crops/actions_10_15.png",
+          "crop": [
+            531,
+            593,
+            514,
+            367
+          ],
+          "pivot": [
+            275.0,
+            400.8787878787879
+          ],
+          "scale": 0.66,
+          "reason": "special impact lava extended into left/top neighboring source cells",
+          "sha256": "47f096a9e91f5d525a7727153e6642742a9e5b4a53ffbd13334966991ca447ba",
+          "generator": "OpenAI image generation",
+          "ground_gap_native": 25
+        },
+        "10": {
+          "path": "art_source/animation_repairs/tyrant_crops/actions_10_15.png",
+          "crop": [
+            29,
+            65,
+            457,
+            407
+          ],
+          "pivot": [
+            228.5,
+            443.8787878787879
+          ],
+          "scale": 0.66,
+          "reason": "falling crop contained a detached 966-pixel fragment from the next-row special impact at original source [826,921,912,940]",
+          "sha256": "47f096a9e91f5d525a7727153e6642742a9e5b4a53ffbd13334966991ca447ba",
+          "generator": "OpenAI image generation",
+          "ground_gap_native": 25
+        }
+      }
     }
   },
   "valkyrie": {
-    "sheet": "assets/characters/heroes/valkyrie.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/valkyrie.png",
+    "layout": "actions18",
     "frames": [
       [
-        91,
-        108,
+        45,
+        26,
         159,
         194
       ],
       [
-        403,
-        110,
+        298,
+        28,
         154,
         190
       ],
       [
-        705,
-        112,
+        542,
+        29,
         166,
         189
       ],
       [
-        1016,
-        113,
+        789,
+        29,
         171,
         189
       ],
       [
-        58,
-        406,
+        1030,
+        32,
         190,
         183
       ],
       [
-        375,
-        412,
+        1260,
+        37,
         229,
         173
       ],
       [
-        704,
-        414,
+        38,
+        283,
         173,
         175
       ],
       [
-        1027,
-        391,
+        295,
+        270,
         159,
         200
       ],
       [
-        87,
-        669,
+        547,
+        262,
         155,
         217
       ],
       [
-        401,
-        715,
+        788,
+        285,
         173,
         171
       ],
       [
-        691,
-        743,
+        1025,
+        304,
         200,
         132
       ],
       [
-        990,
-        791,
+        1258,
+        328,
         234,
         84
       ],
       [
-        86,
-        952,
+        43,
+        502,
         163,
         231
       ],
       [
-        387,
-        1013,
+        274,
+        535,
         201,
         165
       ],
       [
-        696,
-        1011,
+        512,
+        534,
         225,
         166
       ],
       [
-        1022,
-        998,
+        796,
+        527,
         157,
         180
+      ],
+      [
+        1037,
+        523,
+        175,
+        189
+      ],
+      [
+        1286,
+        523,
+        177,
+        189
       ]
     ],
     "pivots": [
@@ -6334,6 +23575,14 @@ const DATA = {
       [
         75.0,
         179
+      ],
+      [
+        84.43218541945335,
+        188.71836217391743
+      ],
+      [
+        85.83256004972793,
+        189.03101726076645
       ]
     ],
     "base_height": 194,
@@ -6345,7 +23594,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -6363,116 +23614,573 @@ const DATA = {
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/valkyrie.png",
+      "path": "assets/characters/heroes/actions/valkyrie.png",
       "generator": "OpenAI image generation",
-      "sha256": "1fac9d3d443fbe3cfa15bd2b1332a3d0f47e51eb128ec5e932ec55fc6c514ee9"
+      "sha256": "cabf40f48183138a09a1b76beb8e9180405ba4da6655861a588790654e4eb98f"
     },
     "portrait": [
       132,
       108,
       90,
       144
-    ]
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        250,
+        247
+      ],
+      [
+        250,
+        0,
+        250,
+        247
+      ],
+      [
+        500,
+        0,
+        250,
+        247
+      ],
+      [
+        750,
+        0,
+        250,
+        247
+      ],
+      [
+        1000,
+        0,
+        250,
+        247
+      ],
+      [
+        1250,
+        0,
+        250,
+        247
+      ],
+      [
+        0,
+        247,
+        250,
+        247
+      ],
+      [
+        250,
+        247,
+        250,
+        247
+      ],
+      [
+        500,
+        247,
+        250,
+        247
+      ],
+      [
+        750,
+        247,
+        250,
+        247
+      ],
+      [
+        1000,
+        247,
+        250,
+        247
+      ],
+      [
+        1250,
+        247,
+        250,
+        247
+      ],
+      [
+        0,
+        494,
+        250,
+        247
+      ],
+      [
+        250,
+        494,
+        250,
+        247
+      ],
+      [
+        500,
+        494,
+        250,
+        247
+      ],
+      [
+        750,
+        494,
+        250,
+        247
+      ],
+      [
+        1000,
+        494,
+        250,
+        247
+      ],
+      [
+        1250,
+        494,
+        250,
+        247
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15,
+        "evade": 15
+      },
+      "base_height": 194,
+      "extents": [
+        [
+          66.0,
+          93.0
+        ],
+        [
+          67.5,
+          86.5
+        ],
+        [
+          78.5,
+          87.5
+        ],
+        [
+          81.0,
+          90.0
+        ],
+        [
+          99.0,
+          91.0
+        ],
+        [
+          95.5,
+          133.5
+        ],
+        [
+          79.5,
+          93.5
+        ],
+        [
+          70.0,
+          89.0
+        ],
+        [
+          70.0,
+          85.0
+        ],
+        [
+          69.5,
+          103.5
+        ],
+        [
+          92.5,
+          107.5
+        ],
+        [
+          107.0,
+          127.0
+        ],
+        [
+          71.0,
+          92.0
+        ],
+        [
+          83.5,
+          117.5
+        ],
+        [
+          87.5,
+          137.5
+        ],
+        [
+          75.0,
+          82.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/valkyrie.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/valkyrie.png",
+        "generator": "OpenAI image generation",
+        "sha256": "1fac9d3d443fbe3cfa15bd2b1332a3d0f47e51eb128ec5e932ec55fc6c514ee9"
+      },
+      "original_frames": [
+        [
+          91,
+          108,
+          159,
+          194
+        ],
+        [
+          403,
+          110,
+          154,
+          190
+        ],
+        [
+          705,
+          112,
+          166,
+          189
+        ],
+        [
+          1016,
+          113,
+          171,
+          189
+        ],
+        [
+          58,
+          406,
+          190,
+          183
+        ],
+        [
+          375,
+          412,
+          229,
+          173
+        ],
+        [
+          704,
+          414,
+          173,
+          175
+        ],
+        [
+          1027,
+          391,
+          159,
+          200
+        ],
+        [
+          87,
+          669,
+          155,
+          217
+        ],
+        [
+          401,
+          715,
+          173,
+          171
+        ],
+        [
+          691,
+          743,
+          200,
+          132
+        ],
+        [
+          990,
+          791,
+          234,
+          84
+        ],
+        [
+          86,
+          952,
+          163,
+          231
+        ],
+        [
+          387,
+          1013,
+          201,
+          165
+        ],
+        [
+          696,
+          1011,
+          225,
+          166
+        ],
+        [
+          1022,
+          998,
+          157,
+          180
+        ]
+      ],
+      "original_pivots": [
+        [
+          66.0,
+          193
+        ],
+        [
+          67.5,
+          189
+        ],
+        [
+          78.5,
+          188
+        ],
+        [
+          81.0,
+          188
+        ],
+        [
+          99.0,
+          182
+        ],
+        [
+          95.5,
+          172
+        ],
+        [
+          79.5,
+          174
+        ],
+        [
+          70.0,
+          199
+        ],
+        [
+          70.0,
+          216
+        ],
+        [
+          69.5,
+          170
+        ],
+        [
+          92.5,
+          131
+        ],
+        [
+          107.0,
+          83
+        ],
+        [
+          71.0,
+          230
+        ],
+        [
+          83.5,
+          164
+        ],
+        [
+          87.5,
+          165
+        ],
+        [
+          75.0,
+          179
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/valkyrie.png",
+      "generated_sha256": "799fa4e9122972fd47d5a9fd19eb4758d23e9ca8ad19f11211412a3a9a297ec6",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/valkyrie.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              219,
+              174,
+              559,
+              604
+            ],
+            "pivot": [
+              270.048974,
+              603.599206
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1058,
+              173,
+              565,
+              605
+            ],
+            "pivot": [
+              274.52795,
+              604.599206
+            ]
+          }
+        ],
+        "scale": 0.312655086849,
+        "sha256": "799fa4e9122972fd47d5a9fd19eb4758d23e9ca8ad19f11211412a3a9a297ec6",
+        "reference": "assets/characters/heroes/valkyrie.png",
+        "generator": "image_gen",
+        "generation_source": "exec-3c110cb4-2b09-44fb-a213-f6d16542bb02.png",
+        "reference_sha256": "1fac9d3d443fbe3cfa15bd2b1332a3d0f47e51eb128ec5e932ec55fc6c514ee9",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.31265508684863524,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": -3.40411,
+            "reference_visible_foot_gap_y": 0.5,
+            "generated_pivots_before_review": [
+              [
+                361.5,
+                603
+              ],
+              [
+                278.5,
+                604
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
+    }
   },
   "monk": {
-    "sheet": "assets/characters/heroes/monk.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/monk.png",
+    "layout": "actions18",
     "frames": [
       [
-        51,
-        17,
+        71,
+        15,
         193,
         286
       ],
       [
-        361,
-        16,
+        405,
+        14,
         194,
         287
       ],
       [
-        665,
-        17,
+        721,
+        15,
         233,
         286
       ],
       [
-        980,
-        20,
+        1055,
+        16,
         235,
         283
       ],
       [
-        37,
-        341,
+        1376,
+        25,
         262,
         266
       ],
       [
-        324,
-        328,
+        1683,
+        17,
         319,
         281
       ],
       [
-        655,
-        340,
+        32,
+        339,
         270,
         270
       ],
       [
-        975,
-        325,
+        382,
+        329,
         241,
         290
       ],
       [
-        27,
-        636,
+        688,
+        333,
         298,
         282
       ],
       [
-        354,
-        657,
+        1029,
+        343,
         286,
         261
       ],
       [
-        654,
-        681,
+        1369,
+        364,
         276,
         219
       ],
       [
-        956,
-        819,
+        1702,
+        413,
         280,
         121
       ],
       [
-        29,
-        940,
+        40,
+        640,
         254,
         300
       ],
       [
-        324,
-        953,
+        358,
+        650,
         289,
         280
       ],
       [
-        628,
-        940,
+        681,
+        642,
         312,
         295
       ],
       [
-        940,
-        940,
+        1021,
+        642,
         303,
         295
+      ],
+      [
+        1388,
+        648,
+        239,
+        284
+      ],
+      [
+        1718,
+        648,
+        248,
+        284
       ]
     ],
     "pivots": [
@@ -6539,6 +24247,14 @@ const DATA = {
       [
         157.0,
         294
+      ],
+      [
+        123.4760311333431,
+        285.15201209677815
+      ],
+      [
+        124.93052996344693,
+        285.15201209677815
       ]
     ],
     "base_height": 286,
@@ -6550,7 +24266,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -6567,116 +24285,572 @@ const DATA = {
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/monk.png",
+      "path": "assets/characters/heroes/actions/monk.png",
       "generator": "OpenAI image generation",
-      "sha256": "ec632d905a3566aadc56d1726e9aea6238001570b2c6f21bead0d530a95760ef"
+      "sha256": "7ff5daeaf49ada9fa09d417e7a4436ad51b801625617f2d3d4659f32fd6c3f3f"
     },
     "portrait": [
       110,
       10,
       120,
       192
-    ]
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        335,
+        316
+      ],
+      [
+        335,
+        0,
+        335,
+        316
+      ],
+      [
+        670,
+        0,
+        335,
+        316
+      ],
+      [
+        1005,
+        0,
+        335,
+        316
+      ],
+      [
+        1340,
+        0,
+        335,
+        316
+      ],
+      [
+        1675,
+        0,
+        335,
+        316
+      ],
+      [
+        0,
+        316,
+        335,
+        316
+      ],
+      [
+        335,
+        316,
+        335,
+        316
+      ],
+      [
+        670,
+        316,
+        335,
+        316
+      ],
+      [
+        1005,
+        316,
+        335,
+        316
+      ],
+      [
+        1340,
+        316,
+        335,
+        316
+      ],
+      [
+        1675,
+        316,
+        335,
+        316
+      ],
+      [
+        0,
+        632,
+        335,
+        316
+      ],
+      [
+        335,
+        632,
+        335,
+        316
+      ],
+      [
+        670,
+        632,
+        335,
+        316
+      ],
+      [
+        1005,
+        632,
+        335,
+        316
+      ],
+      [
+        1340,
+        632,
+        335,
+        316
+      ],
+      [
+        1675,
+        632,
+        335,
+        316
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "base_height": 286,
+      "extents": [
+        [
+          106.0,
+          87.0
+        ],
+        [
+          109.5,
+          84.5
+        ],
+        [
+          118.5,
+          114.5
+        ],
+        [
+          117.0,
+          118.0
+        ],
+        [
+          120.0,
+          142.0
+        ],
+        [
+          146.5,
+          172.5
+        ],
+        [
+          128.5,
+          141.5
+        ],
+        [
+          122.0,
+          119.0
+        ],
+        [
+          130.0,
+          168.0
+        ],
+        [
+          116.5,
+          169.5
+        ],
+        [
+          129.5,
+          146.5
+        ],
+        [
+          141.0,
+          139.0
+        ],
+        [
+          128.0,
+          126.0
+        ],
+        [
+          146.5,
+          142.5
+        ],
+        [
+          155.5,
+          156.5
+        ],
+        [
+          157.0,
+          146.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/monk.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/monk.png",
+        "generator": "OpenAI image generation",
+        "sha256": "ec632d905a3566aadc56d1726e9aea6238001570b2c6f21bead0d530a95760ef"
+      },
+      "original_frames": [
+        [
+          51,
+          17,
+          193,
+          286
+        ],
+        [
+          361,
+          16,
+          194,
+          287
+        ],
+        [
+          665,
+          17,
+          233,
+          286
+        ],
+        [
+          980,
+          20,
+          235,
+          283
+        ],
+        [
+          37,
+          341,
+          262,
+          266
+        ],
+        [
+          324,
+          328,
+          319,
+          281
+        ],
+        [
+          655,
+          340,
+          270,
+          270
+        ],
+        [
+          975,
+          325,
+          241,
+          290
+        ],
+        [
+          27,
+          636,
+          298,
+          282
+        ],
+        [
+          354,
+          657,
+          286,
+          261
+        ],
+        [
+          654,
+          681,
+          276,
+          219
+        ],
+        [
+          956,
+          819,
+          280,
+          121
+        ],
+        [
+          29,
+          940,
+          254,
+          300
+        ],
+        [
+          324,
+          953,
+          289,
+          280
+        ],
+        [
+          628,
+          940,
+          312,
+          295
+        ],
+        [
+          940,
+          940,
+          303,
+          295
+        ]
+      ],
+      "original_pivots": [
+        [
+          106.0,
+          285
+        ],
+        [
+          109.5,
+          286
+        ],
+        [
+          118.5,
+          285
+        ],
+        [
+          117.0,
+          282
+        ],
+        [
+          120.0,
+          265
+        ],
+        [
+          146.5,
+          280
+        ],
+        [
+          128.5,
+          269
+        ],
+        [
+          122.0,
+          289
+        ],
+        [
+          130.0,
+          281
+        ],
+        [
+          116.5,
+          260
+        ],
+        [
+          129.5,
+          218
+        ],
+        [
+          141.0,
+          120
+        ],
+        [
+          128.0,
+          299
+        ],
+        [
+          146.5,
+          279
+        ],
+        [
+          155.5,
+          294
+        ],
+        [
+          157.0,
+          294
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/monk.png",
+      "generated_sha256": "f2f586d508f54ae7189930e00653bdc2b46673f8cb124d8f4010fc84285adbce",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/monk.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              214,
+              132,
+              563,
+              671
+            ],
+            "pivot": [
+              291.221149,
+              672.537786
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              993,
+              133,
+              585,
+              671
+            ],
+            "pivot": [
+              294.651619,
+              672.537786
+            ]
+          }
+        ],
+        "scale": 0.423994038748,
+        "sha256": "f2f586d508f54ae7189930e00653bdc2b46673f8cb124d8f4010fc84285adbce",
+        "reference": "assets/characters/heroes/monk.png",
+        "generator": "image_gen",
+        "generation_source": "exec-13f73034-6857-42d2-bd1f-f4da74b1d1a2.png",
+        "reference_sha256": "ec632d905a3566aadc56d1726e9aea6238001570b2c6f21bead0d530a95760ef",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.4239940387481371,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": 2.045508,
+            "reference_visible_foot_gap_y": 1.5,
+            "generated_pivots_before_review": [
+              [
+                476.5,
+                670
+              ],
+              [
+                316.5,
+                670
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
+    }
   },
   "alchemist": {
-    "sheet": "assets/characters/heroes/alchemist.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/alchemist.png",
+    "layout": "actions18",
     "frames": [
       [
-        100,
-        104,
+        51,
+        19,
         133,
         196
       ],
       [
-        407,
-        99,
+        284,
+        16,
         140,
         203
       ],
       [
-        711,
-        109,
+        519,
+        22,
         142,
         191
       ],
       [
-        1025,
-        108,
+        752,
+        21,
         147,
         193
       ],
       [
-        87,
-        421,
+        980,
+        24,
         163,
         187
       ],
       [
-        392,
-        417,
+        1214,
+        21,
         168,
         192
       ],
       [
-        711,
-        427,
+        34,
+        262,
         168,
         181
       ],
       [
-        1029,
-        417,
+        283,
+        257,
         142,
         191
       ],
       [
-        84,
-        719,
+        506,
+        258,
         168,
         188
       ],
       [
-        405,
-        715,
+        744,
+        257,
         164,
         190
       ],
       [
-        686,
-        733,
+        962,
+        269,
         200,
         166
       ],
       [
-        984,
-        803,
+        1188,
+        303,
         220,
         99
       ],
       [
-        85,
-        980,
+        42,
+        479,
         152,
         217
       ],
       [
-        400,
-        980,
+        278,
+        478,
         152,
         219
       ],
       [
-        720,
-        1000,
+        515,
+        488,
         149,
         199
       ],
       [
-        1023,
-        1028,
+        751,
+        503,
         150,
         168
+      ],
+      [
+        992,
+        490,
+        139,
+        194
+      ],
+      [
+        1227,
+        492,
+        142,
+        190
       ]
     ],
     "pivots": [
@@ -6743,6 +24917,14 @@ const DATA = {
       [
         74.0,
         167
+      ],
+      [
+        72.89568973407683,
+        193.26965466584002
+      ],
+      [
+        72.0961955268756,
+        189.60176340940802
       ]
     ],
     "base_height": 196,
@@ -6754,7 +24936,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -6771,116 +24955,572 @@ const DATA = {
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/alchemist.png",
+      "path": "assets/characters/heroes/actions/alchemist.png",
       "generator": "OpenAI image generation",
-      "sha256": "aa0ecaa75bb616bf62dbcf99fa39b0f78313b39c3edfc931da3c6c3f120e19f4"
+      "sha256": "82b303d213dbbaea0d6fea09a2e2f9e566e84f04d38bbcbdcc7308bc91fbe7d1"
     },
     "portrait": [
       135,
       104,
       90,
       144
-    ]
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        236,
+        235
+      ],
+      [
+        236,
+        0,
+        236,
+        235
+      ],
+      [
+        472,
+        0,
+        236,
+        235
+      ],
+      [
+        708,
+        0,
+        236,
+        235
+      ],
+      [
+        944,
+        0,
+        236,
+        235
+      ],
+      [
+        1180,
+        0,
+        236,
+        235
+      ],
+      [
+        0,
+        235,
+        236,
+        235
+      ],
+      [
+        236,
+        235,
+        236,
+        235
+      ],
+      [
+        472,
+        235,
+        236,
+        235
+      ],
+      [
+        708,
+        235,
+        236,
+        235
+      ],
+      [
+        944,
+        235,
+        236,
+        235
+      ],
+      [
+        1180,
+        235,
+        236,
+        235
+      ],
+      [
+        0,
+        470,
+        236,
+        235
+      ],
+      [
+        236,
+        470,
+        236,
+        235
+      ],
+      [
+        472,
+        470,
+        236,
+        235
+      ],
+      [
+        708,
+        470,
+        236,
+        235
+      ],
+      [
+        944,
+        470,
+        236,
+        235
+      ],
+      [
+        1180,
+        470,
+        236,
+        235
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "base_height": 196,
+      "extents": [
+        [
+          57.0,
+          76.0
+        ],
+        [
+          63.5,
+          76.5
+        ],
+        [
+          72.5,
+          69.5
+        ],
+        [
+          72.0,
+          75.0
+        ],
+        [
+          70.0,
+          93.0
+        ],
+        [
+          78.5,
+          89.5
+        ],
+        [
+          72.5,
+          95.5
+        ],
+        [
+          68.0,
+          74.0
+        ],
+        [
+          73.0,
+          95.0
+        ],
+        [
+          65.5,
+          98.5
+        ],
+        [
+          97.5,
+          102.5
+        ],
+        [
+          113.0,
+          107.0
+        ],
+        [
+          72.0,
+          80.0
+        ],
+        [
+          70.5,
+          81.5
+        ],
+        [
+          63.5,
+          85.5
+        ],
+        [
+          74.0,
+          76.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/alchemist.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/alchemist.png",
+        "generator": "OpenAI image generation",
+        "sha256": "aa0ecaa75bb616bf62dbcf99fa39b0f78313b39c3edfc931da3c6c3f120e19f4"
+      },
+      "original_frames": [
+        [
+          100,
+          104,
+          133,
+          196
+        ],
+        [
+          407,
+          99,
+          140,
+          203
+        ],
+        [
+          711,
+          109,
+          142,
+          191
+        ],
+        [
+          1025,
+          108,
+          147,
+          193
+        ],
+        [
+          87,
+          421,
+          163,
+          187
+        ],
+        [
+          392,
+          417,
+          168,
+          192
+        ],
+        [
+          711,
+          427,
+          168,
+          181
+        ],
+        [
+          1029,
+          417,
+          142,
+          191
+        ],
+        [
+          84,
+          719,
+          168,
+          188
+        ],
+        [
+          405,
+          715,
+          164,
+          190
+        ],
+        [
+          686,
+          733,
+          200,
+          166
+        ],
+        [
+          984,
+          803,
+          220,
+          99
+        ],
+        [
+          85,
+          980,
+          152,
+          217
+        ],
+        [
+          400,
+          980,
+          152,
+          219
+        ],
+        [
+          720,
+          1000,
+          149,
+          199
+        ],
+        [
+          1023,
+          1028,
+          150,
+          168
+        ]
+      ],
+      "original_pivots": [
+        [
+          57.0,
+          195
+        ],
+        [
+          63.5,
+          202
+        ],
+        [
+          72.5,
+          190
+        ],
+        [
+          72.0,
+          192
+        ],
+        [
+          70.0,
+          186
+        ],
+        [
+          78.5,
+          191
+        ],
+        [
+          72.5,
+          180
+        ],
+        [
+          68.0,
+          190
+        ],
+        [
+          73.0,
+          187
+        ],
+        [
+          65.5,
+          189
+        ],
+        [
+          97.5,
+          165
+        ],
+        [
+          113.0,
+          98
+        ],
+        [
+          72.0,
+          216
+        ],
+        [
+          70.5,
+          218
+        ],
+        [
+          63.5,
+          198
+        ],
+        [
+          74.0,
+          167
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/alchemist.png",
+      "generated_sha256": "305dd2e34a7e1783bcd753de7766a23c60fb73ea620cdc307e4021f6e8d9fb10",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/alchemist.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              245,
+              111,
+              494,
+              687
+            ],
+            "pivot": [
+              258.362067,
+              685.0
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1074,
+              124,
+              502,
+              674
+            ],
+            "pivot": [
+              255.528443,
+              672.0
+            ]
+          }
+        ],
+        "scale": 0.282145481264,
+        "sha256": "305dd2e34a7e1783bcd753de7766a23c60fb73ea620cdc307e4021f6e8d9fb10",
+        "reference": "assets/characters/heroes/alchemist.png",
+        "generator": "image_gen",
+        "generation_source": "exec-d70351a3-e6cf-4084-a773-1cfa103cc934.png",
+        "reference_sha256": "aa0ecaa75bb616bf62dbcf99fa39b0f78313b39c3edfc931da3c6c3f120e19f4",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.28214548126377664,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": -1.79317,
+            "reference_visible_foot_gap_y": 0.0,
+            "generated_pivots_before_review": [
+              [
+                365.0,
+                686
+              ],
+              [
+                281.5,
+                673
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
+    }
   },
   "sniper": {
-    "sheet": "assets/characters/heroes/sniper.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/sniper.png",
+    "layout": "actions18",
     "frames": [
       [
-        89,
-        113,
+        48,
+        13,
         167,
         191
       ],
       [
-        411,
-        112,
+        316,
+        13,
         160,
         192
       ],
       [
-        710,
-        114,
+        573,
+        13,
         173,
         191
       ],
       [
-        1011,
-        115,
+        838,
+        13,
         171,
         191
       ],
       [
-        79,
-        414,
+        1095,
+        18,
         185,
         182
       ],
       [
-        393,
-        416,
+        1354,
+        19,
         195,
         180
       ],
       [
-        694,
-        414,
+        43,
+        235,
         177,
         184
       ],
       [
-        1012,
-        450,
+        300,
+        255,
         191,
         143
       ],
       [
-        78,
-        738,
+        571,
+        257,
         178,
         139
       ],
       [
-        395,
-        691,
+        825,
+        232,
         198,
         189
       ],
       [
-        662,
-        729,
+        1081,
+        252,
         213,
         149
       ],
       [
-        978,
-        793,
+        1328,
+        288,
         248,
         77
       ],
       [
-        78,
-        975,
+        47,
+        444,
         170,
         202
       ],
       [
-        383,
-        989,
+        292,
+        454,
         208,
         181
       ],
       [
-        693,
-        990,
+        558,
+        454,
         203,
         181
       ],
       [
-        1001,
-        1030,
+        826,
+        474,
         196,
         141
+      ],
+      [
+        1104,
+        449,
+        167,
+        191
+      ],
+      [
+        1364,
+        449,
+        175,
+        191
       ]
     ],
     "pivots": [
@@ -6947,6 +25587,14 @@ const DATA = {
       [
         96.0,
         140
+      ],
+      [
+        79.16927783770002,
+        190.75448880891943
+      ],
+      [
+        81.1268187963279,
+        191.05269333663242
       ]
     ],
     "base_height": 191,
@@ -6958,7 +25606,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -6975,116 +25625,572 @@ const DATA = {
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/sniper.png",
+      "path": "assets/characters/heroes/actions/sniper.png",
       "generator": "OpenAI image generation",
-      "sha256": "6ce407e3ba633a63b852dff0bbda9930a8775f9f00f094c2f772a00c559db8bc"
+      "sha256": "fa452c357a40f4f285d5b61038e2e598a1f9f57fd1c55b820eb2547974fe856a"
     },
     "portrait": [
       128,
       113,
       90,
       144
-    ]
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        264,
+        218
+      ],
+      [
+        264,
+        0,
+        264,
+        218
+      ],
+      [
+        528,
+        0,
+        264,
+        218
+      ],
+      [
+        792,
+        0,
+        264,
+        218
+      ],
+      [
+        1056,
+        0,
+        264,
+        218
+      ],
+      [
+        1320,
+        0,
+        264,
+        218
+      ],
+      [
+        0,
+        218,
+        264,
+        218
+      ],
+      [
+        264,
+        218,
+        264,
+        218
+      ],
+      [
+        528,
+        218,
+        264,
+        218
+      ],
+      [
+        792,
+        218,
+        264,
+        218
+      ],
+      [
+        1056,
+        218,
+        264,
+        218
+      ],
+      [
+        1320,
+        218,
+        264,
+        218
+      ],
+      [
+        0,
+        436,
+        264,
+        218
+      ],
+      [
+        264,
+        436,
+        264,
+        218
+      ],
+      [
+        528,
+        436,
+        264,
+        218
+      ],
+      [
+        792,
+        436,
+        264,
+        218
+      ],
+      [
+        1056,
+        436,
+        264,
+        218
+      ],
+      [
+        1320,
+        436,
+        264,
+        218
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14,
+        "guard": 15
+      },
+      "base_height": 191,
+      "extents": [
+        [
+          68.0,
+          99.0
+        ],
+        [
+          59.5,
+          100.5
+        ],
+        [
+          73.5,
+          99.5
+        ],
+        [
+          86.0,
+          85.0
+        ],
+        [
+          78.0,
+          107.0
+        ],
+        [
+          77.5,
+          117.5
+        ],
+        [
+          89.5,
+          87.5
+        ],
+        [
+          85.0,
+          106.0
+        ],
+        [
+          79.0,
+          99.0
+        ],
+        [
+          75.5,
+          122.5
+        ],
+        [
+          121.5,
+          91.5
+        ],
+        [
+          119.0,
+          129.0
+        ],
+        [
+          79.0,
+          91.0
+        ],
+        [
+          87.5,
+          120.5
+        ],
+        [
+          90.5,
+          112.5
+        ],
+        [
+          96.0,
+          100.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/sniper.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/sniper.png",
+        "generator": "OpenAI image generation",
+        "sha256": "6ce407e3ba633a63b852dff0bbda9930a8775f9f00f094c2f772a00c559db8bc"
+      },
+      "original_frames": [
+        [
+          89,
+          113,
+          167,
+          191
+        ],
+        [
+          411,
+          112,
+          160,
+          192
+        ],
+        [
+          710,
+          114,
+          173,
+          191
+        ],
+        [
+          1011,
+          115,
+          171,
+          191
+        ],
+        [
+          79,
+          414,
+          185,
+          182
+        ],
+        [
+          393,
+          416,
+          195,
+          180
+        ],
+        [
+          694,
+          414,
+          177,
+          184
+        ],
+        [
+          1012,
+          450,
+          191,
+          143
+        ],
+        [
+          78,
+          738,
+          178,
+          139
+        ],
+        [
+          395,
+          691,
+          198,
+          189
+        ],
+        [
+          662,
+          729,
+          213,
+          149
+        ],
+        [
+          978,
+          793,
+          248,
+          77
+        ],
+        [
+          78,
+          975,
+          170,
+          202
+        ],
+        [
+          383,
+          989,
+          208,
+          181
+        ],
+        [
+          693,
+          990,
+          203,
+          181
+        ],
+        [
+          1001,
+          1030,
+          196,
+          141
+        ]
+      ],
+      "original_pivots": [
+        [
+          68.0,
+          190
+        ],
+        [
+          59.5,
+          191
+        ],
+        [
+          73.5,
+          190
+        ],
+        [
+          86.0,
+          190
+        ],
+        [
+          78.0,
+          181
+        ],
+        [
+          77.5,
+          179
+        ],
+        [
+          89.5,
+          183
+        ],
+        [
+          85.0,
+          142
+        ],
+        [
+          79.0,
+          138
+        ],
+        [
+          75.5,
+          188
+        ],
+        [
+          121.5,
+          148
+        ],
+        [
+          119.0,
+          76
+        ],
+        [
+          79.0,
+          201
+        ],
+        [
+          87.5,
+          180
+        ],
+        [
+          90.5,
+          180
+        ],
+        [
+          96.0,
+          140
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/sniper.png",
+      "generated_sha256": "af2f0a10c17791a2406e0583646ed1806f9692a9244747f088ddddc842bdba65",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/sniper.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              262,
+              132,
+              560,
+              640
+            ],
+            "pivot": [
+              265.486505,
+              639.676702
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1027,
+              131,
+              587,
+              641
+            ],
+            "pivot": [
+              272.050929,
+              640.676702
+            ]
+          }
+        ],
+        "scale": 0.298204527713,
+        "sha256": "af2f0a10c17791a2406e0583646ed1806f9692a9244747f088ddddc842bdba65",
+        "reference": "assets/characters/heroes/sniper.png",
+        "generator": "image_gen",
+        "generation_source": "exec-d77d0791-f9a4-43c2-9d00-c8a534c04be1.png",
+        "reference_sha256": "6ce407e3ba633a63b852dff0bbda9930a8775f9f00f094c2f772a00c559db8bc",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "right",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.29820452771272443,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": -8.68623,
+            "reference_visible_foot_gap_y": 0.5,
+            "generated_pivots_before_review": [
+              [
+                348.5,
+                639
+              ],
+              [
+                232.5,
+                640
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
+    }
   },
   "gargoyle": {
-    "sheet": "assets/characters/enemies/gargoyle.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/gargoyle.png",
+    "layout": "actions18",
     "frames": [
       [
-        74,
-        65,
+        46,
+        11,
         185,
         238
       ],
       [
-        388,
-        63,
+        324,
+        10,
         185,
         240
       ],
       [
-        694,
-        66,
+        597,
+        11,
         196,
         237
       ],
       [
-        1019,
-        66,
+        880,
+        11,
         186,
         237
       ],
       [
-        67,
-        370,
+        1147,
+        8,
         207,
         244
       ],
       [
-        340,
-        392,
+        1398,
+        19,
         262,
         222
       ],
       [
-        706,
-        378,
+        45,
+        271,
         187,
         237
       ],
       [
-        1002,
-        379,
+        317,
+        272,
         199,
         236
       ],
       [
-        50,
-        694,
+        584,
+        274,
         221,
         232
       ],
       [
-        363,
-        696,
+        852,
+        274,
         241,
         232
       ],
       [
-        661,
-        742,
+        1130,
+        297,
         242,
         185
       ],
       [
-        972,
-        794,
+        1401,
+        324,
         256,
         132
       ],
       [
-        51,
-        982,
+        28,
+        533,
         222,
         233
       ],
       [
-        388,
-        1006,
+        322,
+        544,
         190,
         212
       ],
       [
-        694,
-        1006,
+        590,
+        546,
         210,
         207
       ],
       [
-        1020,
-        1006,
+        881,
+        546,
         183,
         207
+      ],
+      [
+        1147,
+        531,
+        208,
+        238
+      ],
+      [
+        1425,
+        532,
+        208,
+        236
       ]
     ],
     "pivots": [
@@ -7151,6 +26257,14 @@ const DATA = {
       [
         77.0,
         206
+      ],
+      [
+        91.04395476016212,
+        239.84447675578156
+      ],
+      [
+        94.46447345056863,
+        238.12209303485156
       ]
     ],
     "base_height": 238,
@@ -7162,7 +26276,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -7174,114 +26290,570 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/gargoyle.png",
+      "path": "assets/characters/enemies/actions/gargoyle.png",
       "generator": "OpenAI image generation",
-      "sha256": "96107f77faaf4e944a1b314ec80b78a72862f2a8b1624f85e45f6da409f813b6"
+      "sha256": "7d92ed40648a846abdaa0c400ac0d20c0361f48163da50033b17cd24b2ca1518"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        278,
+        260
+      ],
+      [
+        278,
+        0,
+        278,
+        260
+      ],
+      [
+        556,
+        0,
+        278,
+        260
+      ],
+      [
+        834,
+        0,
+        278,
+        260
+      ],
+      [
+        1112,
+        0,
+        278,
+        260
+      ],
+      [
+        1390,
+        0,
+        278,
+        260
+      ],
+      [
+        0,
+        260,
+        278,
+        260
+      ],
+      [
+        278,
+        260,
+        278,
+        260
+      ],
+      [
+        556,
+        260,
+        278,
+        260
+      ],
+      [
+        834,
+        260,
+        278,
+        260
+      ],
+      [
+        1112,
+        260,
+        278,
+        260
+      ],
+      [
+        1390,
+        260,
+        278,
+        260
+      ],
+      [
+        0,
+        520,
+        278,
+        260
+      ],
+      [
+        278,
+        520,
+        278,
+        260
+      ],
+      [
+        556,
+        520,
+        278,
+        260
+      ],
+      [
+        834,
+        520,
+        278,
+        260
+      ],
+      [
+        1112,
+        520,
+        278,
+        260
+      ],
+      [
+        1390,
+        520,
+        278,
+        260
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 238,
+      "extents": [
+        [
+          83.0,
+          102.0
+        ],
+        [
+          82.5,
+          102.5
+        ],
+        [
+          89.5,
+          106.5
+        ],
+        [
+          78.0,
+          108.0
+        ],
+        [
+          90.0,
+          117.0
+        ],
+        [
+          130.5,
+          131.5
+        ],
+        [
+          77.5,
+          109.5
+        ],
+        [
+          95.0,
+          104.0
+        ],
+        [
+          107.0,
+          114.0
+        ],
+        [
+          107.5,
+          133.5
+        ],
+        [
+          122.5,
+          119.5
+        ],
+        [
+          125.0,
+          131.0
+        ],
+        [
+          106.0,
+          116.0
+        ],
+        [
+          82.5,
+          107.5
+        ],
+        [
+          89.5,
+          120.5
+        ],
+        [
+          77.0,
+          106.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/gargoyle.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/gargoyle.png",
+        "generator": "OpenAI image generation",
+        "sha256": "96107f77faaf4e944a1b314ec80b78a72862f2a8b1624f85e45f6da409f813b6"
+      },
+      "original_frames": [
+        [
+          74,
+          65,
+          185,
+          238
+        ],
+        [
+          388,
+          63,
+          185,
+          240
+        ],
+        [
+          694,
+          66,
+          196,
+          237
+        ],
+        [
+          1019,
+          66,
+          186,
+          237
+        ],
+        [
+          67,
+          370,
+          207,
+          244
+        ],
+        [
+          340,
+          392,
+          262,
+          222
+        ],
+        [
+          706,
+          378,
+          187,
+          237
+        ],
+        [
+          1002,
+          379,
+          199,
+          236
+        ],
+        [
+          50,
+          694,
+          221,
+          232
+        ],
+        [
+          363,
+          696,
+          241,
+          232
+        ],
+        [
+          661,
+          742,
+          242,
+          185
+        ],
+        [
+          972,
+          794,
+          256,
+          132
+        ],
+        [
+          51,
+          982,
+          222,
+          233
+        ],
+        [
+          388,
+          1006,
+          190,
+          212
+        ],
+        [
+          694,
+          1006,
+          210,
+          207
+        ],
+        [
+          1020,
+          1006,
+          183,
+          207
+        ]
+      ],
+      "original_pivots": [
+        [
+          83.0,
+          237
+        ],
+        [
+          82.5,
+          239
+        ],
+        [
+          89.5,
+          236
+        ],
+        [
+          78.0,
+          236
+        ],
+        [
+          90.0,
+          243
+        ],
+        [
+          130.5,
+          221
+        ],
+        [
+          77.5,
+          236
+        ],
+        [
+          95.0,
+          235
+        ],
+        [
+          107.0,
+          231
+        ],
+        [
+          107.5,
+          231
+        ],
+        [
+          122.5,
+          184
+        ],
+        [
+          125.0,
+          131
+        ],
+        [
+          106.0,
+          232
+        ],
+        [
+          82.5,
+          211
+        ],
+        [
+          89.5,
+          206
+        ],
+        [
+          77.0,
+          206
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/gargoyle.png",
+      "generated_sha256": "7611964ce8ab9b0a5f36aa3a3106d2faedc04c0e78332d57646df33e3ba9c6bf",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/gargoyle.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              184,
+              108,
+              604,
+              691
+            ],
+            "pivot": [
+              264.296375,
+              696.257384
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              984,
+              113,
+              604,
+              685
+            ],
+            "pivot": [
+              274.225982,
+              691.257384
+            ]
+          }
+        ],
+        "scale": 0.344476744186,
+        "sha256": "7611964ce8ab9b0a5f36aa3a3106d2faedc04c0e78332d57646df33e3ba9c6bf",
+        "reference": "assets/characters/enemies/gargoyle.png",
+        "generator": "image_gen",
+        "generation_source": "exec-a4172368-9016-43ab-aca6-9482c305644c.png",
+        "reference_sha256": "96107f77faaf4e944a1b314ec80b78a72862f2a8b1624f85e45f6da409f813b6",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.3444767441860465,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": 12.46917,
+            "reference_visible_foot_gap_y": 2.5,
+            "generated_pivots_before_review": [
+              [
+                292.0,
+                690
+              ],
+              [
+                308.0,
+                684
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
     }
   },
   "harpy": {
-    "sheet": "assets/characters/enemies/harpy.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/harpy.png",
+    "layout": "actions18",
     "frames": [
       [
-        110,
-        85,
+        51,
+        10,
         145,
         226
       ],
       [
-        422,
-        84,
+        297,
+        10,
         150,
         226
       ],
       [
-        701,
-        88,
+        527,
+        12,
         185,
         222
       ],
       [
-        1016,
-        93,
+        778,
+        16,
         179,
         214
       ],
       [
-        84,
-        410,
+        1017,
+        25,
         198,
         197
       ],
       [
-        375,
-        411,
+        1248,
+        25,
         232,
         196
       ],
       [
-        708,
-        414,
+        32,
+        273,
         183,
         194
       ],
       [
-        1020,
-        397,
+        282,
+        264,
         179,
         213
       ],
       [
-        69,
-        698,
+        507,
+        276,
         225,
         189
       ],
       [
-        408,
-        691,
+        776,
+        273,
         183,
         194
       ],
       [
-        700,
-        723,
+        1007,
+        291,
         218,
         159
       ],
       [
-        1000,
-        778,
+        1261,
+        322,
         206,
         97
       ],
       [
-        84,
-        958,
+        22,
+        502,
         203,
         231
       ],
       [
-        406,
-        1007,
+        278,
+        529,
         188,
         176
       ],
       [
-        681,
-        1014,
+        509,
+        531,
         222,
         172
       ],
       [
-        1022,
-        1002,
+        785,
+        527,
         166,
         181
+      ],
+      [
+        1011,
+        508,
+        210,
+        219
+      ],
+      [
+        1268,
+        509,
+        191,
+        217
       ]
     ],
     "pivots": [
@@ -7348,6 +26920,14 @@ const DATA = {
       [
         75.0,
         180
+      ],
+      [
+        97.54056718793524,
+        218.183656276476
+      ],
+      [
+        78.34803965969971,
+        217.08171861851397
       ]
     ],
     "base_height": 226,
@@ -7359,7 +26939,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -7371,114 +26953,570 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/harpy.png",
+      "path": "assets/characters/enemies/actions/harpy.png",
       "generator": "OpenAI image generation",
-      "sha256": "c9ce01c43448cb2d40f4b87cf67b523e71b0817164cab717bbba99f679569364"
+      "sha256": "d6d2e67633ffccc16e1f2e82c00fd8cb3f6671c312b764a2674a27983d507a05"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        248,
+        247
+      ],
+      [
+        248,
+        0,
+        248,
+        247
+      ],
+      [
+        496,
+        0,
+        248,
+        247
+      ],
+      [
+        744,
+        0,
+        248,
+        247
+      ],
+      [
+        992,
+        0,
+        248,
+        247
+      ],
+      [
+        1240,
+        0,
+        248,
+        247
+      ],
+      [
+        0,
+        247,
+        248,
+        247
+      ],
+      [
+        248,
+        247,
+        248,
+        247
+      ],
+      [
+        496,
+        247,
+        248,
+        247
+      ],
+      [
+        744,
+        247,
+        248,
+        247
+      ],
+      [
+        992,
+        247,
+        248,
+        247
+      ],
+      [
+        1240,
+        247,
+        248,
+        247
+      ],
+      [
+        0,
+        494,
+        248,
+        247
+      ],
+      [
+        248,
+        494,
+        248,
+        247
+      ],
+      [
+        496,
+        494,
+        248,
+        247
+      ],
+      [
+        744,
+        494,
+        248,
+        247
+      ],
+      [
+        992,
+        494,
+        248,
+        247
+      ],
+      [
+        1240,
+        494,
+        248,
+        247
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 226,
+      "extents": [
+        [
+          47.0,
+          98.0
+        ],
+        [
+          48.5,
+          101.5
+        ],
+        [
+          82.5,
+          102.5
+        ],
+        [
+          81.0,
+          98.0
+        ],
+        [
+          73.0,
+          125.0
+        ],
+        [
+          95.5,
+          136.5
+        ],
+        [
+          75.5,
+          107.5
+        ],
+        [
+          77.0,
+          102.0
+        ],
+        [
+          88.0,
+          137.0
+        ],
+        [
+          62.5,
+          120.5
+        ],
+        [
+          83.5,
+          134.5
+        ],
+        [
+          97.0,
+          109.0
+        ],
+        [
+          73.0,
+          130.0
+        ],
+        [
+          64.5,
+          123.5
+        ],
+        [
+          102.5,
+          119.5
+        ],
+        [
+          75.0,
+          91.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/harpy.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/harpy.png",
+        "generator": "OpenAI image generation",
+        "sha256": "c9ce01c43448cb2d40f4b87cf67b523e71b0817164cab717bbba99f679569364"
+      },
+      "original_frames": [
+        [
+          110,
+          85,
+          145,
+          226
+        ],
+        [
+          422,
+          84,
+          150,
+          226
+        ],
+        [
+          701,
+          88,
+          185,
+          222
+        ],
+        [
+          1016,
+          93,
+          179,
+          214
+        ],
+        [
+          84,
+          410,
+          198,
+          197
+        ],
+        [
+          375,
+          411,
+          232,
+          196
+        ],
+        [
+          708,
+          414,
+          183,
+          194
+        ],
+        [
+          1020,
+          397,
+          179,
+          213
+        ],
+        [
+          69,
+          698,
+          225,
+          189
+        ],
+        [
+          408,
+          691,
+          183,
+          194
+        ],
+        [
+          700,
+          723,
+          218,
+          159
+        ],
+        [
+          1000,
+          778,
+          206,
+          97
+        ],
+        [
+          84,
+          958,
+          203,
+          231
+        ],
+        [
+          406,
+          1007,
+          188,
+          176
+        ],
+        [
+          681,
+          1014,
+          222,
+          172
+        ],
+        [
+          1022,
+          1002,
+          166,
+          181
+        ]
+      ],
+      "original_pivots": [
+        [
+          47.0,
+          225
+        ],
+        [
+          48.5,
+          225
+        ],
+        [
+          82.5,
+          221
+        ],
+        [
+          81.0,
+          213
+        ],
+        [
+          73.0,
+          196
+        ],
+        [
+          95.5,
+          195
+        ],
+        [
+          75.5,
+          193
+        ],
+        [
+          77.0,
+          212
+        ],
+        [
+          88.0,
+          188
+        ],
+        [
+          62.5,
+          193
+        ],
+        [
+          83.5,
+          158
+        ],
+        [
+          97.0,
+          96
+        ],
+        [
+          73.0,
+          230
+        ],
+        [
+          64.5,
+          175
+        ],
+        [
+          102.5,
+          171
+        ],
+        [
+          75.0,
+          180
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/harpy.png",
+      "generated_sha256": "6af6e7c1be4969b204020ef83a2091698994a7a002ae3cf17e2610bd0234d30e",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/harpy.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              226,
+              165,
+              573,
+              595
+            ],
+            "pivot": [
+              265.551957,
+              594.0
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1050,
+              165,
+              520,
+              592
+            ],
+            "pivot": [
+              213.300741,
+              591.0
+            ]
+          }
+        ],
+        "scale": 0.367312552654,
+        "sha256": "6af6e7c1be4969b204020ef83a2091698994a7a002ae3cf17e2610bd0234d30e",
+        "reference": "assets/characters/enemies/harpy.png",
+        "generator": "image_gen",
+        "generation_source": "exec-84c2488f-cbb3-4ef5-a659-059536246400.png",
+        "reference_sha256": "c9ce01c43448cb2d40f4b87cf67b523e71b0817164cab717bbba99f679569364",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.36731255265374896,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": 8.940212,
+            "reference_visible_foot_gap_y": 0.0,
+            "generated_pivots_before_review": [
+              [
+                202.0,
+                594
+              ],
+              [
+                187.0,
+                591
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
     }
   },
   "arcane_eye": {
-    "sheet": "assets/characters/enemies/arcane_eye.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/arcane_eye.png",
+    "layout": "actions18",
     "frames": [
       [
-        46,
-        79,
+        16,
+        8,
         221,
         222
       ],
       [
-        359,
-        79,
+        264,
+        8,
         230,
         222
       ],
       [
-        669,
-        109,
+        519,
+        19,
         227,
         200
       ],
       [
-        990,
-        93,
+        776,
+        13,
         219,
         211
       ],
       [
-        43,
-        385,
+        1022,
+        11,
         232,
         215
       ],
       [
-        354,
-        382,
+        1274,
+        9,
         235,
         219
       ],
       [
-        669,
-        391,
+        10,
+        251,
         233,
         212
       ],
       [
-        985,
-        380,
+        266,
+        247,
         227,
         219
       ],
       [
-        44,
-        683,
+        514,
+        246,
         237,
         221
       ],
       [
-        365,
-        711,
+        773,
+        264,
         224,
         185
       ],
       [
-        685,
-        723,
+        1034,
+        269,
         209,
         175
       ],
       [
-        985,
-        757,
+        1275,
+        289,
         232,
         135
       ],
       [
-        44,
-        970,
+        10,
+        485,
         233,
         220
       ],
       [
-        363,
-        975,
+        262,
+        490,
         234,
         209
       ],
       [
-        669,
-        990,
+        517,
+        494,
         231,
         201
       ],
       [
-        990,
-        985,
+        772,
+        492,
         226,
         206
+      ],
+      [
+        1026,
+        491,
+        225,
+        207
+      ],
+      [
+        1278,
+        493,
+        226,
+        204
       ]
     ],
     "pivots": [
@@ -7545,6 +27583,14 @@ const DATA = {
       [
         107.0,
         205
+      ],
+      [
+        110.69792587109791,
+        207.35553701195107
+      ],
+      [
+        113.14617518833703,
+        203.93338880212107
       ]
     ],
     "base_height": 222,
@@ -7556,7 +27602,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -7568,114 +27616,570 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/arcane_eye.png",
+      "path": "assets/characters/enemies/actions/arcane_eye.png",
       "generator": "OpenAI image generation",
-      "sha256": "33df0bbf7ba1189c3a4f5741e190f22ab8af27f9fcf0f4e1f6a4bc43f5936a35"
+      "sha256": "3ca5b716aced5da49b4f94d6343082b0a034cfb9ad5928046870a1d0010b60af"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        253,
+        238
+      ],
+      [
+        253,
+        0,
+        253,
+        238
+      ],
+      [
+        506,
+        0,
+        253,
+        238
+      ],
+      [
+        759,
+        0,
+        253,
+        238
+      ],
+      [
+        1012,
+        0,
+        253,
+        238
+      ],
+      [
+        1265,
+        0,
+        253,
+        238
+      ],
+      [
+        0,
+        238,
+        253,
+        238
+      ],
+      [
+        253,
+        238,
+        253,
+        238
+      ],
+      [
+        506,
+        238,
+        253,
+        238
+      ],
+      [
+        759,
+        238,
+        253,
+        238
+      ],
+      [
+        1012,
+        238,
+        253,
+        238
+      ],
+      [
+        1265,
+        238,
+        253,
+        238
+      ],
+      [
+        0,
+        476,
+        253,
+        238
+      ],
+      [
+        253,
+        476,
+        253,
+        238
+      ],
+      [
+        506,
+        476,
+        253,
+        238
+      ],
+      [
+        759,
+        476,
+        253,
+        238
+      ],
+      [
+        1012,
+        476,
+        253,
+        238
+      ],
+      [
+        1265,
+        476,
+        253,
+        238
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 222,
+      "extents": [
+        [
+          111.0,
+          110.0
+        ],
+        [
+          111.5,
+          118.5
+        ],
+        [
+          114.5,
+          112.5
+        ],
+        [
+          107.0,
+          112.0
+        ],
+        [
+          114.0,
+          118.0
+        ],
+        [
+          116.5,
+          118.5
+        ],
+        [
+          114.5,
+          118.5
+        ],
+        [
+          112.0,
+          115.0
+        ],
+        [
+          113.0,
+          124.0
+        ],
+        [
+          105.5,
+          118.5
+        ],
+        [
+          98.5,
+          110.5
+        ],
+        [
+          112.0,
+          120.0
+        ],
+        [
+          113.0,
+          120.0
+        ],
+        [
+          107.5,
+          126.5
+        ],
+        [
+          114.5,
+          116.5
+        ],
+        [
+          107.0,
+          119.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/arcane_eye.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/arcane_eye.png",
+        "generator": "OpenAI image generation",
+        "sha256": "33df0bbf7ba1189c3a4f5741e190f22ab8af27f9fcf0f4e1f6a4bc43f5936a35"
+      },
+      "original_frames": [
+        [
+          46,
+          79,
+          221,
+          222
+        ],
+        [
+          359,
+          79,
+          230,
+          222
+        ],
+        [
+          669,
+          109,
+          227,
+          200
+        ],
+        [
+          990,
+          93,
+          219,
+          211
+        ],
+        [
+          43,
+          385,
+          232,
+          215
+        ],
+        [
+          354,
+          382,
+          235,
+          219
+        ],
+        [
+          669,
+          391,
+          233,
+          212
+        ],
+        [
+          985,
+          380,
+          227,
+          219
+        ],
+        [
+          44,
+          683,
+          237,
+          221
+        ],
+        [
+          365,
+          711,
+          224,
+          185
+        ],
+        [
+          685,
+          723,
+          209,
+          175
+        ],
+        [
+          985,
+          757,
+          232,
+          135
+        ],
+        [
+          44,
+          970,
+          233,
+          220
+        ],
+        [
+          363,
+          975,
+          234,
+          209
+        ],
+        [
+          669,
+          990,
+          231,
+          201
+        ],
+        [
+          990,
+          985,
+          226,
+          206
+        ]
+      ],
+      "original_pivots": [
+        [
+          111.0,
+          221
+        ],
+        [
+          111.5,
+          221
+        ],
+        [
+          114.5,
+          199
+        ],
+        [
+          107.0,
+          210
+        ],
+        [
+          114.0,
+          214
+        ],
+        [
+          116.5,
+          218
+        ],
+        [
+          114.5,
+          211
+        ],
+        [
+          112.0,
+          218
+        ],
+        [
+          113.0,
+          220
+        ],
+        [
+          105.5,
+          184
+        ],
+        [
+          98.5,
+          174
+        ],
+        [
+          112.0,
+          134
+        ],
+        [
+          113.0,
+          219
+        ],
+        [
+          107.5,
+          208
+        ],
+        [
+          114.5,
+          200
+        ],
+        [
+          107.0,
+          205
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/arcane_eye.png",
+      "generated_sha256": "467f205055054f93d5f0737c3f21b13f5234ec421a9eb5ce4da4f98cf029aad0",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/arcane_eye.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              167,
+              133,
+              658,
+              606
+            ],
+            "pivot": [
+              323.474961,
+              605.922141
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              984,
+              144,
+              660,
+              595
+            ],
+            "pivot": [
+              330.629091,
+              595.922141
+            ]
+          }
+        ],
+        "scale": 0.342214820983,
+        "sha256": "467f205055054f93d5f0737c3f21b13f5234ec421a9eb5ce4da4f98cf029aad0",
+        "reference": "assets/characters/enemies/arcane_eye.png",
+        "generator": "image_gen",
+        "generation_source": "exec-2d505d47-91ba-47af-ad55-ef9fc6710806.png",
+        "reference_sha256": "33df0bbf7ba1189c3a4f5741e190f22ab8af27f9fcf0f4e1f6a4bc43f5936a35",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.34221482098251454,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": 2.659538,
+            "reference_visible_foot_gap_y": 1.0,
+            "generated_pivots_before_review": [
+              [
+                302.5,
+                605
+              ],
+              [
+                307.5,
+                594
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
     }
   },
   "whirlwind": {
-    "sheet": "assets/characters/enemies/whirlwind.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/whirlwind.png",
+    "layout": "actions18",
     "frames": [
       [
-        65,
-        64,
+        96,
+        81,
         194,
         207
       ],
       [
-        370,
-        57,
+        476,
+        78,
         205,
         214
       ],
       [
-        659,
-        65,
+        848,
+        82,
         234,
         206
       ],
       [
-        975,
-        67,
+        1230,
+        83,
         241,
         204
       ],
       [
-        61,
-        340,
+        1632,
+        63,
         210,
         243
       ],
       [
-        324,
-        373,
-        303,
+        1960,
+        79,
+        326,
         211
       ],
       [
-        627,
-        357,
-        287,
+        61,
+        441,
+        264,
         227
       ],
       [
-        996,
-        328,
+        475,
+        427,
         208,
         256
       ],
       [
-        27,
-        684,
+        830,
+        455,
         270,
         200
       ],
       [
-        378,
-        668,
+        1244,
+        447,
         214,
         216
       ],
       [
-        654,
-        721,
+        1605,
+        473,
         264,
         164
       ],
       [
-        963,
-        746,
+        1991,
+        484,
         263,
         142
       ],
       [
-        59,
-        942,
+        83,
+        795,
         220,
         259
       ],
       [
+        459,
+        748,
+        240,
+        354
+      ],
+      [
+        780,
+        768,
         370,
-        940,
-        257,
-        260
+        314
       ],
       [
-        627,
-        952,
-        313,
-        249
-      ],
-      [
-        1009,
-        980,
+        1251,
+        814,
         200,
         221
+      ],
+      [
+        1623,
+        824,
+        228,
+        202
+      ],
+      [
+        2016,
+        821,
+        214,
+        207
       ]
     ],
     "pivots": [
@@ -7704,7 +28208,7 @@ const DATA = {
         210
       ],
       [
-        156.5,
+        133.5,
         226
       ],
       [
@@ -7732,16 +28236,24 @@ const DATA = {
         258
       ],
       [
-        100.5,
-        259
+        120.5,
+        299
       ],
       [
-        156.5,
-        248
+        193.5,
+        260
       ],
       [
         88.0,
         220
+      ],
+      [
+        145.07336836322162,
+        202.78776973908535
+      ],
+      [
+        121.97332644776796,
+        207.47482009879536
       ]
     ],
     "base_height": 207,
@@ -7753,7 +28265,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -7765,114 +28279,631 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/whirlwind.png",
+      "path": "assets/characters/enemies/actions/whirlwind.png",
       "generator": "OpenAI image generation",
-      "sha256": "53d56796754e4baf09552a85c89fe651a85d2f58662b4b3eac515d92c7b677ed"
+      "sha256": "a31ab5831f73816c61eaa14ee680294ba7356176d7fae00ab5aad8d90684fc11"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        386,
+        370
+      ],
+      [
+        386,
+        0,
+        386,
+        370
+      ],
+      [
+        772,
+        0,
+        386,
+        370
+      ],
+      [
+        1158,
+        0,
+        386,
+        370
+      ],
+      [
+        1544,
+        0,
+        386,
+        370
+      ],
+      [
+        1930,
+        0,
+        386,
+        370
+      ],
+      [
+        0,
+        370,
+        386,
+        370
+      ],
+      [
+        386,
+        370,
+        386,
+        370
+      ],
+      [
+        772,
+        370,
+        386,
+        370
+      ],
+      [
+        1158,
+        370,
+        386,
+        370
+      ],
+      [
+        1544,
+        370,
+        386,
+        370
+      ],
+      [
+        1930,
+        370,
+        386,
+        370
+      ],
+      [
+        0,
+        740,
+        386,
+        370
+      ],
+      [
+        386,
+        740,
+        386,
+        370
+      ],
+      [
+        772,
+        740,
+        386,
+        370
+      ],
+      [
+        1158,
+        740,
+        386,
+        370
+      ],
+      [
+        1544,
+        740,
+        386,
+        370
+      ],
+      [
+        1930,
+        740,
+        386,
+        370
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 207,
+      "extents": [
+        [
+          92.0,
+          102.0
+        ],
+        [
+          100.5,
+          104.5
+        ],
+        [
+          124.5,
+          109.5
+        ],
+        [
+          122.0,
+          119.0
+        ],
+        [
+          96.0,
+          114.0
+        ],
+        [
+          146.5,
+          156.5
+        ],
+        [
+          156.5,
+          130.5
+        ],
+        [
+          101.0,
+          107.0
+        ],
+        [
+          130.0,
+          140.0
+        ],
+        [
+          92.5,
+          121.5
+        ],
+        [
+          129.5,
+          134.5
+        ],
+        [
+          134.0,
+          129.0
+        ],
+        [
+          98.0,
+          122.0
+        ],
+        [
+          100.5,
+          156.5
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          88.0,
+          112.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/whirlwind.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/whirlwind.png",
+        "generator": "OpenAI image generation",
+        "sha256": "53d56796754e4baf09552a85c89fe651a85d2f58662b4b3eac515d92c7b677ed"
+      },
+      "original_frames": [
+        [
+          65,
+          64,
+          194,
+          207
+        ],
+        [
+          370,
+          57,
+          205,
+          214
+        ],
+        [
+          659,
+          65,
+          234,
+          206
+        ],
+        [
+          975,
+          67,
+          241,
+          204
+        ],
+        [
+          61,
+          340,
+          210,
+          243
+        ],
+        [
+          324,
+          373,
+          303,
+          211
+        ],
+        [
+          627,
+          357,
+          287,
+          227
+        ],
+        [
+          996,
+          328,
+          208,
+          256
+        ],
+        [
+          27,
+          684,
+          270,
+          200
+        ],
+        [
+          378,
+          668,
+          214,
+          216
+        ],
+        [
+          654,
+          721,
+          264,
+          164
+        ],
+        [
+          963,
+          746,
+          263,
+          142
+        ],
+        [
+          59,
+          942,
+          220,
+          259
+        ],
+        [
+          370,
+          940,
+          257,
+          260
+        ],
+        [
+          627,
+          952,
+          313,
+          249
+        ],
+        [
+          1009,
+          980,
+          200,
+          221
+        ]
+      ],
+      "original_pivots": [
+        [
+          92.0,
+          206
+        ],
+        [
+          100.5,
+          213
+        ],
+        [
+          124.5,
+          205
+        ],
+        [
+          122.0,
+          203
+        ],
+        [
+          96.0,
+          242
+        ],
+        [
+          146.5,
+          210
+        ],
+        [
+          156.5,
+          226
+        ],
+        [
+          101.0,
+          255
+        ],
+        [
+          130.0,
+          199
+        ],
+        [
+          92.5,
+          215
+        ],
+        [
+          129.5,
+          163
+        ],
+        [
+          134.0,
+          141
+        ],
+        [
+          98.0,
+          258
+        ],
+        [
+          100.5,
+          259
+        ],
+        [
+          156.5,
+          248
+        ],
+        [
+          88.0,
+          220
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/whirlwind.png",
+      "generated_sha256": "7039267c48bde569c79d21df678942c21b0e384c1c1d311df0f83f45207518d1",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/whirlwind.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              237,
+              174,
+              619,
+              551
+            ],
+            "pivot": [
+              393.467282,
+              552.712195
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1020,
+              164,
+              581,
+              561
+            ],
+            "pivot": [
+              330.815461,
+              562.712195
+            ]
+          }
+        ],
+        "scale": 0.368705035971,
+        "sha256": "7039267c48bde569c79d21df678942c21b0e384c1c1d311df0f83f45207518d1",
+        "reference": "assets/characters/enemies/whirlwind.png",
+        "generator": "image_gen",
+        "generation_source": "exec-e448d5b7-13d9-4447-9bbf-8186d191d993.png",
+        "reference_sha256": "53d56796754e4baf09552a85c89fe651a85d2f58662b4b3eac515d92c7b677ed",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.368705035971223,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": -19.911927,
+            "reference_visible_foot_gap_y": 1.0,
+            "generated_pivots_before_review": [
+              [
+                391.0,
+                550
+              ],
+              [
+                280.5,
+                560
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "5": {
+          "path": "assets/characters/enemies/whirlwind.png",
+          "crop": [
+            324,
+            373,
+            326,
+            211
+          ],
+          "pivot": [
+            146.5,
+            210
+          ],
+          "scale": 1.0,
+          "reason": "Original source rock from attack impact crosses the regular cell boundary. Separate source windows retain the complete rock in frame5 and remove its clipped fragment from frame6, preserving all original artwork and source anchor."
+        },
+        "6": {
+          "path": "assets/characters/enemies/whirlwind.png",
+          "crop": [
+            650,
+            357,
+            264,
+            227
+          ],
+          "pivot": [
+            133.5,
+            226
+          ],
+          "scale": 1.0,
+          "reason": "Original source rock from attack impact crosses the regular cell boundary. Separate source windows retain the complete rock in frame5 and remove its clipped fragment from frame6, preserving all original artwork and source anchor."
+        },
+        "13": {
+          "path": "assets/characters/enemies/whirlwind.png",
+          "crop": [
+            350,
+            900,
+            240,
+            354
+          ],
+          "pivot": [
+            120.5,
+            299
+          ],
+          "scale": 1.0,
+          "reason": "Original special windup crop includes the neighboring special impact rim at right and clips its own upper ring. Source window restores the complete upper ring and ends in the gap before the next spiral."
+        },
+        "14": {
+          "path": "assets/characters/enemies/whirlwind.png",
+          "crop": [
+            590,
+            940,
+            370,
+            314
+          ],
+          "pivot": [
+            193.5,
+            260
+          ],
+          "scale": 1.0,
+          "reason": "Original special impact crop clips its own left and right spiral edges. Expanded source window restores the full spiral inside the gaps separating adjacent poses; detached rocks retained."
+        }
+      }
     }
   },
   "brass_automaton": {
-    "sheet": "assets/characters/enemies/brass_automaton.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/brass_automaton.png",
+    "layout": "actions18",
     "frames": [
       [
-        78,
-        21,
+        94,
+        12,
         178,
         285
       ],
       [
-        391,
-        22,
+        460,
+        12,
         181,
         284
       ],
       [
-        677,
-        33,
+        805,
+        18,
         225,
         273
       ],
       [
-        982,
-        31,
+        1170,
+        17,
         228,
         275
       ],
       [
-        58,
-        324,
-        256,
+        1549,
+        8,
+        205,
         293
       ],
       [
-        311,
-        353,
-        316,
+        1843,
+        22,
+        351,
         264
       ],
       [
-        627,
-        345,
+        42,
+        327,
         282,
         272
       ],
       [
-        981,
-        340,
+        433,
+        325,
         234,
         277
       ],
       [
-        15,
-        648,
+        758,
+        331,
         319,
         264
       ],
       [
-        376,
-        650,
+        1172,
+        333,
         224,
         261
       ],
       [
-        642,
-        696,
+        1502,
+        355,
         298,
         217
       ],
       [
-        940,
-        810,
+        1866,
+        412,
         305,
         103
       ],
       [
-        59,
-        940,
+        68,
+        629,
         231,
         286
       ],
       [
-        345,
-        962,
+        424,
+        641,
         253,
         262
       ],
       [
-        610,
-        951,
+        752,
+        634,
         330,
         276
       ],
       [
-        994,
-        976,
+        1175,
+        648,
         219,
         248
+      ],
+      [
+        1538,
+        635,
+        226,
+        274
+      ],
+      [
+        1906,
+        635,
+        224,
+        274
       ]
     ],
     "pivots": [
@@ -7893,12 +28924,12 @@ const DATA = {
         274
       ],
       [
-        99.0,
-        292
+        102.03869499241274,
+        292.5553869499241
       ],
       [
-        159.5,
-        263
+        236.5291005291005,
+        263.53439153439155
       ],
       [
         156.5,
@@ -7939,6 +28970,14 @@ const DATA = {
       [
         103.0,
         247
+      ],
+      [
+        115.74979187713875,
+        274.12568290185146
+      ],
+      [
+        110.15033124598686,
+        274.12568290185146
       ]
     ],
     "base_height": 285,
@@ -7950,7 +28989,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -7962,114 +29003,601 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/brass_automaton.png",
+      "path": "assets/characters/enemies/actions/brass_automaton.png",
       "generator": "OpenAI image generation",
-      "sha256": "3b5698df2e47173bacae6a5fee9421599b36f42cc01e984c9403779312d601da"
+      "sha256": "91cae2858d844001e588cdd3d1b0e2f08db1a4056f36a7c4bed27a902b94dc45"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        367,
+        309
+      ],
+      [
+        367,
+        0,
+        367,
+        309
+      ],
+      [
+        734,
+        0,
+        367,
+        309
+      ],
+      [
+        1101,
+        0,
+        367,
+        309
+      ],
+      [
+        1468,
+        0,
+        367,
+        309
+      ],
+      [
+        1835,
+        0,
+        367,
+        309
+      ],
+      [
+        0,
+        309,
+        367,
+        309
+      ],
+      [
+        367,
+        309,
+        367,
+        309
+      ],
+      [
+        734,
+        309,
+        367,
+        309
+      ],
+      [
+        1101,
+        309,
+        367,
+        309
+      ],
+      [
+        1468,
+        309,
+        367,
+        309
+      ],
+      [
+        1835,
+        309,
+        367,
+        309
+      ],
+      [
+        0,
+        618,
+        367,
+        309
+      ],
+      [
+        367,
+        618,
+        367,
+        309
+      ],
+      [
+        734,
+        618,
+        367,
+        309
+      ],
+      [
+        1101,
+        618,
+        367,
+        309
+      ],
+      [
+        1468,
+        618,
+        367,
+        309
+      ],
+      [
+        1835,
+        618,
+        367,
+        309
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 285,
+      "extents": [
+        [
+          79.0,
+          99.0
+        ],
+        [
+          79.5,
+          101.5
+        ],
+        [
+          106.5,
+          118.5
+        ],
+        [
+          115.0,
+          113.0
+        ],
+        [
+          99.0,
+          157.0
+        ],
+        [
+          159.5,
+          156.5
+        ],
+        [
+          156.5,
+          125.5
+        ],
+        [
+          116.0,
+          118.0
+        ],
+        [
+          142.0,
+          177.0
+        ],
+        [
+          94.5,
+          129.5
+        ],
+        [
+          141.5,
+          156.5
+        ],
+        [
+          157.0,
+          148.0
+        ],
+        [
+          98.0,
+          133.0
+        ],
+        [
+          125.5,
+          127.5
+        ],
+        [
+          173.5,
+          156.5
+        ],
+        [
+          103.0,
+          116.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/brass_automaton.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/brass_automaton.png",
+        "generator": "OpenAI image generation",
+        "sha256": "3b5698df2e47173bacae6a5fee9421599b36f42cc01e984c9403779312d601da"
+      },
+      "original_frames": [
+        [
+          78,
+          21,
+          178,
+          285
+        ],
+        [
+          391,
+          22,
+          181,
+          284
+        ],
+        [
+          677,
+          33,
+          225,
+          273
+        ],
+        [
+          982,
+          31,
+          228,
+          275
+        ],
+        [
+          58,
+          324,
+          256,
+          293
+        ],
+        [
+          311,
+          353,
+          316,
+          264
+        ],
+        [
+          627,
+          345,
+          282,
+          272
+        ],
+        [
+          981,
+          340,
+          234,
+          277
+        ],
+        [
+          15,
+          648,
+          319,
+          264
+        ],
+        [
+          376,
+          650,
+          224,
+          261
+        ],
+        [
+          642,
+          696,
+          298,
+          217
+        ],
+        [
+          940,
+          810,
+          305,
+          103
+        ],
+        [
+          59,
+          940,
+          231,
+          286
+        ],
+        [
+          345,
+          962,
+          253,
+          262
+        ],
+        [
+          610,
+          951,
+          330,
+          276
+        ],
+        [
+          994,
+          976,
+          219,
+          248
+        ]
+      ],
+      "original_pivots": [
+        [
+          79.0,
+          284
+        ],
+        [
+          79.5,
+          283
+        ],
+        [
+          106.5,
+          272
+        ],
+        [
+          115.0,
+          274
+        ],
+        [
+          99.0,
+          292
+        ],
+        [
+          159.5,
+          263
+        ],
+        [
+          156.5,
+          271
+        ],
+        [
+          116.0,
+          276
+        ],
+        [
+          142.0,
+          263
+        ],
+        [
+          94.5,
+          260
+        ],
+        [
+          141.5,
+          216
+        ],
+        [
+          157.0,
+          102
+        ],
+        [
+          98.0,
+          285
+        ],
+        [
+          125.5,
+          261
+        ],
+        [
+          173.5,
+          275
+        ],
+        [
+          103.0,
+          247
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/brass_automaton.png",
+      "generated_sha256": "3622dcce2220b6518444c81f9e74f68fe1d5cbc27960702ca0d75e1e9699f337",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/brass_automaton.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              175,
+              61,
+              603,
+              732
+            ],
+            "pivot": [
+              309.229371,
+              732.335766
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              999,
+              61,
+              599,
+              732
+            ],
+            "pivot": [
+              294.270228,
+              732.335766
+            ]
+          }
+        ],
+        "scale": 0.374316939891,
+        "sha256": "3622dcce2220b6518444c81f9e74f68fe1d5cbc27960702ca0d75e1e9699f337",
+        "reference": "assets/characters/enemies/brass_automaton.png",
+        "generator": "image_gen",
+        "generation_source": "exec-9333c693-dcb6-47c1-9609-a31e6c8fea7d.png",
+        "reference_sha256": "3b5698df2e47173bacae6a5fee9421599b36f42cc01e984c9403779312d601da",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.3743169398907104,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": 4.771037,
+            "reference_visible_foot_gap_y": 0.5,
+            "generated_pivots_before_review": [
+              [
+                300.0,
+                731
+              ],
+              [
+                225.5,
+                731
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {
+        "4": {
+          "path": "art_source/animation_repairs/legacy_crops/brass_automaton.png",
+          "crop": [
+            141,
+            121,
+            460,
+            659
+          ],
+          "pivot": [
+            229.5,
+            658
+          ],
+          "scale": 0.44461305007587254,
+          "sha256": "9386087213dcd6d63d0d830ddce36c48348a05e54cd5d8fa8d15576568074b4b"
+        },
+        "5": {
+          "path": "art_source/animation_repairs/legacy_crops/brass_automaton.png",
+          "crop": [
+            903,
+            224,
+            754,
+            567
+          ],
+          "pivot": [
+            508,
+            566
+          ],
+          "scale": 0.4656084656084656,
+          "sha256": "9386087213dcd6d63d0d830ddce36c48348a05e54cd5d8fa8d15576568074b4b"
+        }
+      }
     }
   },
   "storm_dragon": {
-    "sheet": "assets/characters/bosses/storm_dragon.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/storm_dragon.png",
+    "layout": "actions18",
     "frames": [
       [
-        10,
-        56,
+        34,
+        26,
         296,
         220
       ],
       [
-        333,
-        53,
+        407,
+        25,
         281,
         223
       ],
       [
-        638,
-        62,
+        765,
+        29,
         294,
         214
       ],
       [
-        948,
-        53,
+        1129,
+        25,
         296,
         223
       ],
       [
-        20,
-        324,
+        1499,
+        8,
         286,
         257
       ],
       [
-        314,
-        348,
+        1851,
+        22,
         313,
         229
       ],
       [
-        662,
-        356,
+        43,
+        299,
         278,
         221
       ],
       [
-        940,
-        327,
+        396,
+        281,
         302,
         257
       ],
       [
-        10,
-        657,
+        742,
+        291,
         341,
         237
       ],
       [
-        375,
-        654,
+        1140,
+        289,
         274,
         241
       ],
       [
-        654,
-        670,
+        1503,
+        302,
         279,
         214
       ],
       [
-        944,
-        749,
+        1858,
+        340,
         298,
         139
       ],
       [
-        10,
-        940,
+        31,
+        557,
         302,
         250
       ],
       [
-        333,
-        940,
+        409,
+        560,
         277,
         245
       ],
       [
-        610,
-        952,
+        749,
+        563,
         326,
         239
       ],
       [
-        949,
-        984,
+        1130,
+        585,
         295,
         194
+      ],
+      [
+        1471,
+        571,
+        342,
+        222
+      ],
+      [
+        1833,
+        575,
+        349,
+        215
       ]
     ],
     "pivots": [
@@ -8136,6 +29664,14 @@ const DATA = {
       [
         148.0,
         193
+      ],
+      [
+        161.9737858542623,
+        222.11900689443155
+      ],
+      [
+        160.84971110768828,
+        215.38441785334356
       ]
     ],
     "base_height": 220,
@@ -8147,7 +29683,9 @@ const DATA = {
       ],
       "walk": [
         2,
-        3
+        16,
+        3,
+        17
       ],
       "attack_windup": 4,
       "attack_impact": 5,
@@ -8159,136 +29697,592 @@ const DATA = {
       "down": 11,
       "victory": 12,
       "special_windup": 13,
-      "special_impact": 14
+      "special_impact": 14,
+      "guard": 15
     },
     "source": {
       "release": "26.0.0",
-      "path": "art_source/sky_ruins/storm_dragon.png",
+      "path": "assets/characters/bosses/actions/storm_dragon.png",
       "generator": "OpenAI image generation",
-      "sha256": "84747920f0c8b3ccd5e4fa34a86052a92ae8a63fbc40b58bb341f4c80d0d2345"
+      "sha256": "a0760667b6c6e6ce7f6f2f5e8d5988c9215ba11b182a79912d960ccb5319ea08"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        365,
+        273
+      ],
+      [
+        365,
+        0,
+        365,
+        273
+      ],
+      [
+        730,
+        0,
+        365,
+        273
+      ],
+      [
+        1095,
+        0,
+        365,
+        273
+      ],
+      [
+        1460,
+        0,
+        365,
+        273
+      ],
+      [
+        1825,
+        0,
+        365,
+        273
+      ],
+      [
+        0,
+        273,
+        365,
+        273
+      ],
+      [
+        365,
+        273,
+        365,
+        273
+      ],
+      [
+        730,
+        273,
+        365,
+        273
+      ],
+      [
+        1095,
+        273,
+        365,
+        273
+      ],
+      [
+        1460,
+        273,
+        365,
+        273
+      ],
+      [
+        1825,
+        273,
+        365,
+        273
+      ],
+      [
+        0,
+        546,
+        365,
+        273
+      ],
+      [
+        365,
+        546,
+        365,
+        273
+      ],
+      [
+        730,
+        546,
+        365,
+        273
+      ],
+      [
+        1095,
+        546,
+        365,
+        273
+      ],
+      [
+        1460,
+        546,
+        365,
+        273
+      ],
+      [
+        1825,
+        546,
+        365,
+        273
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3
+        ],
+        "attack_windup": 4,
+        "attack_impact": 5,
+        "recovery": 6,
+        "cast_windup": 7,
+        "cast_impact": 8,
+        "hurt": 9,
+        "falling": 10,
+        "down": 11,
+        "victory": 12,
+        "special_windup": 13,
+        "special_impact": 14
+      },
+      "base_height": 220,
+      "extents": [
+        [
+          147.0,
+          149.0
+        ],
+        [
+          137.5,
+          143.5
+        ],
+        [
+          145.5,
+          148.5
+        ],
+        [
+          149.0,
+          147.0
+        ],
+        [
+          137.0,
+          149.0
+        ],
+        [
+          156.5,
+          156.5
+        ],
+        [
+          121.5,
+          156.5
+        ],
+        [
+          157.0,
+          145.0
+        ],
+        [
+          147.0,
+          194.0
+        ],
+        [
+          95.5,
+          178.5
+        ],
+        [
+          129.5,
+          149.5
+        ],
+        [
+          153.0,
+          145.0
+        ],
+        [
+          147.0,
+          155.0
+        ],
+        [
+          137.5,
+          139.5
+        ],
+        [
+          173.5,
+          152.5
+        ],
+        [
+          148.0,
+          147.0
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/bosses/storm_dragon.png",
+      "original_source": {
+        "release": "26.0.0",
+        "path": "art_source/sky_ruins/storm_dragon.png",
+        "generator": "OpenAI image generation",
+        "sha256": "84747920f0c8b3ccd5e4fa34a86052a92ae8a63fbc40b58bb341f4c80d0d2345"
+      },
+      "original_frames": [
+        [
+          10,
+          56,
+          296,
+          220
+        ],
+        [
+          333,
+          53,
+          281,
+          223
+        ],
+        [
+          638,
+          62,
+          294,
+          214
+        ],
+        [
+          948,
+          53,
+          296,
+          223
+        ],
+        [
+          20,
+          324,
+          286,
+          257
+        ],
+        [
+          314,
+          348,
+          313,
+          229
+        ],
+        [
+          662,
+          356,
+          278,
+          221
+        ],
+        [
+          940,
+          327,
+          302,
+          257
+        ],
+        [
+          10,
+          657,
+          341,
+          237
+        ],
+        [
+          375,
+          654,
+          274,
+          241
+        ],
+        [
+          654,
+          670,
+          279,
+          214
+        ],
+        [
+          944,
+          749,
+          298,
+          139
+        ],
+        [
+          10,
+          940,
+          302,
+          250
+        ],
+        [
+          333,
+          940,
+          277,
+          245
+        ],
+        [
+          610,
+          952,
+          326,
+          239
+        ],
+        [
+          949,
+          984,
+          295,
+          194
+        ]
+      ],
+      "original_pivots": [
+        [
+          147.0,
+          219
+        ],
+        [
+          137.5,
+          222
+        ],
+        [
+          145.5,
+          213
+        ],
+        [
+          149.0,
+          222
+        ],
+        [
+          137.0,
+          256
+        ],
+        [
+          156.5,
+          228
+        ],
+        [
+          121.5,
+          220
+        ],
+        [
+          157.0,
+          256
+        ],
+        [
+          147.0,
+          236
+        ],
+        [
+          95.5,
+          240
+        ],
+        [
+          129.5,
+          213
+        ],
+        [
+          153.0,
+          138
+        ],
+        [
+          147.0,
+          249
+        ],
+        [
+          137.5,
+          244
+        ],
+        [
+          173.5,
+          238
+        ],
+        [
+          148.0,
+          193
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/walk/storm_dragon.png",
+      "generated_sha256": "76d4cb1c7847055aa92b549407432a7aac454d8ca1b3b98891e0975331e5bc83",
+      "extension": {
+        "path": "art_source/animation_repairs/walk/storm_dragon.png",
+        "frames": [
+          {
+            "role": "walk_passing_a",
+            "crop": [
+              51,
+              113,
+              913,
+              593
+            ],
+            "pivot": [
+              432.918494,
+              593.672769
+            ]
+          },
+          {
+            "role": "walk_passing_b",
+            "crop": [
+              1012,
+              134,
+              934,
+              575
+            ],
+            "pivot": [
+              429.914102,
+              575.672769
+            ]
+          }
+        ],
+        "scale": 0.374143835616,
+        "sha256": "76d4cb1c7847055aa92b549407432a7aac454d8ca1b3b98891e0975331e5bc83",
+        "reference": "assets/characters/bosses/storm_dragon.png",
+        "generator": "image_gen",
+        "generation_source": "exec-fe84e1a6-12d7-4e32-b6d2-0be110d4b6b5.png",
+        "reference_sha256": "84747920f0c8b3ccd5e4fa34a86052a92ae8a63fbc40b58bb341f4c80d0d2345",
+        "review": {
+          "visual_reviewed": true,
+          "facing": "left",
+          "distinct_drawn_poses": true,
+          "complete_silhouettes": true,
+          "separated_by_transparent_columns": true,
+          "native_scale_basis": "median original walking crop height / mean new walking crop height",
+          "walk_alignment": {
+            "original_frames": [
+              2,
+              3
+            ],
+            "native_scale_before_review": 0.3741438356164384,
+            "uniform_body_scale_correction": 1.0,
+            "reference_body_centroid_offset_x": 3.08239,
+            "reference_visible_foot_gap_y": 1.0,
+            "generated_pivots_before_review": [
+              [
+                418.0,
+                592
+              ],
+              [
+                325.0,
+                574
+              ]
+            ],
+            "method": "Common-scale visual body review; body scale excludes extended wings/weapons/effects. Match average original walking body centroid relative to world pivot and original visible foot gap. Largest alpha component measures body only; detached artwork is retained unchanged."
+          }
+        }
+      },
+      "corrections": {}
     }
   },
   "dragoon": {
-    "sheet": "assets/characters/heroes/frostfall_refined/dragoon.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/dragoon.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
+        48,
+        8,
         315,
-        330
+        326
       ],
       [
-        315,
-        0,
+        454,
+        23,
         325,
-        330
+        295
       ],
       [
-        640,
-        0,
+        875,
+        16,
         305,
-        330
+        310
       ],
       [
-        945,
-        0,
-        309,
-        330
-      ],
-      [
-        0,
-        330,
-        315,
+        1295,
+        22,
+        287,
         297
       ],
       [
-        315,
-        330,
-        325,
-        297
+        1705,
+        29,
+        288,
+        284
       ],
       [
-        640,
-        330,
+        2101,
+        26,
+        318,
+        289
+      ],
+      [
+        53,
+        364,
         305,
         297
       ],
       [
-        945,
-        330,
-        309,
-        297
+        469,
+        368,
+        295,
+        290
       ],
       [
-        0,
-        627,
-        315,
-        318
+        880,
+        356,
+        294,
+        313
       ],
       [
-        315,
-        627,
+        1276,
+        355,
         325,
-        318
+        315
       ],
       [
-        640,
-        627,
+        1697,
+        354,
         305,
         318
       ],
       [
-        945,
-        627,
-        309,
-        318
+        2112,
+        361,
+        297,
+        303
       ],
       [
-        0,
-        945,
+        48,
+        711,
         315,
-        309
+        287
       ],
       [
-        315,
-        945,
+        454,
+        712,
         325,
-        309
+        285
       ],
       [
-        640,
-        945,
+        875,
+        712,
         305,
-        309
+        285
       ],
       [
-        945,
-        945,
-        309,
-        309
+        1300,
+        722,
+        277,
+        265
+      ],
+      [
+        1652,
+        748,
+        395,
+        213
+      ],
+      [
+        2136,
+        734,
+        248,
+        241
       ]
     ],
     "pivots": [
       [
         179,
-        293
+        289
       ],
       [
         177,
-        293
+        274
       ],
       [
         149,
-        293
+        273
       ],
       [
         155,
-        293
+        260
       ],
       [
-        171,
-        253
+        144,
+        244
       ],
       [
         184,
@@ -8300,15 +30294,15 @@ const DATA = {
       ],
       [
         131,
-        253
+        246
       ],
       [
-        181,
-        278
+        160,
+        277
       ],
       [
         182,
-        278
+        275
       ],
       [
         158,
@@ -8316,11 +30310,11 @@ const DATA = {
       ],
       [
         180,
-        274
+        273
       ],
       [
         175,
-        255
+        253
       ],
       [
         178,
@@ -8331,8 +30325,16 @@ const DATA = {
         256
       ],
       [
-        161,
-        256
+        159,
+        254
+      ],
+      [
+        148.5859375,
+        185.5546875
+      ],
+      [
+        147.875,
+        238.1640625
       ]
     ],
     "base_height": 182,
@@ -8358,185 +30360,622 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_heroes/dragoon_draft02.png",
-      "sha256": "fc0001447a0e327a53e45b5aa9fca5a780c1d3bd5003c1382082b619be889d56"
+      "path": "assets/characters/heroes/actions/dragoon.png",
+      "sha256": "54a45c6a569704f15c7755898a8feb2e8052651c7c57f12e02009db068c51782"
     },
     "preview_bounds": [
-      52,
-      61,
-      212,
-      241
-    ]
+      48,
+      8,
+      315,
+      326
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        411,
+        342
+      ],
+      [
+        411,
+        0,
+        411,
+        342
+      ],
+      [
+        822,
+        0,
+        411,
+        342
+      ],
+      [
+        1233,
+        0,
+        411,
+        342
+      ],
+      [
+        1644,
+        0,
+        411,
+        342
+      ],
+      [
+        2055,
+        0,
+        411,
+        342
+      ],
+      [
+        0,
+        342,
+        411,
+        342
+      ],
+      [
+        411,
+        342,
+        411,
+        342
+      ],
+      [
+        822,
+        342,
+        411,
+        342
+      ],
+      [
+        1233,
+        342,
+        411,
+        342
+      ],
+      [
+        1644,
+        342,
+        411,
+        342
+      ],
+      [
+        2055,
+        342,
+        411,
+        342
+      ],
+      [
+        0,
+        684,
+        411,
+        342
+      ],
+      [
+        411,
+        684,
+        411,
+        342
+      ],
+      [
+        822,
+        684,
+        411,
+        342
+      ],
+      [
+        1233,
+        684,
+        411,
+        342
+      ],
+      [
+        1644,
+        684,
+        411,
+        342
+      ],
+      [
+        2055,
+        684,
+        411,
+        342
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 182,
+      "extents": [
+        [
+          179,
+          136
+        ],
+        [
+          177,
+          148
+        ],
+        [
+          149,
+          156
+        ],
+        [
+          155,
+          154
+        ],
+        [
+          171,
+          144
+        ],
+        [
+          184,
+          141
+        ],
+        [
+          162,
+          143
+        ],
+        [
+          131,
+          178
+        ],
+        [
+          181,
+          134
+        ],
+        [
+          182,
+          143
+        ],
+        [
+          158,
+          147
+        ],
+        [
+          180,
+          129
+        ],
+        [
+          175,
+          140
+        ],
+        [
+          178,
+          147
+        ],
+        [
+          146,
+          159
+        ],
+        [
+          161,
+          148
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/frostfall_refined/dragoon.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_heroes/dragoon_draft02.png",
+        "sha256": "fc0001447a0e327a53e45b5aa9fca5a780c1d3bd5003c1382082b619be889d56"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          315,
+          330
+        ],
+        [
+          315,
+          0,
+          325,
+          330
+        ],
+        [
+          640,
+          0,
+          305,
+          330
+        ],
+        [
+          945,
+          0,
+          309,
+          330
+        ],
+        [
+          0,
+          330,
+          315,
+          297
+        ],
+        [
+          315,
+          330,
+          325,
+          297
+        ],
+        [
+          640,
+          330,
+          305,
+          297
+        ],
+        [
+          945,
+          330,
+          309,
+          297
+        ],
+        [
+          0,
+          627,
+          315,
+          318
+        ],
+        [
+          315,
+          627,
+          325,
+          318
+        ],
+        [
+          640,
+          627,
+          305,
+          318
+        ],
+        [
+          945,
+          627,
+          309,
+          318
+        ],
+        [
+          0,
+          945,
+          315,
+          309
+        ],
+        [
+          315,
+          945,
+          325,
+          309
+        ],
+        [
+          640,
+          945,
+          305,
+          309
+        ],
+        [
+          945,
+          945,
+          309,
+          309
+        ]
+      ],
+      "original_pivots": [
+        [
+          179,
+          293
+        ],
+        [
+          177,
+          293
+        ],
+        [
+          149,
+          293
+        ],
+        [
+          155,
+          293
+        ],
+        [
+          171,
+          253
+        ],
+        [
+          184,
+          253
+        ],
+        [
+          162,
+          253
+        ],
+        [
+          131,
+          253
+        ],
+        [
+          181,
+          278
+        ],
+        [
+          182,
+          278
+        ],
+        [
+          158,
+          278
+        ],
+        [
+          180,
+          274
+        ],
+        [
+          175,
+          255
+        ],
+        [
+          178,
+          253
+        ],
+        [
+          146,
+          256
+        ],
+        [
+          161,
+          256
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_heroes.png",
+      "generated_sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_heroes.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              31,
+              112,
+              555,
+              300
+            ],
+            "pivot": [
+              209,
+              261.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              634,
+              39,
+              349,
+              339
+            ],
+            "pivot": [
+              208,
+              335.0
+            ]
+          }
+        ],
+        "scale": 0.7109375,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/frostfall_refined/dragoon.png"
+        ],
+        "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
+    }
   },
   "rune_witch": {
-    "sheet": "assets/characters/heroes/frostfall_refined/rune_witch.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/rune_witch.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
-        318,
-        365
+        82,
+        26,
+        285,
+        271
       ],
       [
-        318,
-        0,
-        324,
-        365
+        526,
+        31,
+        298,
+        261
       ],
       [
-        642,
-        0,
-        318,
-        365
+        996,
+        19,
+        258,
+        284
       ],
       [
-        960,
-        0,
-        294,
-        365
+        1453,
+        8,
+        243,
+        307
       ],
       [
-        0,
-        365,
-        318,
-        325
+        1888,
+        33,
+        273,
+        257
       ],
       [
-        318,
-        365,
-        324,
-        325
+        2350,
+        32,
+        249,
+        259
       ],
       [
-        642,
-        365,
-        318,
-        325
-      ],
-      [
-        960,
-        365,
-        294,
-        325
-      ],
-      [
-        0,
-        690,
-        318,
+        91,
+        339,
+        267,
         290
       ],
       [
-        318,
-        690,
-        324,
-        290
+        542,
+        349,
+        265,
+        270
       ],
       [
-        642,
-        690,
-        318,
-        290
+        998,
+        347,
+        253,
+        275
       ],
       [
-        960,
-        690,
+        1428,
+        345,
         294,
-        290
+        279
       ],
       [
-        0,
-        980,
-        318,
-        274
+        1866,
+        360,
+        317,
+        248
       ],
       [
-        318,
-        980,
-        324,
-        274
+        2344,
+        356,
+        261,
+        256
       ],
       [
-        642,
-        980,
-        318,
-        274
+        110,
+        712,
+        230,
+        190
       ],
       [
-        960,
-        980,
-        294,
-        274
+        527,
+        707,
+        295,
+        200
+      ],
+      [
+        982,
+        685,
+        286,
+        245
+      ],
+      [
+        1454,
+        709,
+        242,
+        197
+      ],
+      [
+        1808,
+        683,
+        434,
+        249
+      ],
+      [
+        2345,
+        683,
+        259,
+        249
       ]
     ],
     "pivots": [
       [
-        181,
-        324
+        150,
+        259
       ],
       [
-        179,
-        324
+        154,
+        245
       ],
       [
         178,
-        326
-      ],
-      [
-        176,
-        324
-      ],
-      [
-        203,
-        287
-      ],
-      [
-        190,
-        287
-      ],
-      [
-        160,
-        288
-      ],
-      [
-        185,
-        288
-      ],
-      [
-        181,
-        271
-      ],
-      [
-        177,
-        273
+        246
       ],
       [
         157,
-        271
+        293
       ],
       [
-        185,
-        271
-      ],
-      [
-        182,
+        170,
         238
       ],
       [
         161,
+        249
+      ],
+      [
+        144,
+        262
+      ],
+      [
+        181,
+        260
+      ],
+      [
+        144,
+        269
+      ],
+      [
+        162,
+        273
+      ],
+      [
+        157,
+        242
+      ],
+      [
+        185,
+        249
+      ],
+      [
+        134,
+        182
+      ],
+      [
+        149,
+        191
+      ],
+      [
+        125,
         235
       ],
       [
         156,
-        248
+        186
       ],
       [
-        176,
-        241
+        191.2258064516129,
+        242.32258064516128
+      ],
+      [
+        147.09677419354838,
+        243.09677419354838
       ]
     ],
     "base_height": 240,
@@ -8562,137 +31001,566 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_heroes/rune_witch_draft02.png",
-      "sha256": "cac095dc9c3d3fc4aeec1075012d6ebcefb77b52f8cccf57b77f0cce45ca6b52"
+      "path": "assets/characters/heroes/actions/rune_witch.png",
+      "sha256": "3b28111939349ba6e7830e5820d70b46bdb875cba06039e816b50ce3d9193e3b"
     },
     "preview_bounds": [
-      36,
-      74,
-      244,
-      259
-    ]
+      82,
+      26,
+      285,
+      271
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        450,
+        323
+      ],
+      [
+        450,
+        0,
+        450,
+        323
+      ],
+      [
+        900,
+        0,
+        450,
+        323
+      ],
+      [
+        1350,
+        0,
+        450,
+        323
+      ],
+      [
+        1800,
+        0,
+        450,
+        323
+      ],
+      [
+        2250,
+        0,
+        450,
+        323
+      ],
+      [
+        0,
+        323,
+        450,
+        323
+      ],
+      [
+        450,
+        323,
+        450,
+        323
+      ],
+      [
+        900,
+        323,
+        450,
+        323
+      ],
+      [
+        1350,
+        323,
+        450,
+        323
+      ],
+      [
+        1800,
+        323,
+        450,
+        323
+      ],
+      [
+        2250,
+        323,
+        450,
+        323
+      ],
+      [
+        0,
+        646,
+        450,
+        323
+      ],
+      [
+        450,
+        646,
+        450,
+        323
+      ],
+      [
+        900,
+        646,
+        450,
+        323
+      ],
+      [
+        1350,
+        646,
+        450,
+        323
+      ],
+      [
+        1800,
+        646,
+        450,
+        323
+      ],
+      [
+        2250,
+        646,
+        450,
+        323
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 240,
+      "extents": [
+        [
+          181,
+          137
+        ],
+        [
+          179,
+          145
+        ],
+        [
+          178,
+          140
+        ],
+        [
+          176,
+          118
+        ],
+        [
+          203,
+          115
+        ],
+        [
+          190,
+          134
+        ],
+        [
+          160,
+          158
+        ],
+        [
+          185,
+          109
+        ],
+        [
+          181,
+          137
+        ],
+        [
+          177,
+          147
+        ],
+        [
+          157,
+          161
+        ],
+        [
+          185,
+          109
+        ],
+        [
+          182,
+          136
+        ],
+        [
+          161,
+          163
+        ],
+        [
+          156,
+          162
+        ],
+        [
+          176,
+          118
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/frostfall_refined/rune_witch.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_heroes/rune_witch_draft02.png",
+        "sha256": "cac095dc9c3d3fc4aeec1075012d6ebcefb77b52f8cccf57b77f0cce45ca6b52"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          318,
+          365
+        ],
+        [
+          318,
+          0,
+          324,
+          365
+        ],
+        [
+          642,
+          0,
+          318,
+          365
+        ],
+        [
+          960,
+          0,
+          294,
+          365
+        ],
+        [
+          0,
+          365,
+          318,
+          325
+        ],
+        [
+          318,
+          365,
+          324,
+          325
+        ],
+        [
+          642,
+          365,
+          318,
+          325
+        ],
+        [
+          960,
+          365,
+          294,
+          325
+        ],
+        [
+          0,
+          690,
+          318,
+          290
+        ],
+        [
+          318,
+          690,
+          324,
+          290
+        ],
+        [
+          642,
+          690,
+          318,
+          290
+        ],
+        [
+          960,
+          690,
+          294,
+          290
+        ],
+        [
+          0,
+          980,
+          318,
+          274
+        ],
+        [
+          318,
+          980,
+          324,
+          274
+        ],
+        [
+          642,
+          980,
+          318,
+          274
+        ],
+        [
+          960,
+          980,
+          294,
+          274
+        ]
+      ],
+      "original_pivots": [
+        [
+          181,
+          324
+        ],
+        [
+          179,
+          324
+        ],
+        [
+          178,
+          326
+        ],
+        [
+          176,
+          324
+        ],
+        [
+          203,
+          287
+        ],
+        [
+          190,
+          287
+        ],
+        [
+          160,
+          288
+        ],
+        [
+          185,
+          288
+        ],
+        [
+          181,
+          271
+        ],
+        [
+          177,
+          273
+        ],
+        [
+          157,
+          271
+        ],
+        [
+          185,
+          271
+        ],
+        [
+          182,
+          238
+        ],
+        [
+          161,
+          235
+        ],
+        [
+          156,
+          248
+        ],
+        [
+          176,
+          241
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_heroes.png",
+      "generated_sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_heroes.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              33,
+              479,
+              561,
+              321
+            ],
+            "pivot": [
+              247,
+              313.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              655,
+              476,
+              334,
+              321
+            ],
+            "pivot": [
+              190,
+              314.0
+            ]
+          }
+        ],
+        "scale": 0.7741935483870968,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/frostfall_refined/rune_witch.png"
+        ],
+        "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
+    }
   },
   "bard": {
-    "sheet": "assets/characters/heroes/frostfall_refined/bard.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/bard.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
+        48,
+        16,
         320,
-        345
+        288
       ],
       [
+        465,
+        11,
         320,
-        0,
-        320,
-        345
+        299
       ],
       [
-        640,
-        0,
+        882,
+        34,
         320,
-        345
+        253
       ],
       [
-        960,
-        0,
-        294,
-        345
+        1335,
+        26,
+        249,
+        268
       ],
       [
-        0,
-        345,
+        1716,
+        13,
         320,
-        295
+        294
       ],
       [
-        320,
-        345,
-        320,
-        295
+        2134,
+        25,
+        319,
+        271
       ],
       [
-        640,
-        345,
-        320,
-        295
+        49,
+        341,
+        319,
+        280
       ],
       [
-        960,
-        345,
-        294,
-        295
+        486,
+        334,
+        278,
+        294
       ],
       [
-        0,
-        640,
-        320,
-        290
+        909,
+        341,
+        267,
+        280
       ],
       [
-        320,
-        640,
-        320,
-        290
+        1305,
+        341,
+        309,
+        280
       ],
       [
-        640,
-        640,
-        320,
-        290
+        1719,
+        339,
+        315,
+        285
       ],
       [
-        960,
-        640,
-        294,
-        290
+        2161,
+        342,
+        264,
+        278
       ],
       [
-        0,
-        930,
-        320,
-        324
+        63,
+        667,
+        291,
+        271
       ],
       [
-        320,
-        930,
-        320,
-        324
+        475,
+        670,
+        301,
+        265
       ],
       [
-        640,
-        930,
-        320,
-        324
+        885,
+        663,
+        315,
+        278
       ],
       [
-        960,
-        930,
-        294,
-        324
+        1328,
+        650,
+        262,
+        305
+      ],
+      [
+        1676,
+        685,
+        401,
+        235
+      ],
+      [
+        2172,
+        685,
+        243,
+        235
       ]
     ],
     "pivots": [
       [
         194,
-        306
+        249
       ],
       [
         188,
-        306
+        283
       ],
       [
         184,
-        306
+        245
       ],
       [
         176,
-        307
+        230
       ],
       [
         210,
@@ -8700,18 +31568,18 @@ const DATA = {
       ],
       [
         203,
-        267
+        243
       ],
       [
         162,
+        253
+      ],
+      [
+        154,
         267
       ],
       [
-        160,
-        267
-      ],
-      [
-        199,
+        166,
         271
       ],
       [
@@ -8719,8 +31587,8 @@ const DATA = {
         271
       ],
       [
-        171,
-        271
+        167,
+        267
       ],
       [
         165,
@@ -8728,19 +31596,27 @@ const DATA = {
       ],
       [
         200,
-        268
+        261
       ],
       [
-        170,
-        264
+        151,
+        253
       ],
       [
         166,
-        267
+        261
       ],
       [
-        164,
-        269
+        160,
+        250
+      ],
+      [
+        206.14696485623003,
+        233.09904153354634
+      ],
+      [
+        138.40255591054313,
+        230.91373801916933
       ]
     ],
     "base_height": 228,
@@ -8766,185 +31642,622 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_heroes/bard_draft02.png",
-      "sha256": "f0fd4c6eaa3a0cfafd93dde2803c7322a5344b2494b1d8ce09210ca8a9f8f269"
+      "path": "assets/characters/heroes/actions/bard.png",
+      "sha256": "cea8b7720427950d5d9d2c0d08c409aa63c932911543f4df6dac9e1bf14bccf4"
     },
     "preview_bounds": [
-      54,
-      71,
-      230,
-      244
-    ]
+      48,
+      16,
+      320,
+      288
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        417,
+        321
+      ],
+      [
+        417,
+        0,
+        417,
+        321
+      ],
+      [
+        834,
+        0,
+        417,
+        321
+      ],
+      [
+        1251,
+        0,
+        417,
+        321
+      ],
+      [
+        1668,
+        0,
+        417,
+        321
+      ],
+      [
+        2085,
+        0,
+        417,
+        321
+      ],
+      [
+        0,
+        321,
+        417,
+        321
+      ],
+      [
+        417,
+        321,
+        417,
+        321
+      ],
+      [
+        834,
+        321,
+        417,
+        321
+      ],
+      [
+        1251,
+        321,
+        417,
+        321
+      ],
+      [
+        1668,
+        321,
+        417,
+        321
+      ],
+      [
+        2085,
+        321,
+        417,
+        321
+      ],
+      [
+        0,
+        642,
+        417,
+        321
+      ],
+      [
+        417,
+        642,
+        417,
+        321
+      ],
+      [
+        834,
+        642,
+        417,
+        321
+      ],
+      [
+        1251,
+        642,
+        417,
+        321
+      ],
+      [
+        1668,
+        642,
+        417,
+        321
+      ],
+      [
+        2085,
+        642,
+        417,
+        321
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 228,
+      "extents": [
+        [
+          194,
+          126
+        ],
+        [
+          188,
+          132
+        ],
+        [
+          184,
+          136
+        ],
+        [
+          176,
+          118
+        ],
+        [
+          210,
+          110
+        ],
+        [
+          203,
+          117
+        ],
+        [
+          162,
+          158
+        ],
+        [
+          160,
+          134
+        ],
+        [
+          199,
+          121
+        ],
+        [
+          186,
+          134
+        ],
+        [
+          171,
+          149
+        ],
+        [
+          165,
+          129
+        ],
+        [
+          200,
+          120
+        ],
+        [
+          170,
+          150
+        ],
+        [
+          166,
+          154
+        ],
+        [
+          164,
+          130
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/frostfall_refined/bard.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_heroes/bard_draft02.png",
+        "sha256": "f0fd4c6eaa3a0cfafd93dde2803c7322a5344b2494b1d8ce09210ca8a9f8f269"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          320,
+          345
+        ],
+        [
+          320,
+          0,
+          320,
+          345
+        ],
+        [
+          640,
+          0,
+          320,
+          345
+        ],
+        [
+          960,
+          0,
+          294,
+          345
+        ],
+        [
+          0,
+          345,
+          320,
+          295
+        ],
+        [
+          320,
+          345,
+          320,
+          295
+        ],
+        [
+          640,
+          345,
+          320,
+          295
+        ],
+        [
+          960,
+          345,
+          294,
+          295
+        ],
+        [
+          0,
+          640,
+          320,
+          290
+        ],
+        [
+          320,
+          640,
+          320,
+          290
+        ],
+        [
+          640,
+          640,
+          320,
+          290
+        ],
+        [
+          960,
+          640,
+          294,
+          290
+        ],
+        [
+          0,
+          930,
+          320,
+          324
+        ],
+        [
+          320,
+          930,
+          320,
+          324
+        ],
+        [
+          640,
+          930,
+          320,
+          324
+        ],
+        [
+          960,
+          930,
+          294,
+          324
+        ]
+      ],
+      "original_pivots": [
+        [
+          194,
+          306
+        ],
+        [
+          188,
+          306
+        ],
+        [
+          184,
+          306
+        ],
+        [
+          176,
+          307
+        ],
+        [
+          210,
+          267
+        ],
+        [
+          203,
+          267
+        ],
+        [
+          162,
+          267
+        ],
+        [
+          160,
+          267
+        ],
+        [
+          199,
+          271
+        ],
+        [
+          186,
+          271
+        ],
+        [
+          171,
+          271
+        ],
+        [
+          165,
+          271
+        ],
+        [
+          200,
+          268
+        ],
+        [
+          170,
+          264
+        ],
+        [
+          166,
+          267
+        ],
+        [
+          164,
+          269
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_heroes.png",
+      "generated_sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_heroes.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              27,
+              851,
+              550,
+              323
+            ],
+            "pivot": [
+              283,
+              320.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              660,
+              857,
+              334,
+              323
+            ],
+            "pivot": [
+              190,
+              317.0
+            ]
+          }
+        ],
+        "scale": 0.7284345047923323,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/frostfall_refined/bard.png"
+        ],
+        "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
+    }
   },
   "trapper": {
-    "sheet": "assets/characters/heroes/frostfall_refined/trapper.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/heroes/actions/trapper.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
-        315,
-        330
+        75,
+        21,
+        248,
+        285
       ],
       [
-        315,
-        0,
-        315,
-        330
+        454,
+        19,
+        289,
+        289
       ],
       [
-        630,
-        0,
-        315,
-        330
+        854,
+        22,
+        286,
+        283
       ],
       [
-        945,
-        0,
-        309,
-        330
+        1255,
+        8,
+        283,
+        311
       ],
       [
-        0,
-        330,
-        315,
-        300
+        1659,
+        15,
+        273,
+        297
       ],
       [
-        315,
-        330,
-        315,
-        300
+        2068,
+        19,
+        252,
+        288
       ],
       [
-        630,
-        330,
-        315,
-        300
+        50,
+        359,
+        299,
+        262
       ],
       [
-        945,
-        330,
-        309,
-        300
+        466,
+        357,
+        264,
+        266
       ],
       [
-        0,
-        630,
-        315,
-        315
+        841,
+        344,
+        312,
+        293
       ],
       [
-        315,
-        630,
-        315,
-        315
+        1249,
+        335,
+        294,
+        311
       ],
       [
-        630,
-        630,
+        1638,
+        344,
         315,
-        315
+        293
       ],
       [
-        945,
-        630,
-        309,
-        315
+        2056,
+        335,
+        277,
+        310
       ],
       [
-        0,
-        945,
-        315,
-        309
+        59,
+        698,
+        281,
+        239
       ],
       [
-        315,
-        945,
-        315,
-        309
+        445,
+        675,
+        307,
+        284
       ],
       [
-        630,
-        945,
+        840,
+        676,
         315,
-        309
+        283
       ],
       [
-        945,
-        945,
-        309,
-        309
+        1250,
+        675,
+        292,
+        285
+      ],
+      [
+        1604,
+        731,
+        383,
+        172
+      ],
+      [
+        2088,
+        717,
+        213,
+        201
       ]
     ],
     "pivots": [
       [
-        174,
-        298
-      ],
-      [
-        173,
-        298
+        141,
+        253
       ],
       [
         166,
-        298
+        257
       ],
       [
-        170,
-        298
+        162,
+        273
       ],
       [
-        172,
+        166,
+        281
+      ],
+      [
+        147,
         269
       ],
       [
-        161,
-        268
+        115,
+        261
       ],
       [
-        170,
-        269
+        164,
+        238
       ],
       [
-        168,
-        269
+        123,
+        238
       ],
       [
         167,
-        275
+        255
       ],
       [
-        165,
-        275
+        145,
+        271
       ],
       [
         154,
-        275
+        257
       ],
       [
         189,
-        275
+        272
       ],
       [
-        181,
-        243
+        148,
+        233
+      ],
+      [
+        152,
+        241
       ],
       [
         159,
-        243
+        241
       ],
       [
-        159,
-        243
-      ],
-      [
-        175,
+        174,
         239
+      ],
+      [
+        172.16236162361622,
+        169.32841328413284
+      ],
+      [
+        128.2361623616236,
+        194.83394833948338
       ]
     ],
     "base_height": 192,
@@ -8970,185 +32283,622 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_heroes/trapper_draft02.png",
-      "sha256": "03f808fe4e45698e107363d223b2ba064342c3e08e8ab88b06d726a11cd475b6"
+      "path": "assets/characters/heroes/actions/trapper.png",
+      "sha256": "f182abe8ccfc69929ead474465f3cfbcac09782e835ac0523883bd27b0bb6398"
     },
     "preview_bounds": [
-      53,
-      99,
-      214,
-      208
-    ]
+      75,
+      21,
+      248,
+      285
+    ],
+    "frame_cells": [
+      [
+        0,
+        0,
+        399,
+        327
+      ],
+      [
+        399,
+        0,
+        399,
+        327
+      ],
+      [
+        798,
+        0,
+        399,
+        327
+      ],
+      [
+        1197,
+        0,
+        399,
+        327
+      ],
+      [
+        1596,
+        0,
+        399,
+        327
+      ],
+      [
+        1995,
+        0,
+        399,
+        327
+      ],
+      [
+        0,
+        327,
+        399,
+        327
+      ],
+      [
+        399,
+        327,
+        399,
+        327
+      ],
+      [
+        798,
+        327,
+        399,
+        327
+      ],
+      [
+        1197,
+        327,
+        399,
+        327
+      ],
+      [
+        1596,
+        327,
+        399,
+        327
+      ],
+      [
+        1995,
+        327,
+        399,
+        327
+      ],
+      [
+        0,
+        654,
+        399,
+        327
+      ],
+      [
+        399,
+        654,
+        399,
+        327
+      ],
+      [
+        798,
+        654,
+        399,
+        327
+      ],
+      [
+        1197,
+        654,
+        399,
+        327
+      ],
+      [
+        1596,
+        654,
+        399,
+        327
+      ],
+      [
+        1995,
+        654,
+        399,
+        327
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 192,
+      "extents": [
+        [
+          174,
+          141
+        ],
+        [
+          173,
+          142
+        ],
+        [
+          166,
+          149
+        ],
+        [
+          170,
+          139
+        ],
+        [
+          172,
+          143
+        ],
+        [
+          161,
+          154
+        ],
+        [
+          170,
+          145
+        ],
+        [
+          168,
+          141
+        ],
+        [
+          167,
+          148
+        ],
+        [
+          165,
+          150
+        ],
+        [
+          154,
+          161
+        ],
+        [
+          189,
+          120
+        ],
+        [
+          181,
+          134
+        ],
+        [
+          159,
+          156
+        ],
+        [
+          159,
+          156
+        ],
+        [
+          175,
+          134
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/heroes/frostfall_refined/trapper.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_heroes/trapper_draft02.png",
+        "sha256": "03f808fe4e45698e107363d223b2ba064342c3e08e8ab88b06d726a11cd475b6"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          315,
+          330
+        ],
+        [
+          315,
+          0,
+          315,
+          330
+        ],
+        [
+          630,
+          0,
+          315,
+          330
+        ],
+        [
+          945,
+          0,
+          309,
+          330
+        ],
+        [
+          0,
+          330,
+          315,
+          300
+        ],
+        [
+          315,
+          330,
+          315,
+          300
+        ],
+        [
+          630,
+          330,
+          315,
+          300
+        ],
+        [
+          945,
+          330,
+          309,
+          300
+        ],
+        [
+          0,
+          630,
+          315,
+          315
+        ],
+        [
+          315,
+          630,
+          315,
+          315
+        ],
+        [
+          630,
+          630,
+          315,
+          315
+        ],
+        [
+          945,
+          630,
+          309,
+          315
+        ],
+        [
+          0,
+          945,
+          315,
+          309
+        ],
+        [
+          315,
+          945,
+          315,
+          309
+        ],
+        [
+          630,
+          945,
+          315,
+          309
+        ],
+        [
+          945,
+          945,
+          309,
+          309
+        ]
+      ],
+      "original_pivots": [
+        [
+          174,
+          298
+        ],
+        [
+          173,
+          298
+        ],
+        [
+          166,
+          298
+        ],
+        [
+          170,
+          298
+        ],
+        [
+          172,
+          269
+        ],
+        [
+          161,
+          268
+        ],
+        [
+          170,
+          269
+        ],
+        [
+          168,
+          269
+        ],
+        [
+          167,
+          275
+        ],
+        [
+          165,
+          275
+        ],
+        [
+          154,
+          275
+        ],
+        [
+          189,
+          275
+        ],
+        [
+          181,
+          243
+        ],
+        [
+          159,
+          243
+        ],
+        [
+          159,
+          243
+        ],
+        [
+          175,
+          239
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_heroes.png",
+      "generated_sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_heroes.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              47,
+              1241,
+              540,
+              243
+            ],
+            "pivot": [
+              243,
+              239.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              664,
+              1224,
+              301,
+              283
+            ],
+            "pivot": [
+              181,
+              275.0
+            ]
+          }
+        ],
+        "scale": 0.7084870848708487,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/heroes/frostfall_refined/trapper.png"
+        ],
+        "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
+    }
   },
   "snow_yeti": {
-    "sheet": "assets/characters/enemies/frostfall_refined/snow_yeti.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/snow_yeti.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
-        314,
-        311
+        32,
+        46,
+        283,
+        264
       ],
       [
-        314,
-        0,
-        308,
-        311
-      ],
-      [
-        622,
-        0,
-        316,
-        311
-      ],
-      [
-        938,
-        0,
-        316,
-        311
-      ],
-      [
-        0,
-        311,
+        368,
+        35,
         305,
-        293
+        287
       ],
       [
-        305,
-        311,
-        322,
-        293
+        711,
+        36,
+        313,
+        285
       ],
       [
-        627,
-        311,
-        278,
-        293
-      ],
-      [
-        905,
-        311,
-        349,
-        293
-      ],
-      [
-        0,
-        604,
-        311,
-        309
-      ],
-      [
-        311,
-        604,
-        298,
-        309
-      ],
-      [
-        609,
-        604,
-        329,
-        309
-      ],
-      [
-        938,
-        604,
-        316,
-        309
-      ],
-      [
-        0,
-        913,
-        349,
-        341
-      ],
-      [
-        349,
-        913,
+        1065,
+        43,
         299,
-        341
+        270
       ],
       [
-        648,
-        913,
+        1409,
+        33,
         304,
+        291
+      ],
+      [
+        1752,
+        45,
+        313,
+        267
+      ],
+      [
+        42,
+        395,
+        263,
+        281
+      ],
+      [
+        355,
+        390,
+        331,
+        290
+      ],
+      [
+        712,
+        390,
+        310,
+        290
+      ],
+      [
+        1066,
+        385,
+        297,
+        301
+      ],
+      [
+        1397,
+        381,
+        328,
+        309
+      ],
+      [
+        1758,
+        381,
+        301,
+        309
+      ],
+      [
+        13,
+        745,
+        321,
+        295
+      ],
+      [
+        372,
+        734,
+        296,
+        317
+      ],
+      [
+        718,
+        742,
+        299,
+        301
+      ],
+      [
+        1071,
+        722,
+        287,
         341
       ],
       [
-        952,
-        913,
-        302,
-        341
+        1424,
+        803,
+        274,
+        179
+      ],
+      [
+        1807,
+        802,
+        202,
+        181
       ]
     ],
     "pivots": [
       [
-        193,
-        284
+        170,
+        255
       ],
       [
-        181,
-        285
-      ],
-      [
-        171,
-        286
-      ],
-      [
-        162,
-        284
-      ],
-      [
-        181,
-        269
-      ],
-      [
-        192,
+        179,
         266
       ],
       [
+        171,
+        269
+      ],
+      [
         161,
-        270
+        259
+      ],
+      [
+        181,
+        268
+      ],
+      [
+        191,
+        263
+      ],
+      [
+        146,
+        269
       ],
       [
         231,
-        267
+        264
       ],
       [
         194,
-        263
+        249
       ],
       [
-        196,
-        263
+        195,
+        259
       ],
       [
         225,
         267
       ],
       [
-        163,
+        162,
         267
       ],
       [
-        171,
-        258
+        144,
+        236
       ],
       [
-        132,
+        130,
         242
       ],
       [
-        140,
+        136,
         247
       ],
       [
-        155,
+        154,
         252
+      ],
+      [
+        192.17791411042944,
+        171.77914110429447
+      ],
+      [
+        110.04601226993866,
+        179.8312883435583
       ]
     ],
     "base_height": 175,
@@ -9174,151 +32924,580 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_enemies/snow_yeti.png",
-      "sha256": "3558496c3c05e5e9ef2b61f65510f7bac8a28b0b45f47980eb16d0e0b5e729a5"
+      "path": "assets/characters/enemies/actions/snow_yeti.png",
+      "sha256": "a8de981caffaa8e29c2babe5d80798ba402920b759970a40abb612811ab360db"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        347,
+        357
+      ],
+      [
+        347,
+        0,
+        347,
+        357
+      ],
+      [
+        694,
+        0,
+        347,
+        357
+      ],
+      [
+        1041,
+        0,
+        347,
+        357
+      ],
+      [
+        1388,
+        0,
+        347,
+        357
+      ],
+      [
+        1735,
+        0,
+        347,
+        357
+      ],
+      [
+        0,
+        357,
+        347,
+        357
+      ],
+      [
+        347,
+        357,
+        347,
+        357
+      ],
+      [
+        694,
+        357,
+        347,
+        357
+      ],
+      [
+        1041,
+        357,
+        347,
+        357
+      ],
+      [
+        1388,
+        357,
+        347,
+        357
+      ],
+      [
+        1735,
+        357,
+        347,
+        357
+      ],
+      [
+        0,
+        714,
+        347,
+        357
+      ],
+      [
+        347,
+        714,
+        347,
+        357
+      ],
+      [
+        694,
+        714,
+        347,
+        357
+      ],
+      [
+        1041,
+        714,
+        347,
+        357
+      ],
+      [
+        1388,
+        714,
+        347,
+        357
+      ],
+      [
+        1735,
+        714,
+        347,
+        357
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 175,
+      "extents": [
+        [
+          193,
+          121
+        ],
+        [
+          181,
+          127
+        ],
+        [
+          171,
+          145
+        ],
+        [
+          162,
+          154
+        ],
+        [
+          181,
+          124
+        ],
+        [
+          192,
+          130
+        ],
+        [
+          161,
+          117
+        ],
+        [
+          231,
+          118
+        ],
+        [
+          194,
+          117
+        ],
+        [
+          196,
+          102
+        ],
+        [
+          225,
+          104
+        ],
+        [
+          163,
+          153
+        ],
+        [
+          171,
+          178
+        ],
+        [
+          132,
+          167
+        ],
+        [
+          140,
+          164
+        ],
+        [
+          155,
+          147
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/frostfall_refined/snow_yeti.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_enemies/snow_yeti.png",
+        "sha256": "3558496c3c05e5e9ef2b61f65510f7bac8a28b0b45f47980eb16d0e0b5e729a5"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          314,
+          311
+        ],
+        [
+          314,
+          0,
+          308,
+          311
+        ],
+        [
+          622,
+          0,
+          316,
+          311
+        ],
+        [
+          938,
+          0,
+          316,
+          311
+        ],
+        [
+          0,
+          311,
+          305,
+          293
+        ],
+        [
+          305,
+          311,
+          322,
+          293
+        ],
+        [
+          627,
+          311,
+          278,
+          293
+        ],
+        [
+          905,
+          311,
+          349,
+          293
+        ],
+        [
+          0,
+          604,
+          311,
+          309
+        ],
+        [
+          311,
+          604,
+          298,
+          309
+        ],
+        [
+          609,
+          604,
+          329,
+          309
+        ],
+        [
+          938,
+          604,
+          316,
+          309
+        ],
+        [
+          0,
+          913,
+          349,
+          341
+        ],
+        [
+          349,
+          913,
+          299,
+          341
+        ],
+        [
+          648,
+          913,
+          304,
+          341
+        ],
+        [
+          952,
+          913,
+          302,
+          341
+        ]
+      ],
+      "original_pivots": [
+        [
+          193,
+          284
+        ],
+        [
+          181,
+          285
+        ],
+        [
+          171,
+          286
+        ],
+        [
+          162,
+          284
+        ],
+        [
+          181,
+          269
+        ],
+        [
+          192,
+          266
+        ],
+        [
+          161,
+          270
+        ],
+        [
+          231,
+          267
+        ],
+        [
+          194,
+          263
+        ],
+        [
+          196,
+          263
+        ],
+        [
+          225,
+          267
+        ],
+        [
+          163,
+          267
+        ],
+        [
+          171,
+          258
+        ],
+        [
+          132,
+          242
+        ],
+        [
+          140,
+          247
+        ],
+        [
+          155,
+          252
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_enemies_a.png",
+      "generated_sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_enemies_a.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              42,
+              175,
+              511,
+              334
+            ],
+            "pivot": [
+              358,
+              320.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              605,
+              160,
+              376,
+              337
+            ],
+            "pivot": [
+              205,
+              335.0
+            ]
+          }
+        ],
+        "scale": 0.5368098159509203,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/frostfall_refined/snow_yeti.png"
+        ],
+        "sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "ice_wraith": {
-    "sheet": "assets/characters/enemies/frostfall_refined/ice_wraith.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/ice_wraith.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
-        309,
-        307
+        37,
+        49,
+        279,
+        250
       ],
       [
-        309,
-        0,
-        339,
-        307
-      ],
-      [
-        648,
-        0,
-        320,
-        307
-      ],
-      [
-        968,
-        0,
-        286,
-        307
-      ],
-      [
-        0,
-        307,
-        299,
-        333
-      ],
-      [
-        299,
-        307,
-        318,
-        333
-      ],
-      [
-        617,
-        307,
-        321,
-        333
-      ],
-      [
-        938,
-        307,
-        316,
-        333
-      ],
-      [
-        0,
-        640,
-        301,
-        323
-      ],
-      [
-        301,
-        640,
+        361,
+        40,
         337,
+        268
+      ],
+      [
+        723,
+        43,
+        319,
+        262
+      ],
+      [
+        1097,
+        38,
+        276,
+        271
+      ],
+      [
+        1456,
+        12,
+        265,
         323
       ],
       [
-        638,
-        640,
-        296,
+        1783,
+        8,
+        317,
+        332
+      ],
+      [
+        18,
+        356,
+        317,
+        332
+      ],
+      [
+        378,
+        356,
+        303,
+        331
+      ],
+      [
+        744,
+        369,
+        276,
+        305
+      ],
+      [
+        1067,
+        366,
+        336,
+        311
+      ],
+      [
+        1442,
+        360,
+        293,
         323
       ],
       [
-        934,
-        640,
-        320,
+        1795,
+        360,
+        293,
         323
       ],
       [
-        0,
-        963,
-        325,
-        291
+        37,
+        726,
+        278,
+        288
       ],
       [
-        325,
-        963,
+        375,
+        728,
+        308,
+        283
+      ],
+      [
+        734,
+        725,
+        297,
+        290
+      ],
+      [
+        1081,
+        725,
         309,
-        291
+        290
       ],
       [
-        634,
-        963,
-        304,
-        291
+        1425,
+        794,
+        326,
+        152
       ],
       [
-        938,
-        963,
-        316,
-        291
+        1842,
+        777,
+        199,
+        186
       ]
     ],
     "pivots": [
       [
-        170,
-        283
-      ],
-      [
-        172,
-        283
-      ],
-      [
-        139,
-        284
-      ],
-      [
-        133,
-        284
-      ],
-      [
-        170,
-        281
-      ],
-      [
-        189,
-        281
+        145,
+        229
       ],
       [
         171,
+        244
+      ],
+      [
+        139,
+        239
+      ],
+      [
+        133,
+        253
+      ],
+      [
+        137,
+        276
+      ],
+      [
+        188,
+        280
+      ],
+      [
+        170,
         285
       ],
       [
-        181,
-        285
+        180,
+        284
       ],
       [
-        174,
-        248
+        149,
+        246
       ],
       [
         188,
@@ -9329,24 +33508,32 @@ const DATA = {
         254
       ],
       [
-        177,
+        176,
         258
       ],
       [
-        183,
-        232
+        136,
+        229
       ],
       [
         156,
-        224
+        216
       ],
       [
         164,
-        234
+        233
       ],
       [
-        167,
-        232
+        166,
+        231
+      ],
+      [
+        216.66666666666669,
+        157.22222222222223
+      ],
+      [
+        100.0,
+        181.66666666666669
       ]
     ],
     "base_height": 175,
@@ -9372,113 +33559,542 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_enemies/ice_wraith.png",
-      "sha256": "f8b42cacbea3263d18f3a87d38a6e82607d57f47586f477bb8be5b79277d4d55"
+      "path": "assets/characters/enemies/actions/ice_wraith.png",
+      "sha256": "352f622c49b6306cbc4a2df3c89c15ab1d399f60578016f9e54969277d4eaa41"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        353,
+        348
+      ],
+      [
+        353,
+        0,
+        353,
+        348
+      ],
+      [
+        706,
+        0,
+        353,
+        348
+      ],
+      [
+        1059,
+        0,
+        353,
+        348
+      ],
+      [
+        1412,
+        0,
+        353,
+        348
+      ],
+      [
+        1765,
+        0,
+        353,
+        348
+      ],
+      [
+        0,
+        348,
+        353,
+        348
+      ],
+      [
+        353,
+        348,
+        353,
+        348
+      ],
+      [
+        706,
+        348,
+        353,
+        348
+      ],
+      [
+        1059,
+        348,
+        353,
+        348
+      ],
+      [
+        1412,
+        348,
+        353,
+        348
+      ],
+      [
+        1765,
+        348,
+        353,
+        348
+      ],
+      [
+        0,
+        696,
+        353,
+        348
+      ],
+      [
+        353,
+        696,
+        353,
+        348
+      ],
+      [
+        706,
+        696,
+        353,
+        348
+      ],
+      [
+        1059,
+        696,
+        353,
+        348
+      ],
+      [
+        1412,
+        696,
+        353,
+        348
+      ],
+      [
+        1765,
+        696,
+        353,
+        348
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 175,
+      "extents": [
+        [
+          170,
+          139
+        ],
+        [
+          172,
+          167
+        ],
+        [
+          139,
+          181
+        ],
+        [
+          133,
+          153
+        ],
+        [
+          170,
+          129
+        ],
+        [
+          189,
+          129
+        ],
+        [
+          171,
+          150
+        ],
+        [
+          181,
+          135
+        ],
+        [
+          174,
+          127
+        ],
+        [
+          188,
+          149
+        ],
+        [
+          173,
+          123
+        ],
+        [
+          177,
+          143
+        ],
+        [
+          183,
+          142
+        ],
+        [
+          156,
+          153
+        ],
+        [
+          164,
+          140
+        ],
+        [
+          167,
+          149
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/frostfall_refined/ice_wraith.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_enemies/ice_wraith.png",
+        "sha256": "f8b42cacbea3263d18f3a87d38a6e82607d57f47586f477bb8be5b79277d4d55"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          309,
+          307
+        ],
+        [
+          309,
+          0,
+          339,
+          307
+        ],
+        [
+          648,
+          0,
+          320,
+          307
+        ],
+        [
+          968,
+          0,
+          286,
+          307
+        ],
+        [
+          0,
+          307,
+          299,
+          333
+        ],
+        [
+          299,
+          307,
+          318,
+          333
+        ],
+        [
+          617,
+          307,
+          321,
+          333
+        ],
+        [
+          938,
+          307,
+          316,
+          333
+        ],
+        [
+          0,
+          640,
+          301,
+          323
+        ],
+        [
+          301,
+          640,
+          337,
+          323
+        ],
+        [
+          638,
+          640,
+          296,
+          323
+        ],
+        [
+          934,
+          640,
+          320,
+          323
+        ],
+        [
+          0,
+          963,
+          325,
+          291
+        ],
+        [
+          325,
+          963,
+          309,
+          291
+        ],
+        [
+          634,
+          963,
+          304,
+          291
+        ],
+        [
+          938,
+          963,
+          316,
+          291
+        ]
+      ],
+      "original_pivots": [
+        [
+          170,
+          283
+        ],
+        [
+          172,
+          283
+        ],
+        [
+          139,
+          284
+        ],
+        [
+          133,
+          284
+        ],
+        [
+          170,
+          281
+        ],
+        [
+          189,
+          281
+        ],
+        [
+          171,
+          285
+        ],
+        [
+          181,
+          285
+        ],
+        [
+          174,
+          248
+        ],
+        [
+          188,
+          248
+        ],
+        [
+          173,
+          254
+        ],
+        [
+          177,
+          258
+        ],
+        [
+          183,
+          232
+        ],
+        [
+          156,
+          224
+        ],
+        [
+          164,
+          234
+        ],
+        [
+          167,
+          232
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_enemies_a.png",
+      "generated_sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_enemies_a.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              20,
+              664,
+              586,
+              274
+            ],
+            "pivot": [
+              390,
+              283.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              640,
+              620,
+              359,
+              335
+            ],
+            "pivot": [
+              180,
+              327.0
+            ]
+          }
+        ],
+        "scale": 0.5555555555555556,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/frostfall_refined/ice_wraith.png"
+        ],
+        "sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "frost_drake": {
-    "sheet": "assets/characters/enemies/frostfall_refined/frost_drake.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/frost_drake.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
-        315,
-        301
-      ],
-      [
-        315,
-        0,
-        312,
-        301
-      ],
-      [
-        627,
-        0,
-        313,
-        301
-      ],
-      [
-        940,
-        0,
+        26,
+        36,
         314,
-        301
+        298
       ],
       [
-        0,
-        301,
-        301,
-        361
+        399,
+        54,
+        303,
+        263
       ],
       [
-        301,
-        301,
-        333,
-        361
+        772,
+        75,
+        291,
+        220
       ],
       [
-        634,
-        301,
-        305,
-        361
+        1146,
+        51,
+        276,
+        268
       ],
       [
-        939,
-        301,
-        315,
-        361
+        1515,
+        8,
+        273,
+        355
       ],
       [
-        0,
-        662,
-        307,
-        282
+        1853,
+        21,
+        331,
+        329
       ],
       [
-        307,
-        662,
+        36,
+        393,
+        295,
+        327
+      ],
+      [
+        402,
+        380,
+        296,
+        353
+      ],
+      [
+        764,
+        425,
+        306,
+        263
+      ],
+      [
+        1130,
+        430,
+        308,
+        253
+      ],
+      [
+        1476,
+        423,
+        351,
+        267
+      ],
+      [
+        1891,
+        416,
+        254,
+        281
+      ],
+      [
+        44,
+        785,
+        279,
+        285
+      ],
+      [
+        396,
+        786,
         309,
-        282
+        283
       ],
       [
-        616,
-        662,
-        352,
-        282
+        766,
+        775,
+        302,
+        305
       ],
       [
-        968,
-        662,
-        286,
-        282
-      ],
-      [
-        0,
-        944,
-        314,
+        1136,
+        772,
+        297,
         310
       ],
       [
-        314,
-        944,
-        314,
-        310
+        1484,
+        830,
+        334,
+        195
       ],
       [
-        628,
-        944,
-        310,
-        310
-      ],
-      [
-        938,
-        944,
-        316,
-        310
+        1911,
+        841,
+        215,
+        172
       ]
     ],
     "pivots": [
@@ -9487,64 +34103,72 @@ const DATA = {
         280
       ],
       [
-        143,
-        280
+        136,
+        251
       ],
       [
-        152,
-        280
+        131,
+        211
       ],
       [
-        144,
-        280
+        122,
+        257
       ],
       [
-        146,
-        291
+        121,
+        286
       ],
       [
-        162,
+        161,
+        277
+      ],
+      [
+        130,
         290
       ],
       [
-        134,
-        291
-      ],
-      [
-        171,
-        291
+        170,
+        288
       ],
       [
         145,
-        226
+        208
       ],
       [
-        156,
-        226
+        155,
+        208
       ],
       [
         172,
-        228
-      ],
-      [
-        136,
         226
       ],
       [
-        156,
-        239
+        132,
+        225
       ],
       [
-        154,
-        238
+        127,
+        234
+      ],
+      [
+        150,
+        235
+      ],
+      [
+        160,
+        233
       ],
       [
         163,
         238
       ],
       [
-        164,
-        238
+        219.6915254237288,
+        179.6949152542373
+      ],
+      [
+        106.65762711864406,
+        170.42033898305084
       ]
     ],
     "base_height": 171,
@@ -9570,179 +34194,616 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_enemies/frost_drake.png",
-      "sha256": "b7a811879cc13d7c9f64253b770f47996938edb70affe3e6b88688ba6bbbb4fa"
+      "path": "assets/characters/enemies/actions/frost_drake.png",
+      "sha256": "e2d1ba8d50804d1b506cddc0a72e091e40407b02d7e7c225372a8b1efe4a4f30"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        367,
+        371
+      ],
+      [
+        367,
+        0,
+        367,
+        371
+      ],
+      [
+        734,
+        0,
+        367,
+        371
+      ],
+      [
+        1101,
+        0,
+        367,
+        371
+      ],
+      [
+        1468,
+        0,
+        367,
+        371
+      ],
+      [
+        1835,
+        0,
+        367,
+        371
+      ],
+      [
+        0,
+        371,
+        367,
+        371
+      ],
+      [
+        367,
+        371,
+        367,
+        371
+      ],
+      [
+        734,
+        371,
+        367,
+        371
+      ],
+      [
+        1101,
+        371,
+        367,
+        371
+      ],
+      [
+        1468,
+        371,
+        367,
+        371
+      ],
+      [
+        1835,
+        371,
+        367,
+        371
+      ],
+      [
+        0,
+        742,
+        367,
+        371
+      ],
+      [
+        367,
+        742,
+        367,
+        371
+      ],
+      [
+        734,
+        742,
+        367,
+        371
+      ],
+      [
+        1101,
+        742,
+        367,
+        371
+      ],
+      [
+        1468,
+        742,
+        367,
+        371
+      ],
+      [
+        1835,
+        742,
+        367,
+        371
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 171,
+      "extents": [
+        [
+          145,
+          170
+        ],
+        [
+          143,
+          169
+        ],
+        [
+          152,
+          161
+        ],
+        [
+          144,
+          170
+        ],
+        [
+          146,
+          155
+        ],
+        [
+          162,
+          171
+        ],
+        [
+          134,
+          171
+        ],
+        [
+          171,
+          144
+        ],
+        [
+          145,
+          162
+        ],
+        [
+          156,
+          153
+        ],
+        [
+          172,
+          180
+        ],
+        [
+          136,
+          150
+        ],
+        [
+          156,
+          158
+        ],
+        [
+          154,
+          160
+        ],
+        [
+          163,
+          147
+        ],
+        [
+          164,
+          152
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/frostfall_refined/frost_drake.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_enemies/frost_drake.png",
+        "sha256": "b7a811879cc13d7c9f64253b770f47996938edb70affe3e6b88688ba6bbbb4fa"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          315,
+          301
+        ],
+        [
+          315,
+          0,
+          312,
+          301
+        ],
+        [
+          627,
+          0,
+          313,
+          301
+        ],
+        [
+          940,
+          0,
+          314,
+          301
+        ],
+        [
+          0,
+          301,
+          301,
+          361
+        ],
+        [
+          301,
+          301,
+          333,
+          361
+        ],
+        [
+          634,
+          301,
+          305,
+          361
+        ],
+        [
+          939,
+          301,
+          315,
+          361
+        ],
+        [
+          0,
+          662,
+          307,
+          282
+        ],
+        [
+          307,
+          662,
+          309,
+          282
+        ],
+        [
+          616,
+          662,
+          352,
+          282
+        ],
+        [
+          968,
+          662,
+          286,
+          282
+        ],
+        [
+          0,
+          944,
+          314,
+          310
+        ],
+        [
+          314,
+          944,
+          314,
+          310
+        ],
+        [
+          628,
+          944,
+          310,
+          310
+        ],
+        [
+          938,
+          944,
+          316,
+          310
+        ]
+      ],
+      "original_pivots": [
+        [
+          145,
+          280
+        ],
+        [
+          143,
+          280
+        ],
+        [
+          152,
+          280
+        ],
+        [
+          144,
+          280
+        ],
+        [
+          146,
+          291
+        ],
+        [
+          162,
+          290
+        ],
+        [
+          134,
+          291
+        ],
+        [
+          171,
+          291
+        ],
+        [
+          145,
+          226
+        ],
+        [
+          156,
+          226
+        ],
+        [
+          172,
+          228
+        ],
+        [
+          136,
+          226
+        ],
+        [
+          156,
+          239
+        ],
+        [
+          154,
+          238
+        ],
+        [
+          163,
+          238
+        ],
+        [
+          164,
+          238
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_enemies_a.png",
+      "generated_sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_enemies_a.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              26,
+              1090,
+              577,
+              336
+            ],
+            "pivot": [
+              379,
+              310.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              626,
+              1111,
+              371,
+              296
+            ],
+            "pivot": [
+              184,
+              294.0
+            ]
+          }
+        ],
+        "scale": 0.5796610169491525,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/frostfall_refined/frost_drake.png"
+        ],
+        "sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "snow_wolf": {
-    "sheet": "assets/characters/enemies/frostfall_refined/snow_wolf.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/snow_wolf.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
-        303,
-        349
-      ],
-      [
-        303,
-        0,
-        335,
-        349
-      ],
-      [
-        638,
-        0,
+        24,
+        12,
         302,
-        349
+        346
       ],
       [
-        940,
-        0,
-        314,
-        349
+        358,
+        21,
+        333,
+        328
       ],
       [
-        0,
-        349,
-        313,
-        281
+        728,
+        17,
+        293,
+        336
       ],
       [
-        313,
-        349,
-        335,
-        281
+        1076,
+        27,
+        297,
+        317
       ],
       [
-        648,
-        349,
-        292,
-        281
+        1423,
+        46,
+        304,
+        279
       ],
       [
-        940,
-        349,
-        314,
-        281
+        1758,
+        52,
+        333,
+        266
       ],
       [
-        0,
-        630,
-        327,
+        39,
+        422,
+        272,
         268
       ],
       [
-        327,
-        630,
-        294,
-        268
-      ],
-      [
-        621,
-        630,
-        332,
-        268
-      ],
-      [
-        953,
-        630,
+        374,
+        431,
         301,
-        268
+        250
       ],
       [
-        0,
-        898,
-        327,
-        356
+        722,
+        428,
+        305,
+        257
       ],
       [
-        327,
-        898,
-        301,
-        356
+        1082,
+        430,
+        285,
+        252
       ],
       [
-        628,
-        898,
-        312,
-        356
+        1410,
+        426,
+        330,
+        260
       ],
       [
-        940,
-        898,
-        314,
-        356
+        1783,
+        428,
+        283,
+        256
+      ],
+      [
+        12,
+        774,
+        326,
+        306
+      ],
+      [
+        376,
+        751,
+        297,
+        353
+      ],
+      [
+        727,
+        750,
+        295,
+        355
+      ],
+      [
+        1081,
+        751,
+        287,
+        353
+      ],
+      [
+        1408,
+        831,
+        334,
+        193
+      ],
+      [
+        1800,
+        848,
+        249,
+        158
       ]
     ],
     "pivots": [
       [
         148,
-        300
+        298
       ],
       [
-        158,
-        300
+        157,
+        291
       ],
       [
-        135,
-        300
+        131,
+        290
       ],
       [
-        149,
-        299
+        148,
+        276
       ],
       [
         150,
-        257
+        256
       ],
       [
-        149,
-        258
+        148,
+        254
       ],
       [
-        132,
-        257
-      ],
-      [
-        186,
-        257
-      ],
-      [
-        149,
-        251
-      ],
-      [
-        151,
-        248
+        130,
+        245
       ],
       [
         185,
-        247
+        229
+      ],
+      [
+        128,
+        249
+      ],
+      [
+        148,
+        240
+      ],
+      [
+        184,
+        243
+      ],
+      [
+        156,
+        243
       ],
       [
         158,
-        247
+        256
       ],
       [
-        158,
-        258
+        148,
+        257
       ],
       [
-        151,
-        260
+        143,
+        257
       ],
       [
-        149,
-        258
+        166,
+        256
       ],
       [
-        167,
-        259
+        192.1869918699187,
+        156.5040650406504
+      ],
+      [
+        128.33333333333331,
+        155.2520325203252
       ]
     ],
     "base_height": 154,
@@ -9768,155 +34829,584 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_enemies/snow_wolf.png",
-      "sha256": "ef51aefbb0c49be0ff3ebb8fc6867ca63f576ac279a78d65085901094e3b1011"
+      "path": "assets/characters/enemies/actions/snow_wolf.png",
+      "sha256": "67dbd8565b7540493f354b19b294d42ebb1a957b6ef1d16b8d26f1594fae27ba"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        350,
+        371
+      ],
+      [
+        350,
+        0,
+        350,
+        371
+      ],
+      [
+        700,
+        0,
+        350,
+        371
+      ],
+      [
+        1050,
+        0,
+        350,
+        371
+      ],
+      [
+        1400,
+        0,
+        350,
+        371
+      ],
+      [
+        1750,
+        0,
+        350,
+        371
+      ],
+      [
+        0,
+        371,
+        350,
+        371
+      ],
+      [
+        350,
+        371,
+        350,
+        371
+      ],
+      [
+        700,
+        371,
+        350,
+        371
+      ],
+      [
+        1050,
+        371,
+        350,
+        371
+      ],
+      [
+        1400,
+        371,
+        350,
+        371
+      ],
+      [
+        1750,
+        371,
+        350,
+        371
+      ],
+      [
+        0,
+        742,
+        350,
+        371
+      ],
+      [
+        350,
+        742,
+        350,
+        371
+      ],
+      [
+        700,
+        742,
+        350,
+        371
+      ],
+      [
+        1050,
+        742,
+        350,
+        371
+      ],
+      [
+        1400,
+        742,
+        350,
+        371
+      ],
+      [
+        1750,
+        742,
+        350,
+        371
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 154,
+      "extents": [
+        [
+          148,
+          155
+        ],
+        [
+          158,
+          177
+        ],
+        [
+          135,
+          167
+        ],
+        [
+          149,
+          165
+        ],
+        [
+          150,
+          163
+        ],
+        [
+          149,
+          186
+        ],
+        [
+          132,
+          160
+        ],
+        [
+          186,
+          128
+        ],
+        [
+          149,
+          178
+        ],
+        [
+          151,
+          143
+        ],
+        [
+          185,
+          147
+        ],
+        [
+          158,
+          143
+        ],
+        [
+          158,
+          169
+        ],
+        [
+          151,
+          150
+        ],
+        [
+          149,
+          163
+        ],
+        [
+          167,
+          147
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/frostfall_refined/snow_wolf.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_enemies/snow_wolf.png",
+        "sha256": "ef51aefbb0c49be0ff3ebb8fc6867ca63f576ac279a78d65085901094e3b1011"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          303,
+          349
+        ],
+        [
+          303,
+          0,
+          335,
+          349
+        ],
+        [
+          638,
+          0,
+          302,
+          349
+        ],
+        [
+          940,
+          0,
+          314,
+          349
+        ],
+        [
+          0,
+          349,
+          313,
+          281
+        ],
+        [
+          313,
+          349,
+          335,
+          281
+        ],
+        [
+          648,
+          349,
+          292,
+          281
+        ],
+        [
+          940,
+          349,
+          314,
+          281
+        ],
+        [
+          0,
+          630,
+          327,
+          268
+        ],
+        [
+          327,
+          630,
+          294,
+          268
+        ],
+        [
+          621,
+          630,
+          332,
+          268
+        ],
+        [
+          953,
+          630,
+          301,
+          268
+        ],
+        [
+          0,
+          898,
+          327,
+          356
+        ],
+        [
+          327,
+          898,
+          301,
+          356
+        ],
+        [
+          628,
+          898,
+          312,
+          356
+        ],
+        [
+          940,
+          898,
+          314,
+          356
+        ]
+      ],
+      "original_pivots": [
+        [
+          148,
+          300
+        ],
+        [
+          158,
+          300
+        ],
+        [
+          135,
+          300
+        ],
+        [
+          149,
+          299
+        ],
+        [
+          150,
+          257
+        ],
+        [
+          149,
+          258
+        ],
+        [
+          132,
+          257
+        ],
+        [
+          186,
+          257
+        ],
+        [
+          149,
+          251
+        ],
+        [
+          151,
+          248
+        ],
+        [
+          185,
+          247
+        ],
+        [
+          158,
+          247
+        ],
+        [
+          158,
+          258
+        ],
+        [
+          151,
+          260
+        ],
+        [
+          149,
+          258
+        ],
+        [
+          167,
+          259
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_enemies_b.png",
+      "generated_sha256": "0079e234bef6f090122402cf045b209c92f30103f0523a8e186ef2332df3912e",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_enemies_b.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              23,
+              193,
+              534,
+              309
+            ],
+            "pivot": [
+              307,
+              250.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              590,
+              238,
+              398,
+              252
+            ],
+            "pivot": [
+              205,
+              248.0
+            ]
+          }
+        ],
+        "scale": 0.6260162601626016,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/frostfall_refined/snow_wolf.png"
+        ],
+        "sha256": "0079e234bef6f090122402cf045b209c92f30103f0523a8e186ef2332df3912e",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "ice_slime": {
-    "sheet": "assets/characters/enemies/frostfall_refined/ice_slime.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/enemies/actions/ice_slime.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
+        16,
+        49,
         344,
-        309
+        285
       ],
       [
-        344,
-        0,
-        288,
-        309
+        421,
+        48,
+        286,
+        288
       ],
       [
-        632,
-        0,
+        791,
+        45,
         297,
-        309
+        294
       ],
       [
-        929,
-        0,
+        1153,
+        49,
         325,
-        309
+        286
       ],
       [
-        0,
-        309,
+        1512,
+        9,
         360,
-        369
+        365
       ],
       [
-        360,
-        309,
-        255,
-        369
+        1941,
+        10,
+        254,
+        363
       ],
       [
-        615,
-        309,
-        323,
-        369
+        27,
+        392,
+        321,
+        368
       ],
       [
-        938,
-        309,
-        316,
-        369
+        413,
+        398,
+        301,
+        355
       ],
       [
-        0,
-        678,
+        773,
+        463,
         334,
-        254
+        226
       ],
       [
-        334,
-        678,
+        1184,
+        455,
         264,
-        254
+        241
       ],
       [
-        598,
-        678,
+        1515,
+        449,
         354,
-        254
+        253
       ],
       [
-        952,
-        678,
-        302,
-        254
+        1924,
+        455,
+        287,
+        242
       ],
       [
-        0,
-        932,
-        312,
-        322
-      ],
-      [
-        312,
-        932,
-        303,
-        322
-      ],
-      [
-        615,
-        932,
+        35,
+        799,
         306,
         322
       ],
       [
-        921,
-        932,
+        414,
+        814,
+        300,
+        291
+      ],
+      [
+        788,
+        800,
+        304,
+        320
+      ],
+      [
+        1149,
+        799,
         333,
-        322
+        321
+      ],
+      [
+        1516,
+        885,
+        351,
+        150
+      ],
+      [
+        1944,
+        876,
+        248,
+        167
       ]
     ],
     "pivots": [
       [
         166,
-        291
-      ],
-      [
-        132,
-        291
-      ],
-      [
-        153,
-        292
-      ],
-      [
-        175,
-        293
-      ],
-      [
-        164,
-        290
+        270
       ],
       [
         131,
-        290
+        271
       ],
       [
-        178,
+        153,
+        277
+      ],
+      [
+        175,
+        270
+      ],
+      [
+        164,
+        289
+      ],
+      [
+        130,
+        289
+      ],
+      [
+        177,
         291
       ],
       [
-        186,
-        291
+        185,
+        280
       ],
       [
         165,
-        225
+        197
       ],
       [
         156,
-        224
+        218
       ],
       [
         230,
@@ -9924,23 +35414,31 @@ const DATA = {
       ],
       [
         156,
-        231
+        229
       ],
       [
         171,
         256
       ],
       [
-        166,
-        257
+        165,
+        250
       ],
       [
-        182,
-        257
+        181,
+        255
       ],
       [
         186,
-        259
+        258
+      ],
+      [
+        190.23529411764707,
+        133.94117647058823
+      ],
+      [
+        123.58823529411765,
+        167.58823529411765
       ]
     ],
     "base_height": 165,
@@ -9966,113 +35464,542 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_enemies/ice_slime.png",
-      "sha256": "faaba694b57848e5222bba58af3d6f4c39d575f57399d815e3d2f6beb3d6cd03"
+      "path": "assets/characters/enemies/actions/ice_slime.png",
+      "sha256": "492fb37370cf404fc862be671b6696313901d1463b45648803e636b16fc3f5ab"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        376,
+        384
+      ],
+      [
+        376,
+        0,
+        376,
+        384
+      ],
+      [
+        752,
+        0,
+        376,
+        384
+      ],
+      [
+        1128,
+        0,
+        376,
+        384
+      ],
+      [
+        1504,
+        0,
+        376,
+        384
+      ],
+      [
+        1880,
+        0,
+        376,
+        384
+      ],
+      [
+        0,
+        384,
+        376,
+        384
+      ],
+      [
+        376,
+        384,
+        376,
+        384
+      ],
+      [
+        752,
+        384,
+        376,
+        384
+      ],
+      [
+        1128,
+        384,
+        376,
+        384
+      ],
+      [
+        1504,
+        384,
+        376,
+        384
+      ],
+      [
+        1880,
+        384,
+        376,
+        384
+      ],
+      [
+        0,
+        768,
+        376,
+        384
+      ],
+      [
+        376,
+        768,
+        376,
+        384
+      ],
+      [
+        752,
+        768,
+        376,
+        384
+      ],
+      [
+        1128,
+        768,
+        376,
+        384
+      ],
+      [
+        1504,
+        768,
+        376,
+        384
+      ],
+      [
+        1880,
+        768,
+        376,
+        384
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 165,
+      "extents": [
+        [
+          166,
+          178
+        ],
+        [
+          132,
+          156
+        ],
+        [
+          153,
+          144
+        ],
+        [
+          175,
+          150
+        ],
+        [
+          164,
+          196
+        ],
+        [
+          131,
+          124
+        ],
+        [
+          178,
+          145
+        ],
+        [
+          186,
+          130
+        ],
+        [
+          165,
+          169
+        ],
+        [
+          156,
+          108
+        ],
+        [
+          230,
+          124
+        ],
+        [
+          156,
+          146
+        ],
+        [
+          171,
+          141
+        ],
+        [
+          166,
+          137
+        ],
+        [
+          182,
+          124
+        ],
+        [
+          186,
+          147
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/frostfall_refined/ice_slime.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_enemies/ice_slime.png",
+        "sha256": "faaba694b57848e5222bba58af3d6f4c39d575f57399d815e3d2f6beb3d6cd03"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          344,
+          309
+        ],
+        [
+          344,
+          0,
+          288,
+          309
+        ],
+        [
+          632,
+          0,
+          297,
+          309
+        ],
+        [
+          929,
+          0,
+          325,
+          309
+        ],
+        [
+          0,
+          309,
+          360,
+          369
+        ],
+        [
+          360,
+          309,
+          255,
+          369
+        ],
+        [
+          615,
+          309,
+          323,
+          369
+        ],
+        [
+          938,
+          309,
+          316,
+          369
+        ],
+        [
+          0,
+          678,
+          334,
+          254
+        ],
+        [
+          334,
+          678,
+          264,
+          254
+        ],
+        [
+          598,
+          678,
+          354,
+          254
+        ],
+        [
+          952,
+          678,
+          302,
+          254
+        ],
+        [
+          0,
+          932,
+          312,
+          322
+        ],
+        [
+          312,
+          932,
+          303,
+          322
+        ],
+        [
+          615,
+          932,
+          306,
+          322
+        ],
+        [
+          921,
+          932,
+          333,
+          322
+        ]
+      ],
+      "original_pivots": [
+        [
+          166,
+          291
+        ],
+        [
+          132,
+          291
+        ],
+        [
+          153,
+          292
+        ],
+        [
+          175,
+          293
+        ],
+        [
+          164,
+          290
+        ],
+        [
+          131,
+          290
+        ],
+        [
+          178,
+          291
+        ],
+        [
+          186,
+          291
+        ],
+        [
+          165,
+          225
+        ],
+        [
+          156,
+          224
+        ],
+        [
+          230,
+          229
+        ],
+        [
+          156,
+          231
+        ],
+        [
+          171,
+          256
+        ],
+        [
+          166,
+          257
+        ],
+        [
+          182,
+          257
+        ],
+        [
+          186,
+          259
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/winter_enemies_b.png",
+      "generated_sha256": "0079e234bef6f090122402cf045b209c92f30103f0523a8e186ef2332df3912e",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/winter_enemies_b.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              26,
+              722,
+              543,
+              232
+            ],
+            "pivot": [
+              294,
+              207.0
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              619,
+              671,
+              383,
+              258
+            ],
+            "pivot": [
+              191,
+              259.0
+            ]
+          }
+        ],
+        "scale": 0.6470588235294118,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/frostfall_refined/ice_slime.png"
+        ],
+        "sha256": "0079e234bef6f090122402cf045b209c92f30103f0523a8e186ef2332df3912e",
+        "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+      },
+      "corrections": {}
     }
   },
   "frost_king": {
-    "sheet": "assets/characters/enemies/frostfall_refined/frost_king.png",
-    "layout": "actions16",
+    "sheet": "assets/characters/bosses/actions/frost_king.png",
+    "layout": "actions18",
     "frames": [
       [
-        0,
-        0,
-        314,
-        314
+        24,
+        10,
+        290,
+        292
       ],
       [
-        314,
-        0,
-        311,
-        314
+        370,
+        33,
+        277,
+        245
       ],
       [
-        625,
-        0,
-        325,
-        314
+        686,
+        22,
+        323,
+        267
       ],
       [
-        950,
-        0,
-        304,
-        314
+        1054,
+        34,
+        264,
+        244
       ],
       [
-        0,
-        314,
-        314,
-        313
+        1393,
+        45,
+        265,
+        221
       ],
       [
-        314,
-        314,
-        297,
-        313
+        1726,
+        44,
+        277,
+        224
       ],
       [
-        611,
-        314,
-        329,
-        313
+        24,
+        356,
+        290,
+        224
       ],
       [
-        940,
-        314,
-        314,
-        313
+        368,
+        331,
+        281,
+        274
       ],
       [
-        0,
-        627,
-        319,
-        303
+        709,
+        330,
+        277,
+        276
       ],
       [
-        319,
-        627,
-        308,
-        303
+        1041,
+        344,
+        291,
+        248
       ],
       [
-        627,
-        627,
-        313,
-        303
+        1375,
+        320,
+        301,
+        296
       ],
       [
-        940,
-        627,
-        314,
-        303
+        1741,
+        320,
+        246,
+        296
       ],
       [
-        0,
-        930,
-        314,
-        324
+        41,
+        642,
+        256,
+        275
       ],
       [
-        314,
-        930,
-        313,
-        324
+        360,
+        658,
+        296,
+        244
       ],
       [
-        627,
-        930,
-        313,
-        324
+        704,
+        659,
+        286,
+        242
       ],
       [
-        940,
-        930,
-        314,
-        324
+        1040,
+        633,
+        293,
+        293
+      ],
+      [
+        1379,
+        700,
+        292,
+        159
+      ],
+      [
+        1769,
+        690,
+        190,
+        179
       ]
     ],
     "pivots": [
@@ -10081,64 +36008,72 @@ const DATA = {
         287
       ],
       [
-        169,
-        288
+        153,
+        241
+      ],
+      [
+        164,
+        261
+      ],
+      [
+        107,
+        239
+      ],
+      [
+        136,
+        210
+      ],
+      [
+        164,
+        196
+      ],
+      [
+        177,
+        219
       ],
       [
         165,
-        288
+        252
       ],
       [
-        127,
-        286
+        137,
+        229
       ],
       [
-        175,
-        273
+        170,
+        209
       ],
       [
-        180,
-        277
-      ],
-      [
-        178,
-        278
-      ],
-      [
-        168,
-        277
-      ],
-      [
-        178,
-        251
-      ],
-      [
-        171,
-        250
-      ],
-      [
-        208,
-        257
-      ],
-      [
-        167,
+        197,
         253
       ],
       [
-        180,
-        243
+        147,
+        250
       ],
       [
-        172,
-        243
+        149,
+        234
       ],
       [
-        168,
-        237
+        166,
+        240
       ],
       [
-        158,
-        237
+        159,
+        203
+      ],
+      [
+        151,
+        236
+      ],
+      [
+        191.08928571428572,
+        148.83214285714286
+      ],
+      [
+        94.76785714285714,
+        178.35
       ]
     ],
     "base_height": 174,
@@ -10164,12 +36099,429 @@ const DATA = {
       "down": 13,
       "victory": 14,
       "special_windup": 15,
-      "special_impact": 10
+      "special_impact": 16,
+      "guard": 17
     },
     "source": {
       "release": "v27-refinement",
-      "path": "art_source/frostfall/refined_enemies/frost_king.png",
-      "sha256": "b1249eb403e8d9d90517877a91dd5b4713fa7322c8a181098b09b381a4910a19"
+      "path": "assets/characters/bosses/actions/frost_king.png",
+      "sha256": "04965cd2ae6b3908c1f5ae0c21a6b801446616b6d73acf21119115c67a5c0fab"
+    },
+    "frame_cells": [
+      [
+        0,
+        0,
+        339,
+        312
+      ],
+      [
+        339,
+        0,
+        339,
+        312
+      ],
+      [
+        678,
+        0,
+        339,
+        312
+      ],
+      [
+        1017,
+        0,
+        339,
+        312
+      ],
+      [
+        1356,
+        0,
+        339,
+        312
+      ],
+      [
+        1695,
+        0,
+        339,
+        312
+      ],
+      [
+        0,
+        312,
+        339,
+        312
+      ],
+      [
+        339,
+        312,
+        339,
+        312
+      ],
+      [
+        678,
+        312,
+        339,
+        312
+      ],
+      [
+        1017,
+        312,
+        339,
+        312
+      ],
+      [
+        1356,
+        312,
+        339,
+        312
+      ],
+      [
+        1695,
+        312,
+        339,
+        312
+      ],
+      [
+        0,
+        624,
+        339,
+        312
+      ],
+      [
+        339,
+        624,
+        339,
+        312
+      ],
+      [
+        678,
+        624,
+        339,
+        312
+      ],
+      [
+        1017,
+        624,
+        339,
+        312
+      ],
+      [
+        1356,
+        624,
+        339,
+        312
+      ],
+      [
+        1695,
+        624,
+        339,
+        312
+      ]
+    ],
+    "visibility_reference": {
+      "poses": {
+        "idle": [
+          0,
+          1
+        ],
+        "walk": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack_windup": 6,
+        "attack_impact": 7,
+        "recovery": 8,
+        "cast_windup": 9,
+        "cast_impact": 10,
+        "hurt": 11,
+        "falling": 12,
+        "down": 13,
+        "victory": 14,
+        "special_windup": 15,
+        "special_impact": 10
+      },
+      "base_height": 174,
+      "extents": [
+        [
+          177,
+          137
+        ],
+        [
+          169,
+          142
+        ],
+        [
+          165,
+          160
+        ],
+        [
+          127,
+          177
+        ],
+        [
+          175,
+          139
+        ],
+        [
+          180,
+          117
+        ],
+        [
+          178,
+          151
+        ],
+        [
+          168,
+          146
+        ],
+        [
+          178,
+          141
+        ],
+        [
+          171,
+          137
+        ],
+        [
+          208,
+          105
+        ],
+        [
+          167,
+          147
+        ],
+        [
+          180,
+          134
+        ],
+        [
+          172,
+          141
+        ],
+        [
+          168,
+          145
+        ],
+        [
+          158,
+          156
+        ]
+      ]
+    },
+    "derivation": {
+      "original_sheet": "assets/characters/enemies/frostfall_refined/frost_king.png",
+      "original_source": {
+        "release": "v27-refinement",
+        "path": "art_source/frostfall/refined_enemies/frost_king.png",
+        "sha256": "b1249eb403e8d9d90517877a91dd5b4713fa7322c8a181098b09b381a4910a19"
+      },
+      "original_frames": [
+        [
+          0,
+          0,
+          314,
+          314
+        ],
+        [
+          314,
+          0,
+          311,
+          314
+        ],
+        [
+          625,
+          0,
+          325,
+          314
+        ],
+        [
+          950,
+          0,
+          304,
+          314
+        ],
+        [
+          0,
+          314,
+          314,
+          313
+        ],
+        [
+          314,
+          314,
+          297,
+          313
+        ],
+        [
+          611,
+          314,
+          329,
+          313
+        ],
+        [
+          940,
+          314,
+          314,
+          313
+        ],
+        [
+          0,
+          627,
+          319,
+          303
+        ],
+        [
+          319,
+          627,
+          308,
+          303
+        ],
+        [
+          627,
+          627,
+          313,
+          303
+        ],
+        [
+          940,
+          627,
+          314,
+          303
+        ],
+        [
+          0,
+          930,
+          314,
+          324
+        ],
+        [
+          314,
+          930,
+          313,
+          324
+        ],
+        [
+          627,
+          930,
+          313,
+          324
+        ],
+        [
+          940,
+          930,
+          314,
+          324
+        ]
+      ],
+      "original_pivots": [
+        [
+          177,
+          287
+        ],
+        [
+          169,
+          288
+        ],
+        [
+          165,
+          288
+        ],
+        [
+          127,
+          286
+        ],
+        [
+          175,
+          273
+        ],
+        [
+          180,
+          277
+        ],
+        [
+          178,
+          278
+        ],
+        [
+          168,
+          277
+        ],
+        [
+          178,
+          251
+        ],
+        [
+          171,
+          250
+        ],
+        [
+          208,
+          257
+        ],
+        [
+          167,
+          253
+        ],
+        [
+          180,
+          243
+        ],
+        [
+          172,
+          243
+        ],
+        [
+          168,
+          237
+        ],
+        [
+          158,
+          237
+        ]
+      ],
+      "manifest": "art_source/animation_repairs/original_actors.json",
+      "generated_sheet": "art_source/animation_repairs/actions/frost_king.png",
+      "generated_sha256": "7befbb80bf681d27f9caf218c292cb68e7399d1e88b52ac25b2f4eb2c3f60379",
+      "extension": {
+        "path": "art_source/animation_repairs/actions/frost_king.png",
+        "frames": [
+          {
+            "role": "special_impact",
+            "crop": [
+              45,
+              183,
+              940,
+              513
+            ],
+            "pivot": [
+              615,
+              479
+            ]
+          },
+          {
+            "role": "guard",
+            "crop": [
+              1333,
+              111,
+              610,
+              576
+            ],
+            "pivot": [
+              305,
+              574
+            ]
+          }
+        ],
+        "scale": 0.3107142857142857,
+        "generator": "image_gen",
+        "source_references": [
+          "assets/characters/enemies/frostfall_refined/frost_king.png"
+        ],
+        "sha256": "7befbb80bf681d27f9caf218c292cb68e7399d1e88b52ac25b2f4eb2c3f60379",
+        "review": "Separated pair regenerated with a large transparent gutter after component audit; checked at native scale beside original idle and foot guide; raw generations retained."
+      },
+      "corrections": {}
     }
   }
 }

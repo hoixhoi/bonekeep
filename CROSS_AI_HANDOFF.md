@@ -47,7 +47,7 @@ truncated by an earlier v27 save.
 
 ## Assets and presentation
 
-The combined catalog contains **54 visual actors, 798 source poses, 40 skill
+The combined catalog contains **54 visual actors, 972 source poses, 40 skill
 icons, 20 portraits and 43 environment textures**. All v26 mappings remain;
 Frostfall assets append. `assets/catalog.json` is authoritative. Generate
 `animation_data.gd`, `ui_assets.gd` and `environment_assets.gd` through
@@ -55,8 +55,10 @@ Frostfall assets append. `assets/catalog.json` is authoritative. Generate
 
 Original and refined Frostfall sources remain under `art_source/frostfall/`,
 including `refined_heroes/`, `refined_enemies/` and `refined_environment/`, with
-SHA-256 metadata. All ten winter actors retain `actions16`, explicit integer
-crops and foot pivots. `preview_bounds` fits menu silhouettes without shrinking
+SHA-256 metadata. All actors now use derived `actions18` atlases with explicit
+integer cells, isolated crops and foot pivots. Original sheets and pose mappings
+remain preserved; see [the display repair notes](docs/art/animation_repairs.md).
+`preview_bounds` fits menu silhouettes without shrinking
 for transparent animation gutters. Portrait/icon pixels retain their mappings.
 
 `scripts/frostfall_motion.gd` supplies pure winter render transforms, including

@@ -1,0 +1,914 @@
+{
+  "paladin": {
+    "path": "art_source/animation_repairs/actions/paladin.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          177,
+          239,
+          817,
+          445
+        ],
+        "pivot": [
+          283,
+          435
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1222,
+          239,
+          578,
+          438
+        ],
+        "pivot": [
+          288,
+          436
+        ]
+      }
+    ],
+    "scale": 0.3744292237442922,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/paladin.png"
+    ],
+    "sha256": "9abbe54075d92e5e379bbc4ec54e02148c0be70298220cc5d4ca00a14f1087cb",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "rogue": {
+    "path": "art_source/animation_repairs/actions/crystal_heroes.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          129,
+          132,
+          500,
+          267
+        ],
+        "pivot": [
+          176,
+          266
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          758,
+          132,
+          327,
+          267
+        ],
+        "pivot": [
+          187,
+          266
+        ]
+      }
+    ],
+    "scale": 0.5468164794007491,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/rogue.png"
+    ],
+    "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "druid": {
+    "path": "art_source/animation_repairs/actions/crystal_heroes.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          115,
+          474,
+          559,
+          348
+        ],
+        "pivot": [
+          185,
+          332
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          764,
+          480,
+          352,
+          336
+        ],
+        "pivot": [
+          196,
+          333
+        ]
+      }
+    ],
+    "scale": 0.5565476190476191,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/druid.png"
+    ],
+    "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "gunner": {
+    "path": "art_source/animation_repairs/actions/crystal_heroes.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          134,
+          921,
+          539,
+          258
+        ],
+        "pivot": [
+          216,
+          256
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          770,
+          902,
+          340,
+          282
+        ],
+        "pivot": [
+          185,
+          279
+        ]
+      }
+    ],
+    "scale": 0.524822695035461,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/gunner.png"
+    ],
+    "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "golem": {
+    "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          70,
+          91,
+          451,
+          337
+        ],
+        "pivot": [
+          270,
+          327.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          591,
+          127,
+          353,
+          293
+        ],
+        "pivot": [
+          184,
+          290.0
+        ]
+      }
+    ],
+    "scale": 0.6195286195286195,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/golem.png"
+    ],
+    "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "bat": {
+    "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          80,
+          459,
+          454,
+          344
+        ],
+        "pivot": [
+          250,
+          340.55555555555554
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          626,
+          534,
+          324,
+          270
+        ],
+        "pivot": [
+          169,
+          273.55555555555554
+        ]
+      }
+    ],
+    "scale": 0.627906976744186,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/bat.png"
+    ],
+    "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "mushroom": {
+    "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          55,
+          852,
+          497,
+          289
+        ],
+        "pivot": [
+          345,
+          283.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          637,
+          878,
+          326,
+          268
+        ],
+        "pivot": [
+          163,
+          262.0
+        ]
+      }
+    ],
+    "scale": 0.7170542635658915,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/mushroom.png"
+    ],
+    "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "wraith": {
+    "path": "art_source/animation_repairs/actions/crystal_enemies.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          47,
+          1170,
+          551,
+          309
+        ],
+        "pivot": [
+          323,
+          320.5238095238096
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          663,
+          1187,
+          310,
+          307
+        ],
+        "pivot": [
+          147,
+          308.5238095238096
+        ]
+      }
+    ],
+    "scale": 0.6517241379310345,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/wraith.png"
+    ],
+    "sha256": "30f800ed076646c6d86cabeb20ca240c2f361ed1cf426296cce28a31d0adcb60",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "shardbreaker": {
+    "path": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          30,
+          111,
+          559,
+          397
+        ],
+        "pivot": [
+          290,
+          381.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          610,
+          104,
+          389,
+          388
+        ],
+        "pivot": [
+          205,
+          383.0
+        ]
+      }
+    ],
+    "scale": 0.6507936507936508,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/bosses/shardbreaker.png"
+    ],
+    "sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "spore_matriarch": {
+    "path": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          25,
+          603,
+          578,
+          348
+        ],
+        "pivot": [
+          380,
+          326.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          632,
+          605,
+          365,
+          334
+        ],
+        "pivot": [
+          183,
+          326.0
+        ]
+      }
+    ],
+    "scale": 0.5386996904024768,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/bosses/spore_matriarch.png"
+    ],
+    "sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "drowned_oracle": {
+    "path": "art_source/animation_repairs/actions/crystal_bosses_a.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          24,
+          1022,
+          575,
+          467
+        ],
+        "pivot": [
+          374,
+          438.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          633,
+          1022,
+          363,
+          465
+        ],
+        "pivot": [
+          179,
+          457.0
+        ]
+      }
+    ],
+    "scale": 0.4026548672566372,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/bosses/drowned_oracle.png"
+    ],
+    "sha256": "5bd90a92364c8d8416a419d151692e0af513d0f68db4588ad3619f9e83b3f1ed",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "echo_queen": {
+    "path": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          51,
+          160,
+          478,
+          310
+        ],
+        "pivot": [
+          279,
+          317.28205128205127
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          615,
+          166,
+          377,
+          305
+        ],
+        "pivot": [
+          205,
+          313.28205128205127
+        ]
+      }
+    ],
+    "scale": 0.527027027027027,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/bosses/echo_queen.png"
+    ],
+    "sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "lantern_warden": {
+    "path": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          12,
+          651,
+          577,
+          323
+        ],
+        "pivot": [
+          373,
+          307.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          609,
+          569,
+          407,
+          394
+        ],
+        "pivot": [
+          206,
+          391.0
+        ]
+      }
+    ],
+    "scale": 0.6485013623978202,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/bosses/lantern_warden.png"
+    ],
+    "sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "crystal_regent": {
+    "path": "art_source/animation_repairs/actions/crystal_bosses_b.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          26,
+          1105,
+          572,
+          363
+        ],
+        "pivot": [
+          374,
+          355.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          647,
+          1047,
+          360,
+          422
+        ],
+        "pivot": [
+          178,
+          413.0
+        ]
+      }
+    ],
+    "scale": 0.5420560747663551,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/bosses/crystal_regent.png"
+    ],
+    "sha256": "e54880085c1e4066ff0a8ae9089f9d37eb71bd856685a8bc2d270e25658f5832",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "dragoon": {
+    "path": "art_source/animation_repairs/actions/winter_heroes.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          31,
+          112,
+          555,
+          300
+        ],
+        "pivot": [
+          209,
+          261.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          634,
+          39,
+          349,
+          339
+        ],
+        "pivot": [
+          208,
+          335.0
+        ]
+      }
+    ],
+    "scale": 0.7109375,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/frostfall_refined/dragoon.png"
+    ],
+    "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "rune_witch": {
+    "path": "art_source/animation_repairs/actions/winter_heroes.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          33,
+          479,
+          561,
+          321
+        ],
+        "pivot": [
+          247,
+          313.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          655,
+          476,
+          334,
+          321
+        ],
+        "pivot": [
+          190,
+          314.0
+        ]
+      }
+    ],
+    "scale": 0.7741935483870968,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/frostfall_refined/rune_witch.png"
+    ],
+    "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "bard": {
+    "path": "art_source/animation_repairs/actions/winter_heroes.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          27,
+          851,
+          550,
+          323
+        ],
+        "pivot": [
+          283,
+          320.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          660,
+          857,
+          334,
+          323
+        ],
+        "pivot": [
+          190,
+          317.0
+        ]
+      }
+    ],
+    "scale": 0.7284345047923323,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/frostfall_refined/bard.png"
+    ],
+    "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "trapper": {
+    "path": "art_source/animation_repairs/actions/winter_heroes.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          47,
+          1241,
+          540,
+          243
+        ],
+        "pivot": [
+          243,
+          239.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          664,
+          1224,
+          301,
+          283
+        ],
+        "pivot": [
+          181,
+          275.0
+        ]
+      }
+    ],
+    "scale": 0.7084870848708487,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/heroes/frostfall_refined/trapper.png"
+    ],
+    "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "snow_yeti": {
+    "path": "art_source/animation_repairs/actions/winter_enemies_a.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          42,
+          175,
+          511,
+          334
+        ],
+        "pivot": [
+          358,
+          320.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          605,
+          160,
+          376,
+          337
+        ],
+        "pivot": [
+          205,
+          335.0
+        ]
+      }
+    ],
+    "scale": 0.5368098159509203,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/frostfall_refined/snow_yeti.png"
+    ],
+    "sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "ice_wraith": {
+    "path": "art_source/animation_repairs/actions/winter_enemies_a.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          20,
+          664,
+          586,
+          274
+        ],
+        "pivot": [
+          390,
+          283.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          640,
+          620,
+          359,
+          335
+        ],
+        "pivot": [
+          180,
+          327.0
+        ]
+      }
+    ],
+    "scale": 0.5555555555555556,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/frostfall_refined/ice_wraith.png"
+    ],
+    "sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "frost_drake": {
+    "path": "art_source/animation_repairs/actions/winter_enemies_a.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          26,
+          1090,
+          577,
+          336
+        ],
+        "pivot": [
+          379,
+          310.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          626,
+          1111,
+          371,
+          296
+        ],
+        "pivot": [
+          184,
+          294.0
+        ]
+      }
+    ],
+    "scale": 0.5796610169491525,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/frostfall_refined/frost_drake.png"
+    ],
+    "sha256": "c40a391246396681be0ee1f243d0b0bac1d224918076e8114d886dc3162fae53",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "snow_wolf": {
+    "path": "art_source/animation_repairs/actions/winter_enemies_b.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          23,
+          193,
+          534,
+          309
+        ],
+        "pivot": [
+          307,
+          250.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          590,
+          238,
+          398,
+          252
+        ],
+        "pivot": [
+          205,
+          248.0
+        ]
+      }
+    ],
+    "scale": 0.6260162601626016,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/frostfall_refined/snow_wolf.png"
+    ],
+    "sha256": "0079e234bef6f090122402cf045b209c92f30103f0523a8e186ef2332df3912e",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "ice_slime": {
+    "path": "art_source/animation_repairs/actions/winter_enemies_b.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          26,
+          722,
+          543,
+          232
+        ],
+        "pivot": [
+          294,
+          207.0
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          619,
+          671,
+          383,
+          258
+        ],
+        "pivot": [
+          191,
+          259.0
+        ]
+      }
+    ],
+    "scale": 0.6470588235294118,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/frostfall_refined/ice_slime.png"
+    ],
+    "sha256": "0079e234bef6f090122402cf045b209c92f30103f0523a8e186ef2332df3912e",
+    "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
+  },
+  "frost_king": {
+    "path": "art_source/animation_repairs/actions/frost_king.png",
+    "frames": [
+      {
+        "role": "special_impact",
+        "crop": [
+          45,
+          183,
+          940,
+          513
+        ],
+        "pivot": [
+          615,
+          479
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1333,
+          111,
+          610,
+          576
+        ],
+        "pivot": [
+          305,
+          574
+        ]
+      }
+    ],
+    "scale": 0.3107142857142857,
+    "generator": "image_gen",
+    "source_references": [
+      "assets/characters/enemies/frostfall_refined/frost_king.png"
+    ],
+    "sha256": "7befbb80bf681d27f9caf218c292cb68e7399d1e88b52ac25b2f4eb2c3f60379",
+    "review": "Separated pair regenerated with a large transparent gutter after component audit; checked at native scale beside original idle and foot guide; raw generations retained."
+  }
+}
