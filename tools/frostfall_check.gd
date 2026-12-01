@@ -90,10 +90,10 @@ func run() -> void:
 	tap(menu,menu._party_page_rect(2).get_center())
 	verify(menu.party_page==2,"third party page opens for winter heroes")
 	for hero in range(16,20):
-		tap(menu,Vector2(100+(hero-16)*188,380))
-		tap(menu,Vector2(135+(hero-16)*194.5,700))
+		tap(menu,menu._party_slot_rect(hero-16).get_center())
+		tap(menu,menu._roster_rect(hero).get_center())
 		verify(p.party[hero-16]==hero,"winter party assignment by touch %d" % hero)
-	tap(menu,Vector2(430,1245))
+	tap(menu,menu.PARTY_DONE.get_center())
 	menu.show_page("stages")
 	tap(menu,menu._region_tab_rect(4).get_center())
 	verify(menu.stage_page==4,"fifth Frostfall chapter tab is reachable")
@@ -179,7 +179,8 @@ func run() -> void:
 	menu.battle.set_process(false)
 	menu._return_from_battle()
 	await process_frame
-	verify(menu.start_trial(),"standalone original reaction trial remains reachable")
+	tap(menu,menu._trial_rect().get_center())
+	verify(is_instance_valid(menu.battle) and menu.battle.practice_run,"Camp trial button starts reward-free practice")
 	verify(not menu.battle.campaign_mode and menu.battle.heroes[0].kind=="warrior" and menu.battle.heroes[3].kind=="ranger" and menu.battle.hero_max_hp[0]==452,"standalone trial retains its fixed original party and stats")
 	menu.battle.set_process(false)
 	menu._return_from_battle()
@@ -196,13 +197,33 @@ func run() -> void:
 	verify(menu.battle!=null and menu.battle.practice_run and menu.battle.stage_id==27 and menu.battle.heroes[0].hero_index==16 and menu.battle.heroes[3].hero_index==19,"camp launches the winter practice party independently of the saved party")
 	b=menu.battle
 	b.set_process(false)
+	var ally: Dictionary = b.heroes[0]
+	ally.hp -= 50
+	ally.recent_time = 2.0
+	ally.recent_loss = 50
+	var injury: Dictionary = b._combat_hint()
+	verify(injury.phase=="INJURED" and injury.actor_action.contains("Healing Hymn") and not injury.highlight,"winter injury names the Bard's actual healing skill")
+	ally.hp = 0
+	injury = b._combat_hint()
+	verify(injury.phase=="ALLY DOWN" and not injury.timed and not injury.highlight,"a fallen winter ally has an untimed revival cue")
+	ally.hp = ally.max_hp
+	ally.recent_time = 0.0
+	ally.recent_loss = 0
 	b.auto_mode=true
 	var seconds := 0.0
+	var saw_practice_warning := false
 	while b.state not in ["won","lost"] and seconds<600:
 		b._process(0.1)
 		seconds+=0.1
+		if not saw_practice_warning:
+			var hint: Dictionary = b._combat_hint()
+			if not hint.is_empty() and not hint.recovery:
+				saw_practice_warning = true
+				verify(hint.phase=="INCOMING" and hint.hero==-1 and not hint.highlight and hint.detail.contains("MP") and hint.detail.to_lower().contains("cooldown"),"winter warning describes the incoming attack and the party's MP/cooldown skills")
+	verify(saw_practice_warning,"practice showed a real warning during the run")
 	verify(b.state=="won" and b.road.cleared==4 and b.boss.hp==0,"baseline winter party can finish chapter 28 practice")
 	verify(p.party==party and [p.coins,p.gems]==wallet and p.stars[27]==0 and FileAccess.get_file_as_bytes(SAVE)==saved,"practice victory leaves wallet, stars, party and saved bytes unchanged")
+	verify(b.result_reward.to_lower().contains("practice") and not b.result_reward.contains("+"),"practice result reports completion without claiming a reward")
 	print("FROSTFALL PRACTICE: ",b.state," in ",snapped(seconds,0.1),"s; HP ",b._party_hp())
 	menu._return_from_battle()
 	await process_frame

@@ -1494,6 +1494,14 @@ func _draw_spirit_wolf(pos: Vector2, color: Color) -> void:
 	var scale_factor := 196.0 / size.x
 	draw_texture_rect(texture, Rect2(pos-Vector2(98,size.y*scale_factor*0.68),size*scale_factor),false,Color(1,1,1,color.a))
 
+func _route_status() -> String:
+	var status := "ON THE ROAD"
+	if state == "lost": status = "PARTY DEFEATED"
+	elif state == "won": status = "STAGE CLEARED"
+	elif road.phase == "encounter": status = "ENCOUNTER %d / %d" % [wave, max_waves]
+	elif road.phase == "boss": status = "BOSS BATTLE"
+	return "PRACTICE • " + status if practice_run else status
+
 func _draw_top() -> void:
 	_frame(Rect2(10,7,477,74),Color("#b8bac0"),Color(0.02,0.045,0.09,0.94))
 	_text("Ch. %d" % (stage_id+1),Vector2(28,35),25,GOLD)
@@ -1514,13 +1522,7 @@ func _draw_top() -> void:
 	_frame(Rect2(797,9,55,54),Color("#b8bac0"))
 	for x in [814,831]: draw_rect(Rect2(x,23,7,25),PALE)
 	_frame(Rect2(15,91,834,88),Color("#a59e8b"),Color(0.02,0.04,0.09,0.94))
-	var status := "ON THE ROAD"
-	if road.phase == "encounter": status = "ENCOUNTER %d / %d" % [wave,max_waves]
-	elif road.phase == "boss": status = "BOSS BATTLE"
-	elif state == "won": status = "STAGE CLEARED"
-	elif state == "lost": status = "PARTY DEFEATED"
-	if practice_run: status = "PRACTICE • " + status
-	_text(status,Vector2(36,123),20,GOLD)
+	_text(_route_status(),Vector2(36,123),20,GOLD)
 	_text("ROUTE  %d%%" % roundi(road.fraction()*100),Vector2(676,123),20,PALE)
 	_bar(Rect2(39,139,752,16),road.distance,road.length,Color("#52afc8"))
 	for i in range(road.markers.size()):

@@ -21,8 +21,13 @@ const RESPONSE_NOTES = ["Timed party damage reduction", "Interrupt casting + dam
 const SCREENS = ["home", "stages", "heroes", "options"]
 const LABELS = ["Camp", "Campaign", "Heroes", "Options"]
 const REGION_NAMES = ["WINDRIDGE", "CAVERNS", "INFERNO", "SKY RUINS", "FROSTFALL"]
-const REGION_TITLES = ["THE ROAD TO WINDRIDGE", "THE CRYSTAL CAVERNS", "THE INFERNO BASTION", "THE FLOATING CITADEL", "FROSTFALL • THE FROZEN NORTH"]
 const PARTY_PAGES = ["WINDRIDGE + CAVERNS", "INFERNO + SKY RUINS", "FROSTFALL"]
+const CAMP_CONTINUE_RECT := Rect2(78, 925, 708, 94)
+const CAMP_STAGES_RECT := Rect2(36, 1061, 389, 124)
+const CAMP_HEROES_RECT := Rect2(439, 1061, 389, 124)
+const PARTY_PANEL := Rect2(35, 173, 794, 1144)
+const PARTY_CLOSE := Rect2(730, 191, 74, 74)
+const PARTY_DONE := Rect2(125, 1200, 614, 94)
 
 var screen := "home"
 var selected_hero := 0
@@ -58,7 +63,7 @@ func _background_stage() -> int:
 
 
 func _region_tab_rect(page: int, heroes: bool = false) -> Rect2:
-	return Rect2(28 + page * 164, 259 if heroes else 226, 152, 55 if heroes else 66)
+	return Rect2(28 + page * 164, 259 if heroes else 263, 152, 55 if heroes else 73)
 
 
 func _party_page_rect(page: int) -> Rect2:
@@ -66,11 +71,24 @@ func _party_page_rect(page: int) -> Rect2:
 
 
 func _practice_rect() -> Rect2:
-	return Rect2(42,1255,371,52)
+	return Rect2(36, 1262, 389, 88)
 
 
 func _trial_rect() -> Rect2:
-	return Rect2(451,1255,371,52)
+	return Rect2(439, 1262, 389, 88)
+
+
+func _party_slot_rect(slot: int) -> Rect2:
+	return Rect2(55 + slot * 188, 361, 180, 213)
+
+
+func _roster_rect(hero: int) -> Rect2:
+	# A full page has two rows. Give the four heroes on the last page taller cards.
+	var single_row := ART.HERO_NAMES.size() - party_page * 8 <= 4
+	var x := 49 + (hero % 4) * 193
+	if single_row:
+		return Rect2(x, 684, 185, 277)
+	return Rect2(x, 659 + ((hero % 8) / 4) * 226, 185, 215)
 
 
 func _hero_skill_slot(hero: int, display_slot: int) -> int:
@@ -204,19 +222,18 @@ func _input(event: InputEvent) -> void:
 	else:
 		return
 	if party_modal:
-		if Rect2(720,204,80,70).has_point(pos) or Rect2(125,1209,614,79).has_point(pos) or not Rect2(35,190,794,1144).has_point(pos):
+		if PARTY_CLOSE.has_point(pos) or PARTY_DONE.has_point(pos) or not PARTY_PANEL.has_point(pos):
 			party_modal = false
-		elif Rect2(55,331,754,187).has_point(pos):
-			selected_slot = clampi(floori((pos.x-55)/188.5),0,3)
-		elif Rect2(65,1120,734,60).has_point(pos):
+		else:
+			for slot in range(Progress.party.size()):
+				if _party_slot_rect(slot).has_point(pos):
+					selected_slot = slot
 			for page in range(PARTY_PAGES.size()):
-				if _party_page_rect(page).has_point(pos): party_page = page
-		elif Rect2(43,601,778,505).has_point(pos):
-			var col := floori((pos.x-43)/194.5)
-			var row := floori((pos.y-601)/251.0)
-			if col >= 0 and col < 4 and row >= 0 and row < 2:
-				var hero := party_page*8+row*4+col
-				if hero < ART.HERO_NAMES.size(): Progress.choose_hero(selected_slot,hero)
+				if _party_page_rect(page).has_point(pos):
+					party_page = page
+			for hero in range(party_page * 8, mini(party_page * 8 + 8, ART.HERO_NAMES.size())):
+				if _roster_rect(hero).has_point(pos):
+					Progress.choose_hero(selected_slot, hero)
 		queue_redraw()
 		return
 	if stage_modal:
@@ -237,13 +254,13 @@ func _input(event: InputEvent) -> void:
 				start_stage(Frost.PRACTICE_STAGE,true)
 			elif _trial_rect().has_point(pos):
 				start_trial()
-			elif Rect2(102, 990, 660, 106).has_point(pos):
+			elif CAMP_CONTINUE_RECT.has_point(pos):
 				selected_stage = _home_stage()
 				stage_page = selected_stage / 6
 				stage_modal = true
-			elif Rect2(30, 1144, 395, 172).has_point(pos):
+			elif CAMP_STAGES_RECT.has_point(pos):
 				show_page("stages")
-			elif Rect2(439, 1144, 395, 172).has_point(pos):
+			elif CAMP_HEROES_RECT.has_point(pos):
 				show_page("heroes")
 		"stages":
 			for page in range(REGION_NAMES.size()):
@@ -305,9 +322,17 @@ func _draw() -> void:
 	if screen == "battle":
 		return
 	draw_rect(Rect2(0, 0, 864, 1536), NAVY)
-	World.draw_preview(self,Rect2(0,0,864,1110),Color(0.58,0.68,0.83),360.0,_background_stage())
-	draw_texture_rect(World.floor_texture(_background_stage()),Rect2(0,1110,864,426),false,Color(0.45,0.53,0.67))
-	draw_rect(Rect2(0, 0, 864, 1536), Color(0.01, 0.035, 0.09, 0.27 if screen == "home" else 0.74))
+	var stage := _background_stage()
+	if screen == "home":
+		World.draw_preview(self, Rect2(0, 0, 864, 970), Color("#a2b5cd"), 360.0, stage)
+		draw_texture_rect(World.floor_texture(stage), Rect2(0, 970, 864, 566), false, Color("#293448"))
+	elif screen == "stages":
+		World.draw_preview(self, Rect2(0, 87, 864, 251), Color(0.59, 0.69, 0.84), 360.0, stage)
+		draw_rect(Rect2(0, 87, 864, 251), Color("#07152899"))
+	else:
+		World.draw_preview(self, Rect2(0, 0, 864, 1110), Color(0.58, 0.68, 0.83), 360.0, stage)
+		draw_texture_rect(World.floor_texture(stage), Rect2(0, 1110, 864, 426), false, Color(0.45, 0.53, 0.67))
+		draw_rect(Rect2(0, 0, 864, 1536), Color(0.01, 0.035, 0.09, 0.74))
 	match screen:
 		"home": _draw_home()
 		"stages": _draw_stages()
@@ -337,74 +362,85 @@ func _draw_header() -> void:
 
 
 func _draw_home() -> void:
-	_center("SMALL HEROES", Rect2(30, 148, 804, 85), 69, GOLD, 4)
-	_rule(265, "MAKE A BRIGHTER TOMORROW")
+	_center("SMALL HEROES", Rect2(30, 118, 804, 95), 70, GOLD, 4)
+	_rule(237, "MAKE A BRIGHTER TOMORROW", 62, 740)
 	var bob := sin(clock * 2) * 3 if not Progress.reduce_motion else 0.0
-	# A larger party portrait turns the existing combat atlas into the camp cast.
 	for slot in range(4):
 		var i: int = Progress.party[slot]
-		var foot: Vector2 = [Vector2(184, 656), Vector2(359, 621), Vector2(541, 623), Vector2(716, 658)][slot]
+		var foot: Vector2 = [Vector2(157, 598), Vector2(341, 574), Vector2(531, 575), Vector2(711, 597)][slot]
 		foot.y += bob * (1 if slot % 2 == 0 else -1)
 		_shadow(foot, 77)
-		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[i]), foot, 228,175)
-	_frame(Rect2(30, 693, 804, 111), GOLD, Color(0.025, 0.07, 0.12, 0.94))
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[i]), foot, 246, 201, true)
+	_frame(Rect2(36, 620, 792, 116), GOLD)
 	for i in range(3):
 		var x := 50 + i * 264
 		var top: String = ["CAMPAIGN", "STARS EARNED", "PARTY LEVEL"][i]
 		var value: String = ["%d / %d" % [Progress.cleared_stages(),Progress.STAGES.size()], "%d / %d" % [Progress.total_stars(),Progress.STAGES.size()*3], "%.1f" % Progress.party_level()][i]
-		_center(top, Rect2(x, 710, 236, 26), 18, MUTED)
-		_center(value, Rect2(x, 745, 236, 40), 31, GOLD)
+		_center(top, Rect2(x, 636, 236, 28), 21, PALE)
+		_center(value, Rect2(x, 667, 236, 52), 38, GOLD)
 		if i < 2:
-			draw_line(Vector2(x + 250, 717), Vector2(x + 250, 782), Color("#4e4b47"), 1)
+			draw_line(Vector2(x + 250, 640), Vector2(x + 250, 715), Color("#786b55"), 2)
 	var home_stage := _home_stage()
 	var stage: Dictionary = Progress.STAGES[home_stage]
 	var campaign_complete := Progress.cleared_stages() == Progress.STAGES.size()
-	_frame(Rect2(30, 831, 804, 281), GOLD, Color(0.025, 0.06, 0.105, 0.97))
-	_center("CAMPAIGN COMPLETE • REPLAY" if campaign_complete else "CONTINUE YOUR JOURNEY", Rect2(52, 853, 760, 30), 21, MUTED)
-	_center("%02d  %s" % [home_stage + 1, stage["name"]], Rect2(52, 899, 760, 48), 37, PALE)
-	_center("%d encounters + boss   •   Recommended level %d" % [stage["waves"], stage["level"]], Rect2(52, 952, 760, 25), 21, MUTED)
-	_button(Rect2(102, 990, 660, 106), "REPLAY FINAL STAGE  ›" if campaign_complete else "CONTINUE CAMPAIGN  ›", true, true, 30)
-	_frame(Rect2(30, 1144, 395, 172), GOLD)
-	_nav_icon(1, Vector2(84, 1197), GOLD)
-	_text("Choose a stage", Vector2(127, 1208), 27, PALE)
-	_text("Explore %d stages" % Progress.STAGES.size(), Vector2(61, 1240), 23, MUTED)
-	_frame(Rect2(439, 1144, 395, 172), GOLD)
-	_nav_icon(2, Vector2(493, 1197), GOLD)
-	_text("Train your heroes", Vector2(535, 1208), 25, PALE)
-	_text("Level up. Master your skills.", Vector2(469, 1240), 22, MUTED)
-	_button(_practice_rect(),"TRY FROSTFALL  ›",true,true,20)
-	_button(_trial_rect(),"STAGE 1 TRIAL",true,false,20)
-	_center("Four brave souls. One brighter tomorrow.  •  v" + Progress.RELEASE_VERSION, Rect2(30, 1341, 804, 31), 21, PALE)
+	_frame(Rect2(36, 754, 792, 289), GOLD)
+	var preview := Rect2(65, 777, 273, 130)
+	World.draw_preview(self, preview, stage["tint"], 360 + home_stage * 140, home_stage)
+	draw_rect(preview, Color("#58667b"), false, 2)
+	_text("CAMPAIGN COMPLETE" if campaign_complete else "NEXT DESTINATION", Vector2(365, 807), 22, GOLD)
+	var title_size := 37
+	while title_size > 20 and ThemeDB.fallback_font.get_string_size(stage["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > 430:
+		title_size -= 1
+	_text(stage["name"], Vector2(365, 855), title_size, PALE)
+	_text("Chapter %d  •  Lv. %d" % [home_stage + 1, stage["level"]], Vector2(365, 895), 28, MUTED)
+	_button(CAMP_CONTINUE_RECT, "REPLAY FINAL STAGE  ›" if campaign_complete else "CONTINUE CAMPAIGN  ›", true, true, 34)
+	_frame(CAMP_STAGES_RECT, GOLD)
+	_nav_icon(1, Vector2(82, 1104), GOLD)
+	_text("Choose a stage", Vector2(125, 1115), 29, PALE)
+	_text("Explore %d stages" % Progress.STAGES.size(), Vector2(125, 1154), 23, MUTED)
+	_frame(CAMP_HEROES_RECT, GOLD)
+	_nav_icon(2, Vector2(482, 1104), GOLD)
+	_text("Train your heroes", Vector2(521, 1115), 28, PALE)
+	_text("Level up. Master your skills.", Vector2(470, 1154), 23, MUTED)
+	_rule(1225, "PRACTICE • NO REWARDS", 40, 784)
+	_button(_practice_rect(), "TRY FROSTFALL", true, true, 29)
+	_button(_trial_rect(), "STAGE 1 TRIAL", true, true, 29)
 
 
 func _stage_rect(id: int) -> Rect2:
-	return Rect2(28, 307 + (id % 6) * 164, 808, 146)
+	return Rect2(28, 352 + (id % 6) * 159, 808, 144)
 
 
 func _draw_stages() -> void:
-	_text(REGION_TITLES[stage_page], Vector2(34, 165), 30, GOLD)
-	_text("Clear each stage to open the road ahead.", Vector2(35, 211), 24, MUTED)
+	_center(REGION_NAMES[stage_page].capitalize(), Rect2(32, 110, 800, 83), 68, GOLD, 5)
+	_center("Chapters %d–%d" % [stage_page * 6 + 1, mini((stage_page + 1) * 6, Progress.STAGES.size())], Rect2(32, 192, 800, 56), 37, PALE, 4)
 	for page in range(REGION_NAMES.size()):
-		_button(_region_tab_rect(page, false), "%s  %d–%d" % [REGION_NAMES[page], page*6+1, (page+1)*6], true, stage_page==page, 14)
+		var tab := _region_tab_rect(page)
+		var selected := stage_page == page
+		_frame(tab, GOLD if selected else Color("#708297"), Color("#20594d") if selected else NAVY)
+		_center(REGION_NAMES[page].capitalize(), tab.grow(-10), 24, PALE)
+		if selected:
+			draw_rect(Rect2(tab.position.x + 14, tab.end.y - 10, tab.size.x - 28, 6), GOLD)
 	for i in range(stage_page * 6,mini((stage_page + 1) * 6,Progress.STAGES.size())):
 		var rect := _stage_rect(i)
 		var stage: Dictionary = Progress.STAGES[i]
 		var unlocked := Progress.is_unlocked(i)
 		var done := Progress.stars[i] > 0
-		var border: Color = GOLD if unlocked else Color("#555d6d")
-		_frame(rect, border, Color("#122b3a") if unlocked and not done else NAVY)
-		World.draw_preview(self,Rect2(43,rect.position.y+15,163,116),stage["tint"] if unlocked else Color(0.34,0.4,0.5),360+i*140,i)
+		_frame(rect, GOLD if unlocked else Color("#8c897b"), Color("#112a3d") if unlocked and not done else NAVY)
+		World.draw_preview(self, Rect2(43, rect.position.y + 12, 194, 120), stage["tint"] if unlocked else Color(0.66, 0.72, 0.81), 360 + i * 140, i)
 		draw_rect(Rect2(49, rect.position.y + 22, 58, 40), Color(0.01, 0.025, 0.06, 0.87))
 		_center("%02d" % (i + 1), Rect2(49, rect.position.y + 21, 58, 38), 28, GOLD if unlocked else MUTED)
-		_text(stage["region"], Vector2(228, rect.position.y + 35), 17, GOLD if unlocked else MUTED)
-		_text(stage["name"], Vector2(228, rect.position.y + 74), 29, PALE if unlocked else MUTED)
-		_text("%d fights + boss  •  Lv. %d" % [stage["waves"], stage["level"]], Vector2(229, rect.position.y + 114), 21, MUTED)
-		if unlocked:
-			_center("★".repeat(Progress.stars[i]) + "☆".repeat(3 - Progress.stars[i]), Rect2(654, rect.position.y + 24, 153, 43), 29, GOLD)
-			_center("REPLAY  ›" if done else "BATTLE  ›", Rect2(650, rect.position.y + 89, 162, 29), 22, GREEN)
+		_text(stage["region"], Vector2(256, rect.position.y + 35), 19, GOLD)
+		_text(stage["name"], Vector2(256, rect.position.y + 80), 32, PALE)
+		_text("%d fights + boss  •  Lv. %d" % [stage["waves"], stage["level"]], Vector2(256, rect.position.y + 116), 23, MUTED)
+		if done:
+			_center("★".repeat(Progress.stars[i]) + "☆".repeat(3 - Progress.stars[i]), Rect2(654, rect.position.y + 29, 153, 57), 38, GOLD)
+			_center("Replay", Rect2(655, rect.position.y + 87, 151, 31), 22, PALE)
+		elif unlocked:
+			_button(Rect2(650, rect.position.y + 34, 163, 75), "BATTLE", true, true, 27)
 		else:
-			_lock(Vector2(732, rect.position.y + 52), MUTED)
-			_center("LOCKED", Rect2(655, rect.position.y + 93, 151, 27), 20, MUTED)
+			_lock(Vector2(731, rect.position.y + 59), GOLD)
+			_center("Locked", Rect2(655, rect.position.y + 88, 151, 31), 22, MUTED)
 	_center("%d / %d stages cleared   •   ★ %d / %d" % [Progress.cleared_stages(),Progress.STAGES.size(),Progress.total_stars(),Progress.STAGES.size()*3], Rect2(28, 1320, 808, 42), 23, MUTED)
 
 
@@ -519,31 +555,35 @@ func _draw_heroes() -> void:
 
 
 func _draw_party_picker() -> void:
-	draw_rect(Rect2(0,0,864,1536),Color(0,0.01,0.035,0.88))
-	_frame(Rect2(35,190,794,1144),GOLD,Color("#091a2f"))
-	_center("CHOOSE YOUR PARTY",Rect2(66,210,725,55),37,GOLD)
-	_button(Rect2(720,204,80,70),"×",true,false,35)
-	_center("Choose a slot, then select a hero. Active heroes can swap.",Rect2(62,276,738,36),21,MUTED)
-	for slot in range(4):
+	draw_rect(Rect2(0, 0, 864, 1400), Color(0, 0.01, 0.035, 0.9))
+	draw_rect(Rect2(0, 1400, 864, 136), Color(0, 0.01, 0.035, 0.3))
+	_frame(PARTY_PANEL, GOLD, Color("#08192c"))
+	_center("Choose your party", Rect2(125, 189, 614, 83), 50, PALE)
+	_button(PARTY_CLOSE, "×", true, false, 35)
+	_center("Choose a slot, then select a hero. Active heroes can swap.", Rect2(59, 271, 746, 46), 25, PALE)
+	for slot in range(Progress.party.size()):
 		var id: int = Progress.party[slot]
-		var x := 55+slot*188
-		_frame(Rect2(x,331,180,187),GOLD if selected_slot==slot else Color("#67778b"))
-		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]),Vector2(x+88,457),109,139)
-		_center("%d • %s" % [slot+1,ART.HERO_NAMES[id]],Rect2(x+6,474,168,32),19,PALE)
-	_center("ALL HEROES • TAP TO ASSIGN",Rect2(65,540,734,42),25,GOLD)
-	for id in range(party_page*8,mini(party_page*8+8,ART.HERO_NAMES.size())):
-		var col := id%4
-		var row := floori((id%8)/4.0)
-		var x := 43+col*194.5
-		var y := 601+row*251
-		var active: bool = id in Progress.party
-		_frame(Rect2(x,y,185,226),Color("#79e9af") if active else GOLD,Color("#193f46") if active else NAVY)
-		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]),Vector2(x+92,y+146),124,160)
-		_center(ART.HERO_NAMES[id],Rect2(x+8,y+153,169,34),22,PALE)
-		_center("ACTIVE" if active else "SELECT",Rect2(x+8,y+189,169,25),17,GREEN if active else GOLD)
+		var rect := _party_slot_rect(slot)
+		var selected := selected_slot == slot
+		_frame(rect, GOLD if selected else Color("#67778b"))
+		if selected:
+			var tip := Vector2(rect.get_center().x, rect.position.y)
+			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-23, -30), tip + Vector2(23, -30)]), Color("#231b17"))
+			draw_colored_polygon(PackedVector2Array([tip + Vector2(0, -3), tip + Vector2(-19, -28), tip + Vector2(19, -28)]), GOLD)
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]), Vector2(rect.get_center().x, rect.end.y - 52), 151, 159, true)
+		_center("%d  %s" % [slot + 1, ART.HERO_NAMES[id]], Rect2(rect.position.x + 9, rect.end.y - 50, rect.size.x - 18, 37), 22, PALE)
+	_rule(623, "Editing slot %d" % (selected_slot + 1), 77, 710, 31)
+	for id in range(party_page * 8, mini(party_page * 8 + 8, ART.HERO_NAMES.size())):
+		var rect := _roster_rect(id)
+		var slot := Progress.party.find(id)
+		var active := slot >= 0
+		_frame(rect, Color("#8ce5aa") if active else Color("#8b92a0"), Color("#153a42") if active else NAVY)
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]), Vector2(rect.get_center().x, rect.end.y - 86), rect.size.y - 105, 162, true)
+		_center(ART.HERO_NAMES[id], Rect2(rect.position.x + 8, rect.end.y - 84, rect.size.x - 16, 37), 24, PALE)
+		_center("Slot %d" % (slot + 1) if active else "Select", Rect2(rect.position.x + 8, rect.end.y - 47, rect.size.x - 16, 34), 23, GOLD if active else MUTED)
 	for page in range(PARTY_PAGES.size()):
-		_button(_party_page_rect(page),PARTY_PAGES[page],true,party_page==page,17)
-	_button(Rect2(125,1209,614,79),"DONE",true,true,27)
+		_button(_party_page_rect(page), PARTY_PAGES[page].capitalize(), true, party_page == page, 21)
+	_button(PARTY_DONE, "Done", true, true, 37)
 
 
 func _draw_options() -> void:
@@ -611,17 +651,19 @@ func _nav_icon(id: int, pos: Vector2, color: Color) -> void:
 				draw_line(pos + direction * 16, pos + direction * 22, color, 5)
 
 
-func _actor(kind: String, foot: Vector2, height: float, max_width: float = 500) -> void:
+func _actor(kind: String, foot: Vector2, height: float, max_width: float = 500, fit_card: bool = false) -> void:
 	if kind not in ART.REGIONS:
 		var data: Dictionary = Fighter.sprite(kind,0)
 		var frame: Rect2 = data["region"]
-		var fit_size := frame.size
-		# Fit the visible idle silhouette without shrinking transparent animation gutters.
+		var bounds := frame
 		if Fighter.atlas[kind].has("preview_bounds"):
-			var bounds: Array = Fighter.atlas[kind]["preview_bounds"]
-			fit_size = Vector2(bounds[2],bounds[3])
-		var unit_scale := minf(height/fit_size.y,max_width/fit_size.x)
+			var box: Array = Fighter.atlas[kind]["preview_bounds"]
+			bounds = Rect2(box[0], box[1], box[2], box[3])
+		var unit_scale := minf(height / bounds.size.y, max_width / bounds.size.x)
 		var pivot: Vector2 = data["pivot"]
+		if fit_card:
+			# Center the idle silhouette while drawing the full, uncropped sprite.
+			pivot = Vector2(bounds.get_center().x, bounds.end.y) - frame.position
 		draw_texture_rect_region(data["texture"],Rect2(foot-pivot*unit_scale,frame.size*unit_scale),frame)
 		return
 	var region: Rect2 = ART.REGIONS[kind]
@@ -659,12 +701,12 @@ func _lock(pos: Vector2, color: Color) -> void:
 	draw_line(pos + Vector2(0, 4), pos + Vector2(0, 12), NAVY, 3)
 
 
-func _rule(y: float, label: String, x: float = 50, width: float = 764) -> void:
-	var text_width := ThemeDB.fallback_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+func _rule(y: float, label: String, x: float = 50, width: float = 764, size: int = 21) -> void:
+	var text_width := ThemeDB.fallback_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var side := maxf(10, (width - text_width) * 0.5 - 24)
-	draw_line(Vector2(x, y), Vector2(x + side, y), GOLD, 1)
-	draw_line(Vector2(x + width - side, y), Vector2(x + width, y), GOLD, 1)
-	_center(label, Rect2(x, y - 17, width, 34), 21, GOLD)
+	draw_line(Vector2(x, y), Vector2(x + side, y), GOLD, 2)
+	draw_line(Vector2(x + width - side, y), Vector2(x + width, y), GOLD, 2)
+	_center(label, Rect2(x, y - size, width, size * 2), size, GOLD)
 
 
 func _button(rect: Rect2, label: String, enabled: bool = true, primary: bool = false, size: int = 26) -> void:

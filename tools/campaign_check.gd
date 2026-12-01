@@ -47,9 +47,23 @@ func run() -> void:
 	game.set_process(false)
 	await process_frame
 	verify(game.screen == "home", "starts at camp")
-	tap(game, Vector2(320, 1470))
-	verify(game.screen == "stages", "touch campaign tab")
-	tap(game, Vector2(400, 520))
+	tap(game, game.CAMP_CONTINUE_RECT.get_center())
+	verify(game.stage_modal and game.selected_stage == 0, "Camp Continue opens the next campaign stage")
+	tap(game, Vector2(760, 290))
+	tap(game, game.CAMP_HEROES_RECT.get_center())
+	verify(game.screen == "heroes" and game.battle == null, "Camp training opens Heroes")
+	tap(game, game._nav_rect(0).get_center())
+	tap(game, game.CAMP_STAGES_RECT.get_center())
+	verify(game.screen == "stages" and game.battle == null, "Camp stage selection opens Campaign")
+	for region in range(game.REGION_NAMES.size()):
+		tap(game, game._region_tab_rect(region).get_center())
+		verify(game.stage_page == region, "region tab opens page %d" % (region + 1))
+		var last_stage: int = region * 6 + 5
+		tap(game, game._stage_rect(last_stage).get_center())
+		verify(game.stage_modal and game.selected_stage == last_stage, "last stage card matches region %d" % (region + 1))
+		tap(game, Vector2(760, 290))
+	tap(game, game._region_tab_rect(0).get_center())
+	tap(game, game._stage_rect(1).get_center())
 	verify(game.stage_modal and game.selected_stage == 1, "touch stage details")
 	tap(game, Vector2(430, 1160))
 	verify(game.battle == null and not game.start_stage(1), "locked stage cannot start")
@@ -84,7 +98,7 @@ func run() -> void:
 	p.hero_ranks[3] = 0
 	p.skill_ranks[7] = 0
 	game.show_page("stages")
-	tap(game, Vector2(400, 370))
+	tap(game, game._stage_rect(0).get_center())
 	tap(game, Vector2(430, 1160))
 	verify(game.screen == "battle" and game.battle.stage_id == 0, "launch first stage by touch")
 	verify(game.battle.enemies.is_empty() and game.battle.max_waves == 3 and game.battle.road.phase == "travel", "campaign begins with travel before its encounters and boss")

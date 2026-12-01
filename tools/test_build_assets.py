@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic regression checks for the isolated actions18 atlas contract."""
+"""Regression checks for the isolated actions18 atlas contract."""
 import hashlib
 import importlib.util
 import json
@@ -183,6 +183,25 @@ class AtlasValidationTests(unittest.TestCase):
         self.actor['source']['release'] = 'different-fixture-release'
         with self.assertRaisesRegex(ValueError, 'release string changed'):
             self.validate()
+
+
+class MenuPreviewBoundsTests(unittest.TestCase):
+    def test_packed_idle_keeps_reviewed_menu_framing(self):
+        root = Path(__file__).resolve().parents[1]
+        originals = json.loads((root / 'art_source/animation_repairs/original_actors.json').read_text())
+        packed = json.loads((root / 'assets/catalog.json').read_text())['actors']
+
+        def bounds_at_anchor(actor):
+            idle = actor['poses']['idle'][0]
+            frame = actor['frames'][idle]
+            pivot = actor['pivots'][idle]
+            x, y, width, height = actor['preview_bounds']
+            return (x - frame[0] - pivot[0], y - frame[1] - pivot[1], width, height)
+
+        for name, original in originals.items():
+            if 'preview_bounds' in original:
+                with self.subTest(actor=name):
+                    self.assertEqual(bounds_at_anchor(packed[name]), bounds_at_anchor(original))
 
 
 if __name__ == '__main__':

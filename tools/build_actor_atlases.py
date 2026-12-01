@@ -134,7 +134,19 @@ def run():
                              'extension':copy.deepcopy(extra),'corrections':copy.deepcopy(repairs.get(kind,{}))}
         actor['source']=dict(original['source'],path=relative,sha256=digest(target))
         if 'preview_bounds' in actor:
-            actor['preview_bounds']=actor['frames'][0].copy()
+            # Preserve the reviewed idle silhouette relative to its anchor when
+            # the packer trims transparent margins and moves the pose.
+            idle = original['poses']['idle'][0]
+            x, y, width, height = original['preview_bounds']
+            source_x, source_y = original['frames'][idle][:2]
+            packed_x, packed_y = actor['frames'][idle][:2]
+            old_pivot = original['pivots'][idle]
+            new_pivot = actor['pivots'][idle]
+            actor['preview_bounds'] = [
+                round(x - source_x - old_pivot[0] + packed_x + new_pivot[0]),
+                round(y - source_y - old_pivot[1] + packed_y + new_pivot[1]),
+                width, height,
+            ]
         catalog['actors'][kind]=actor
         # Review at a common panel size only; runtime retains per-actor dimensions.
         review=Image.new('RGB',(1200,720),(24,29,43))

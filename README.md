@@ -12,6 +12,11 @@ At camp, choose **TRY FROSTFALL** to play **chapter 28, Frostfall Keep** with
 Dragoon, Rune Witch, Bard and Trapper at base stats. This isolated practice run
 gives no rewards or campaign progress. The Stage 1 trial remains available.
 
+Camp groups both trials under **Practice • No rewards**. In Campaign, the
+underlined region tab shows which six chapters are on screen. In the party
+picker, the gold pointer marks the slot being edited and each equipped hero's
+card shows its slot number. [View the v29 menus](previews/v29/menus.png).
+
 For campaign play, use **Heroes → Choose your party** to assign any four of the
 twenty heroes. Training and campaign navigation expose five regions; the party
 picker spans three pages. New heroes can join earlier unlocked stages.
@@ -34,6 +39,10 @@ right responses and **PREPARE → NOW → SUCCESS** feedback. Winter heroes have
 two MP/cooldown skills, including Sky Vault, Hex Burst, Valor Anthem and Frost
 Snare in the right column. Auto/A, ×2/F, pause via Space/Esc and Reduce Motion
 remain available.
+
+During a reaction warning, match the symbol in the banner to the right-hand
+skill on the indicated hero. Wait through **PREPARE**, then act on **NOW**.
+**SUCCESS** appears when the response resolves. [Compare the combat HUD](previews/v29/combat.png).
 
 | Winter hero | Skills |
 |---|---|
