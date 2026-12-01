@@ -108,9 +108,11 @@ func _initialize() -> void:
   Fighter.state(unit,"victory")
   check(Fighter.frame(unit)==14,spec.skin+" visual skin selects layout independently of AI kind")
  check(skins.size()==6,"six distinct cave boss skins")
- for kind in ["paladin","rogue","druid","gunner"]:
-  var portrait=Fighter.portrait(kind)
-  check(portrait.region.size.y>portrait.region.size.x and portrait.region.size.y<150,kind+" dedicated v7 portrait")
+ for kind in Fighter.Ui.PORTRAITS:
+  var size: Vector2 = Fighter.portrait(kind).region.size
+  check(size.x * 8 == size.y * 5, kind+" portrait fits the 85 × 136 battle card without stretching")
+  if kind in ["paladin","rogue","druid","gunner"]:
+   check(size.y > size.x and size.y < 150, kind+" dedicated v7 portrait")
  print("ANIMATION_CHECK: ","FAIL" if failed else "PASS"," (",checks," assertions)")
  quit(1 if failed else 0)
 

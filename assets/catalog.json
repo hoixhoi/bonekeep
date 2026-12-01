@@ -37035,77 +37035,77 @@
         "path": "assets/ui/portraits/warrior.png",
         "source": "assets/characters/shared/camp_cast.png",
         "crop": [
-          120,
-          146,
-          153,
-          180
+          169,
+          143,
+          110,
+          176
         ]
       },
       "wizard": {
         "path": "assets/ui/portraits/wizard.png",
         "source": "assets/characters/shared/camp_cast.png",
         "crop": [
-          498,
-          127,
-          190,
-          210
+          542,
+          131,
+          105,
+          168
         ]
       },
       "cleric": {
         "path": "assets/ui/portraits/cleric.png",
         "source": "assets/characters/shared/camp_cast.png",
         "crop": [
-          883,
-          145,
-          135,
-          180
+          921,
+          142,
+          105,
+          168
         ]
       },
       "ranger": {
         "path": "assets/ui/portraits/ranger.png",
         "source": "assets/characters/shared/camp_cast.png",
         "crop": [
-          1195,
-          143,
-          190,
-          202
+          1254,
+          140,
+          110,
+          176
         ]
       },
       "paladin": {
         "path": "assets/ui/portraits/paladin.png",
         "source": "assets/characters/heroes/paladin.png",
         "crop": [
-          132,
-          113,
-          66,
-          106
+          137,
+          105,
+          70,
+          112
         ]
       },
       "rogue": {
         "path": "assets/ui/portraits/rogue.png",
         "source": "assets/characters/heroes/rogue.png",
         "crop": [
-          144,
-          116,
-          57,
-          91
+          154,
+          117,
+          50,
+          80
         ]
       },
       "druid": {
         "path": "assets/ui/portraits/druid.png",
         "source": "assets/characters/heroes/druid.png",
         "crop": [
-          139,
-          96,
-          80,
-          128
+          148,
+          107,
+          60,
+          96
         ]
       },
       "gunner": {
         "path": "assets/ui/portraits/gunner.png",
         "source": "assets/characters/heroes/gunner.png",
         "crop": [
-          152,
+          154,
           130,
           55,
           88
@@ -37115,120 +37115,120 @@
         "path": "assets/ui/portraits/samurai.png",
         "source": "assets/characters/heroes/samurai.png",
         "crop": [
-          94,
-          28,
-          135,
-          216
+          142,
+          35,
+          110,
+          176
         ]
       },
       "frost_mage": {
         "path": "assets/ui/portraits/frost_mage.png",
         "source": "assets/characters/heroes/frost_mage.png",
         "crop": [
-          94,
-          28,
-          135,
-          216
+          137,
+          59,
+          90,
+          144
         ]
       },
       "priest": {
         "path": "assets/ui/portraits/priest.png",
         "source": "assets/characters/heroes/priest.png",
         "crop": [
-          94,
-          28,
-          135,
-          216
+          121,
+          36,
+          105,
+          168
         ]
       },
       "beast_tamer": {
         "path": "assets/ui/portraits/beast_tamer.png",
         "source": "assets/characters/heroes/beast_tamer.png",
         "crop": [
-          94,
-          28,
-          135,
-          216
+          133,
+          34,
+          100,
+          160
         ]
       },
       "valkyrie": {
         "path": "assets/ui/portraits/valkyrie.png",
         "source": "assets/characters/heroes/valkyrie.png",
         "crop": [
-          132,
-          108,
-          90,
-          144
+          154,
+          116,
+          65,
+          104
         ]
       },
       "monk": {
         "path": "assets/ui/portraits/monk.png",
         "source": "assets/characters/heroes/monk.png",
         "crop": [
-          110,
-          10,
-          120,
-          192
+          141,
+          1,
+          80,
+          128
         ]
       },
       "alchemist": {
         "path": "assets/ui/portraits/alchemist.png",
         "source": "assets/characters/heroes/alchemist.png",
         "crop": [
-          135,
-          104,
-          90,
-          144
+          144,
+          113,
+          70,
+          112
         ]
       },
       "sniper": {
         "path": "assets/ui/portraits/sniper.png",
         "source": "assets/characters/heroes/sniper.png",
         "crop": [
-          128,
-          113,
-          90,
-          144
+          133,
+          110,
+          65,
+          104
         ]
       },
       "dragoon": {
         "path": "assets/ui/portraits/dragoon.png",
         "source": "assets/characters/heroes/frostfall_party.png",
         "crop": [
-          133,
-          45,
-          74,
-          119
+          148,
+          43,
+          50,
+          80
         ]
       },
       "rune_witch": {
         "path": "assets/ui/portraits/rune_witch.png",
         "source": "assets/characters/heroes/frostfall_party.png",
         "crop": [
-          111,
-          312,
-          90,
-          144
+          142,
+          305,
+          50,
+          80
         ]
       },
       "bard": {
         "path": "assets/ui/portraits/bard.png",
         "source": "assets/characters/heroes/frostfall_party.png",
         "crop": [
-          106,
-          567,
-          94,
-          150
+          134,
+          559,
+          50,
+          80
         ]
       },
       "trapper": {
         "path": "assets/ui/portraits/trapper.png",
         "source": "assets/characters/heroes/frostfall_party.png",
         "crop": [
-          109,
-          801,
-          96,
-          154
+          132,
+          791,
+          45,
+          72
         ]
       }
     },

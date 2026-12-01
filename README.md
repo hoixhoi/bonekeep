@@ -44,6 +44,9 @@ During a reaction warning, match the symbol in the banner to the right-hand
 skill on the indicated hero. Wait through **PREPARE**, then act on **NOW**.
 **SUCCESS** appears when the response resolves. [Compare the combat HUD](previews/v29/combat.png).
 
+The lower battle bar uses a common head scale across all 20 hero portraits.
+[Compare the portrait framing](previews/v29/portraits.png).
+
 Sky Vault traces the Dragoon’s leap to its landing. Healing Hymn marks the
 recipients at their feet, and Suppress Fire shows a violet spark when the Sniper
 interrupts a cast. [View the skills in battle](previews/v29/skills.png).
