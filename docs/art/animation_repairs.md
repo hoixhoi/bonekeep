@@ -33,10 +33,11 @@ results can be committed to combat positions. Legacy mouse targeting likewise
 uses original selection rectangles. Updated sprite geometry is used for drawing
 and decorative effects. Save data, content IDs and release strings are unchanged.
 
-All five regional floor-strip calls in `ParallaxWorld.draw_back` use zero top
-fade, making the fighting lane opaque across all thirty stages. Floor geometry,
-textures, tinting, scrolling, clipping and foreground effects retain their
-existing values.
+Each regional fighting lane is opaque. Its `terrain_edge.png` adds a silhouette
+at the far side of the road. The strip spans 1,536 × 128 canvas pixels. Row 72
+meets the original floor top, and the last 56 rows overlap the original surface.
+Both layers use the same stage tint, scroll position and mirrored tile boundaries.
+Battlefield previews use the same drawing path. [Compare the five regions](../../previews/v29/terrain.png).
 
 Reproduce the reviewed atlases and generated maps with:
 
@@ -48,8 +49,8 @@ python3 -m unittest discover -s tools -p test_build_assets.py
 ```
 
 Review sheets are written under `previews/animation_repairs`. The floor fixture
-compares all thirty stage floors at mirrored tile seams against opaque reference
-renders. The display parity fixture compares release events, damage, position
-trajectories, targeting bounds and saved bytes with a baseline snapshot, using
-isolated temporary save profiles. These checks supplement the existing Godot
-suite; their outputs must be recorded separately from historical QA.
+checks all thirty stage floors at mirrored tile seams, including the shaped
+edges and the opaque lane below them. The display parity fixture compares release
+events, damage, position trajectories, targeting bounds and saved bytes with a
+baseline snapshot, using isolated temporary save profiles. These checks supplement
+the existing Godot suite. Record new results separately from historical QA.

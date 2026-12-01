@@ -37247,7 +37247,8 @@
       "mountains": "assets/environments/windridge/mountains.png",
       "road": "assets/environments/windridge/road.png",
       "sky": "assets/environments/windridge/sky.png",
-      "woodland": "assets/environments/windridge/woodland.png"
+      "woodland": "assets/environments/windridge/woodland.png",
+      "terrain_edge": "assets/environments/windridge/terrain_edge.png"
     },
     "crystal_caverns": {
       "cavern": "assets/environments/crystal_caverns/cavern.png",
@@ -37257,7 +37258,8 @@
       "heart": "assets/environments/crystal_caverns/heart.png",
       "near": "assets/environments/crystal_caverns/near.png",
       "ruins": "assets/environments/crystal_caverns/ruins.png",
-      "sanctum": "assets/environments/crystal_caverns/sanctum.png"
+      "sanctum": "assets/environments/crystal_caverns/sanctum.png",
+      "terrain_edge": "assets/environments/crystal_caverns/terrain_edge.png"
     },
     "inferno": {
       "approach": "assets/environments/inferno/approach.png",
@@ -37266,7 +37268,8 @@
       "sanctum": "assets/environments/inferno/sanctum.png",
       "gate": "assets/environments/inferno/gate.png",
       "bastion": "assets/environments/inferno/bastion.png",
-      "floor": "assets/environments/inferno/floor.png"
+      "floor": "assets/environments/inferno/floor.png",
+      "terrain_edge": "assets/environments/inferno/terrain_edge.png"
     },
     "sky_ruins": {
       "approach": "assets/environments/sky_ruins/approach.png",
@@ -37275,7 +37278,8 @@
       "bridge": "assets/environments/sky_ruins/bridge.png",
       "foundry": "assets/environments/sky_ruins/foundry.png",
       "citadel": "assets/environments/sky_ruins/citadel.png",
-      "floor": "assets/environments/sky_ruins/floor.png"
+      "floor": "assets/environments/sky_ruins/floor.png",
+      "terrain_edge": "assets/environments/sky_ruins/terrain_edge.png"
     },
     "frostfall": {
       "approach": "assets/environments/frostfall/approach.png",
@@ -37294,7 +37298,8 @@
       "summit": "assets/environments/frostfall/refined/summit.png",
       "throne": "assets/environments/frostfall/refined/throne.png",
       "snow": "assets/environments/frostfall/refined/snow.png",
-      "foreground": "assets/environments/frostfall/refined/foreground.png"
+      "foreground": "assets/environments/frostfall/refined/foreground.png",
+      "terrain_edge": "assets/environments/frostfall/refined/terrain_edge.png"
     }
   },
   "effects": {

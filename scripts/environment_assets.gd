@@ -6,6 +6,7 @@ const WINDRIDGE = {
     "mountains": preload("res://assets/environments/windridge/mountains.png"),
     "road": preload("res://assets/environments/windridge/road.png"),
     "sky": preload("res://assets/environments/windridge/sky.png"),
+    "terrain_edge": preload("res://assets/environments/windridge/terrain_edge.png"),
     "woodland": preload("res://assets/environments/windridge/woodland.png")
 }
 const CRYSTAL_CAVERNS = {
@@ -16,7 +17,8 @@ const CRYSTAL_CAVERNS = {
     "heart": preload("res://assets/environments/crystal_caverns/heart.png"),
     "near": preload("res://assets/environments/crystal_caverns/near.png"),
     "ruins": preload("res://assets/environments/crystal_caverns/ruins.png"),
-    "sanctum": preload("res://assets/environments/crystal_caverns/sanctum.png")
+    "sanctum": preload("res://assets/environments/crystal_caverns/sanctum.png"),
+    "terrain_edge": preload("res://assets/environments/crystal_caverns/terrain_edge.png")
 }
 const INFERNO = {
     "approach": preload("res://assets/environments/inferno/approach.png"),
@@ -25,7 +27,8 @@ const INFERNO = {
     "floor": preload("res://assets/environments/inferno/floor.png"),
     "gate": preload("res://assets/environments/inferno/gate.png"),
     "gorge": preload("res://assets/environments/inferno/gorge.png"),
-    "sanctum": preload("res://assets/environments/inferno/sanctum.png")
+    "sanctum": preload("res://assets/environments/inferno/sanctum.png"),
+    "terrain_edge": preload("res://assets/environments/inferno/terrain_edge.png")
 }
 const SKY_RUINS = {
     "aerie": preload("res://assets/environments/sky_ruins/aerie.png"),
@@ -34,7 +37,8 @@ const SKY_RUINS = {
     "citadel": preload("res://assets/environments/sky_ruins/citadel.png"),
     "floor": preload("res://assets/environments/sky_ruins/floor.png"),
     "foundry": preload("res://assets/environments/sky_ruins/foundry.png"),
-    "observatory": preload("res://assets/environments/sky_ruins/observatory.png")
+    "observatory": preload("res://assets/environments/sky_ruins/observatory.png"),
+    "terrain_edge": preload("res://assets/environments/sky_ruins/terrain_edge.png")
 }
 const FROSTFALL = {
     "approach": preload("res://assets/environments/frostfall/approach.png"),
@@ -53,5 +57,6 @@ const FROSTFALL_REFINED = {
     "pines": preload("res://assets/environments/frostfall/refined/pines.png"),
     "snow": preload("res://assets/environments/frostfall/refined/snow.png"),
     "summit": preload("res://assets/environments/frostfall/refined/summit.png"),
+    "terrain_edge": preload("res://assets/environments/frostfall/refined/terrain_edge.png"),
     "throne": preload("res://assets/environments/frostfall/refined/throne.png")
 }

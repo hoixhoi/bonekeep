@@ -1,9 +1,11 @@
 extends SceneTree
-## Render each lane against an independent opaque-floor reference.
+## Compare the solid lane and its mirrored terrain edge with an independent render.
 ## Requires Compatibility graphics; use -- --output=/tmp/floor-checks.
 const World = preload("res://scripts/parallax_world.gd")
-const CAMERAS = [0.0,1535.0,1536.0,1537.0,4608.0]
-const SAMPLE_ROWS = [1,25,49,74,95]
+const CAMERAS = [0.0,1104.0,1535.0,1536.0,1537.0,4608.0]
+const FIELD := Rect2(0,0,864,949)
+const EDGE_SIZE := Vector2i(1536,128)
+const EDGE_RISE := 72
 var checks := 0
 var failed := false
 
@@ -12,6 +14,7 @@ class FloorCanvas extends Node2D:
 	var camera := 0.0
 	var tint := Color.WHITE
 	var expected := false
+	var clip := FIELD
 
 	func floor_rect() -> Rect2:
 		if stage >= 24: return World.winter_road_rect()
@@ -25,13 +28,22 @@ class FloorCanvas extends Node2D:
 		return tint
 
 	func _draw() -> void:
+		draw_rect(FIELD,Color.MAGENTA)
 		if expected:
-			# A conspicuous independent backdrop exposes any accidental alpha.
-			draw_rect(Rect2(0,0,864,949),Color.MAGENTA)
-			World._strip(self,World.floor_texture(stage),floor_rect(),camera*World.ROAD_SPEED,floor_tint(),0,949,Rect2(0,0,864,949))
+			var floor_area := floor_rect()
+			World._strip(self,World.floor_texture(stage),floor_area,camera,floor_tint(),0,949,FIELD)
+			# Draw unscaled sprites, independent of the production strip's clipped UVs.
+			var edge := World.floor_edge_texture(stage)
+			var offset := posmod(floori(camera),2*EDGE_SIZE.x)
+			for i in range(3):
+				var x := i*EDGE_SIZE.x - offset
+				var mirrored := i%2 == 1
+				var origin := Vector2(x + (EDGE_SIZE.x if mirrored else 0),floor_area.position.y-EDGE_RISE)
+				draw_set_transform(origin,0.0,Vector2(-1 if mirrored else 1,1))
+				draw_texture(edge,Vector2.ZERO,floor_tint())
+			draw_set_transform(Vector2.ZERO)
 		else:
-			World.draw_back(self,camera,tint,Rect2(0,0,864,949),stage)
-			draw_string(ThemeDB.fallback_font,Vector2(16,36),"Chapter %02d / opaque floor" % (stage+1),HORIZONTAL_ALIGNMENT_LEFT,-1,28,Color.WHITE)
+			World.draw_back(self,camera,tint,clip,stage)
 
 func _initialize() -> void: call_deferred("run")
 
@@ -50,6 +62,52 @@ func make_view(canvas: FloorCanvas) -> SubViewport:
 	viewport.add_child(canvas)
 	root.add_child(viewport)
 	return viewport
+
+func check_silhouette(edge: Image, stage: int) -> void:
+	var highest := EDGE_RISE
+	var lowest := 0
+	for x in range(0,edge.get_width(),4):
+		var row := 0
+		while row < EDGE_RISE and edge.get_pixel(x,row).a < 0.5:
+			row += 1
+		highest = mini(highest,row)
+		lowest = maxi(lowest,row)
+	verify(lowest-highest >= 8,"chapter %d distant terrain has a varying silhouette" % (stage+1))
+
+func check_upper_edge(image: Image, reference: Image, edge: Image, floor_y: int, camera: int, clip := FIELD) -> void:
+	var samples := 0
+	var matches := true
+	for x in [0,1,150,305,431,432,608,759,862,863]:
+		var source_x := posmod(camera+x,2*EDGE_SIZE.x)
+		if source_x >= EDGE_SIZE.x: source_x = 2*EDGE_SIZE.x-1-source_x
+		for row in range(EDGE_RISE):
+			# Only opaque artwork must match on two different backgrounds.
+			if edge.get_pixel(source_x,row).a < 1.0: continue
+			var y := floor_y-EDGE_RISE+row
+			if not clip.has_point(Vector2(x,y)): continue
+			matches = matches and image.get_pixel(x,y) == reference.get_pixel(x,y)
+			samples += 1
+	verify(samples > 0 and matches,"opaque terrain details meet the same world texels at camera %d" % camera)
+
+func check_clipping(canvas: FloorCanvas, view: SubViewport, full: Image, edge: Image, floor_y: int) -> void:
+	# A menu-like crop across the horizon and the mirrored join at screen x=432.
+	var crop := Rect2i(225,floor_y-48,416,86)
+	canvas.clip = Rect2(crop)
+	canvas.queue_redraw()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var image := view.get_texture().get_image()
+	canvas.clip = FIELD
+	if image == null:
+		verify(false,"clipped view reads back")
+		return
+	var body := Rect2i(crop.position.x,floor_y,crop.size.x,crop.end.y-floor_y)
+	verify(image.get_region(body).get_data() == full.get_region(body).get_data(),"clipped terrain keeps its original texture placement")
+	check_upper_edge(image,full,edge,floor_y,int(canvas.camera),Rect2(crop))
+	var clear := Image.create(image.get_width(),image.get_height(),false,image.get_format())
+	clear.fill(Color.MAGENTA)
+	image.fill_rect(crop,Color.MAGENTA)
+	verify(image.get_data() == clear.get_data(),"scenery stays inside the preview boundary")
 
 func run() -> void:
 	var output := "/tmp/bonekeep-floor-checks"
@@ -70,6 +128,11 @@ func run() -> void:
 		actual.tint = progress.STAGES[stage].tint
 		expected.tint = actual.tint
 		var floor_y := int(actual.floor_rect().position.y)
+		var edge := World.floor_edge_texture(stage).get_image()
+		var fits := edge != null and edge.get_size() == EDGE_SIZE
+		verify(fits,"chapter %d edge fits a native lane tile" % (stage+1))
+		if not fits: continue
+		if stage%6 == 0: check_silhouette(edge,stage)
 		for camera in CAMERAS:
 			actual.camera = camera
 			expected.camera = camera
@@ -84,10 +147,10 @@ func run() -> void:
 			if image == null or reference == null: continue
 			var floor_area := Rect2i(0,floor_y,864,949-floor_y)
 			var identical := image.get_region(floor_area).get_data() == reference.get_region(floor_area).get_data()
-			verify(identical,"chapter %d camera %d: entire floor equals opaque reference" % [stage+1,camera])
-			for row in SAMPLE_ROWS:
-				for x in [0,1,2,431,432,862,863]:
-					verify(image.get_pixel(x,floor_y+row) == reference.get_pixel(x,floor_y+row),"chapter %d camera %d floor pixel %d/%d is opaque" % [stage+1,camera,x,row])
+			verify(identical,"chapter %d camera %d: solid lane and edge overlay match the opaque reference" % [stage+1,camera])
+			check_upper_edge(image,reference,edge,floor_y,int(camera))
+			if stage%6 == 0 and camera == 1104.0:
+				await check_clipping(actual,actual_view,image,edge,floor_y)
 			report.append({"stage":stage+1,"camera":camera,"floor_y":floor_y,"matches_opaque_reference":identical})
 			if camera == 0:
 				verify(image.save_png(output.path_join("chapter_%02d.png" % (stage+1))) == OK,"stage image saved")
