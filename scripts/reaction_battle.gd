@@ -499,6 +499,14 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	queue_redraw()
 	return true
 
+func _sniper_muzzle(h: Dictionary) -> Vector2:
+	var sprite := Fighter.sprite("sniper", Fighter.atlas.sniper.poses.attack_impact)
+	# The barrel tip lies on the right edge, 30% down the firing pose.
+	var tip: Vector2 = (sprite.region.size * Vector2(0.99, 0.30) - sprite.pivot) * h.height / sprite.base_height
+	var motion := _actor_motion(h)
+	var world_foot := _reaction_foot(h) + Vector2(camera_x, 0)
+	return Transform2D(motion.angle, motion.scale, 0.0, world_foot) * tip
+
 func _release_skill(h: Dictionary, id: int) -> void:
 	if h.hero_index >= Frost.HERO_OFFSET:
 		# Healing Hymn rises from the same actual fallen feet as the shared Recover path.
@@ -519,17 +527,19 @@ func _release_skill(h: Dictionary, id: int) -> void:
 		var target := _find_unit(h.target)
 		if target.is_empty() or target.hp<=0: return
 		var cast_point: Vector2=_reaction_foot(target)+Vector2(camera_x-25,-target.height*0.67)
-		var staff_tip: Vector2=_reaction_foot(h)+Vector2(camera_x+h.height*0.78,-h.height*0.60)
 		if h.hero_index == 15:
-			for shot in range(3):
-				_fx("rifle",staff_tip+Vector2(0,shot*7),cast_point+Vector2(0,shot*7),HERO_COLORS[15],0.2)
+			_fx("suppress_fire", _sniper_muzzle(h), cast_point, HERO_COLORS[15], 0.20)
 		else:
+			var staff_tip: Vector2=_reaction_foot(h)+Vector2(camera_x+h.height*0.78,-h.height*0.60)
 			_fx("thunder",staff_tip,cast_point,Color("#88dfff"),0.18)
 		if target.state=="special" and not target.released and Rules.MOVES[target.move_key].interruptible:
 			var perfect: bool = target.windup-target.anim<=0.6
 			response_stats.disrupt+=1
 			_break_threat(target,perfect)
-			response_fx.spawn("disrupt",cast_point,-1,perfect)
+			if h.hero_index == 15:
+				_fx("cast_break", cast_point, cast_point, Color("#cc84ff"), 0.34)
+			else:
+				response_fx.spawn("disrupt",cast_point,-1,perfect)
 			_sync_response_fx(0.0)
 			_response_success("Disrupt",perfect,"Attack cancelled • enemy exposed" if perfect else "Attack cancelled")
 		_hurt(target,_skill_value(id,45),Color("#88dfff"))
@@ -736,6 +746,9 @@ func _fx(kind: String, start: Vector2, end: Vector2, color: Color, duration: flo
 
 func _guard_anchor(u: Dictionary) -> Vector2:
 	return _reaction_foot(u)+Vector2(camera_x+38,-u.height*0.52)
+
+func _effect_foot(ally: Dictionary) -> Vector2:
+	return _reaction_foot(ally)
 
 func _sync_response_fx(dt: float) -> void:
 	if not is_instance_valid(response_fx): return
@@ -1214,7 +1227,7 @@ func _reaction_frame(u: Dictionary, poses_override: Dictionary = {}) -> int:
 		if u.move_key=="howl": return poses.cast_windup
 		if u.move_key=="pounce": return poses.walk[1%poses.walk.size()]
 		return poses.special_windup
-	return Fighter.frame(u,Progress.reduce_motion,poses)
+	return Fighter.frame(u,Progress.reduce_motion,poses_override)
 
 func _sprite_rect(u: Dictionary) -> Rect2:
 	var d: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))
@@ -1314,6 +1327,7 @@ func _draw_actors() -> void:
 		if FrostMotion.applies(u):
 			var winter := _frost_motion(u)
 			_shadow(pos+winter.ground_offset,(62.0 if u.boss else 39.0)*winter.shadow_scale)
+			_draw_vault_trail(pos,winter)
 		else:
 			_shadow(pos,62 if u.boss else 39)
 		_draw_actor_sprite(u,data,pos,tint)

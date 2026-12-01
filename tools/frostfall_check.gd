@@ -109,6 +109,7 @@ func run() -> void:
 		var h: Dictionary = b.heroes[slot]
 		if id == 36:
 			b.heroes[0].hp = 0
+			b.heroes[0].pos.x = b.camera_x+12
 			Fighter.state(b.heroes[0],"down")
 			b.heroes[3].hp -= 400
 		var before_hp: int = b._enemy_hp()
@@ -117,6 +118,8 @@ func run() -> void:
 		verify(is_equal_approx(h.mp,mp-Battle.COST[id]) and not b.use_skill(slot,id%2,false),"MP and cooldown paid once %d" % id)
 		verify(b._response_role(slot)==-1 and h.charges==2,"winter skill uses MP and leaves response charges untouched %d" % id)
 		verify(b._enemy_hp()==before_hp,"skill waits for its release event %d" % id)
+		if id == 36:
+			verify(not b.effects.any(func(fx): return fx.kind=="healing_hymn"),"Hymn has no healing cues before release")
 		b.paused = true
 		var cd: float = h.cd[id%2]
 		advance(b,0.2)
@@ -125,8 +128,13 @@ func run() -> void:
 		advance(b,0.85)
 		match id:
 			32,33,34,35,38,39: verify(b._enemy_hp()<before_hp,"skill causes real damage %d" % id)
-			36: verify(b.heroes[0].hp>0 and b.heroes[0].regen_time>0 and b.heroes[3].hp>b.heroes[3].max_hp-400,"Hymn revives and heals with regeneration")
-			37: verify(b.heroes[0].get("valor_time",0.0)>5.0,"Anthem buffs the living party")
+			36:
+				verify(b.heroes[0].hp>0 and b.heroes[0].regen_time>0 and b.heroes[3].hp>b.heroes[3].max_hp-400,"Hymn revives and heals with regeneration")
+				verify(b.effects.filter(func(fx): return fx.kind=="healing_hymn" and fx.caster==h.id).size()==1,"one Hymn connects the casting Bard to the party")
+				verify(b.heroes[0].pos.x>b.camera_x+12 and b._hymn_foot(b.heroes[0])==b._reaction_foot(b.heroes[0]),"Hymn marks the revived ally at their visible landing")
+			37:
+				verify(b.heroes[0].get("valor_time",0.0)>5.0,"Anthem buffs the living party")
+				verify(not b.effects.any(func(fx): return fx.kind=="healing_hymn"),"Valor Anthem uses its own attack buff cue")
 		if id in [34,39]: verify(b.enemies[0].root>0,"frost control roots the target %d" % id)
 		if id == 35: verify(b.enemies[0].stun>0,"Hex Burst briefly stuns")
 		if id == 33:
@@ -134,6 +142,20 @@ func run() -> void:
 			b._hurt(h,100,Color.WHITE)
 			verify(h.hp==hp and h.evade>0,"Sky Vault evades incoming damage")
 		if id == 38: verify(b.stats.projectiles_fired==3 and b.stats.projectile_hits==3,"Piercing Bolt hits three enemies")
+	fixture(b)
+	var previous_reduced: bool = p.reduce_motion
+	p.reduce_motion = false
+	b.heroes[0].pos.x -= 90
+	b.use_skill(2,0)
+	advance(b,0.22)
+	b.use_skill(0,1)
+	advance(b,0.18)
+	var dragoon: Dictionary = b.heroes[0]
+	var ground_offset: Vector2 = b._frost_motion(dragoon).ground_offset
+	verify(b.effects.any(func(fx): return fx.kind=="healing_hymn") and ground_offset.length()>10 and b._hymn_foot(dragoon).is_equal_approx(b._reaction_foot(dragoon)+ground_offset),"campaign Hymn follows the Dragoon's shadow during a simultaneous Sky Vault")
+	p.reduce_motion = true
+	verify(b._hymn_foot(dragoon)==b._reaction_foot(dragoon),"campaign reduced motion anchors Hymn to the grounded Dragoon")
+	p.reduce_motion = previous_reduced
 	fixture(b)
 	var old_power: int = p.skill_ranks[37]
 	p.skill_ranks[37]=3

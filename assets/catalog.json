@@ -36509,16 +36509,12 @@
         "id": 2,
         "name": "fireball",
         "path": "assets/ui/skills/fireball.png",
-        "source": "art_source/ui/core_skills.png",
+        "source": "art_source/ui/v29_skills.png",
         "crop": [
-          935,
-          48,
-          347,
-          348
-        ],
-        "canvas": [
-          348,
-          348
+          0,
+          0,
+          176,
+          176
         ]
       },
       {
@@ -36913,12 +36909,12 @@
         "id": 31,
         "name": "suppress_fire",
         "path": "assets/ui/skills/suppress_fire.png",
-        "source": "art_source/sky_ruins/sky_ruins_skills.png",
+        "source": "art_source/ui/v29_skills.png",
         "crop": [
-          1329,
-          444,
-          443,
-          444
+          176,
+          0,
+          176,
+          176
         ]
       },
       {
@@ -36941,16 +36937,12 @@
         "id": 33,
         "name": "sky_vault",
         "path": "assets/ui/skills/sky_vault.png",
-        "source": "art_source/frostfall/skills.png",
+        "source": "art_source/ui/v29_skills.png",
         "crop": [
-          443,
+          352,
           0,
-          444,
-          443
-        ],
-        "canvas": [
-          444,
-          444
+          176,
+          176
         ]
       },
       {
@@ -36973,32 +36965,24 @@
         "id": 35,
         "name": "hex_burst",
         "path": "assets/ui/skills/hex_burst.png",
-        "source": "art_source/frostfall/skills.png",
+        "source": "art_source/ui/v29_skills.png",
         "crop": [
-          1330,
           0,
-          444,
-          443
-        ],
-        "canvas": [
-          444,
-          444
+          176,
+          176,
+          176
         ]
       },
       {
         "id": 36,
         "name": "healing_hymn",
         "path": "assets/ui/skills/healing_hymn.png",
-        "source": "art_source/frostfall/skills.png",
+        "source": "art_source/ui/v29_skills.png",
         "crop": [
-          0,
-          443,
-          443,
-          444
-        ],
-        "canvas": [
-          444,
-          444
+          176,
+          176,
+          176,
+          176
         ]
       },
       {
@@ -37037,16 +37021,12 @@
         "id": 39,
         "name": "frost_snare",
         "path": "assets/ui/skills/frost_snare.png",
-        "source": "art_source/frostfall/skills.png",
+        "source": "art_source/ui/v29_skills.png",
         "crop": [
-          1330,
-          443,
-          444,
-          444
-        ],
-        "canvas": [
-          444,
-          444
+          352,
+          176,
+          176,
+          176
         ]
       }
     ],

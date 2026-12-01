@@ -77,12 +77,17 @@ static func frame(unit: Dictionary, reduced_idle: bool = false, poses_override: 
 		"stun": return poses["hurt"]
 		"attack", "cast", "special":
 			var special: bool = unit["state"] == "special"
+			var before_recovery: bool = unit["anim"] < unit["windup"] + 0.20
+			# The vault levels the spear in flight. Retain original frames for combat bounds.
+			if poses_override.is_empty() and unit["skill"] == 33 and unit["state"] == "cast":
+				if unit["anim"] >= unit["windup"]*0.25 and before_recovery:
+					return poses["attack_impact"]
 			# v10 marks ranged basic attacks as cast. They still use attack poses;
 			# damage/projectile timing remains controlled by the release event.
 			var magic: bool = unit["state"] == "cast" and unit["skill"] >= 0 and unit["skill"] not in [8,10,14,16,22,24,26,30,31,32,38]
 			if not unit["released"]:
 				return poses["special_windup"] if special else poses["cast_windup" if magic else "attack_windup"]
-			if unit["anim"] < unit["windup"] + 0.20:
+			if before_recovery:
 				return poses["special_impact"] if special else poses["cast_impact" if magic else "attack_impact"]
 			return poses["recovery"]
 	if unit["hurt"] > 0: return poses["hurt"]

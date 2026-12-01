@@ -206,8 +206,27 @@ func skills() -> void:
 	b._begin_threat(e,"howl")
 	e.anim = e.windup - 0.45
 	verify(b.use_skill(3,1), "Suppress Fire accepts an interruptible threat")
+	verify(not b.effects.any(func(fx): return fx.kind in ["suppress_fire", "cast_break"]),
+		"Suppress Fire waits for the rifle release before showing tracers or a broken cast")
 	advance(0.2)
 	verify(b.response_stats.disrupt == 1 and e.released and e.stun > 0, "Suppress Fire cancels the real windup on release")
+	var bursts: Array = b.effects.filter(func(fx): return fx.kind == "suppress_fire")
+	var breaks: Array = b.effects.filter(func(fx): return fx.kind == "cast_break")
+	verify(bursts.size() == 1 and breaks.size() == 1 and bursts[0].b == breaks[0].a,
+		"one rifle burst connects to the violet break at the interrupted cast point")
+	e = arena()
+	b._begin_threat(e,"howl")
+	e.anim = e.windup - 0.04
+	# A shield lets the rifle finish firing after the howl's damage resolves.
+	b.heroes[3].shield = 999
+	verify(b.use_skill(3,1), "Sniper can fire near the end of a cast")
+	advance(0.20)
+	verify(b.effects.any(func(fx): return fx.kind == "suppress_fire") and not b.effects.any(func(fx): return fx.kind == "cast_break")
+		and b.response_stats.disrupt == 0, "late rifle fire shows tracers without a successful interrupt")
+	e = arena()
+	b._begin_threat(e,"slam")
+	verify(not b.use_skill(3,1) and not b.effects.any(func(fx): return fx.kind in ["suppress_fire", "cast_break"]),
+		"an uninterruptible attack cannot trigger either Sniper cue")
 	arena()
 	b.heroes[0].hp = 0
 	b.heroes[0].state = "down"

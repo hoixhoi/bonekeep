@@ -44,6 +44,10 @@ During a reaction warning, match the symbol in the banner to the right-hand
 skill on the indicated hero. Wait through **PREPARE**, then act on **NOW**.
 **SUCCESS** appears when the response resolves. [Compare the combat HUD](previews/v29/combat.png).
 
+Sky Vault traces the Dragoon’s leap to its landing. Healing Hymn marks the
+recipients at their feet, and Suppress Fire shows a violet spark when the Sniper
+interrupts a cast. [View the skills in battle](previews/v29/skills.png).
+
 | Winter hero | Skills |
 |---|---|
 | Dragoon | Glacier Thrust · Sky Vault |

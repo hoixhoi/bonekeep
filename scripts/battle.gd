@@ -860,7 +860,10 @@ func _release_skill(h: Dictionary, id: int) -> void:
 				h["evade"] = 1.6
 			if h["pos"].distance_to(target["pos"]) > _skill_range(id)+20: return
 			_hurt(target,_skill_value(id,205 if id == 32 else 245),color)
-			_fx("lance",h["pos"]+Vector2(10,-70),target["pos"]+Vector2(0,-65),color,0.55)
+			if id == 33:
+				_fx("vault_impact",h["pos"]+Vector2(10,-70),target["pos"]+Vector2(0,-65),Color("#78e7ff"),0.35)
+			else:
+				_fx("lance",h["pos"]+Vector2(10,-70),target["pos"]+Vector2(0,-65),color,0.55)
 			if id == 32:
 				for e in enemies:
 					if e["hp"] > 0 and e != target and e["pos"].distance_to(target["pos"]) < 150:
@@ -892,7 +895,8 @@ func _release_skill(h: Dictionary, id: int) -> void:
 				ally["regen_tick"] = 1.0
 				ally["regen_amount"] = _skill_value(id,24)
 				if amount > 0: _float(ally["pos"]+Vector2(0,-100),"+%d" % amount,color)
-				_fx("music",ally["pos"],ally["pos"]+Vector2(0,-70),color,1.0)
+			_fx("healing_hymn",h.pos,h.pos,Color("#8ff9bd"),0.85)
+			effects.back()["caster"] = h.id
 		37:
 			var bonus := 0.25 * (1.0 if practice_run else Progress.skill_power(id))
 			for ally in heroes:
@@ -1123,6 +1127,44 @@ func _center(value: String, rect: Rect2, size: int, color: Color, outline: int =
 	draw_string(ThemeDB.fallback_font, Vector2(rect.position.x, y), value, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size, color)
 
 
+func _effect_foot(ally: Dictionary) -> Vector2:
+	return _screen(ally.pos)
+
+func _hymn_foot(ally: Dictionary) -> Vector2:
+	var foot := _effect_foot(ally)
+	if ally.skill == 33 and ally.state == "cast" and not ally.released:
+		foot += _frost_motion(ally).ground_offset
+	return foot
+
+func _draw_healing_hymn(caster_id: int, elapsed: float, mint: Color) -> void:
+	var bard := _find_unit(caster_id)
+	if bard.is_empty(): return
+	var harp := _hymn_foot(bard) + Vector2(0.19,-0.67)*float(bard.height)
+	var gold := Color("#ffe89b",mint.a)
+	for ally in heroes:
+		if ally.hp <= 0: continue
+		var foot := _hymn_foot(ally)
+		if ally.id != caster_id and bard.hp > 0 and not Progress.reduce_motion:
+			var string := PackedVector2Array()
+			var end := foot + Vector2(0,-20)
+			for step in range(13):
+				var fraction := step/12.0
+				var bend := sin(PI*fraction) * (14.0 + 9.0*sin(TAU*fraction - elapsed*5.0))
+				string.append(harp.lerp(end,fraction) + Vector2(0,bend))
+			draw_polyline(string,Color("#785727",mint.a*0.85),6)
+			draw_polyline(string,gold,3)
+		# Ground rings and crosses also carry the feedback by themselves in Reduce Motion.
+		var ring := PackedVector2Array()
+		for step in range(25):
+			ring.append(foot + Vector2.from_angle(TAU*step/24.0)*Vector2(32,8))
+		draw_polyline(ring,Color("#164d43",mint.a),6)
+		draw_polyline(ring,mint,3)
+		var cross := foot + Vector2(12,-13)
+		draw_line(cross-Vector2(9,0),cross+Vector2(9,0),Color("#164d43",mint.a),10)
+		draw_line(cross-Vector2(0,9),cross+Vector2(0,9),Color("#164d43",mint.a),10)
+		draw_line(cross-Vector2(8,0),cross+Vector2(8,0),mint,6)
+		draw_line(cross-Vector2(0,8),cross+Vector2(0,8),mint,6)
+
 func _draw_effects() -> void:
 	for fx in effects:
 		var t: float = 1.0 - fx["life"] / fx["total"]
@@ -1134,6 +1176,16 @@ func _draw_effects() -> void:
 			t = 0.35
 		var pos := a.lerp(b, minf(1.0, t * 1.6))
 		match fx["kind"]:
+			"vault_impact":
+				var size := 14.0 if Progress.reduce_motion else lerpf(23.0,7.0,t)
+				draw_line(a,b,Color("#183855",color.a),7)
+				draw_line(a,b,color,4)
+				draw_line(a.lerp(b,0.62),b,Color("#fff0b1",color.a),2)
+				var spark := PackedVector2Array([b+Vector2.LEFT*size,b+Vector2(-4,-3),b+Vector2.UP*size*0.75,b+Vector2(4,-3),
+					b+Vector2.RIGHT*size,b+Vector2(4,3),b+Vector2.DOWN*size*0.75,b+Vector2(-4,3)])
+				draw_colored_polygon(spark,Color("#fff0b1",color.a))
+			"healing_hymn":
+				_draw_healing_hymn(fx.caster,t,color)
 			"aegis_wing":
 				for side in [-1.0,1.0]:
 					for feather in range(5):
@@ -1155,6 +1207,26 @@ func _draw_effects() -> void:
 				draw_line(a,b,Color(color,color.a*0.2),15)
 				draw_line(a,b,color,5)
 				draw_line(a,b,Color(PALE,color.a),2)
+			"suppress_fire":
+				var normal := a.direction_to(b).orthogonal()
+				var spread := minf(12.0, a.distance_to(b) * 0.10)
+				for shot in range(-1, 2):
+					var offset := normal * (spread * shot)
+					var start := a + offset * 0.08
+					var end := b + offset
+					draw_line(start, end, Color(Color("#701c33"), color.a), 5)
+					draw_line(start, end, color, 3)
+					draw_line(start, end, Color(Color("#fff0bd"), color.a), 1)
+				draw_rect(Rect2(a.round() - Vector2(3, 3), Vector2(6, 6)), Color(PALE, color.a))
+			"cast_break":
+				var radius := 19.0 if Progress.reduce_motion else lerpf(26.0, 12.0, t)
+				for ray in range(4):
+					var dir := Vector2.from_angle(0.45 + ray * PI * 0.5)
+					var tip := b + dir * radius
+					draw_line(b, tip, Color(Color("#532775"), color.a), 7)
+					draw_line(b, tip, color, 4)
+					draw_line(b, b + dir * radius * 0.55, Color(PALE, color.a), 2)
+				draw_rect(Rect2(b.round() - Vector2(3, 3), Vector2(6, 6)), Color(PALE, color.a))
 			"gale":
 				for ring in range(4):
 					var c := b+Vector2(sin(t*5+ring)*8,ring*20)
@@ -1370,6 +1442,20 @@ func _frost_motion(u: Dictionary) -> Dictionary:
 			motion["offset"] += motion["ground_offset"]
 	return motion
 
+func _draw_vault_trail(foot: Vector2, motion: Dictionary) -> void:
+	var progress: float = motion.vault_progress
+	if progress <= 0.02: return
+	var path := PackedVector2Array()
+	for step in range(17):
+		var fraction := step/16.0
+		var rise := FrostMotion.VAULT_HEIGHT*sin(PI*progress*fraction)
+		path.append(foot + motion.ground_offset*fraction - Vector2(0,rise))
+	draw_polyline(path,Color("#173f5e"),8)
+	draw_polyline(path,Color("#58dafa"),5)
+	draw_polyline(path,Color("#fff2b4"),2)
+	for ray in [Vector2(-17,-12),Vector2(-6,-23),Vector2(14,-15)]:
+		draw_line(foot,foot+ray,Color("#ffe89b"),3)
+
 func _selection_rect(u: Dictionary) -> Rect2:
 	# The legacy scene accepts target clicks. Artwork repairs must not change
 	# which enemy an existing click selects, including overlapping silhouettes.
@@ -1418,6 +1504,7 @@ func _draw_actors() -> void:
 		var shadow_radius := 62.0 if u["boss"] else 39.0
 		if winter:
 			_shadow(pos+motion["ground_offset"],shadow_radius*motion["shadow_scale"])
+			_draw_vault_trail(pos,motion)
 		else:
 			_shadow(pos,shadow_radius)
 		if selected_id == u["id"] and alive:
