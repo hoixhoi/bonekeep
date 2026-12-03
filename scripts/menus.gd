@@ -1,8 +1,6 @@
 extends Node2D
 ## Portrait camp, campaign, hero training, and preferences.
 const ART = preload("res://scripts/battle.gd")
-const CampParty = preload("res://scripts/camp_party.gd")
-const CampType = preload("res://scripts/camp_type.gd")
 const Fighter = preload("res://scripts/fighter.gd")
 const ROAD = preload("res://scripts/road_stage.gd")
 const World = preload("res://scripts/parallax_world.gd")
@@ -24,11 +22,9 @@ const SCREENS = ["home", "stages", "heroes", "options"]
 const LABELS = ["Camp", "Campaign", "Heroes", "Options"]
 const REGION_NAMES = ["WINDRIDGE", "CAVERNS", "INFERNO", "SKY RUINS", "FROSTFALL"]
 const PARTY_PAGES = ["WINDRIDGE + CAVERNS", "INFERNO + SKY RUINS", "FROSTFALL"]
-const CAMP_CONTINUE_RECT := Rect2(66, 858, 734, 97)
-const CAMP_STAGES_RECT := Rect2(29, 986, 395, 107)
-const CAMP_HEROES_RECT := Rect2(440, 986, 396, 107)
-const CAMP_NAV_RECTS := [Rect2(44, 1353, 195, 130), Rect2(255, 1353, 175, 130),
-		Rect2(450, 1353, 182, 130), Rect2(653, 1353, 180, 130)]
+const CAMP_CONTINUE_RECT := Rect2(78, 925, 708, 94)
+const CAMP_STAGES_RECT := Rect2(36, 1061, 389, 124)
+const CAMP_HEROES_RECT := Rect2(439, 1061, 389, 124)
 const PARTY_PANEL := Rect2(35, 173, 794, 1144)
 const PARTY_CLOSE := Rect2(730, 191, 74, 74)
 const PARTY_DONE := Rect2(125, 1200, 614, 94)
@@ -75,11 +71,11 @@ func _party_page_rect(page: int) -> Rect2:
 
 
 func _practice_rect() -> Rect2:
-	return Rect2(31, 1157, 390, 106)
+	return Rect2(36, 1262, 389, 88)
 
 
 func _trial_rect() -> Rect2:
-	return Rect2(441, 1157, 395, 106)
+	return Rect2(439, 1262, 389, 88)
 
 
 func _party_slot_rect(slot: int) -> Rect2:
@@ -326,23 +322,24 @@ func _draw() -> void:
 	if screen == "battle":
 		return
 	draw_rect(Rect2(0, 0, 864, 1536), NAVY)
+	var stage := _background_stage()
 	if screen == "home":
-		_draw_home()
+		World.draw_preview(self, Rect2(0, 0, 864, 970), Color("#a2b5cd"), 360.0, stage)
+		draw_texture_rect(World.floor_texture(stage), Rect2(0, 970, 864, 566), false, Color("#293448"))
+	elif screen == "stages":
+		World.draw_preview(self, Rect2(0, 87, 864, 251), Color(0.59, 0.69, 0.84), 360.0, stage)
+		draw_rect(Rect2(0, 87, 864, 251), Color("#07152899"))
 	else:
-		var stage := _background_stage()
-		if screen == "stages":
-			World.draw_preview(self, Rect2(0, 87, 864, 251), Color(0.59, 0.69, 0.84), 360.0, stage)
-			draw_rect(Rect2(0, 87, 864, 251), Color("#07152899"))
-		else:
-			World.draw_preview(self, Rect2(0, 0, 864, 1110), Color(0.58, 0.68, 0.83), 360.0, stage)
-			draw_texture_rect(World.floor_texture(stage), Rect2(0, 1110, 864, 426), false, Color(0.45, 0.53, 0.67))
-			draw_rect(Rect2(0, 0, 864, 1536), Color(0.01, 0.035, 0.09, 0.74))
-		match screen:
-			"stages": _draw_stages()
-			"heroes": _draw_heroes()
-			"options": _draw_options()
-		_draw_header()
-		_draw_nav()
+		World.draw_preview(self, Rect2(0, 0, 864, 1110), Color(0.58, 0.68, 0.83), 360.0, stage)
+		draw_texture_rect(World.floor_texture(stage), Rect2(0, 1110, 864, 426), false, Color(0.45, 0.53, 0.67))
+		draw_rect(Rect2(0, 0, 864, 1536), Color(0.01, 0.035, 0.09, 0.74))
+	match screen:
+		"home": _draw_home()
+		"stages": _draw_stages()
+		"heroes": _draw_heroes()
+		"options": _draw_options()
+	_draw_header()
+	_draw_nav()
 	if stage_modal:
 		_draw_stage_detail()
 	if party_modal:
@@ -365,43 +362,49 @@ func _draw_header() -> void:
 
 
 func _draw_home() -> void:
+	_center("SMALL HEROES", Rect2(30, 118, 804, 95), 70, GOLD, 4)
+	_rule(237, "MAKE A BRIGHTER TOMORROW", 62, 740)
+	var bob := sin(clock * 2) * 3 if not Progress.reduce_motion else 0.0
+	for slot in range(4):
+		var i: int = Progress.party[slot]
+		var foot: Vector2 = [Vector2(157, 598), Vector2(341, 574), Vector2(531, 575), Vector2(711, 597)][slot]
+		foot.y += bob * (1 if slot % 2 == 0 else -1)
+		_shadow(foot, 77)
+		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[i]), foot, 246, 201, true)
+	_frame(Rect2(36, 620, 792, 116), GOLD)
+	for i in range(3):
+		var x := 50 + i * 264
+		var top: String = ["CAMPAIGN", "STARS EARNED", "PARTY LEVEL"][i]
+		var value: String = ["%d / %d" % [Progress.cleared_stages(),Progress.STAGES.size()], "%d / %d" % [Progress.total_stars(),Progress.STAGES.size()*3], "%.1f" % Progress.party_level()][i]
+		_center(top, Rect2(x, 636, 236, 28), 21, PALE)
+		_center(value, Rect2(x, 667, 236, 52), 38, GOLD)
+		if i < 2:
+			draw_line(Vector2(x + 250, 640), Vector2(x + 250, 715), Color("#786b55"), 2)
 	var home_stage := _home_stage()
 	var stage: Dictionary = Progress.STAGES[home_stage]
-	var stage_count := Progress.STAGES.size()
-	var cleared := Progress.cleared_stages()
-	var complete := cleared == stage_count
-
-	# The painted frame has an open window for the current destination.
-	World.draw_preview(self, Rect2(64, 711, 323, 134), stage["tint"], 360 + home_stage * 140, home_stage)
-	draw_texture(ART.Ui.CAMP_HOME, Vector2.ZERO)
-	CampParty.draw(self, Progress.party, 0.0 if Progress.reduce_motion else sin(clock * 2.0))
-	CampType.label(self, "CAMP", Rect2(136, 14, 126, 63), 38)
-	CampType.label(self, _number(Progress.coins), Rect2(491, 15, 133, 59), 34)
-	CampType.label(self, _number(Progress.gems), Rect2(715, 15, 110, 59), 34)
-
-	CampType.label(self, "CAMPAIGN", Rect2(111, 576, 172, 34), 24)
-	CampType.label(self, "STARS EARNED", Rect2(370, 576, 181, 34), 24)
-	CampType.label(self, "PARTY LEVEL", Rect2(647, 576, 159, 34), 24)
-	CampType.label(self, "%d / %d" % [cleared, stage_count], Rect2(61, 602, 231, 54), 45, CampType.GOLD)
-	CampType.label(self, "%d / %d" % [Progress.total_stars(), stage_count * 3], Rect2(315, 602, 235, 54), 45, CampType.GOLD)
-	CampType.label(self, "%.1f" % Progress.party_level(), Rect2(581, 602, 218, 54), 45, CampType.GOLD)
-
-	CampType.label(self, "CAMPAIGN COMPLETE" if complete else "NEXT DESTINATION", Rect2(444, 705, 249, 39), 25, CampType.GOLD)
-	CampType.label(self, stage["name"], Rect2(403, 741, 383, 58), 48, CampType.IVORY, HORIZONTAL_ALIGNMENT_LEFT)
-	CampType.label(self, "Chapter %d  •  Lv. %d" % [home_stage + 1, stage["level"]], Rect2(404, 795, 373, 42), 33, CampType.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	CampType.label(self, "REPLAY FINAL STAGE" if complete else "CONTINUE CAMPAIGN", Rect2(231, 862, 445, 87), 45)
-
-	CampType.label(self, "Choose a stage", Rect2(143, 992, 260, 45), 36, CampType.IVORY, HORIZONTAL_ALIGNMENT_LEFT)
-	CampType.label(self, "Explore %d stages" % stage_count, Rect2(143, 1036, 260, 40), 27, CampType.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
-	CampType.label(self, "Train your heroes", Rect2(548, 992, 271, 45), 36, CampType.IVORY, HORIZONTAL_ALIGNMENT_LEFT)
-	CampType.label(self, "Level up. Master your skills.", Rect2(548, 1036, 270, 40), 27, CampType.MUTED, HORIZONTAL_ALIGNMENT_LEFT, false)
-
-	CampType.label(self, "PRACTICE • NO REWARDS", Rect2(269, 1104, 326, 45), 27, CampType.GOLD)
-	CampType.label(self, "TRY FROSTFALL", Rect2(140, 1163, 253, 93), 33)
-	CampType.label(self, "STAGE 1 TRIAL", Rect2(565, 1163, 246, 93), 33)
-	for i in range(LABELS.size()):
-		var tab := _nav_rect(i)
-		CampType.label(self, LABELS[i], Rect2(tab.position.x + 6, 1423, tab.size.x - 12, 48), 34, CampType.GOLD if i == 0 else CampType.IVORY)
+	var campaign_complete := Progress.cleared_stages() == Progress.STAGES.size()
+	_frame(Rect2(36, 754, 792, 289), GOLD)
+	var preview := Rect2(65, 777, 273, 130)
+	World.draw_preview(self, preview, stage["tint"], 360 + home_stage * 140, home_stage)
+	draw_rect(preview, Color("#58667b"), false, 2)
+	_text("CAMPAIGN COMPLETE" if campaign_complete else "NEXT DESTINATION", Vector2(365, 807), 22, GOLD)
+	var title_size := 37
+	while title_size > 20 and ThemeDB.fallback_font.get_string_size(stage["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > 430:
+		title_size -= 1
+	_text(stage["name"], Vector2(365, 855), title_size, PALE)
+	_text("Chapter %d  •  Lv. %d" % [home_stage + 1, stage["level"]], Vector2(365, 895), 28, MUTED)
+	_button(CAMP_CONTINUE_RECT, "REPLAY FINAL STAGE  ›" if campaign_complete else "CONTINUE CAMPAIGN  ›", true, true, 34)
+	_frame(CAMP_STAGES_RECT, GOLD)
+	_nav_icon(1, Vector2(82, 1104), GOLD)
+	_text("Choose a stage", Vector2(125, 1115), 29, PALE)
+	_text("Explore %d stages" % Progress.STAGES.size(), Vector2(125, 1154), 23, MUTED)
+	_frame(CAMP_HEROES_RECT, GOLD)
+	_nav_icon(2, Vector2(482, 1104), GOLD)
+	_text("Train your heroes", Vector2(521, 1115), 28, PALE)
+	_text("Level up. Master your skills.", Vector2(470, 1154), 23, MUTED)
+	_rule(1225, "PRACTICE • NO REWARDS", 40, 784)
+	_button(_practice_rect(), "TRY FROSTFALL", true, true, 29)
+	_button(_trial_rect(), "STAGE 1 TRIAL", true, true, 29)
 
 
 func _stage_rect(id: int) -> Rect2:
@@ -614,7 +617,6 @@ func _draw_options() -> void:
 
 
 func _nav_rect(id: int) -> Rect2:
-	if screen == "home": return CAMP_NAV_RECTS[id]
 	return Rect2(17 + id * 210, 1416, 199, 102)
 
 

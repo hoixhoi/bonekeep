@@ -1,7 +1,6 @@
 extends RefCounted
 ## Generated from assets/catalog.json by tools/build_assets.py. Do not edit.
 const CAMP_CAST = preload("res://assets/characters/shared/camp_cast.png")
-const CAMP_HOME = preload("res://assets/ui/camp/home.png")
 const SKILLS = [
     preload("res://assets/ui/skills/power_slash.png"),
     preload("res://assets/ui/skills/shield_bash.png"),

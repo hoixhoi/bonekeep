@@ -12,10 +12,7 @@ At camp, choose **TRY FROSTFALL** to play **chapter 28, Frostfall Keep** with
 Dragoon, Rune Witch, Bard and Trapper at base stats. This isolated practice run
 gives no rewards or campaign progress. The Stage 1 trial remains available.
 
-The Camp courtyard shows your equipped party, campaign totals and next destination.
-Both trials sit under **Practice • No rewards**. [View the Camp screen](previews/v29/camp.png).
-
-In Campaign, the
+Camp groups both trials under **Practice • No rewards**. In Campaign, the
 underlined region tab shows which six chapters are on screen. In the party
 picker, the gold pointer marks the slot being edited and each equipped hero's
 card shows its slot number. [View the v29 menus](previews/v29/menus.png).
