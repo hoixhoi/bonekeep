@@ -82,9 +82,8 @@ func run() -> void:
 	menu.stage_page = 2
 	await capture("inferno_campaign", "all six new campaign cards and the third region tab")
 	menu.show_page("heroes")
-	menu.hero_page = 2
 	menu.selected_hero = 10
-	await capture("inferno_heroes", "four new hero cards and Priest training with both ability names")
+	await capture("inferno_heroes", "hero roster with Priest selected and both ability names")
 	for id in range(12,18):
 		await stage(id)
 		await capture("stage%02d_encounter" % (id+1), "authored new environment, new hero portraits and real first-wave roster")

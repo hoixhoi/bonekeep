@@ -110,12 +110,11 @@ func migration() -> void:
 
 func menus() -> void:
 	menu.show_page("heroes")
-	tap(menu, menu._region_tab_rect(3, true).get_center())
-	verify(menu.hero_page == 3 and menu.selected_hero == 12, "fourth training region opens by touch")
+	verify(menu._visible_heroes().slice(12, 16) == [12, 13, 14, 15], "the roster includes all four Sky training cards")
 	for i in range(4):
-		tap(menu, Vector2(110 + i * 207, 185))
+		tap(menu, menu._hero_card_rect(12 + i).get_center())
 		verify(menu.selected_hero == 12 + i, "Sky hero %d training card responds" % (12 + i))
-	tap(menu, Vector2(420, 1350))
+	tap(menu, menu.HERO_PARTY_RECT.get_center())
 	verify(menu.party_modal and menu.party_page == 1, "Sky training opens the second eight-hero picker page")
 	tap(menu, menu._roster_rect(15).get_center())
 	verify(p.party == [15,13,14,12], "last hero swaps from the bottom picker row without duplication")

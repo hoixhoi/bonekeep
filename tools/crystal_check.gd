@@ -47,10 +47,9 @@ func run() -> void:
 	menu.set_process(false)
 	await process_frame
 	menu.show_page("heroes")
-	tap(menu,menu._region_tab_rect(1,true).get_center())
-	tap(menu,Vector2(120,180))
+	tap(menu, menu._hero_card_rect(4).get_center())
 	verify(menu.selected_hero==4,"fifth hero has a selectable upgrade card")
-	tap(menu,Vector2(420,1350))
+	tap(menu, menu.HERO_PARTY_RECT.get_center())
 	verify(menu.party_modal,"party selection opens from Heroes")
 	tap(menu,menu._roster_rect(7).get_center())
 	verify(p.party[0]==7 and p.party.size()==4,"picker adds Gunner to the active four")

@@ -177,8 +177,8 @@ func hero_attack(hero: int, extra: int = 0) -> int:
 	return roundi(BASE_ATTACK[hero] * (1.0 + (hero_ranks[hero] + extra) * 0.09))
 
 
-func skill_power(skill: int) -> float:
-	return 1.0 + hero_ranks[skill / 2] * 0.05 + skill_ranks[skill] * 0.2
+func skill_power(skill: int, extra_rank: int = 0) -> float:
+	return 1.0 + hero_ranks[skill / 2] * 0.05 + (skill_ranks[skill] + extra_rank) * 0.2
 
 
 func hero_cost(hero: int) -> int:

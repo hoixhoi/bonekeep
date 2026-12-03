@@ -102,7 +102,6 @@ func run() -> void:
 	menu.stage_modal=true
 	await save_frame("frostfall_details")
 	menu.show_page("heroes")
-	menu.hero_page=4
 	menu.selected_hero=17
 	await save_frame("rune_witch_skills")
 	menu.party_modal=true

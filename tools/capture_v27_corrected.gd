@@ -111,7 +111,6 @@ func run() -> void:
 	menu.stage_modal = true
 	await capture("frostfall_details","Frostfall Keep now appends as chapter 28 after the complete v26 campaign")
 	menu.show_page("heroes")
-	menu.hero_page = 4
 	for index in range(WINTER_PARTY.size()):
 		menu.selected_hero = WINTER_PARTY[index]
 		await capture("training_"+WINTER_KINDS[index],"winter hero training with preserved skill names and appended hero ID")

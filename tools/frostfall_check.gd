@@ -83,10 +83,9 @@ func run() -> void:
 	await process_frame
 	menu.show_page("heroes")
 	for hero in range(20):
-		tap(menu,menu._region_tab_rect(hero/4,true).get_center())
-		tap(menu,Vector2(110+(hero%4)*207,185))
+		tap(menu, menu._hero_card_rect(hero).get_center())
 		verify(menu.selected_hero==hero,"hero training card is reachable %d" % hero)
-	tap(menu,Vector2(430,1350))
+	tap(menu, menu.HERO_PARTY_RECT.get_center())
 	tap(menu,menu._party_page_rect(2).get_center())
 	verify(menu.party_page==2,"third party page opens for winter heroes")
 	for hero in range(16,20):

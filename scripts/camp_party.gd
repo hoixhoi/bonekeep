@@ -1,5 +1,5 @@
 extends RefCounted
-## Equipped heroes standing on the Camp courtyard, in party order.
+## Draw the roster’s idle poses in the Camp courtyard and Heroes screen.
 
 const Battle = preload("res://scripts/battle.gd")
 const Fighter = preload("res://scripts/fighter.gd")
@@ -20,27 +20,32 @@ const INFERNO_SILHOUETTES := {
 
 static func draw(canvas: CanvasItem, party: Array[int], breath: float = 0.0) -> void:
 	for slot in range(party.size()):
-		var kind: String = Battle.HERO_KINDS[party[slot]]
-		var actor: Dictionary = Fighter.atlas[kind]
-		var sprite := Fighter.sprite(kind, actor.poses.idle[0])
-		var frame: Rect2 = sprite.region
-		var visible := Rect2(Vector2.ZERO, frame.size)
-		if actor.has("preview_bounds"):
-			var box: Array = actor.preview_bounds
-			visible = Rect2(box[0], box[1], box[2], box[3])
-			visible.position -= frame.position
-		elif INFERNO_SILHOUETTES.has(kind):
-			visible = INFERNO_SILHOUETTES[kind]
+		var box := Rect2(SLOT_CENTERS[slot] - MAX_WIDTH * 0.5, FLOOR_Y - MAX_HEIGHT, MAX_WIDTH, MAX_HEIGHT)
+		draw_hero(canvas, party[slot], box, true, breath if slot % 2 == 0 else -breath)
 
-		var factor := minf(MAX_WIDTH / visible.size.x, MAX_HEIGHT / visible.size.y)
-		var scale := Vector2(factor, factor * (1.0 + breath * (0.012 if slot % 2 == 0 else -0.012)))
-		var center_x: float = SLOT_CENTERS[slot]
-		var pivot: Vector2 = sprite.pivot
-		var feet_y := clampf(pivot.y, visible.position.y, visible.end.y)
-		var origin := (Vector2(center_x, FLOOR_Y) - Vector2(visible.get_center().x, feet_y) * scale).round()
+
+static func draw_hero(canvas: CanvasItem, hero: int, box: Rect2, in_camp: bool = false, breath: float = 0.0) -> void:
+	var kind: String = Battle.HERO_KINDS[hero]
+	var actor: Dictionary = Fighter.atlas[kind]
+	var sprite := Fighter.sprite(kind, actor.poses.idle[0])
+	var frame: Rect2 = sprite.region
+	var visible := Rect2(Vector2.ZERO, frame.size)
+	if actor.has("preview_bounds"):
+		var bounds: Array = actor.preview_bounds
+		visible = Rect2(bounds[0], bounds[1], bounds[2], bounds[3])
+		visible.position -= frame.position
+	elif INFERNO_SILHOUETTES.has(kind):
+		visible = INFERNO_SILHOUETTES[kind]
+
+	var factor := minf(box.size.x / visible.size.x, box.size.y / visible.size.y)
+	var scale := Vector2(factor, factor * (1.0 + breath * 0.012))
+	var pivot: Vector2 = sprite.pivot
+	var feet_y := clampf(pivot.y, visible.position.y, visible.end.y) if in_camp else visible.end.y
+	var origin := (Vector2(box.get_center().x, box.end.y) - Vector2(visible.get_center().x, feet_y) * scale).round()
+	if in_camp:
 		var shadow_x := origin.x + pivot.x * factor
-		canvas.draw_set_transform(Vector2(shadow_x, FLOOR_Y - 1.0), 0.0, Vector2(1.0, 0.13))
+		canvas.draw_set_transform(Vector2(shadow_x, box.end.y - 1.0), 0.0, Vector2(1.0, 0.13))
 		canvas.draw_circle(Vector2.ZERO, 48.0, Color("#11112f56"))
 		canvas.draw_circle(Vector2.ZERO, 36.0, Color("#11112f6b"))
 		canvas.draw_set_transform(Vector2.ZERO)
-		canvas.draw_texture_rect_region(sprite.texture, Rect2(origin, frame.size * scale), frame)
+	canvas.draw_texture_rect_region(sprite.texture, Rect2(origin, frame.size * scale), frame)

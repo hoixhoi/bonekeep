@@ -17,9 +17,11 @@ underlined region tab shows which six chapters are on screen. In the party
 picker, the gold pointer marks the slot being edited and each equipped hero's
 card shows its slot number. [View the v29 menus](previews/v29/menus.png).
 
-For campaign play, use **Heroes → Choose your party** to assign any four of the
-twenty heroes. Training and campaign navigation expose five regions; the party
-picker spans three pages. New heroes can join earlier unlocked stages.
+The **Heroes** screen shows all 20 heroes. Filter by role or sort by level or
+name, then select a hero to preview their next level. Tap a skill to see its
+effect and gem cost before upgrading. Numbered badges show the four equipped
+party slots. Use **Choose your party** to change the lineup for any unlocked
+stage. [View the Heroes screen](previews/v29/heroes.png).
 
 | Region | Stages | Heroes added |
 |---|---|---|
