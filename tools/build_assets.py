@@ -165,6 +165,7 @@ def validate(catalog):
     for theme, images in catalog['environments'].items():
         for value in images.values(): path(value)
     for value in catalog.get('effects', {}).values(): path(value)
+    path(catalog['ui']['camp_courtyard'])
     for item in catalog.get('environment_crops', []):
         if hashlib.sha256(path(item['source']).read_bytes()).hexdigest() != item['sha256']:
             raise ValueError('Environment source differs from recorded artwork: ' + item['source'])
@@ -189,6 +190,7 @@ def generated_text(catalog):
     skills = sorted(ui['skills'],key=lambda a:a['id'])
     aliases = {s['name']:s['id'] for s in skills}
     ui_text = header + 'const CAMP_CAST = preload("res://'+ui['portraits']['warrior']['source']+'")\n'
+    ui_text += 'const CAMP_COURTYARD = preload("res://'+ui['camp_courtyard']+'")\n'
     ui_text += 'const SKILLS = [\n'+',\n'.join(f'    preload("res://{a["path"]}")' for a in skills)+'\n]\n'
     ui_text += 'const PORTRAITS = '+gd_dict_preloads({k:v['path'] for k,v in ui['portraits'].items()})+'\n'
     ui_text += 'const EFFECTS = '+gd_dict_preloads(catalog.get('effects', {}))+'\n'

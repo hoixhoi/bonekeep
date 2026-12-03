@@ -1,6 +1,7 @@
 extends Node2D
 ## Portrait camp, campaign, hero training, and preferences.
 const ART = preload("res://scripts/battle.gd")
+const CampParty = preload("res://scripts/camp_party.gd")
 const Fighter = preload("res://scripts/fighter.gd")
 const ROAD = preload("res://scripts/road_stage.gd")
 const World = preload("res://scripts/parallax_world.gd")
@@ -362,15 +363,10 @@ func _draw_header() -> void:
 
 
 func _draw_home() -> void:
+	draw_texture(ART.Ui.CAMP_COURTYARD, Vector2(0, 105))
 	_center("SMALL HEROES", Rect2(30, 118, 804, 95), 70, GOLD, 4)
 	_rule(237, "MAKE A BRIGHTER TOMORROW", 62, 740)
-	var bob := sin(clock * 2) * 3 if not Progress.reduce_motion else 0.0
-	for slot in range(4):
-		var i: int = Progress.party[slot]
-		var foot: Vector2 = [Vector2(157, 598), Vector2(341, 574), Vector2(531, 575), Vector2(711, 597)][slot]
-		foot.y += bob * (1 if slot % 2 == 0 else -1)
-		_shadow(foot, 77)
-		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[i]), foot, 246, 201, true)
+	CampParty.draw(self, Progress.party, 0.0 if Progress.reduce_motion else sin(clock * 2))
 	_frame(Rect2(36, 620, 792, 116), GOLD)
 	for i in range(3):
 		var x := 50 + i * 264
