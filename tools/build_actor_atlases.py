@@ -96,8 +96,13 @@ def run():
             correction=repairs.get(kind,{}).get(str(index),{})
             path=ROOT/correction.get('path',original['sheet'])
             poses.append(extract(path,correction.get('crop',box),correction.get('pivot',pivot),correction.get('scale',1.0)))
-        for item in extra['frames']:
-            poses.append(extract(ROOT/item.get('path',extra['path']),item['crop'],item['pivot'],extra['scale']))
+        for index, item in enumerate(extra['frames'], start=len(original['frames'])):
+            correction = repairs.get(kind, {}).get(str(index))
+            if correction:
+                poses.append(extract(ROOT/correction['path'], correction['crop'],
+                                     correction['pivot'], correction.get('scale', 1.0)))
+            else:
+                poses.append(extract(ROOT/item.get('path',extra['path']),item['crop'],item['pivot'],extra['scale']))
         if original['layout']=='legacy10':
             actor['poses'].update(idle=[0,10],recovery=11,cast_windup=12,cast_impact=13,
                                   falling=14,special_windup=15,special_impact=16,guard=17)
@@ -133,10 +138,12 @@ def run():
                              'generated_sheet':extra['path'],'generated_sha256':digest(ROOT/extra['path']),
                              'extension':copy.deepcopy(extra),'corrections':copy.deepcopy(repairs.get(kind,{}))}
         actor['source']=dict(original['source'],path=relative,sha256=digest(target))
-        if 'preview_bounds' in actor:
+        idle = original['poses']['idle'][0]
+        if repairs.get(kind, {}).get(str(idle), {}).get('preview_full_frame'):
+            actor['preview_bounds'] = actor['frames'][idle].copy()
+        elif 'preview_bounds' in actor:
             # Preserve the reviewed idle silhouette relative to its anchor when
             # the packer trims transparent margins and moves the pose.
-            idle = original['poses']['idle'][0]
             x, y, width, height = original['preview_bounds']
             source_x, source_y = original['frames'][idle][:2]
             packed_x, packed_y = actor['frames'][idle][:2]

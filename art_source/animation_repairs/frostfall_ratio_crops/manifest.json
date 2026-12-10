@@ -1,0 +1,967 @@
+{
+  "generator": "OpenAI image generation",
+  "sources": {
+    "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png": {
+      "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+    },
+    "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png": {
+      "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+    },
+    "art_source/animation_repairs/frostfall_ratio_crops/bard.png": {
+      "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+    },
+    "art_source/animation_repairs/frostfall_ratio_crops/trapper.png": {
+      "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+    }
+  },
+  "corrections": {
+    "dragoon": {
+      "0": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          44,
+          8,
+          168,
+          182
+        ],
+        "pivot": [
+          99,
+          180
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          301,
+          9,
+          168,
+          180
+        ],
+        "pivot": [
+          99,
+          178
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          557,
+          8,
+          170,
+          182
+        ],
+        "pivot": [
+          80,
+          181
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          818,
+          8,
+          162,
+          182
+        ],
+        "pivot": [
+          75,
+          181
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          1076,
+          9,
+          161,
+          181
+        ],
+        "pivot": [
+          77,
+          181
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          1336,
+          8,
+          155,
+          183
+        ],
+        "pivot": [
+          67,
+          182
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          48,
+          214,
+          160,
+          169
+        ],
+        "pivot": [
+          78,
+          168
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          273,
+          215,
+          225,
+          166
+        ],
+        "pivot": [
+          67,
+          166
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          559,
+          214,
+          167,
+          169
+        ],
+        "pivot": [
+          60,
+          169
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          817,
+          208,
+          165,
+          181
+        ],
+        "pivot": [
+          69,
+          179
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          1053,
+          213,
+          206,
+          170
+        ],
+        "pivot": [
+          71,
+          169
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          1330,
+          212,
+          167,
+          173
+        ],
+        "pivot": [
+          87,
+          172
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          37,
+          422,
+          182,
+          151
+        ],
+        "pivot": [
+          79,
+          176
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          279,
+          452,
+          213,
+          91
+        ],
+        "pivot": [
+          108,
+          89
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          562,
+          409,
+          160,
+          176
+        ],
+        "pivot": [
+          79,
+          176
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          813,
+          406,
+          172,
+          183
+        ],
+        "pivot": [
+          79,
+          182
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          1036,
+          419,
+          241,
+          156
+        ],
+        "pivot": [
+          85,
+          156
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+        "crop": [
+          1314,
+          422,
+          199,
+          151
+        ],
+        "pivot": [
+          68,
+          151
+        ]
+      }
+    },
+    "rune_witch": {
+      "0": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          43,
+          9,
+          201,
+          240
+        ],
+        "pivot": [
+          117,
+          238
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          330,
+          10,
+          201,
+          238
+        ],
+        "pivot": [
+          117,
+          236
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          623,
+          8,
+          188,
+          241
+        ],
+        "pivot": [
+          90,
+          240
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          913,
+          9,
+          182,
+          239
+        ],
+        "pivot": [
+          93,
+          238
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          1201,
+          9,
+          180,
+          240
+        ],
+        "pivot": [
+          98,
+          238
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          1490,
+          9,
+          177,
+          240
+        ],
+        "pivot": [
+          90,
+          239
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          56,
+          267,
+          174,
+          239
+        ],
+        "pivot": [
+          95,
+          238
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          303,
+          270,
+          255,
+          234
+        ],
+        "pivot": [
+          97,
+          233
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          624,
+          269,
+          187,
+          236
+        ],
+        "pivot": [
+          93,
+          234
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          896,
+          267,
+          217,
+          240
+        ],
+        "pivot": [
+          98,
+          239
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          1178,
+          269,
+          227,
+          236
+        ],
+        "pivot": [
+          105,
+          234
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          1473,
+          272,
+          211,
+          230
+        ],
+        "pivot": [
+          119,
+          228
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          20,
+          539,
+          246,
+          211
+        ],
+        "pivot": [
+          125,
+          230
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          300,
+          573,
+          260,
+          143
+        ],
+        "pivot": [
+          134,
+          143
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          615,
+          526,
+          205,
+          238
+        ],
+        "pivot": [
+          98,
+          236
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          911,
+          527,
+          186,
+          236
+        ],
+        "pivot": [
+          98,
+          235
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          1156,
+          524,
+          271,
+          242
+        ],
+        "pivot": [
+          142,
+          240
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+        "crop": [
+          1466,
+          541,
+          225,
+          208
+        ],
+        "pivot": [
+          117,
+          206
+        ]
+      }
+    },
+    "bard": {
+      "0": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          32,
+          9,
+          199,
+          228
+        ],
+        "pivot": [
+          117,
+          226
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          296,
+          10,
+          199,
+          226
+        ],
+        "pivot": [
+          117,
+          224
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          566,
+          8,
+          187,
+          229
+        ],
+        "pivot": [
+          87,
+          227
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          835,
+          8,
+          177,
+          229
+        ],
+        "pivot": [
+          83,
+          227
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          1095,
+          10,
+          186,
+          226
+        ],
+        "pivot": [
+          88,
+          225
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          1361,
+          10,
+          181,
+          226
+        ],
+        "pivot": [
+          92,
+          225
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          35,
+          257,
+          193,
+          224
+        ],
+        "pivot": [
+          94,
+          223
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          290,
+          257,
+          212,
+          223
+        ],
+        "pivot": [
+          97,
+          222
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          564,
+          257,
+          191,
+          224
+        ],
+        "pivot": [
+          98,
+          223
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          827,
+          254,
+          193,
+          230
+        ],
+        "pivot": [
+          97,
+          229
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          1079,
+          255,
+          218,
+          227
+        ],
+        "pivot": [
+          96,
+          225
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          1349,
+          258,
+          205,
+          221
+        ],
+        "pivot": [
+          115,
+          219
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          25,
+          506,
+          214,
+          218
+        ],
+        "pivot": [
+          104,
+          223
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          272,
+          551,
+          248,
+          127
+        ],
+        "pivot": [
+          128,
+          126
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          559,
+          500,
+          201,
+          229
+        ],
+        "pivot": [
+          100,
+          228
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          823,
+          504,
+          201,
+          222
+        ],
+        "pivot": [
+          107,
+          221
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          1067,
+          501,
+          242,
+          228
+        ],
+        "pivot": [
+          111,
+          227
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+        "crop": [
+          1351,
+          521,
+          201,
+          188
+        ],
+        "pivot": [
+          106,
+          186
+        ]
+      }
+    },
+    "trapper": {
+      "0": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          14,
+          8,
+          195,
+          192
+        ],
+        "pivot": [
+          100,
+          190
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          238,
+          9,
+          195,
+          190
+        ],
+        "pivot": [
+          100,
+          188
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          470,
+          8,
+          180,
+          192
+        ],
+        "pivot": [
+          88,
+          191
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          696,
+          8,
+          175,
+          192
+        ],
+        "pivot": [
+          87,
+          191
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          920,
+          8,
+          176,
+          192
+        ],
+        "pivot": [
+          85,
+          191
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          1147,
+          9,
+          169,
+          190
+        ],
+        "pivot": [
+          84,
+          189
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          26,
+          218,
+          172,
+          188
+        ],
+        "pivot": [
+          92,
+          187
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          232,
+          220,
+          207,
+          184
+        ],
+        "pivot": [
+          87,
+          184
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          475,
+          219,
+          169,
+          185
+        ],
+        "pivot": [
+          92,
+          184
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          699,
+          216,
+          170,
+          191
+        ],
+        "pivot": [
+          82,
+          189
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          912,
+          217,
+          192,
+          189
+        ],
+        "pivot": [
+          98,
+          187
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          1147,
+          222,
+          169,
+          180
+        ],
+        "pivot": [
+          86,
+          179
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          17,
+          436,
+          190,
+          167
+        ],
+        "pivot": [
+          98,
+          180
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          232,
+          467,
+          208,
+          105
+        ],
+        "pivot": [
+          105,
+          103
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          477,
+          425,
+          165,
+          190
+        ],
+        "pivot": [
+          88,
+          189
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          698,
+          429,
+          171,
+          181
+        ],
+        "pivot": [
+          90,
+          180
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          907,
+          430,
+          202,
+          179
+        ],
+        "pivot": [
+          92,
+          178
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+        "crop": [
+          1139,
+          436,
+          186,
+          167
+        ],
+        "pivot": [
+          98,
+          166
+        ]
+      }
+    }
+  }
+}

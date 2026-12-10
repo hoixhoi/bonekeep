@@ -30155,186 +30155,186 @@ const DATA = {
     "layout": "actions18",
     "frames": [
       [
-        48,
+        44,
         8,
-        315,
-        326
+        168,
+        182
       ],
       [
-        454,
-        23,
-        325,
-        295
+        301,
+        9,
+        168,
+        180
       ],
       [
-        875,
-        16,
-        305,
-        310
+        557,
+        8,
+        170,
+        182
       ],
       [
-        1295,
-        22,
-        287,
-        297
+        818,
+        8,
+        162,
+        182
       ],
       [
-        1705,
-        29,
-        288,
-        284
+        1076,
+        9,
+        161,
+        181
       ],
       [
-        2101,
-        26,
-        318,
-        289
-      ],
-      [
-        53,
-        364,
-        305,
-        297
-      ],
-      [
-        469,
-        368,
-        295,
-        290
-      ],
-      [
-        880,
-        356,
-        294,
-        313
-      ],
-      [
-        1276,
-        355,
-        325,
-        315
-      ],
-      [
-        1697,
-        354,
-        305,
-        318
-      ],
-      [
-        2112,
-        361,
-        297,
-        303
+        1336,
+        8,
+        155,
+        183
       ],
       [
         48,
-        711,
-        315,
-        287
+        214,
+        160,
+        169
       ],
       [
-        454,
-        712,
-        325,
-        285
+        273,
+        215,
+        225,
+        166
       ],
       [
-        875,
-        712,
-        305,
-        285
+        559,
+        214,
+        167,
+        169
       ],
       [
-        1300,
-        722,
-        277,
-        265
+        817,
+        208,
+        165,
+        181
       ],
       [
-        1652,
-        748,
-        395,
-        213
+        1053,
+        213,
+        206,
+        170
       ],
       [
-        2136,
-        734,
-        248,
-        241
+        1330,
+        212,
+        167,
+        173
+      ],
+      [
+        37,
+        422,
+        182,
+        151
+      ],
+      [
+        279,
+        452,
+        213,
+        91
+      ],
+      [
+        562,
+        409,
+        160,
+        176
+      ],
+      [
+        813,
+        406,
+        172,
+        183
+      ],
+      [
+        1036,
+        419,
+        241,
+        156
+      ],
+      [
+        1314,
+        422,
+        199,
+        151
       ]
     ],
     "pivots": [
       [
-        179,
-        289
+        99,
+        180
       ],
       [
-        177,
-        274
+        99,
+        178
       ],
       [
-        149,
-        273
+        80,
+        181
       ],
       [
-        155,
-        260
+        75,
+        181
       ],
       [
-        144,
-        244
+        77,
+        181
       ],
       [
-        184,
-        253
+        67,
+        182
       ],
       [
-        162,
-        253
+        78,
+        168
       ],
       [
-        131,
-        246
+        67,
+        166
       ],
       [
-        160,
-        277
+        60,
+        169
       ],
       [
-        182,
-        275
+        69,
+        179
       ],
       [
-        158,
-        278
+        71,
+        169
       ],
       [
-        180,
-        273
+        87,
+        172
       ],
       [
-        175,
-        253
+        79,
+        176
       ],
       [
-        178,
-        253
+        108,
+        89
       ],
       [
-        146,
-        256
+        79,
+        176
       ],
       [
-        159,
-        254
+        79,
+        182
       ],
       [
-        148.5859375,
-        185.5546875
+        85,
+        156
       ],
       [
-        147.875,
-        238.1640625
+        68,
+        151
       ]
     ],
     "base_height": 182,
@@ -30366,122 +30366,122 @@ const DATA = {
     "source": {
       "release": "v27-refinement",
       "path": "assets/characters/heroes/actions/dragoon.png",
-      "sha256": "54a45c6a569704f15c7755898a8feb2e8052651c7c57f12e02009db068c51782"
+      "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
     },
     "preview_bounds": [
-      100,
-      65,
-      212,
-      241
+      44,
+      8,
+      168,
+      182
     ],
     "frame_cells": [
       [
         0,
         0,
-        411,
-        342
+        257,
+        199
       ],
       [
-        411,
+        257,
         0,
-        411,
-        342
+        257,
+        199
       ],
       [
-        822,
+        514,
         0,
-        411,
-        342
+        257,
+        199
       ],
       [
-        1233,
+        771,
         0,
-        411,
-        342
+        257,
+        199
       ],
       [
-        1644,
+        1028,
         0,
-        411,
-        342
+        257,
+        199
       ],
       [
-        2055,
+        1285,
         0,
-        411,
-        342
-      ],
-      [
-        0,
-        342,
-        411,
-        342
-      ],
-      [
-        411,
-        342,
-        411,
-        342
-      ],
-      [
-        822,
-        342,
-        411,
-        342
-      ],
-      [
-        1233,
-        342,
-        411,
-        342
-      ],
-      [
-        1644,
-        342,
-        411,
-        342
-      ],
-      [
-        2055,
-        342,
-        411,
-        342
+        257,
+        199
       ],
       [
         0,
-        684,
-        411,
-        342
+        199,
+        257,
+        199
       ],
       [
-        411,
-        684,
-        411,
-        342
+        257,
+        199,
+        257,
+        199
       ],
       [
-        822,
-        684,
-        411,
-        342
+        514,
+        199,
+        257,
+        199
       ],
       [
-        1233,
-        684,
-        411,
-        342
+        771,
+        199,
+        257,
+        199
       ],
       [
-        1644,
-        684,
-        411,
-        342
+        1028,
+        199,
+        257,
+        199
       ],
       [
-        2055,
-        684,
-        411,
-        342
+        1285,
+        199,
+        257,
+        199
+      ],
+      [
+        0,
+        398,
+        257,
+        199
+      ],
+      [
+        257,
+        398,
+        257,
+        199
+      ],
+      [
+        514,
+        398,
+        257,
+        199
+      ],
+      [
+        771,
+        398,
+        257,
+        199
+      ],
+      [
+        1028,
+        398,
+        257,
+        199
+      ],
+      [
+        1285,
+        398,
+        257,
+        199
       ]
     ],
     "visibility_reference": {
@@ -30788,7 +30788,261 @@ const DATA = {
         "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
         "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
       },
-      "corrections": {}
+      "corrections": {
+        "0": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            44,
+            8,
+            168,
+            182
+          ],
+          "pivot": [
+            99,
+            180
+          ],
+          "preview_full_frame": true,
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "1": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            301,
+            9,
+            168,
+            180
+          ],
+          "pivot": [
+            99,
+            178
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "2": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            557,
+            8,
+            170,
+            182
+          ],
+          "pivot": [
+            80,
+            181
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "3": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            818,
+            8,
+            162,
+            182
+          ],
+          "pivot": [
+            75,
+            181
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "4": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            1076,
+            9,
+            161,
+            181
+          ],
+          "pivot": [
+            77,
+            181
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "5": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            1336,
+            8,
+            155,
+            183
+          ],
+          "pivot": [
+            67,
+            182
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            48,
+            214,
+            160,
+            169
+          ],
+          "pivot": [
+            78,
+            168
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            273,
+            215,
+            225,
+            166
+          ],
+          "pivot": [
+            67,
+            166
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            559,
+            214,
+            167,
+            169
+          ],
+          "pivot": [
+            60,
+            169
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            817,
+            208,
+            165,
+            181
+          ],
+          "pivot": [
+            69,
+            179
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "10": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            1053,
+            213,
+            206,
+            170
+          ],
+          "pivot": [
+            71,
+            169
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "11": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            1330,
+            212,
+            167,
+            173
+          ],
+          "pivot": [
+            87,
+            172
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            37,
+            422,
+            182,
+            151
+          ],
+          "pivot": [
+            79,
+            176
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            279,
+            452,
+            213,
+            91
+          ],
+          "pivot": [
+            108,
+            89
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            562,
+            409,
+            160,
+            176
+          ],
+          "pivot": [
+            79,
+            176
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            813,
+            406,
+            172,
+            183
+          ],
+          "pivot": [
+            79,
+            182
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "16": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            1036,
+            419,
+            241,
+            156
+          ],
+          "pivot": [
+            85,
+            156
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        },
+        "17": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/dragoon.png",
+          "crop": [
+            1314,
+            422,
+            199,
+            151
+          ],
+          "pivot": [
+            68,
+            151
+          ],
+          "sha256": "9b49af8cfa0526cf5d7fd3bec5c4ca552636ba014cda8749e9aeabe434371e03"
+        }
+      }
     }
   },
   "rune_witch": {
@@ -30796,186 +31050,186 @@ const DATA = {
     "layout": "actions18",
     "frames": [
       [
-        82,
-        26,
-        285,
-        271
+        43,
+        9,
+        201,
+        240
       ],
       [
-        526,
-        31,
-        298,
-        261
+        330,
+        10,
+        201,
+        238
       ],
       [
-        996,
-        19,
-        258,
-        284
-      ],
-      [
-        1453,
+        623,
         8,
-        243,
-        307
+        188,
+        241
       ],
       [
-        1888,
-        33,
-        273,
-        257
+        913,
+        9,
+        182,
+        239
       ],
       [
-        2350,
-        32,
-        249,
-        259
+        1201,
+        9,
+        180,
+        240
       ],
       [
-        91,
-        339,
+        1490,
+        9,
+        177,
+        240
+      ],
+      [
+        56,
         267,
-        290
+        174,
+        239
       ],
       [
-        542,
-        349,
-        265,
-        270
+        303,
+        270,
+        255,
+        234
       ],
       [
-        998,
-        347,
-        253,
-        275
+        624,
+        269,
+        187,
+        236
       ],
       [
-        1428,
-        345,
-        294,
-        279
+        896,
+        267,
+        217,
+        240
       ],
       [
-        1866,
-        360,
-        317,
-        248
+        1178,
+        269,
+        227,
+        236
       ],
       [
-        2344,
-        356,
-        261,
-        256
+        1473,
+        272,
+        211,
+        230
       ],
       [
-        110,
-        712,
-        230,
-        190
+        20,
+        539,
+        246,
+        211
       ],
       [
+        300,
+        573,
+        260,
+        143
+      ],
+      [
+        615,
+        526,
+        205,
+        238
+      ],
+      [
+        911,
         527,
-        707,
-        295,
-        200
+        186,
+        236
       ],
       [
-        982,
-        685,
-        286,
-        245
+        1156,
+        524,
+        271,
+        242
       ],
       [
-        1454,
-        709,
-        242,
-        197
-      ],
-      [
-        1808,
-        683,
-        434,
-        249
-      ],
-      [
-        2345,
-        683,
-        259,
-        249
+        1466,
+        541,
+        225,
+        208
       ]
     ],
     "pivots": [
       [
-        150,
-        259
-      ],
-      [
-        154,
-        245
-      ],
-      [
-        178,
-        246
-      ],
-      [
-        157,
-        293
-      ],
-      [
-        170,
+        117,
         238
       ],
       [
-        161,
-        249
+        117,
+        236
       ],
       [
-        144,
-        262
+        90,
+        240
       ],
       [
-        181,
-        260
+        93,
+        238
       ],
       [
-        144,
-        269
+        98,
+        238
       ],
       [
-        162,
-        273
+        90,
+        239
       ],
       [
-        157,
-        242
+        95,
+        238
       ],
       [
-        185,
-        249
+        97,
+        233
       ],
       [
-        134,
-        182
+        93,
+        234
       ],
       [
-        149,
-        191
+        98,
+        239
+      ],
+      [
+        105,
+        234
+      ],
+      [
+        119,
+        228
       ],
       [
         125,
+        230
+      ],
+      [
+        134,
+        143
+      ],
+      [
+        98,
+        236
+      ],
+      [
+        98,
         235
       ],
       [
-        156,
-        186
+        142,
+        240
       ],
       [
-        191.2258064516129,
-        242.32258064516128
-      ],
-      [
-        147.09677419354838,
-        243.09677419354838
+        117,
+        206
       ]
     ],
     "base_height": 240,
@@ -31007,122 +31261,122 @@ const DATA = {
     "source": {
       "release": "v27-refinement",
       "path": "assets/characters/heroes/actions/rune_witch.png",
-      "sha256": "3b28111939349ba6e7830e5820d70b46bdb875cba06039e816b50ce3d9193e3b"
+      "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
     },
     "preview_bounds": [
-      87,
-      35,
-      244,
-      259
+      43,
+      9,
+      201,
+      240
     ],
     "frame_cells": [
       [
         0,
         0,
-        450,
-        323
+        287,
+        258
       ],
       [
-        450,
+        287,
         0,
-        450,
-        323
+        287,
+        258
       ],
       [
-        900,
+        574,
         0,
-        450,
-        323
+        287,
+        258
       ],
       [
-        1350,
+        861,
         0,
-        450,
-        323
+        287,
+        258
       ],
       [
-        1800,
+        1148,
         0,
-        450,
-        323
+        287,
+        258
       ],
       [
-        2250,
+        1435,
         0,
-        450,
-        323
-      ],
-      [
-        0,
-        323,
-        450,
-        323
-      ],
-      [
-        450,
-        323,
-        450,
-        323
-      ],
-      [
-        900,
-        323,
-        450,
-        323
-      ],
-      [
-        1350,
-        323,
-        450,
-        323
-      ],
-      [
-        1800,
-        323,
-        450,
-        323
-      ],
-      [
-        2250,
-        323,
-        450,
-        323
+        287,
+        258
       ],
       [
         0,
-        646,
-        450,
-        323
+        258,
+        287,
+        258
       ],
       [
-        450,
-        646,
-        450,
-        323
+        287,
+        258,
+        287,
+        258
       ],
       [
-        900,
-        646,
-        450,
-        323
+        574,
+        258,
+        287,
+        258
       ],
       [
-        1350,
-        646,
-        450,
-        323
+        861,
+        258,
+        287,
+        258
       ],
       [
-        1800,
-        646,
-        450,
-        323
+        1148,
+        258,
+        287,
+        258
       ],
       [
-        2250,
-        646,
-        450,
-        323
+        1435,
+        258,
+        287,
+        258
+      ],
+      [
+        0,
+        516,
+        287,
+        258
+      ],
+      [
+        287,
+        516,
+        287,
+        258
+      ],
+      [
+        574,
+        516,
+        287,
+        258
+      ],
+      [
+        861,
+        516,
+        287,
+        258
+      ],
+      [
+        1148,
+        516,
+        287,
+        258
+      ],
+      [
+        1435,
+        516,
+        287,
+        258
       ]
     ],
     "visibility_reference": {
@@ -31429,7 +31683,261 @@ const DATA = {
         "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
         "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
       },
-      "corrections": {}
+      "corrections": {
+        "0": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            43,
+            9,
+            201,
+            240
+          ],
+          "pivot": [
+            117,
+            238
+          ],
+          "preview_full_frame": true,
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "1": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            330,
+            10,
+            201,
+            238
+          ],
+          "pivot": [
+            117,
+            236
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "2": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            623,
+            8,
+            188,
+            241
+          ],
+          "pivot": [
+            90,
+            240
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "3": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            913,
+            9,
+            182,
+            239
+          ],
+          "pivot": [
+            93,
+            238
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "4": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            1201,
+            9,
+            180,
+            240
+          ],
+          "pivot": [
+            98,
+            238
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "5": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            1490,
+            9,
+            177,
+            240
+          ],
+          "pivot": [
+            90,
+            239
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            56,
+            267,
+            174,
+            239
+          ],
+          "pivot": [
+            95,
+            238
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            303,
+            270,
+            255,
+            234
+          ],
+          "pivot": [
+            97,
+            233
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            624,
+            269,
+            187,
+            236
+          ],
+          "pivot": [
+            93,
+            234
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            896,
+            267,
+            217,
+            240
+          ],
+          "pivot": [
+            98,
+            239
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "10": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            1178,
+            269,
+            227,
+            236
+          ],
+          "pivot": [
+            105,
+            234
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "11": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            1473,
+            272,
+            211,
+            230
+          ],
+          "pivot": [
+            119,
+            228
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            20,
+            539,
+            246,
+            211
+          ],
+          "pivot": [
+            125,
+            230
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            300,
+            573,
+            260,
+            143
+          ],
+          "pivot": [
+            134,
+            143
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            615,
+            526,
+            205,
+            238
+          ],
+          "pivot": [
+            98,
+            236
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            911,
+            527,
+            186,
+            236
+          ],
+          "pivot": [
+            98,
+            235
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "16": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            1156,
+            524,
+            271,
+            242
+          ],
+          "pivot": [
+            142,
+            240
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        },
+        "17": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/rune_witch.png",
+          "crop": [
+            1466,
+            541,
+            225,
+            208
+          ],
+          "pivot": [
+            117,
+            206
+          ],
+          "sha256": "c7306bd01f40c9058d45e041369955cdb04ba7dac72b8bd56c6c31a0baa9cc2f"
+        }
+      }
     }
   },
   "bard": {
@@ -31437,186 +31945,186 @@ const DATA = {
     "layout": "actions18",
     "frames": [
       [
-        48,
-        16,
-        320,
-        288
+        32,
+        9,
+        199,
+        228
       ],
       [
-        465,
-        11,
-        320,
-        299
+        296,
+        10,
+        199,
+        226
       ],
       [
-        882,
-        34,
-        320,
-        253
+        566,
+        8,
+        187,
+        229
       ],
       [
-        1335,
-        26,
-        249,
-        268
+        835,
+        8,
+        177,
+        229
       ],
       [
-        1716,
-        13,
-        320,
-        294
+        1095,
+        10,
+        186,
+        226
       ],
       [
-        2134,
+        1361,
+        10,
+        181,
+        226
+      ],
+      [
+        35,
+        257,
+        193,
+        224
+      ],
+      [
+        290,
+        257,
+        212,
+        223
+      ],
+      [
+        564,
+        257,
+        191,
+        224
+      ],
+      [
+        827,
+        254,
+        193,
+        230
+      ],
+      [
+        1079,
+        255,
+        218,
+        227
+      ],
+      [
+        1349,
+        258,
+        205,
+        221
+      ],
+      [
         25,
-        319,
-        271
+        506,
+        214,
+        218
       ],
       [
-        49,
-        341,
-        319,
-        280
+        272,
+        551,
+        248,
+        127
       ],
       [
-        486,
-        334,
-        278,
-        294
+        559,
+        500,
+        201,
+        229
       ],
       [
-        909,
-        341,
-        267,
-        280
+        823,
+        504,
+        201,
+        222
       ],
       [
-        1305,
-        341,
-        309,
-        280
+        1067,
+        501,
+        242,
+        228
       ],
       [
-        1719,
-        339,
-        315,
-        285
-      ],
-      [
-        2161,
-        342,
-        264,
-        278
-      ],
-      [
-        63,
-        667,
-        291,
-        271
-      ],
-      [
-        475,
-        670,
-        301,
-        265
-      ],
-      [
-        885,
-        663,
-        315,
-        278
-      ],
-      [
-        1328,
-        650,
-        262,
-        305
-      ],
-      [
-        1676,
-        685,
-        401,
-        235
-      ],
-      [
-        2172,
-        685,
-        243,
-        235
+        1351,
+        521,
+        201,
+        188
       ]
     ],
     "pivots": [
       [
-        194,
-        249
+        117,
+        226
       ],
       [
-        188,
-        283
+        117,
+        224
       ],
       [
-        184,
-        245
+        87,
+        227
       ],
       [
-        176,
-        230
+        83,
+        227
       ],
       [
-        210,
-        267
+        88,
+        225
       ],
       [
-        203,
-        243
+        92,
+        225
       ],
       [
-        162,
-        253
+        94,
+        223
       ],
       [
-        154,
-        267
+        97,
+        222
       ],
       [
-        166,
-        271
+        98,
+        223
       ],
       [
-        186,
-        271
+        97,
+        229
       ],
       [
-        167,
-        267
+        96,
+        225
       ],
       [
-        165,
-        271
+        115,
+        219
       ],
       [
-        200,
-        261
+        104,
+        223
       ],
       [
-        151,
-        253
+        128,
+        126
       ],
       [
-        166,
-        261
+        100,
+        228
       ],
       [
-        160,
-        250
+        107,
+        221
       ],
       [
-        206.14696485623003,
-        233.09904153354634
+        111,
+        227
       ],
       [
-        138.40255591054313,
-        230.91373801916933
+        106,
+        186
       ]
     ],
     "base_height": 228,
@@ -31648,122 +32156,122 @@ const DATA = {
     "source": {
       "release": "v27-refinement",
       "path": "assets/characters/heroes/actions/bard.png",
-      "sha256": "cea8b7720427950d5d9d2c0d08c409aa63c932911543f4df6dac9e1bf14bccf4"
+      "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
     },
     "preview_bounds": [
-      102,
-      30,
-      230,
-      244
+      32,
+      9,
+      199,
+      228
     ],
     "frame_cells": [
       [
         0,
         0,
-        417,
-        321
+        264,
+        246
       ],
       [
-        417,
+        264,
         0,
-        417,
-        321
+        264,
+        246
       ],
       [
-        834,
+        528,
         0,
-        417,
-        321
+        264,
+        246
       ],
       [
-        1251,
+        792,
         0,
-        417,
-        321
+        264,
+        246
       ],
       [
-        1668,
+        1056,
         0,
-        417,
-        321
+        264,
+        246
       ],
       [
-        2085,
+        1320,
         0,
-        417,
-        321
-      ],
-      [
-        0,
-        321,
-        417,
-        321
-      ],
-      [
-        417,
-        321,
-        417,
-        321
-      ],
-      [
-        834,
-        321,
-        417,
-        321
-      ],
-      [
-        1251,
-        321,
-        417,
-        321
-      ],
-      [
-        1668,
-        321,
-        417,
-        321
-      ],
-      [
-        2085,
-        321,
-        417,
-        321
+        264,
+        246
       ],
       [
         0,
-        642,
-        417,
-        321
+        246,
+        264,
+        246
       ],
       [
-        417,
-        642,
-        417,
-        321
+        264,
+        246,
+        264,
+        246
       ],
       [
-        834,
-        642,
-        417,
-        321
+        528,
+        246,
+        264,
+        246
       ],
       [
-        1251,
-        642,
-        417,
-        321
+        792,
+        246,
+        264,
+        246
       ],
       [
-        1668,
-        642,
-        417,
-        321
+        1056,
+        246,
+        264,
+        246
       ],
       [
-        2085,
-        642,
-        417,
-        321
+        1320,
+        246,
+        264,
+        246
+      ],
+      [
+        0,
+        492,
+        264,
+        246
+      ],
+      [
+        264,
+        492,
+        264,
+        246
+      ],
+      [
+        528,
+        492,
+        264,
+        246
+      ],
+      [
+        792,
+        492,
+        264,
+        246
+      ],
+      [
+        1056,
+        492,
+        264,
+        246
+      ],
+      [
+        1320,
+        492,
+        264,
+        246
       ]
     ],
     "visibility_reference": {
@@ -32070,7 +32578,261 @@ const DATA = {
         "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
         "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
       },
-      "corrections": {}
+      "corrections": {
+        "0": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            32,
+            9,
+            199,
+            228
+          ],
+          "pivot": [
+            117,
+            226
+          ],
+          "preview_full_frame": true,
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "1": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            296,
+            10,
+            199,
+            226
+          ],
+          "pivot": [
+            117,
+            224
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "2": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            566,
+            8,
+            187,
+            229
+          ],
+          "pivot": [
+            87,
+            227
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "3": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            835,
+            8,
+            177,
+            229
+          ],
+          "pivot": [
+            83,
+            227
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "4": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            1095,
+            10,
+            186,
+            226
+          ],
+          "pivot": [
+            88,
+            225
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "5": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            1361,
+            10,
+            181,
+            226
+          ],
+          "pivot": [
+            92,
+            225
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            35,
+            257,
+            193,
+            224
+          ],
+          "pivot": [
+            94,
+            223
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            290,
+            257,
+            212,
+            223
+          ],
+          "pivot": [
+            97,
+            222
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            564,
+            257,
+            191,
+            224
+          ],
+          "pivot": [
+            98,
+            223
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            827,
+            254,
+            193,
+            230
+          ],
+          "pivot": [
+            97,
+            229
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "10": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            1079,
+            255,
+            218,
+            227
+          ],
+          "pivot": [
+            96,
+            225
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "11": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            1349,
+            258,
+            205,
+            221
+          ],
+          "pivot": [
+            115,
+            219
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            25,
+            506,
+            214,
+            218
+          ],
+          "pivot": [
+            104,
+            223
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            272,
+            551,
+            248,
+            127
+          ],
+          "pivot": [
+            128,
+            126
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            559,
+            500,
+            201,
+            229
+          ],
+          "pivot": [
+            100,
+            228
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            823,
+            504,
+            201,
+            222
+          ],
+          "pivot": [
+            107,
+            221
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "16": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            1067,
+            501,
+            242,
+            228
+          ],
+          "pivot": [
+            111,
+            227
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        },
+        "17": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/bard.png",
+          "crop": [
+            1351,
+            521,
+            201,
+            188
+          ],
+          "pivot": [
+            106,
+            186
+          ],
+          "sha256": "9d88221271d25c659e36234dd31398973012a4f66f7cdeaa860dfc96f6bf8f8b"
+        }
+      }
     }
   },
   "trapper": {
@@ -32078,186 +32840,186 @@ const DATA = {
     "layout": "actions18",
     "frames": [
       [
-        75,
-        21,
-        248,
-        285
-      ],
-      [
-        454,
-        19,
-        289,
-        289
-      ],
-      [
-        854,
-        22,
-        286,
-        283
-      ],
-      [
-        1255,
+        14,
         8,
-        283,
-        311
+        195,
+        192
       ],
       [
-        1659,
-        15,
-        273,
-        297
+        238,
+        9,
+        195,
+        190
       ],
       [
-        2068,
-        19,
-        252,
-        288
+        470,
+        8,
+        180,
+        192
       ],
       [
-        50,
-        359,
-        299,
-        262
+        696,
+        8,
+        175,
+        192
       ],
       [
-        466,
-        357,
-        264,
-        266
+        920,
+        8,
+        176,
+        192
       ],
       [
-        841,
-        344,
-        312,
-        293
+        1147,
+        9,
+        169,
+        190
       ],
       [
-        1249,
-        335,
-        294,
-        311
+        26,
+        218,
+        172,
+        188
       ],
       [
-        1638,
-        344,
-        315,
-        293
+        232,
+        220,
+        207,
+        184
       ],
       [
-        2056,
-        335,
-        277,
-        310
+        475,
+        219,
+        169,
+        185
       ],
       [
-        59,
+        699,
+        216,
+        170,
+        191
+      ],
+      [
+        912,
+        217,
+        192,
+        189
+      ],
+      [
+        1147,
+        222,
+        169,
+        180
+      ],
+      [
+        17,
+        436,
+        190,
+        167
+      ],
+      [
+        232,
+        467,
+        208,
+        105
+      ],
+      [
+        477,
+        425,
+        165,
+        190
+      ],
+      [
         698,
-        281,
-        239
+        429,
+        171,
+        181
       ],
       [
-        445,
-        675,
-        307,
-        284
+        907,
+        430,
+        202,
+        179
       ],
       [
-        840,
-        676,
-        315,
-        283
-      ],
-      [
-        1250,
-        675,
-        292,
-        285
-      ],
-      [
-        1604,
-        731,
-        383,
-        172
-      ],
-      [
-        2088,
-        717,
-        213,
-        201
+        1139,
+        436,
+        186,
+        167
       ]
     ],
     "pivots": [
       [
-        141,
-        253
+        100,
+        190
       ],
       [
-        166,
-        257
+        100,
+        188
       ],
       [
-        162,
-        273
+        88,
+        191
       ],
       [
-        166,
-        281
+        87,
+        191
       ],
       [
-        147,
-        269
+        85,
+        191
       ],
       [
-        115,
-        261
+        84,
+        189
       ],
       [
-        164,
-        238
+        92,
+        187
       ],
       [
-        123,
-        238
+        87,
+        184
       ],
       [
-        167,
-        255
+        92,
+        184
       ],
       [
-        145,
-        271
+        82,
+        189
       ],
       [
-        154,
-        257
+        98,
+        187
       ],
       [
-        189,
-        272
+        86,
+        179
       ],
       [
-        148,
-        233
+        98,
+        180
       ],
       [
-        152,
-        241
+        105,
+        103
       ],
       [
-        159,
-        241
+        88,
+        189
       ],
       [
-        174,
-        239
+        90,
+        180
       ],
       [
-        172.16236162361622,
-        169.32841328413284
+        92,
+        178
       ],
       [
-        128.2361623616236,
-        194.83394833948338
+        98,
+        166
       ]
     ],
     "base_height": 192,
@@ -32289,122 +33051,122 @@ const DATA = {
     "source": {
       "release": "v27-refinement",
       "path": "assets/characters/heroes/actions/trapper.png",
-      "sha256": "f182abe8ccfc69929ead474465f3cfbcac09782e835ac0523883bd27b0bb6398"
+      "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
     },
     "preview_bounds": [
-      95,
-      75,
-      214,
-      208
+      14,
+      8,
+      195,
+      192
     ],
     "frame_cells": [
       [
         0,
         0,
-        399,
-        327
+        224,
+        208
       ],
       [
-        399,
+        224,
         0,
-        399,
-        327
+        224,
+        208
       ],
       [
-        798,
+        448,
         0,
-        399,
-        327
+        224,
+        208
       ],
       [
-        1197,
+        672,
         0,
-        399,
-        327
+        224,
+        208
       ],
       [
-        1596,
+        896,
         0,
-        399,
-        327
+        224,
+        208
       ],
       [
-        1995,
+        1120,
         0,
-        399,
-        327
-      ],
-      [
-        0,
-        327,
-        399,
-        327
-      ],
-      [
-        399,
-        327,
-        399,
-        327
-      ],
-      [
-        798,
-        327,
-        399,
-        327
-      ],
-      [
-        1197,
-        327,
-        399,
-        327
-      ],
-      [
-        1596,
-        327,
-        399,
-        327
-      ],
-      [
-        1995,
-        327,
-        399,
-        327
+        224,
+        208
       ],
       [
         0,
-        654,
-        399,
-        327
+        208,
+        224,
+        208
       ],
       [
-        399,
-        654,
-        399,
-        327
+        224,
+        208,
+        224,
+        208
       ],
       [
-        798,
-        654,
-        399,
-        327
+        448,
+        208,
+        224,
+        208
       ],
       [
-        1197,
-        654,
-        399,
-        327
+        672,
+        208,
+        224,
+        208
       ],
       [
-        1596,
-        654,
-        399,
-        327
+        896,
+        208,
+        224,
+        208
       ],
       [
-        1995,
-        654,
-        399,
-        327
+        1120,
+        208,
+        224,
+        208
+      ],
+      [
+        0,
+        416,
+        224,
+        208
+      ],
+      [
+        224,
+        416,
+        224,
+        208
+      ],
+      [
+        448,
+        416,
+        224,
+        208
+      ],
+      [
+        672,
+        416,
+        224,
+        208
+      ],
+      [
+        896,
+        416,
+        224,
+        208
+      ],
+      [
+        1120,
+        416,
+        224,
+        208
       ]
     ],
     "visibility_reference": {
@@ -32711,7 +33473,261 @@ const DATA = {
         "sha256": "93ee0a221de91a458bac121913de9ff317299043fcca44e2b3992b08d1d46c10",
         "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
       },
-      "corrections": {}
+      "corrections": {
+        "0": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            14,
+            8,
+            195,
+            192
+          ],
+          "pivot": [
+            100,
+            190
+          ],
+          "preview_full_frame": true,
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "1": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            238,
+            9,
+            195,
+            190
+          ],
+          "pivot": [
+            100,
+            188
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "2": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            470,
+            8,
+            180,
+            192
+          ],
+          "pivot": [
+            88,
+            191
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "3": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            696,
+            8,
+            175,
+            192
+          ],
+          "pivot": [
+            87,
+            191
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "4": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            920,
+            8,
+            176,
+            192
+          ],
+          "pivot": [
+            85,
+            191
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "5": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            1147,
+            9,
+            169,
+            190
+          ],
+          "pivot": [
+            84,
+            189
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "6": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            26,
+            218,
+            172,
+            188
+          ],
+          "pivot": [
+            92,
+            187
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "7": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            232,
+            220,
+            207,
+            184
+          ],
+          "pivot": [
+            87,
+            184
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "8": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            475,
+            219,
+            169,
+            185
+          ],
+          "pivot": [
+            92,
+            184
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "9": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            699,
+            216,
+            170,
+            191
+          ],
+          "pivot": [
+            82,
+            189
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "10": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            912,
+            217,
+            192,
+            189
+          ],
+          "pivot": [
+            98,
+            187
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "11": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            1147,
+            222,
+            169,
+            180
+          ],
+          "pivot": [
+            86,
+            179
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "12": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            17,
+            436,
+            190,
+            167
+          ],
+          "pivot": [
+            98,
+            180
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "13": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            232,
+            467,
+            208,
+            105
+          ],
+          "pivot": [
+            105,
+            103
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "14": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            477,
+            425,
+            165,
+            190
+          ],
+          "pivot": [
+            88,
+            189
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "15": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            698,
+            429,
+            171,
+            181
+          ],
+          "pivot": [
+            90,
+            180
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "16": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            907,
+            430,
+            202,
+            179
+          ],
+          "pivot": [
+            92,
+            178
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        },
+        "17": {
+          "path": "art_source/animation_repairs/frostfall_ratio_crops/trapper.png",
+          "crop": [
+            1139,
+            436,
+            186,
+            167
+          ],
+          "pivot": [
+            98,
+            166
+          ],
+          "sha256": "8f7aad96070a0000e9018bf515d350c29d93955d8ccff327f9972f74a00cce53"
+        }
+      }
     }
   },
   "snow_yeti": {

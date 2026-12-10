@@ -25,6 +25,10 @@ roster. Tap a slot, then a hero to assign them. Picking an equipped hero swaps
 the two slots. The numbered badges update as you edit.
 [View the party picker](previews/v29/party.png).
 
+Dragoon, Rune Witch, Bard and Trapper share the starter party’s larger heads
+and shorter limbs across the roster, Camp and battle.
+[Compare their hero cards](previews/v29/frostfall_heroes.png).
+
 | Region | Stages | Heroes added |
 |---|---|---|
 | Windridge | 1–6 | Warrior, Wizard, Cleric, Ranger |

@@ -201,7 +201,13 @@ class MenuPreviewBoundsTests(unittest.TestCase):
         for name, original in originals.items():
             if 'preview_bounds' in original:
                 with self.subTest(actor=name):
-                    self.assertEqual(bounds_at_anchor(packed[name]), bounds_at_anchor(original))
+                    actor = packed[name]
+                    idle = actor['poses']['idle'][0]
+                    correction = actor['derivation']['corrections'].get(str(idle), {})
+                    if correction.get('preview_full_frame'):
+                        self.assertEqual(actor['preview_bounds'], actor['frames'][idle])
+                    else:
+                        self.assertEqual(bounds_at_anchor(actor), bounds_at_anchor(original))
 
 
 if __name__ == '__main__':
