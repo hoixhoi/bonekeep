@@ -7681,186 +7681,186 @@
       "layout": "actions18",
       "frames": [
         [
-          69,
-          26,
-          151,
-          148
-        ],
-        [
-          358,
-          26,
-          151,
-          149
-        ],
-        [
-          640,
-          27,
-          164,
+          23,
+          8,
+          135,
           146
         ],
         [
-          936,
-          26,
-          151,
-          149
-        ],
-        [
-          1223,
-          28,
-          154,
+          205,
+          9,
+          135,
           144
         ],
         [
-          1516,
+          393,
+          8,
+          123,
+          147
+        ],
+        [
+          578,
+          8,
+          118,
+          147
+        ],
+        [
+          761,
+          10,
+          115,
+          142
+        ],
+        [
+          943,
+          9,
+          116,
+          145
+        ],
+        [
           29,
-          146,
-          143
+          175,
+          124,
+          139
         ],
         [
-          60,
-          227,
-          168,
-          149
+          197,
+          183,
+          151,
+          123
         ],
         [
-          348,
-          236,
-          171,
-          131
-        ],
-        [
-          643,
-          236,
-          158,
-          130
-        ],
-        [
-          925,
-          234,
-          173,
-          134
-        ],
-        [
-          1191,
-          233,
-          218,
-          136
-        ],
-        [
-          1515,
-          233,
-          149,
+          394,
+          176,
+          122,
           137
         ],
         [
-          66,
-          440,
-          157,
-          125
+          568,
+          172,
+          138,
+          144
         ],
         [
-          326,
-          465,
-          215,
-          74
+          742,
+          175,
+          153,
+          138
         ],
         [
-          643,
-          410,
+          934,
+          179,
+          133,
+          131
+        ],
+        [
+          20,
+          353,
+          142,
+          108
+        ],
+        [
+          194,
+          370,
           158,
-          185
+          75
         ],
         [
-          922,
-          426,
-          179,
-          152
+          389,
+          334,
+          132,
+          147
         ],
         [
-          1164,
-          429,
-          273,
-          146
+          577,
+          336,
+          120,
+          142
         ],
         [
-          1500,
-          429,
-          179,
-          146
+          736,
+          339,
+          166,
+          137
+        ],
+        [
+          941,
+          344,
+          119,
+          126
         ]
       ],
       "pivots": [
         [
-          83.9,
-          147
-        ],
-        [
-          80.60000000000002,
-          148
-        ],
-        [
-          88.79999999999995,
+          80,
           145
         ],
         [
-          88.09999999999991,
-          148
-        ],
-        [
-          88.30000000000001,
+          80,
           143
         ],
         [
-          81.10000000000002,
-          142
+          71,
+          146
         ],
         [
-          95.0,
-          148
+          64,
+          146
         ],
         [
-          95.0,
-          130
+          69,
+          141
         ],
         [
-          91.0,
-          129
+          63,
+          144
         ],
         [
-          98.89999999999998,
-          133
+          66,
+          138
         ],
         [
-          113.10000000000002,
-          135
+          49,
+          122
         ],
         [
-          77.20000000000005,
+          66,
           136
         ],
         [
-          86.19999999999999,
-          124
+          71,
+          143
         ],
         [
-          109.0,
-          73
+          64,
+          137
         ],
         [
-          83.60000000000002,
-          184
+          77,
+          130
         ],
         [
-          98.20000000000005,
-          151
+          68,
+          120
         ],
         [
-          96.23970037453184,
-          145.45318352059925
+          75,
+          74
         ],
         [
-          102.25468164794007,
-          145.45318352059925
+          75,
+          146
+        ],
+        [
+          68,
+          141
+        ],
+        [
+          59,
+          136
+        ],
+        [
+          59,
+          125
         ]
       ],
       "base_height": 146,
@@ -7899,116 +7899,116 @@
         "release": "7.0.0",
         "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
         "path": "assets/characters/heroes/actions/rogue.png",
-        "sha256": "755c00ba07739ce05ebf9d9112c6095e3864984eaa9f35eb96907f3133e576bd"
+        "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
       },
       "frame_cells": [
         [
           0,
           0,
-          289,
-          201
+          182,
+          163
         ],
         [
-          289,
+          182,
           0,
-          289,
-          201
+          182,
+          163
         ],
         [
-          578,
+          364,
           0,
-          289,
-          201
+          182,
+          163
         ],
         [
-          867,
+          546,
           0,
-          289,
-          201
+          182,
+          163
         ],
         [
-          1156,
+          728,
           0,
-          289,
-          201
+          182,
+          163
         ],
         [
-          1445,
+          910,
           0,
-          289,
-          201
-        ],
-        [
-          0,
-          201,
-          289,
-          201
-        ],
-        [
-          289,
-          201,
-          289,
-          201
-        ],
-        [
-          578,
-          201,
-          289,
-          201
-        ],
-        [
-          867,
-          201,
-          289,
-          201
-        ],
-        [
-          1156,
-          201,
-          289,
-          201
-        ],
-        [
-          1445,
-          201,
-          289,
-          201
+          182,
+          163
         ],
         [
           0,
-          402,
-          289,
-          201
+          163,
+          182,
+          163
         ],
         [
-          289,
-          402,
-          289,
-          201
+          182,
+          163,
+          182,
+          163
         ],
         [
-          578,
-          402,
-          289,
-          201
+          364,
+          163,
+          182,
+          163
         ],
         [
-          867,
-          402,
-          289,
-          201
+          546,
+          163,
+          182,
+          163
         ],
         [
-          1156,
-          402,
-          289,
-          201
+          728,
+          163,
+          182,
+          163
         ],
         [
-          1445,
-          402,
-          289,
-          201
+          910,
+          163,
+          182,
+          163
+        ],
+        [
+          0,
+          326,
+          182,
+          163
+        ],
+        [
+          182,
+          326,
+          182,
+          163
+        ],
+        [
+          364,
+          326,
+          182,
+          163
+        ],
+        [
+          546,
+          326,
+          182,
+          163
+        ],
+        [
+          728,
+          326,
+          182,
+          163
+        ],
+        [
+          910,
+          326,
+          182,
+          163
         ]
       ],
       "visibility_reference": {
@@ -8316,194 +8316,454 @@
           "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
           "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
         },
-        "corrections": {}
-      }
+        "corrections": {
+          "0": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              23,
+              8,
+              135,
+              146
+            ],
+            "pivot": [
+              80,
+              145
+            ],
+            "preview_full_frame": true,
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "1": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              205,
+              9,
+              135,
+              144
+            ],
+            "pivot": [
+              80,
+              143
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "2": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              393,
+              8,
+              123,
+              147
+            ],
+            "pivot": [
+              71,
+              146
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "3": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              578,
+              8,
+              118,
+              147
+            ],
+            "pivot": [
+              64,
+              146
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "4": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              761,
+              10,
+              115,
+              142
+            ],
+            "pivot": [
+              69,
+              141
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "5": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              943,
+              9,
+              116,
+              145
+            ],
+            "pivot": [
+              63,
+              144
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "6": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              29,
+              175,
+              124,
+              139
+            ],
+            "pivot": [
+              66,
+              138
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "7": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              197,
+              183,
+              151,
+              123
+            ],
+            "pivot": [
+              49,
+              122
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "8": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              394,
+              176,
+              122,
+              137
+            ],
+            "pivot": [
+              66,
+              136
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "9": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              568,
+              172,
+              138,
+              144
+            ],
+            "pivot": [
+              71,
+              143
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "10": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              742,
+              175,
+              153,
+              138
+            ],
+            "pivot": [
+              64,
+              137
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "11": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              934,
+              179,
+              133,
+              131
+            ],
+            "pivot": [
+              77,
+              130
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "12": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              20,
+              353,
+              142,
+              108
+            ],
+            "pivot": [
+              68,
+              120
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "13": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              194,
+              370,
+              158,
+              75
+            ],
+            "pivot": [
+              75,
+              74
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "14": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              389,
+              334,
+              132,
+              147
+            ],
+            "pivot": [
+              75,
+              146
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "15": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              577,
+              336,
+              120,
+              142
+            ],
+            "pivot": [
+              68,
+              141
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "16": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              736,
+              339,
+              166,
+              137
+            ],
+            "pivot": [
+              59,
+              136
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          },
+          "17": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+            "crop": [
+              941,
+              344,
+              119,
+              126
+            ],
+            "pivot": [
+              59,
+              125
+            ],
+            "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+          }
+        }
+      },
+      "preview_bounds": [
+        23,
+        8,
+        135,
+        146
+      ]
     },
     "druid": {
       "sheet": "assets/characters/heroes/actions/druid.png",
       "layout": "actions18",
       "frames": [
         [
-          73,
-          23,
-          181,
-          189
-        ],
-        [
-          400,
-          23,
-          180,
-          189
-        ],
-        [
-          719,
-          22,
-          197,
-          190
-        ],
-        [
-          1052,
           24,
-          185,
+          8,
+          180,
+          187
+        ],
+        [
+          253,
+          9,
+          180,
+          185
+        ],
+        [
+          489,
+          8,
+          166,
+          187
+        ],
+        [
+          716,
+          8,
+          171,
+          187
+        ],
+        [
+          944,
+          8,
+          172,
+          188
+        ],
+        [
+          1175,
+          9,
+          168,
           186
         ],
         [
-          1372,
-          21,
-          199,
-          192
+          40,
+          217,
+          148,
+          178
         ],
         [
-          1703,
-          19,
-          191,
-          196
+          242,
+          218,
+          203,
+          175
         ],
         [
-          64,
-          253,
-          198,
-          198
-        ],
-        [
-          368,
-          261,
-          244,
-          183
+          485,
+          216,
+          175,
+          180
         ],
         [
           714,
-          256,
-          207,
-          193
+          217,
+          175,
+          178
         ],
         [
-          1057,
-          254,
-          174,
-          197
-        ],
-        [
-          1366,
-          253,
-          210,
-          198
-        ],
-        [
-          1700,
-          259,
-          196,
-          187
-        ],
-        [
-          67,
-          499,
-          193,
-          177
-        ],
-        [
-          357,
-          539,
-          267,
-          97
-        ],
-        [
-          715,
-          478,
+          928,
+          224,
           204,
-          219
+          164
         ],
         [
-          1046,
-          494,
-          197,
-          186
+          1171,
+          223,
+          177,
+          166
         ],
         [
-          1316,
+          26,
+          433,
+          176,
+          154
+        ],
+        [
+          244,
+          457,
+          198,
+          105
+        ],
+        [
           490,
-          311,
-          194
+          420,
+          164,
+          180
         ],
         [
-          1700,
-          494,
-          196,
-          187
+          712,
+          417,
+          179,
+          185
+        ],
+        [
+          924,
+          430,
+          213,
+          159
+        ],
+        [
+          1170,
+          434,
+          178,
+          152
         ]
       ],
       "pivots": [
         [
-          104,
-          188
-        ],
-        [
-          101,
-          188
-        ],
-        [
-          101,
-          189
-        ],
-        [
-          97,
-          185
-        ],
-        [
-          107,
-          191
-        ],
-        [
-          104,
-          195
-        ],
-        [
-          103,
-          197
-        ],
-        [
-          103,
-          182
-        ],
-        [
-          109,
-          192
-        ],
-        [
-          95,
-          196
-        ],
-        [
-          104,
-          197
-        ],
-        [
-          99,
+          88,
           186
         ],
         [
-          102,
-          176
+          88,
+          184
         ],
         [
-          134,
-          96
+          85,
+          186
         ],
         [
-          95,
-          218
+          81,
+          186
         ],
         [
-          106,
+          91,
+          187
+        ],
+        [
+          87,
           185
         ],
         [
-          102.96130952380953,
-          184.77380952380952
+          88,
+          177
         ],
         [
-          109.08333333333334,
-          185.33035714285714
+          79,
+          174
+        ],
+        [
+          90,
+          179
+        ],
+        [
+          84,
+          177
+        ],
+        [
+          78,
+          163
+        ],
+        [
+          92,
+          164
+        ],
+        [
+          89,
+          164
+        ],
+        [
+          97,
+          103
+        ],
+        [
+          83,
+          180
+        ],
+        [
+          82,
+          185
+        ],
+        [
+          82,
+          159
+        ],
+        [
+          82,
+          150
         ]
       ],
       "base_height": 187,
@@ -8542,116 +8802,116 @@
         "release": "7.0.0",
         "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
         "path": "assets/characters/heroes/actions/druid.png",
-        "sha256": "d822538bdcdfc0d718534f1185fa9bce69dd9123c6a3b61a61cf525e2d7abe95"
+        "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
       },
       "frame_cells": [
         [
           0,
           0,
-          327,
-          235
+          229,
+          204
         ],
         [
-          327,
+          229,
           0,
-          327,
-          235
+          229,
+          204
         ],
         [
-          654,
+          458,
           0,
-          327,
-          235
+          229,
+          204
         ],
         [
-          981,
+          687,
           0,
-          327,
-          235
+          229,
+          204
         ],
         [
-          1308,
+          916,
           0,
-          327,
-          235
+          229,
+          204
         ],
         [
-          1635,
+          1145,
           0,
-          327,
-          235
-        ],
-        [
-          0,
-          235,
-          327,
-          235
-        ],
-        [
-          327,
-          235,
-          327,
-          235
-        ],
-        [
-          654,
-          235,
-          327,
-          235
-        ],
-        [
-          981,
-          235,
-          327,
-          235
-        ],
-        [
-          1308,
-          235,
-          327,
-          235
-        ],
-        [
-          1635,
-          235,
-          327,
-          235
+          229,
+          204
         ],
         [
           0,
-          470,
-          327,
-          235
+          204,
+          229,
+          204
         ],
         [
-          327,
-          470,
-          327,
-          235
+          229,
+          204,
+          229,
+          204
         ],
         [
-          654,
-          470,
-          327,
-          235
+          458,
+          204,
+          229,
+          204
         ],
         [
-          981,
-          470,
-          327,
-          235
+          687,
+          204,
+          229,
+          204
         ],
         [
-          1308,
-          470,
-          327,
-          235
+          916,
+          204,
+          229,
+          204
         ],
         [
-          1635,
-          470,
-          327,
-          235
+          1145,
+          204,
+          229,
+          204
+        ],
+        [
+          0,
+          408,
+          229,
+          204
+        ],
+        [
+          229,
+          408,
+          229,
+          204
+        ],
+        [
+          458,
+          408,
+          229,
+          204
+        ],
+        [
+          687,
+          408,
+          229,
+          204
+        ],
+        [
+          916,
+          408,
+          229,
+          204
+        ],
+        [
+          1145,
+          408,
+          229,
+          204
         ]
       ],
       "visibility_reference": {
@@ -8959,194 +9219,454 @@
           "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
           "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
         },
-        "corrections": {}
-      }
+        "corrections": {
+          "0": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              24,
+              8,
+              180,
+              187
+            ],
+            "pivot": [
+              88,
+              186
+            ],
+            "preview_full_frame": true,
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "1": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              253,
+              9,
+              180,
+              185
+            ],
+            "pivot": [
+              88,
+              184
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "2": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              489,
+              8,
+              166,
+              187
+            ],
+            "pivot": [
+              85,
+              186
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "3": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              716,
+              8,
+              171,
+              187
+            ],
+            "pivot": [
+              81,
+              186
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "4": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              944,
+              8,
+              172,
+              188
+            ],
+            "pivot": [
+              91,
+              187
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "5": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              1175,
+              9,
+              168,
+              186
+            ],
+            "pivot": [
+              87,
+              185
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "6": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              40,
+              217,
+              148,
+              178
+            ],
+            "pivot": [
+              88,
+              177
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "7": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              242,
+              218,
+              203,
+              175
+            ],
+            "pivot": [
+              79,
+              174
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "8": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              485,
+              216,
+              175,
+              180
+            ],
+            "pivot": [
+              90,
+              179
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "9": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              714,
+              217,
+              175,
+              178
+            ],
+            "pivot": [
+              84,
+              177
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "10": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              928,
+              224,
+              204,
+              164
+            ],
+            "pivot": [
+              78,
+              163
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "11": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              1171,
+              223,
+              177,
+              166
+            ],
+            "pivot": [
+              92,
+              164
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "12": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              26,
+              433,
+              176,
+              154
+            ],
+            "pivot": [
+              89,
+              164
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "13": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              244,
+              457,
+              198,
+              105
+            ],
+            "pivot": [
+              97,
+              103
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "14": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              490,
+              420,
+              164,
+              180
+            ],
+            "pivot": [
+              83,
+              180
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "15": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              712,
+              417,
+              179,
+              185
+            ],
+            "pivot": [
+              82,
+              185
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "16": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              924,
+              430,
+              213,
+              159
+            ],
+            "pivot": [
+              82,
+              159
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          },
+          "17": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+            "crop": [
+              1170,
+              434,
+              178,
+              152
+            ],
+            "pivot": [
+              82,
+              150
+            ],
+            "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+          }
+        }
+      },
+      "preview_bounds": [
+        24,
+        8,
+        180,
+        187
+      ]
     },
     "gunner": {
       "sheet": "assets/characters/heroes/actions/gunner.png",
       "layout": "actions18",
       "frames": [
         [
-          74,
-          20,
-          151,
-          150
+          11,
+          8,
+          156,
+          148
         ],
         [
-          372,
-          20,
-          152,
+          189,
+          9,
+          156,
+          146
+        ],
+        [
+          382,
+          8,
+          126,
           149
         ],
         [
-          672,
-          20,
-          150,
-          150
+          561,
+          8,
+          123,
+          148
         ],
         [
-          972,
+          738,
+          8,
+          125,
+          148
+        ],
+        [
+          918,
+          9,
+          122,
+          146
+        ],
+        [
           19,
-          149,
-          152
+          179,
+          140,
+          136
         ],
         [
-          1266,
-          18,
-          159,
-          153
+          189,
+          179,
+          156,
+          137
         ],
         [
-          1563,
-          16,
-          163,
-          158
+          376,
+          177,
+          137,
+          141
         ],
         [
-          69,
-          207,
-          160,
-          156
+          557,
+          176,
+          131,
+          142
         ],
         [
+          722,
+          179,
+          157,
+          137
+        ],
+        [
+          914,
+          179,
+          129,
+          136
+        ],
+        [
+          19,
+          349,
+          140,
+          126
+        ],
+        [
+          191,
           362,
-          207,
-          172,
-          156
+          152,
+          101
         ],
         [
-          665,
-          208,
-          164,
-          154
+          380,
+          340,
+          130,
+          145
         ],
         [
-          962,
-          206,
-          169,
-          157
+          559,
+          341,
+          127,
+          142
         ],
         [
-          1255,
-          211,
-          181,
-          147
-        ],
-        [
-          1558,
-          204,
-          173,
-          161
-        ],
-        [
-          69,
-          415,
-          161,
-          119
-        ],
-        [
-          342,
-          440,
-          213,
-          70
-        ],
-        [
-          663,
-          388,
-          169,
-          174
-        ],
-        [
-          961,
-          408,
-          171,
-          133
-        ],
-        [
-          1204,
-          407,
-          283,
+          720,
+          345,
+          162,
           135
         ],
         [
-          1555,
-          401,
-          178,
-          148
+          915,
+          356,
+          127,
+          112
         ]
       ],
       "pivots": [
         [
-          70.69999999999999,
-          149
+          68,
+          147
         ],
         [
-          72.30000000000001,
-          148
+          68,
+          145
         ],
         [
-          68.79999999999995,
-          149
+          65,
+          147
         ],
         [
-          68.59999999999991,
-          151
+          58,
+          147
         ],
         [
-          73.19999999999999,
-          152
+          64,
+          147
         ],
         [
-          72.60000000000002,
-          157
+          63,
+          145
         ],
         [
-          76.89999999999998,
-          155
+          66,
+          135
         ],
         [
-          79.20000000000005,
-          155
+          68,
+          136
         ],
         [
-          75.69999999999999,
-          153
+          71,
+          140
         ],
         [
-          90.19999999999999,
-          156
+          66,
+          141
         ],
         [
-          88.39999999999998,
-          146
+          59,
+          136
         ],
         [
-          88.0,
-          160
+          66,
+          135
         ],
         [
-          77.69999999999999,
-          118
+          64,
+          134
         ],
         [
-          107.39999999999998,
-          69
+          74,
+          99
         ],
         [
-          79.60000000000002,
-          173
+          64,
+          144
         ],
         [
-          89.29999999999995,
-          132
+          68,
+          141
         ],
         [
-          113.36170212765957,
-          134.354609929078
+          59,
+          133
         ],
         [
-          97.09219858156028,
-          146.4255319148936
+          55,
+          111
         ]
       ],
       "base_height": 148,
@@ -9185,116 +9705,116 @@
         "release": "7.0.0",
         "archive": "BONEKEEP_Crystal_Caverns_Godot_4.7.2_v7.0.0.zip",
         "path": "assets/characters/heroes/actions/gunner.png",
-        "sha256": "1b17c1ce011b98da544d0e776c4c9f0a4e0bada2eb4b224072e7a821d17d1310"
+        "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
       },
       "frame_cells": [
         [
           0,
           0,
-          299,
-          190
+          178,
+          165
         ],
         [
-          299,
+          178,
           0,
-          299,
-          190
+          178,
+          165
         ],
         [
-          598,
+          356,
           0,
-          299,
-          190
+          178,
+          165
         ],
         [
-          897,
+          534,
           0,
-          299,
-          190
+          178,
+          165
         ],
         [
-          1196,
+          712,
           0,
-          299,
-          190
+          178,
+          165
         ],
         [
-          1495,
+          890,
           0,
-          299,
-          190
-        ],
-        [
-          0,
-          190,
-          299,
-          190
-        ],
-        [
-          299,
-          190,
-          299,
-          190
-        ],
-        [
-          598,
-          190,
-          299,
-          190
-        ],
-        [
-          897,
-          190,
-          299,
-          190
-        ],
-        [
-          1196,
-          190,
-          299,
-          190
-        ],
-        [
-          1495,
-          190,
-          299,
-          190
+          178,
+          165
         ],
         [
           0,
-          380,
-          299,
-          190
+          165,
+          178,
+          165
         ],
         [
-          299,
-          380,
-          299,
-          190
+          178,
+          165,
+          178,
+          165
         ],
         [
-          598,
-          380,
-          299,
-          190
+          356,
+          165,
+          178,
+          165
         ],
         [
-          897,
-          380,
-          299,
-          190
+          534,
+          165,
+          178,
+          165
         ],
         [
-          1196,
-          380,
-          299,
-          190
+          712,
+          165,
+          178,
+          165
         ],
         [
-          1495,
-          380,
-          299,
-          190
+          890,
+          165,
+          178,
+          165
+        ],
+        [
+          0,
+          330,
+          178,
+          165
+        ],
+        [
+          178,
+          330,
+          178,
+          165
+        ],
+        [
+          356,
+          330,
+          178,
+          165
+        ],
+        [
+          534,
+          330,
+          178,
+          165
+        ],
+        [
+          712,
+          330,
+          178,
+          165
+        ],
+        [
+          890,
+          330,
+          178,
+          165
         ]
       ],
       "visibility_reference": {
@@ -9602,8 +10122,268 @@
           "sha256": "cd22629d62a5b0a947e28390a87e8914aa0a263dadc459d955b1896744c8df00",
           "review": "Reviewed all new poses composited at native actor scale beside original idle with foot guide; no neighboring sprite fragments; raw generation PNG retained."
         },
-        "corrections": {}
-      }
+        "corrections": {
+          "0": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              11,
+              8,
+              156,
+              148
+            ],
+            "pivot": [
+              68,
+              147
+            ],
+            "preview_full_frame": true,
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "1": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              189,
+              9,
+              156,
+              146
+            ],
+            "pivot": [
+              68,
+              145
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "2": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              382,
+              8,
+              126,
+              149
+            ],
+            "pivot": [
+              65,
+              147
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "3": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              561,
+              8,
+              123,
+              148
+            ],
+            "pivot": [
+              58,
+              147
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "4": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              738,
+              8,
+              125,
+              148
+            ],
+            "pivot": [
+              64,
+              147
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "5": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              918,
+              9,
+              122,
+              146
+            ],
+            "pivot": [
+              63,
+              145
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "6": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              19,
+              179,
+              140,
+              136
+            ],
+            "pivot": [
+              66,
+              135
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "7": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              189,
+              179,
+              156,
+              137
+            ],
+            "pivot": [
+              68,
+              136
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "8": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              376,
+              177,
+              137,
+              141
+            ],
+            "pivot": [
+              71,
+              140
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "9": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              557,
+              176,
+              131,
+              142
+            ],
+            "pivot": [
+              66,
+              141
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "10": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              722,
+              179,
+              157,
+              137
+            ],
+            "pivot": [
+              59,
+              136
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "11": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              914,
+              179,
+              129,
+              136
+            ],
+            "pivot": [
+              66,
+              135
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "12": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              19,
+              349,
+              140,
+              126
+            ],
+            "pivot": [
+              64,
+              134
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "13": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              191,
+              362,
+              152,
+              101
+            ],
+            "pivot": [
+              74,
+              99
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "14": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              380,
+              340,
+              130,
+              145
+            ],
+            "pivot": [
+              64,
+              144
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "15": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              559,
+              341,
+              127,
+              142
+            ],
+            "pivot": [
+              68,
+              141
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "16": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              720,
+              345,
+              162,
+              135
+            ],
+            "pivot": [
+              59,
+              133
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          },
+          "17": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+            "crop": [
+              915,
+              356,
+              127,
+              112
+            ],
+            "pivot": [
+              55,
+              111
+            ],
+            "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+          }
+        }
+      },
+      "preview_bounds": [
+        11,
+        8,
+        156,
+        148
+      ]
     },
     "golem": {
       "sheet": "assets/characters/enemies/actions/golem.png",
@@ -15980,186 +16760,186 @@
       "layout": "actions18",
       "frames": [
         [
-          75,
-          58,
-          314,
-          305
+          36,
+          10,
+          240,
+          282
         ],
         [
-          541,
-          66,
-          313,
-          290
+          348,
+          11,
+          240,
+          280
         ],
         [
-          1012,
-          66,
-          300,
-          289
+          672,
+          10,
+          215,
+          282
         ],
         [
-          1480,
-          59,
-          294,
-          303
+          986,
+          10,
+          211,
+          282
         ],
         [
-          1944,
-          54,
-          297,
-          313
+          1292,
+          11,
+          223,
+          280
         ],
         [
-          2347,
-          53,
-          420,
-          315
+          1568,
+          12,
+          296,
+          279
         ],
         [
-          56,
-          435,
-          352,
-          396
+          41,
+          315,
+          230,
+          279
         ],
         [
-          510,
-          430,
-          374,
-          406
+          347,
+          312,
+          242,
+          284
         ],
         [
-          938,
-          440,
-          449,
-          386
-        ],
-        [
-          1465,
-          453,
-          325,
-          360
-        ],
-        [
-          1902,
-          461,
-          380,
-          343
-        ],
-        [
-          2374,
-          471,
-          367,
-          324
-        ],
-        [
-          114,
-          880,
-          236,
-          350
-        ],
-        [
-          505,
-          859,
-          385,
-          391
-        ],
-        [
-          954,
-          903,
-          417,
-          304
-        ],
-        [
-          1456,
-          887,
-          342,
-          336
-        ],
-        [
-          1974,
-          918,
-          236,
-          274
-        ],
-        [
-          2438,
-          917,
-          238,
+          634,
+          316,
+          291,
           276
+        ],
+        [
+          963,
+          325,
+          257,
+          259
+        ],
+        [
+          1266,
+          345,
+          275,
+          219
+        ],
+        [
+          1568,
+          377,
+          296,
+          154
+        ],
+        [
+          29,
+          616,
+          253,
+          283
+        ],
+        [
+          347,
+          614,
+          241,
+          287
+        ],
+        [
+          637,
+          637,
+          285,
+          241
+        ],
+        [
+          968,
+          637,
+          248,
+          240
+        ],
+        [
+          1297,
+          616,
+          214,
+          283
+        ],
+        [
+          1611,
+          617,
+          209,
+          280
         ]
       ],
       "pivots": [
         [
-          157.0,
-          304
+          147,
+          281
         ],
         [
-          156.5,
-          289
+          147,
+          279
         ],
         [
-          143.5,
-          288
+          134,
+          281
         ],
         [
-          157.0,
-          302
+          132,
+          281
         ],
         [
-          142.0,
-          312
+          132,
+          279
         ],
         [
-          159.20000000000002,
-          298.2
+          120,
+          278
         ],
         [
-          123.2,
-          363.8
+          139,
+          277
         ],
         [
-          208.0,
-          321.40000000000003
+          138,
+          283
         ],
         [
-          173.2,
-          342.51998399999997
+          140,
+          275
         ],
         [
-          202.07999999999998,
-          317.759984
+          149,
+          257
         ],
         [
-          197.60000000000002,
-          363.40000000000003
+          145,
+          246
         ],
         [
-          192.8,
-          327.40000000000003
+          145,
+          152
         ],
         [
-          117.60000000000001,
-          350.20000000000005
+          149,
+          281
         ],
         [
-          159.60000000000002,
-          327.0
+          131,
+          285
         ],
         [
-          144.8,
-          303.8
+          97,
+          238
         ],
         [
-          167.20000000000002,
-          323.0
+          127,
+          238
         ],
         [
-          130.33324160588205,
-          279.9258469742992
+          133,
+          281
         ],
         [
-          127.67965383334446,
-          281.8603515421142
+          125,
+          278
         ]
       ],
       "base_height": 305,
@@ -16192,7 +16972,7 @@
         "release": "25.0.0",
         "path": "assets/characters/heroes/actions/samurai.png",
         "generator": "OpenAI image generation",
-        "sha256": "5ae976f3d82a0aa0c94fd5a9afe543f14f57749d8f5581e1713535883ff7ebb8"
+        "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
       },
       "portrait": [
         94,
@@ -16204,110 +16984,110 @@
         [
           0,
           0,
-          465,
-          422
+          312,
+          303
         ],
         [
-          465,
+          312,
           0,
-          465,
-          422
+          312,
+          303
         ],
         [
-          930,
+          624,
           0,
-          465,
-          422
+          312,
+          303
         ],
         [
-          1395,
+          936,
           0,
-          465,
-          422
+          312,
+          303
         ],
         [
-          1860,
+          1248,
           0,
-          465,
-          422
+          312,
+          303
         ],
         [
-          2325,
+          1560,
           0,
-          465,
-          422
-        ],
-        [
-          0,
-          422,
-          465,
-          422
-        ],
-        [
-          465,
-          422,
-          465,
-          422
-        ],
-        [
-          930,
-          422,
-          465,
-          422
-        ],
-        [
-          1395,
-          422,
-          465,
-          422
-        ],
-        [
-          1860,
-          422,
-          465,
-          422
-        ],
-        [
-          2325,
-          422,
-          465,
-          422
+          312,
+          303
         ],
         [
           0,
-          844,
-          465,
-          422
+          303,
+          312,
+          303
         ],
         [
-          465,
-          844,
-          465,
-          422
+          312,
+          303,
+          312,
+          303
         ],
         [
-          930,
-          844,
-          465,
-          422
+          624,
+          303,
+          312,
+          303
         ],
         [
-          1395,
-          844,
-          465,
-          422
+          936,
+          303,
+          312,
+          303
         ],
         [
-          1860,
-          844,
-          465,
-          422
+          1248,
+          303,
+          312,
+          303
         ],
         [
-          2325,
-          844,
-          465,
-          422
+          1560,
+          303,
+          312,
+          303
+        ],
+        [
+          0,
+          606,
+          312,
+          303
+        ],
+        [
+          312,
+          606,
+          312,
+          303
+        ],
+        [
+          624,
+          606,
+          312,
+          303
+        ],
+        [
+          936,
+          606,
+          312,
+          303
+        ],
+        [
+          1248,
+          606,
+          312,
+          303
+        ],
+        [
+          1560,
+          606,
+          312,
+          303
         ]
       ],
       "visibility_reference": {
@@ -16644,380 +17424,452 @@
         },
         "corrections": {
           "5": {
-            "path": "art_source/animation_repairs/crops/samurai_0.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              512,
-              0,
-              537,
-              512
+              1568,
+              12,
+              296,
+              279
             ],
             "pivot": [
-              210,
-              463.75
+              120,
+              278
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "1d96ae62ae28bbadb09d38c7359774b2262e2e7c51535fe530ebe51863b185ac"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "6": {
-            "path": "art_source/animation_repairs/crops/samurai_0.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              1049,
-              0,
-              487,
-              512
+              41,
+              315,
+              230,
+              279
             ],
             "pivot": [
-              186,
-              463.75
+              139,
+              277
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "1d96ae62ae28bbadb09d38c7359774b2262e2e7c51535fe530ebe51863b185ac"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "7": {
-            "path": "art_source/animation_repairs/crops/samurai_0.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              0,
-              512,
-              512,
-              512
+              347,
+              312,
+              242,
+              284
             ],
             "pivot": [
-              260,
-              406.75
+              138,
+              283
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "1d96ae62ae28bbadb09d38c7359774b2262e2e7c51535fe530ebe51863b185ac"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "10": {
-            "path": "art_source/animation_repairs/crops/samurai_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              0,
-              0,
-              512,
-              520
+              1266,
+              345,
+              275,
+              219
             ],
             "pivot": [
-              280,
-              508.75
+              145,
+              246
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "11": {
-            "path": "art_source/animation_repairs/crops/samurai_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              512,
-              0,
-              512,
-              520
+              1568,
+              377,
+              296,
+              154
             ],
             "pivot": [
-              288,
-              523.75
+              145,
+              152
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "12": {
-            "path": "art_source/animation_repairs/crops/samurai_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              1024,
-              0,
-              512,
-              520
+              29,
+              616,
+              253,
+              283
             ],
             "pivot": [
-              251,
-              500.75
+              149,
+              281
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "13": {
-            "path": "art_source/animation_repairs/crops/samurai_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              0,
-              520,
-              529,
-              504
+              347,
+              614,
+              241,
+              287
             ],
             "pivot": [
-              247,
-              423.75
+              131,
+              285
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "14": {
-            "path": "art_source/animation_repairs/crops/samurai_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              529,
-              520,
-              565,
-              504
+              637,
+              637,
+              285,
+              241
             ],
             "pivot": [
-              225,
-              426.75
+              97,
+              238
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "15": {
-            "path": "art_source/animation_repairs/crops/samurai_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              1094,
-              520,
-              442,
-              504
+              968,
+              637,
+              248,
+              240
             ],
             "pivot": [
-              210,
-              424.75
+              127,
+              238
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "8": {
-            "path": "art_source/animation_repairs/crops/samurai_extra.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              0,
-              0,
-              1029,
-              887
+              634,
+              316,
+              291,
+              276
             ],
             "pivot": [
-              415,
-              780.5833
+              140,
+              275
             ],
-            "scale": 0.48,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "20290328fcaff3ecccf5d1087b4392ad2eb399c583a85c5a8a0416eb6ad7da4e"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           },
           "9": {
-            "path": "art_source/animation_repairs/crops/samurai_extra.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
             "crop": [
-              1029,
-              0,
-              745,
-              887
+              963,
+              325,
+              257,
+              259
             ],
             "pivot": [
-              441,
-              780.5833
+              149,
+              257
             ],
-            "scale": 0.48,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 7,
-            "sha256": "20290328fcaff3ecccf5d1087b4392ad2eb399c583a85c5a8a0416eb6ad7da4e"
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+          },
+          "0": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+            "crop": [
+              36,
+              10,
+              240,
+              282
+            ],
+            "pivot": [
+              147,
+              281
+            ],
+            "preview_full_frame": true,
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+          },
+          "1": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+            "crop": [
+              348,
+              11,
+              240,
+              280
+            ],
+            "pivot": [
+              147,
+              279
+            ],
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+          },
+          "2": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+            "crop": [
+              672,
+              10,
+              215,
+              282
+            ],
+            "pivot": [
+              134,
+              281
+            ],
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+          },
+          "3": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+            "crop": [
+              986,
+              10,
+              211,
+              282
+            ],
+            "pivot": [
+              132,
+              281
+            ],
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+          },
+          "4": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+            "crop": [
+              1292,
+              11,
+              223,
+              280
+            ],
+            "pivot": [
+              132,
+              279
+            ],
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+          },
+          "16": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+            "crop": [
+              1297,
+              616,
+              214,
+              283
+            ],
+            "pivot": [
+              133,
+              281
+            ],
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+          },
+          "17": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+            "crop": [
+              1611,
+              617,
+              209,
+              280
+            ],
+            "pivot": [
+              125,
+              278
+            ],
+            "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
           }
         }
-      }
+      },
+      "preview_bounds": [
+        36,
+        10,
+        240,
+        282
+      ]
     },
     "frost_mage": {
       "sheet": "assets/characters/heroes/actions/frost_mage.png",
       "layout": "actions18",
       "frames": [
         [
-          119,
-          63,
-          279,
-          295
-        ],
-        [
-          620,
-          69,
-          313,
-          283
-        ],
-        [
-          1139,
-          62,
-          312,
-          297
-        ],
-        [
-          1671,
-          62,
-          284,
-          297
-        ],
-        [
-          2128,
-          15,
-          405,
-          391
-        ],
-        [
-          2624,
+          49,
           17,
-          450,
-          388
+          263,
+          268
         ],
         [
-          82,
-          437,
-          353,
-          391
+          411,
+          18,
+          263,
+          266
         ],
         [
-          620,
-          476,
-          314,
-          313
+          777,
+          17,
+          255,
+          268
         ],
         [
-          1052,
-          444,
-          486,
-          377
+          1143,
+          18,
+          248,
+          266
         ],
         [
-          1653,
-          434,
-          320,
-          397
+          1493,
+          21,
+          271,
+          261
         ],
         [
-          2175,
-          476,
-          312,
-          313
+          1826,
+          24,
+          330,
+          255
         ],
         [
-          2692,
-          476,
-          314,
-          313
+          58,
+          325,
+          245,
+          259
         ],
         [
-          67,
-          857,
+          404,
+          311,
+          277,
+          287
+        ],
+        [
+          741,
+          328,
+          327,
+          252
+        ],
+        [
+          1145,
+          326,
+          244,
+          256
+        ],
+        [
+          1495,
+          342,
+          268,
+          224
+        ],
+        [
+          1833,
           383,
-          396
+          316,
+          143
         ],
         [
-          592,
-          853,
-          369,
-          404
+          61,
+          619,
+          240,
+          277
         ],
         [
-          1044,
-          854,
-          502,
-          402
+          407,
+          632,
+          272,
+          250
         ],
         [
-          1644,
-          852,
-          337,
-          406
+          732,
+          633,
+          346,
+          249
         ],
         [
-          2218,
-          923,
-          225,
-          264
+          1149,
+          649,
+          235,
+          216
         ],
         [
-          2732,
-          922,
-          233,
-          265
+          1504,
+          623,
+          249,
+          269
+        ],
+        [
+          1871,
+          623,
+          239,
+          268
         ]
       ],
       "pivots": [
         [
-          132.0,
-          294
+          137,
+          267
         ],
         [
-          156.5,
-          282
+          137,
+          265
         ],
         [
-          155.5,
-          296
+          132,
+          266
         ],
         [
-          157.0,
-          296
+          128,
+          265
         ],
         [
-          200.0,
-          338.6
+          124,
+          260
         ],
         [
-          169.60000000000002,
-          351.40000000000003
+          141,
+          252
         ],
         [
-          172.8,
-          351.40000000000003
+          122,
+          258
         ],
         [
-          157.0,
-          312
+          134,
+          286
         ],
         [
-          175.16,
-          326.840016
+          137,
+          250
         ],
         [
-          175.88,
-          344.360016
+          120,
+          254
         ],
         [
-          155.5,
-          312
+          134,
+          257
         ],
         [
-          157.0,
-          312
+          156,
+          141
         ],
         [
-          199.20000000000002,
-          378.6
+          124,
+          275
         ],
         [
-          180.0,
-          363.40000000000003
+          122,
+          249
         ],
         [
-          203.20000000000002,
-          360.20000000000005
+          140,
+          248
         ],
         [
-          136.0,
-          371.40000000000003
+          128,
+          215
         ],
         [
-          106.17420806999999,
-          268.72799983650003
+          134,
+          267
         ],
         [
-          109.7949503475,
-          270.3299998365
+          121,
+          267
         ]
       ],
       "base_height": 295,
@@ -17050,7 +17902,7 @@
         "release": "25.0.0",
         "path": "assets/characters/heroes/actions/frost_mage.png",
         "generator": "OpenAI image generation",
-        "sha256": "494696814612062024e75864ee72b42b118ee7a8eb3d22a17ab39d1c2c6c89b4"
+        "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
       },
       "portrait": [
         94,
@@ -17062,110 +17914,110 @@
         [
           0,
           0,
-          518,
-          422
+          362,
+          303
         ],
         [
-          518,
+          362,
           0,
-          518,
-          422
+          362,
+          303
         ],
         [
-          1036,
+          724,
           0,
-          518,
-          422
+          362,
+          303
         ],
         [
-          1554,
+          1086,
           0,
-          518,
-          422
+          362,
+          303
         ],
         [
-          2072,
+          1448,
           0,
-          518,
-          422
+          362,
+          303
         ],
         [
-          2590,
+          1810,
           0,
-          518,
-          422
-        ],
-        [
-          0,
-          422,
-          518,
-          422
-        ],
-        [
-          518,
-          422,
-          518,
-          422
-        ],
-        [
-          1036,
-          422,
-          518,
-          422
-        ],
-        [
-          1554,
-          422,
-          518,
-          422
-        ],
-        [
-          2072,
-          422,
-          518,
-          422
-        ],
-        [
-          2590,
-          422,
-          518,
-          422
+          362,
+          303
         ],
         [
           0,
-          844,
-          518,
-          422
+          303,
+          362,
+          303
         ],
         [
-          518,
-          844,
-          518,
-          422
+          362,
+          303,
+          362,
+          303
         ],
         [
-          1036,
-          844,
-          518,
-          422
+          724,
+          303,
+          362,
+          303
         ],
         [
-          1554,
-          844,
-          518,
-          422
+          1086,
+          303,
+          362,
+          303
         ],
         [
-          2072,
-          844,
-          518,
-          422
+          1448,
+          303,
+          362,
+          303
         ],
         [
-          2590,
-          844,
-          518,
-          422
+          1810,
+          303,
+          362,
+          303
+        ],
+        [
+          0,
+          606,
+          362,
+          303
+        ],
+        [
+          362,
+          606,
+          362,
+          303
+        ],
+        [
+          724,
+          606,
+          362,
+          303
+        ],
+        [
+          1086,
+          606,
+          362,
+          303
+        ],
+        [
+          1448,
+          606,
+          362,
+          303
+        ],
+        [
+          1810,
+          606,
+          362,
+          303
         ]
       ],
       "visibility_reference": {
@@ -17502,160 +18354,266 @@
         },
         "corrections": {
           "5": {
-            "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              512,
-              0,
-              564,
-              512
+              1826,
+              24,
+              330,
+              255
             ],
             "pivot": [
-              213,
-              448.25
+              141,
+              252
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "fb34538e1f7d63f6fca19542824afa83b4611572c3cc452353e0d46636cf7b40"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "6": {
-            "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              1076,
-              0,
-              460,
-              512
+              58,
+              325,
+              245,
+              259
             ],
             "pivot": [
-              219,
-              462.25
+              122,
+              258
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "fb34538e1f7d63f6fca19542824afa83b4611572c3cc452353e0d46636cf7b40"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "12": {
-            "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              1040,
-              0,
-              496,
-              514
+              61,
+              619,
+              240,
+              277
             ],
             "pivot": [
-              250,
-              492.25
+              124,
+              275
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "13": {
-            "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              0,
-              514,
-              486,
-              510
+              407,
+              632,
+              272,
+              250
             ],
             "pivot": [
-              250,
-              459.25
+              122,
+              249
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "14": {
-            "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              486,
-              514,
-              628,
-              510
+              732,
+              633,
+              346,
+              249
             ],
             "pivot": [
-              254,
-              457.25
+              140,
+              248
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "15": {
-            "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              1114,
-              514,
-              422,
-              510
+              1149,
+              649,
+              235,
+              216
             ],
             "pivot": [
-              171,
-              467.25
+              128,
+              215
             ],
-            "scale": 0.8,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "8": {
-            "path": "art_source/animation_repairs/crops/frost_mage_extra.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              0,
-              0,
-              1038,
-              887
+              741,
+              328,
+              327,
+              252
             ],
             "pivot": [
-              390,
-              766.4167
+              137,
+              250
             ],
-            "scale": 0.48,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "31d7fc3b5106f727fceefc0c0e0b1981f02691f9e9e02938a4df8b8d8319d6c1"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "9": {
-            "path": "art_source/animation_repairs/crops/frost_mage_extra.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              1038,
-              0,
-              736,
-              887
+              1145,
+              326,
+              244,
+              256
             ],
             "pivot": [
-              382,
-              766.4167
+              120,
+              254
             ],
-            "scale": 0.48,
-            "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
-            "standing_foot_gap": 5,
-            "sha256": "31d7fc3b5106f727fceefc0c0e0b1981f02691f9e9e02938a4df8b8d8319d6c1"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           },
           "4": {
-            "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
             "crop": [
-              0,
-              0,
-              512,
-              512
+              1493,
+              21,
+              271,
+              261
             ],
             "pivot": [
-              250,
-              446.25
+              124,
+              260
             ],
-            "scale": 0.8,
-            "standing_foot_gap": 5,
-            "reason": "Final enlarged crop review confirmed the adjacent pose cape/hair at the original crop right edge. Replaced with isolated generated attack windup, retaining complete staff/whip and reviewed actor scale/anchor.",
-            "sha256": "fb34538e1f7d63f6fca19542824afa83b4611572c3cc452353e0d46636cf7b40"
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "0": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              49,
+              17,
+              263,
+              268
+            ],
+            "pivot": [
+              137,
+              267
+            ],
+            "preview_full_frame": true,
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "1": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              411,
+              18,
+              263,
+              266
+            ],
+            "pivot": [
+              137,
+              265
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "2": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              777,
+              17,
+              255,
+              268
+            ],
+            "pivot": [
+              132,
+              266
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "3": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              1143,
+              18,
+              248,
+              266
+            ],
+            "pivot": [
+              128,
+              265
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "7": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              404,
+              311,
+              277,
+              287
+            ],
+            "pivot": [
+              134,
+              286
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "10": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              1495,
+              342,
+              268,
+              224
+            ],
+            "pivot": [
+              134,
+              257
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "11": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              1833,
+              383,
+              316,
+              143
+            ],
+            "pivot": [
+              156,
+              141
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "16": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              1504,
+              623,
+              249,
+              269
+            ],
+            "pivot": [
+              134,
+              267
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+          },
+          "17": {
+            "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+            "crop": [
+              1871,
+              623,
+              239,
+              268
+            ],
+            "pivot": [
+              121,
+              267
+            ],
+            "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
           }
         }
-      }
+      },
+      "preview_bounds": [
+        49,
+        17,
+        263,
+        268
+      ]
     },
     "priest": {
       "sheet": "assets/characters/heroes/actions/priest.png",
@@ -38100,52 +39058,52 @@
       },
       "rogue": {
         "path": "assets/ui/portraits/rogue.png",
-        "source": "assets/characters/heroes/rogue.png",
+        "source": "assets/characters/heroes/actions/rogue.png",
         "crop": [
-          154,
-          117,
-          50,
-          80
+          67,
+          6,
+          90,
+          144
         ]
       },
       "druid": {
         "path": "assets/ui/portraits/druid.png",
-        "source": "assets/characters/heroes/druid.png",
+        "source": "assets/characters/heroes/actions/druid.png",
         "crop": [
-          148,
-          107,
-          60,
-          96
+          63,
+          6,
+          90,
+          144
         ]
       },
       "gunner": {
         "path": "assets/ui/portraits/gunner.png",
-        "source": "assets/characters/heroes/gunner.png",
+        "source": "assets/characters/heroes/actions/gunner.png",
         "crop": [
-          154,
-          130,
-          55,
-          88
+          43,
+          6,
+          85,
+          136
         ]
       },
       "samurai": {
         "path": "assets/ui/portraits/samurai.png",
-        "source": "assets/characters/heroes/samurai.png",
+        "source": "assets/characters/heroes/actions/samurai.png",
         "crop": [
-          142,
-          35,
-          110,
-          176
+          123,
+          8,
+          145,
+          232
         ]
       },
       "frost_mage": {
         "path": "assets/ui/portraits/frost_mage.png",
-        "source": "assets/characters/heroes/frost_mage.png",
+        "source": "assets/characters/heroes/actions/frost_mage.png",
         "crop": [
-          137,
-          59,
-          90,
-          144
+          105,
+          15,
+          145,
+          232
         ]
       },
       "priest": {

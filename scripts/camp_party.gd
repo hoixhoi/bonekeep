@@ -11,8 +11,6 @@ const MAX_WIDTH := 171.0
 # These idle frames have faint alpha throughout their transparent margins.
 # Measurements are relative to the frame, so atlas packing can move the sprite.
 const INFERNO_SILHOUETTES := {
-	"samurai": Rect2(36, 18, 223, 282),
-	"frost_mage": Rect2(27, 24, 226, 268),
 	"priest": Rect2(45, 4, 224, 282),
 	"beast_tamer": Rect2(47, 12, 186, 273),
 }

@@ -28,6 +28,8 @@ the two slots. The numbered badges update as you edit.
 Dragoon, Rune Witch, Bard and Trapper share the starter party’s larger heads
 and shorter limbs across the roster, Camp and battle.
 [Compare their hero cards](previews/v29/frostfall_heroes.png).
+Rogue, Druid, Gunner, Samurai and Frost Mage use the same proportions throughout
+their walking, attack and casting animations. [Compare the five hero cards](previews/v29/crystal_inferno_heroes.png).
 
 | Region | Stages | Heroes added |
 |---|---|---|
