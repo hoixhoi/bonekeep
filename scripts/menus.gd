@@ -21,7 +21,6 @@ const RESPONSE_NOTES = ["Timed party damage reduction", "Interrupt casting + dam
 const SCREENS = ["home", "stages", "heroes", "options"]
 const LABELS = ["Camp", "Campaign", "Heroes", "Options"]
 const REGION_NAMES = ["WINDRIDGE", "CAVERNS", "INFERNO", "SKY RUINS", "FROSTFALL"]
-const PARTY_PAGES = ["WINDRIDGE + CAVERNS", "INFERNO + SKY RUINS", "FROSTFALL"]
 const CAMP_CONTINUE_RECT := Rect2(78, 925, 708, 94)
 const CAMP_STAGES_RECT := Rect2(36, 1061, 389, 124)
 const CAMP_HEROES_RECT := Rect2(439, 1061, 389, 124)
@@ -39,9 +38,9 @@ const HERO_PARTY_RECT := Rect2(22, 1316, 820, 71)
 const HERO_SKILL_PANEL := Rect2(92, 420, 680, 602)
 const HERO_SKILL_CLOSE_RECT := Rect2(678, 447, 66, 66)
 const HERO_SKILL_UPGRADE_RECT := Rect2(138, 897, 588, 88)
-const PARTY_PANEL := Rect2(35, 173, 794, 1144)
-const PARTY_CLOSE := Rect2(730, 191, 74, 74)
-const PARTY_DONE := Rect2(125, 1200, 614, 94)
+const PARTY_PANEL := Rect2(5, 113, 854, 1286)
+const PARTY_CLOSE := Rect2(756, 134, 74, 74)
+const PARTY_DONE := Rect2(125, 1313, 614, 71)
 
 var screen := "home"
 var selected_hero := 0
@@ -54,7 +53,6 @@ var hero_filter := 0
 var hero_sort := 0
 var hero_sort_open := false
 var hero_skill_detail := -1
-var party_page := 0
 var battle: Node2D
 var run_complete_handled := false
 var clock := 0.0
@@ -83,10 +81,6 @@ func _region_tab_rect(page: int) -> Rect2:
 	return Rect2(28 + page * 164, 263, 152, 73)
 
 
-func _party_page_rect(page: int) -> Rect2:
-	return Rect2(65+page*250,1120,234,60)
-
-
 func _practice_rect() -> Rect2:
 	return Rect2(36, 1262, 389, 88)
 
@@ -96,16 +90,7 @@ func _trial_rect() -> Rect2:
 
 
 func _party_slot_rect(slot: int) -> Rect2:
-	return Rect2(55 + slot * 188, 361, 180, 213)
-
-
-func _roster_rect(hero: int) -> Rect2:
-	# A full page has two rows. Give the four heroes on the last page taller cards.
-	var single_row := ART.HERO_NAMES.size() - party_page * 8 <= 4
-	var x := 49 + (hero % 4) * 193
-	if single_row:
-		return Rect2(x, 684, 185, 277)
-	return Rect2(x, 659 + ((hero % 8) / 4) * 226, 185, 215)
+	return Rect2(23 + slot * 205, 278, 202, 230)
 
 
 func _hero_skill_slot(hero: int, display_slot: int) -> int:
@@ -314,12 +299,10 @@ func _input(event: InputEvent) -> void:
 			for slot in range(Progress.party.size()):
 				if _party_slot_rect(slot).has_point(pos):
 					selected_slot = slot
-			for page in range(PARTY_PAGES.size()):
-				if _party_page_rect(page).has_point(pos):
-					party_page = page
-			for hero in range(party_page * 8, mini(party_page * 8 + 8, ART.HERO_NAMES.size())):
-				if _roster_rect(hero).has_point(pos):
+			for hero in range(ART.HERO_NAMES.size()):
+				if _hero_card_rect(hero).has_point(pos):
 					Progress.choose_hero(selected_slot, hero)
+					break
 		queue_redraw()
 		return
 	if stage_modal:
@@ -412,7 +395,6 @@ func _handle_heroes_tap(pos: Vector2) -> void:
 			return
 	if HERO_PARTY_RECT.has_point(pos):
 		party_modal = true
-		party_page = selected_hero / 8
 		selected_slot = 0
 		toast_time = 0
 
@@ -613,7 +595,7 @@ func _draw_heroes() -> void:
 		_center(label, rect.grow(-8), 22, PALE)
 	var heroes := _visible_heroes()
 	for index in range(heroes.size()):
-		_draw_hero_card(heroes[index], _hero_card_rect(index))
+		_draw_hero_card(heroes[index], _hero_card_rect(index), heroes[index] == selected_hero)
 	_button(HERO_PARTY_RECT, "CHOOSE YOUR PARTY   •   %d OF %d HEROES" % [Progress.party.size(), ART.HERO_NAMES.size()], true, true, 25)
 
 
@@ -679,18 +661,17 @@ func _draw_hero_skill_card(hero: int, display_slot: int) -> void:
 		_text("%d gems" % cost, Vector2(x + 46, 489), 18, MUTED if Progress.gems >= cost else Color("#ff9c8f"))
 
 
-func _draw_hero_card(hero: int, rect: Rect2) -> void:
-	var chosen := hero == selected_hero
+func _draw_hero_card(hero: int, rect: Rect2, chosen: bool) -> void:
 	_hero_frame(rect, GOLD if chosen else Color("#617188"), Color("#233951") if chosen else NAVY)
-	CampParty.draw_hero(self, hero, Rect2(rect.position + Vector2(13, 11), Vector2(133, 96)))
+	CampParty.draw_hero(self, hero, Rect2(rect.position + Vector2(13, 11), rect.size - Vector2(26, 72)))
 	var party_slot := Progress.party.find(hero)
 	if party_slot >= 0:
 		var badge := Rect2(rect.end.x - 39, rect.position.y + 9, 29, 26)
 		draw_rect(badge, Color("#0d1f30"))
 		draw_rect(badge, GOLD, false, 2)
 		_center(str(party_slot + 1), badge, 18, GOLD)
-	_center(ART.HERO_NAMES[hero], Rect2(rect.position + Vector2(8, 108), Vector2(143, 27)), 22, GOLD if chosen else PALE)
-	_center("Lv. %d" % Progress.hero_level(hero), Rect2(rect.position + Vector2(9, 136), Vector2(141, 21)), 19, MUTED)
+	_center(ART.HERO_NAMES[hero], Rect2(rect.position.x + 8, rect.end.y - 60, rect.size.x - 16, 27), 22, GOLD if chosen else PALE)
+	_center("Lv. %d" % Progress.hero_level(hero), Rect2(rect.position.x + 9, rect.end.y - 32, rect.size.x - 18, 21), 19, MUTED)
 
 
 func _hero_frame(rect: Rect2, border: Color, fill: Color) -> void:
@@ -762,32 +743,20 @@ func _draw_party_picker() -> void:
 	draw_rect(Rect2(0, 0, 864, 1400), Color(0, 0.01, 0.035, 0.9))
 	draw_rect(Rect2(0, 1400, 864, 136), Color(0, 0.01, 0.035, 0.3))
 	_frame(PARTY_PANEL, GOLD, Color("#08192c"))
-	_center("Choose your party", Rect2(125, 189, 614, 83), 50, PALE)
+	_center("Choose your party", Rect2(110, 132, 644, 77), 50, PALE)
 	_button(PARTY_CLOSE, "×", true, false, 35)
-	_center("Choose a slot, then select a hero. Active heroes can swap.", Rect2(59, 271, 746, 46), 25, PALE)
+	_center("Tap a slot, then a hero. Equipped heroes swap slots.", Rect2(39, 213, 786, 39), 25, PALE)
+	var editing_hero := Progress.party[selected_slot]
 	for slot in range(Progress.party.size()):
-		var id: int = Progress.party[slot]
 		var rect := _party_slot_rect(slot)
-		var selected := selected_slot == slot
-		_frame(rect, GOLD if selected else Color("#67778b"))
-		if selected:
+		_draw_hero_card(Progress.party[slot], rect, slot == selected_slot)
+		if slot == selected_slot:
 			var tip := Vector2(rect.get_center().x, rect.position.y)
-			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-23, -30), tip + Vector2(23, -30)]), Color("#231b17"))
-			draw_colored_polygon(PackedVector2Array([tip + Vector2(0, -3), tip + Vector2(-19, -28), tip + Vector2(19, -28)]), GOLD)
-		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]), Vector2(rect.get_center().x, rect.end.y - 52), 151, 159, true)
-		_center("%d  %s" % [slot + 1, ART.HERO_NAMES[id]], Rect2(rect.position.x + 9, rect.end.y - 50, rect.size.x - 18, 37), 22, PALE)
-	_rule(623, "Editing slot %d" % (selected_slot + 1), 77, 710, 31)
-	for id in range(party_page * 8, mini(party_page * 8 + 8, ART.HERO_NAMES.size())):
-		var rect := _roster_rect(id)
-		var slot := Progress.party.find(id)
-		var active := slot >= 0
-		_frame(rect, Color("#8ce5aa") if active else Color("#8b92a0"), Color("#153a42") if active else NAVY)
-		_actor(ART.Inferno.hero_kind(ART.HERO_NAMES[id]), Vector2(rect.get_center().x, rect.end.y - 86), rect.size.y - 105, 162, true)
-		_center(ART.HERO_NAMES[id], Rect2(rect.position.x + 8, rect.end.y - 84, rect.size.x - 16, 37), 24, PALE)
-		_center("Slot %d" % (slot + 1) if active else "Select", Rect2(rect.position.x + 8, rect.end.y - 47, rect.size.x - 16, 34), 23, GOLD if active else MUTED)
-	for page in range(PARTY_PAGES.size()):
-		_button(_party_page_rect(page), PARTY_PAGES[page].capitalize(), true, party_page == page, 21)
-	_button(PARTY_DONE, "Done", true, true, 37)
+			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-19, -22), tip + Vector2(19, -22)]), GOLD)
+	_rule(558, "Editing slot %d" % (selected_slot + 1), 40, 784, 29)
+	for hero in range(ART.HERO_NAMES.size()):
+		_draw_hero_card(hero, _hero_card_rect(hero), hero == editing_hero)
+	_button(PARTY_DONE, "Done", true, true, 30)
 
 
 func _draw_options() -> void:

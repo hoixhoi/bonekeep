@@ -13,15 +13,17 @@ Dragoon, Rune Witch, Bard and Trapper at base stats. This isolated practice run
 gives no rewards or campaign progress. The Stage 1 trial remains available.
 
 Camp groups both trials under **Practice • No rewards**. In Campaign, the
-underlined region tab shows which six chapters are on screen. In the party
-picker, the gold pointer marks the slot being edited and each equipped hero's
-card shows its slot number. [View the v29 menus](previews/v29/menus.png).
+underlined region tab shows which six chapters are on screen.
+[View the v29 menus](previews/v29/menus.png).
 
 The **Heroes** screen shows all 20 heroes. Filter by role or sort by level or
 name, then select a hero to preview their next level. Tap a skill to see its
-effect and gem cost before upgrading. Numbered badges show the four equipped
-party slots. Use **Choose your party** to change the lineup for any unlocked
-stage. [View the Heroes screen](previews/v29/heroes.png).
+effect and gem cost before upgrading. [View the Heroes screen](previews/v29/heroes.png).
+
+**Choose your party** shows your four equipped heroes above the same five-column
+roster. Tap a slot, then a hero to assign them. Picking an equipped hero swaps
+the two slots. The numbered badges update as you edit.
+[View the party picker](previews/v29/party.png).
 
 | Region | Stages | Heroes added |
 |---|---|---|

@@ -86,11 +86,10 @@ func run() -> void:
 		tap(menu, menu._hero_card_rect(hero).get_center())
 		verify(menu.selected_hero==hero,"hero training card is reachable %d" % hero)
 	tap(menu, menu.HERO_PARTY_RECT.get_center())
-	tap(menu,menu._party_page_rect(2).get_center())
-	verify(menu.party_page==2,"third party page opens for winter heroes")
+	verify(menu.party_modal, "party roster opens for winter heroes")
 	for hero in range(16,20):
 		tap(menu,menu._party_slot_rect(hero-16).get_center())
-		tap(menu,menu._roster_rect(hero).get_center())
+		tap(menu,menu._hero_card_rect(hero).get_center())
 		verify(p.party[hero-16]==hero,"winter party assignment by touch %d" % hero)
 	tap(menu,menu.PARTY_DONE.get_center())
 	menu.show_page("stages")

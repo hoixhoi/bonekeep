@@ -105,7 +105,6 @@ func run() -> void:
 	menu.selected_hero=17
 	await save_frame("rune_witch_skills")
 	menu.party_modal=true
-	menu.party_page=2
 	await save_frame("twenty_hero_party")
 	for stage in range(24,30):
 		menu.start_stage(stage,true)

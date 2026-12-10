@@ -115,9 +115,7 @@ func run() -> void:
 		menu.selected_hero = WINTER_PARTY[index]
 		await capture("training_"+WINTER_KINDS[index],"winter hero training with preserved skill names and appended hero ID")
 	menu.party_modal = true
-	for page in range(3):
-		menu.party_page = page
-		await capture("party_page_%d" % page,"party picker page %d of three; all twenty heroes remain selectable" % (page+1))
+	await capture("party_roster","all twenty heroes and four equipped winter party slots")
 	menu.party_modal = false
 	if await start_combat(12,[8,9,10,11]):
 		await capture("inferno_combat","retained Inferno roster, scenery and right-side responses in real campaign combat")

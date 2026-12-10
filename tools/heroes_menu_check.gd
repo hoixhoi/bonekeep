@@ -123,12 +123,45 @@ func train() -> void:
 	verify(menu.hero_skill_detail == -1 and menu.screen == "heroes", "skill backdrop intercepts taps")
 	tap(menu._hero_card_rect(19))
 	tap(menu.HERO_PARTY_RECT)
-	verify(menu.party_modal and menu.party_page == 2, "party picker opens on the selected winter hero's page")
+	verify(menu.party_modal, "party roster opens from the selected winter hero")
 	tap(menu.PARTY_DONE)
 	verify(not menu.party_modal and progress.party == PARTY, "training and viewing the picker preserve the equipped party")
 	progress.load_progress()
 	verify(progress.hero_ranks[2] == progress.MAX_RANK and progress.skill_ranks[4] == progress.MAX_SKILL_RANK
 			and progress.party == PARTY, "training purchases survive a reload with the same party")
+
+func choose_party() -> void:
+	tap(menu._hero_filter_rect(2))
+	choose_sort(2)
+	tap(menu._hero_card_rect(1))
+	var trained_hero: int = menu.selected_hero
+	tap(menu.HERO_PARTY_RECT)
+	for id in range(20):
+		var card: Rect2 = menu._hero_card_rect(id)
+		verify(menu.PARTY_PANEL.encloses(card), "picker card %d is fully inside the panel" % id)
+		if id % 5 != 0:
+			var left: Rect2 = menu._hero_card_rect(id - 1)
+			verify(card.position.y == left.position.y and card.position.x > left.end.x, "adjacent heroes occupy separate columns")
+		if id >= 5:
+			var above: Rect2 = menu._hero_card_rect(id - 5)
+			verify(card.position.x == above.position.x and card.position.y > above.end.y, "five columns align across all four rows")
+		tap(card)
+		verify(progress.party[0] == id, "picker equips hero %d directly even with a training filter active" % id)
+	var displaced: int = progress.party[1]
+	tap(menu._party_slot_rect(1))
+	tap(menu._hero_card_rect(19))
+	verify(progress.party[1] == 19 and progress.party[0] == displaced,
+			"choosing an equipped hero exchanges the two party slots")
+	var edited_party: Array = progress.party.duplicate()
+	tap(menu.PARTY_DONE)
+	verify(not menu.party_modal and menu.screen == "heroes" and menu.selected_hero == trained_hero
+			and menu.hero_filter == 2 and menu.hero_sort == 2, "Done returns to the same filtered and sorted training roster")
+	progress.party.assign(PARTY)
+	progress.load_progress()
+	verify(progress.party == edited_party, "party swaps survive a reload")
+	tap(menu.HERO_PARTY_RECT)
+	escape()
+	verify(not menu.party_modal and menu.screen == "heroes" and progress.party == edited_party, "Escape closes only the picker")
 
 func run() -> void:
 	progress = root.get_node("Progress")
@@ -145,6 +178,7 @@ func run() -> void:
 	verify(menu.screen == "heroes", "bottom tab opens Heroes")
 	browse()
 	train()
+	choose_party()
 	menu.free()
 	print("HEROES_MENU_CHECK: ", "FAIL" if failed else "PASS", " (", assertions, " assertions)")
 	quit(1 if failed else 0)
