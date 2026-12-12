@@ -1,4 +1,4 @@
-# Small Heroes · Four-skill showcase
+# Small Heroes · Skill previews
 
 [View the four scenes](../../previews/v29/skill_showcase.png)
 
@@ -13,7 +13,28 @@ Normal battles and practice routes never instantiate it.
 | 10 s | Bard · Healing Hymn | A harp phrase leads into a chime at each ally. The fallen Dragoon rises inside the seal. |
 | 15 s | Sniper · Suppress Fire | A short burst interrupts the enemy. The violet fragments and glassy echo mark a successful break. |
 
-## Render
+## Warrior · Power Slash
+
+[View the Power Slash impact](../../previews/v29/power_slash.png)
+
+The standalone five-second take uses the starter party on Moonlit Bridge.
+The blade charges at 1.20 s. At 1.50 s the crescent crosses the first enemy
+and a smaller flash marks the second. Listen for the rising sweep, a low
+impact and a higher metallic echo to the right. Damage and target selection
+come from the battle controller. Reduce Motion keeps the original 2D cleave.
+
+Render and verify just this take with the tools described below.
+
+```sh
+python3 tools/skill_showcase/render.py --skill power-slash
+python3 tools/skill_showcase/verify.py --skill power-slash
+```
+
+The output is `recordings/v29-power-slash.mp4`. The verifier decodes 150
+frames, checks the stereo movement and compares all three sounds with
+their expected combat frames.
+
+## Render the four-skill reel
 
 Use Godot 4.7.2 with the Compatibility renderer, a graphical display, Python 3
 and FFmpeg with libx264 and AAC. Import the project once before the first
@@ -47,7 +68,8 @@ The opening positions, movement speeds, initial health and input times are
 staged for clarity. The game determines who gets hit, healed, revived or
 interrupted. The check compares these encounters against the regular controller
 at both speeds and motion settings. It also exercises pause, cancellation,
-rejected inputs, overlapping casts and a late response.
+rejected inputs, overlapping casts, a late response, Power Slash retargeting
+and the splash damage boundary.
 
 ```sh
 profile=$(mktemp -d)
@@ -63,3 +85,5 @@ XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="
   godot --resolution 432x768 --fixed-fps 30 --audio-driver Dummy \
   --script res://tools/skill_showcase/record.gd -- --reduced --stills="$profile/stills"
 ```
+
+Append `--skill=power-slash` to the Godot command for the standalone take.

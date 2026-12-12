@@ -64,7 +64,8 @@ interrupts a cast. [View the skills in battle](previews/v29/skills.png).
 The separate [four-skill showcase](tools/skill_showcase/README.md) previews
 cinematic 3D effects and spatial audio for Fireball, Sky Vault, Healing Hymn
 and Suppress Fire. Regular battles retain their current presentation.
-[View stills from the showcase](previews/v29/skill_showcase.png).
+[View stills from the showcase](previews/v29/skill_showcase.png) or the
+[standalone Warrior Power Slash preview](previews/v29/power_slash.png).
 
 | Winter hero | Skills |
 |---|---|

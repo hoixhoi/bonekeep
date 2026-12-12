@@ -2,6 +2,8 @@ extends "res://scripts/reaction_battle.gd"
 ## Capture-only subclass. No regular battle loads these effects or audio assets.
 const Bursts = preload("res://tools/skill_showcase/bursts.gd")
 const Hymn = preload("res://tools/skill_showcase/hymn.gd")
+const Slash = preload("res://tools/skill_showcase/power_slash.gd")
+const WINDUPS := {0:"slash_draw", 2:"fire_charge", 33:"vault_lift"}
 const Sound = preload("res://tools/skill_showcase/sound.gd")
 const Stage = preload("res://tools/skill_showcase/stage.gd")
 
@@ -56,6 +58,51 @@ func _end(kind: String) -> void:
 	sound.stop_motion(kind)
 	cues.erase(kind)
 
+# Coordinates on the two Warrior cast frames, projected with the sprite's
+# own pivot, body motion and travel offset. Return screen-space blade ends.
+func _blade(h: Dictionary, raised: bool) -> PackedVector2Array:
+	var poses: Dictionary = Fighter.atlas.warrior.poses
+	var sprite := Fighter.sprite("warrior",poses.cast_windup if raised else poses.cast_impact)
+	var motion := _actor_motion(h)
+	var foot: Vector2 = _reaction_foot(h)+motion.get("offset",Vector2.ZERO)-Vector2(0,motion.lift)
+	var transform := Transform2D(motion.angle,motion.scale,0.0,foot)
+	var blade := PackedVector2Array([Vector2(96,88),Vector2(65,48)] if raised else [Vector2(159,76),Vector2(238,68)])
+	for i in blade.size():
+		blade[i] = transform * ((blade[i]-sprite.pivot)*h.height/sprite.base_height)
+	return blade
+
+func _release_skill(h: Dictionary, id: int) -> void:
+	if id != 0:
+		super._release_skill(h,id)
+		return
+	# The controller owns range, retargeting and splash. Observe only damage
+	# dealt during this release, including hits absorbed by a shield.
+	var before := {}
+	for enemy in enemies: before[enemy.id] = enemy.hp + enemy.shield
+	var first := effects.size()
+	super._release_skill(h,id)
+	for i in range(first,effects.size()):
+		if effects[i].kind != "cleave": continue
+		var hit: Vector2 = effects[i].b
+		var primary := false
+		var splashes: Array[Vector2] = []
+		for enemy in enemies:
+			if enemy.hp + enemy.shield >= before[enemy.id]: continue
+			if hit.is_equal_approx(enemy.pos-Vector2(0,60)):
+				primary = true
+			else:
+				splashes.append(enemy.pos-Vector2(0,enemy.height*0.5))
+		if primary:
+			var sword := _blade(h,false)
+			_start("slash_hit",hit,2.0,sword[0]+Vector2(camera_x,0))
+			if not Progress.reduce_motion: effects.remove_at(i)
+		# A dodge by the main target does not cancel damage to nearby foes.
+		if not splashes.is_empty():
+			_start("slash_splash",splashes[0],2.0)
+			cues.slash_splash.points = splashes
+			for j in range(1,splashes.size()): _cue("slash_splash",splashes[j])
+		break
+
 func _launch(owner: Dictionary, target: Dictionary, damage: int, kind: String, color: Color, skill: int = -1) -> void:
 	super._launch(owner,target,damage,kind,color,skill)
 	if owner.hero and skill == 2:
@@ -89,15 +136,16 @@ func _fx(kind: String, start: Vector2, end: Vector2, color: Color, duration: flo
 func _track_windup() -> void:
 	var active := []
 	for h in heroes:
-		if h.state != "cast" or h.released or h.hp <= 0 or h.skill not in [2,33]: continue
-		var name_fx := "fire_charge" if h.skill == 2 else "vault_lift"
+		if h.state != "cast" or h.released or h.hp <= 0 or h.skill not in WINDUPS: continue
+		var name_fx: String = WINDUPS[h.skill]
 		active.append(name_fx)
 		if not cues.has(name_fx):
 			var pos: Vector2 = h.pos
+			if h.skill == 0: pos = _blade(h,true)[1]+Vector2(camera_x,0)
 			if h.skill == 2: pos += Vector2(49,-h.height*0.70)
 			_start(name_fx,pos,h.windup+0.1)
 			cues[name_fx].hero = h
-	for kind in ["fire_charge","vault_lift"]:
+	for kind in WINDUPS.values():
 		if cues.has(kind) and kind not in active: _end(kind)
 
 func _step(dt: float) -> void:
@@ -113,6 +161,8 @@ func _step(dt: float) -> void:
 			sound.follow("fire_flight",_screen(shot.pos))
 		else:
 			_end("fire_flight")
+	if cues.has("slash_draw"):
+		sound.follow("slash_draw",_blade(cues.slash_draw.hero,true)[1])
 	if cues.has("vault_lift"):
 		var h: Dictionary = cues.vault_lift.hero
 		sound.follow("vault_lift",_screen(h.pos)+_frost_motion(h).offset)
@@ -135,7 +185,7 @@ func _draw_world() -> void:
 		for kind in cues:
 			var event: Dictionary = cues[kind]
 			var amount := 1.0
-			if kind in ["fire_charge","vault_lift"]:
+			if kind in WINDUPS.values():
 				amount = smoothstep(0.0,0.21,event.age)
 			elif kind != "fire_flight":
 				amount = smoothstep(0.0,0.72,event.length-event.age)
@@ -152,6 +202,12 @@ func _draw_actors() -> void:
 			var e: Dictionary = cues[kind]
 			var pos := _screen(e.at)
 			match kind:
+				"slash_draw":
+					Slash.charge(art.back,art.front,_blade(e.hero,true),e.hero.anim/e.hero.windup)
+				"slash_hit":
+					Slash.impact(art.back,art.front,_screen(e.source),pos,e.age)
+				"slash_splash":
+					for point in e.points: Slash.splash(art.back,art.front,_screen(point),e.age)
 				"fire_charge","fire_flight":
 					art.orb(pos,_screen(e.source),e.age,kind=="fire_charge")
 				"fire_hit":
@@ -190,13 +246,15 @@ func _draw() -> void:
 	var caster: int = Stage.CASTERS[take]
 	var identity: int = heroes[caster].hero_index
 	var skill: int = identity*2 + Stage.SLOTS[take]
-	var accent := [Color("#ffbc59"),Color("#73eaff"),Color("#90ffce"),Color("#efafff")][take] as Color
-	var box := Rect2(196,189,472,82)
+	var accent := [Color("#ffbc59"),Color("#73eaff"),Color("#90ffce"),Color("#efafff"),Color("#ffb64d")][take] as Color
+	var solo := take == Stage.POWER_SLASH
+	var box := Rect2(256,189,352,82) if solo else Rect2(196,189,472,82)
+	var x := box.position.x
 	_frame(box,GOLD,Color("#091627"))
-	draw_texture_rect(Ui.SKILLS[skill],Rect2(209,197,66,66),false)
-	_text(HERO_NAMES[identity].to_upper(),Vector2(291,218),20,accent)
-	_text(SKILL_NAMES[skill],Vector2(290,254),32,PALE)
-	for i in 4:
+	draw_texture_rect(Ui.SKILLS[skill],Rect2(x+13,197,66,66),false)
+	_text(HERO_NAMES[identity].to_upper(),Vector2(x+95,218),20,accent)
+	_text(SKILL_NAMES[skill],Vector2(x+94,254),32,PALE)
+	for i in (0 if solo else 4):
 		var center := Vector2(581+i*20,230)
 		var radius := 8.0 if i == take else 5.0
 		var diamond := PackedVector2Array()

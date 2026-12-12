@@ -48,6 +48,11 @@ func run_take(index: int, speed: int) -> void:
 			b.speed = speed
 			b._process(DT / speed)
 		verify(combat(preview) == combat(original), "divergence in take %d at %d" % [index, frame])
+		if index == Stage.POWER_SLASH and frame == Stage.INPUT_FRAMES[index] + 9:
+			var cleave: bool = preview.effects.any(func(e): return e.kind == "cleave")
+			verify(cleave == root.get_node("Progress").reduce_motion
+				and preview.cues.has("slash_hit") and preview.cues.has("slash_splash"),
+				"both hits on the release tick with the original cleave only in Reduce Motion")
 		if not paused and not preview.cues.is_empty():
 			paused = true
 			var before: Dictionary = preview.cues.duplicate(true)
@@ -60,6 +65,46 @@ func run_take(index: int, speed: int) -> void:
 		and not preview.sound.frozen, "cue order and expiry for take %d" % index)
 	if index == 2: verify(preview.heroes[1].hp > 0, "Hymn revives Dragoon")
 	if index == 3: verify(preview.response_stats.disrupt == 1, "successful interruption")
+	if index == Stage.POWER_SLASH:
+		var foes: Array = preview.enemies
+		verify(foes[0].max_hp - foes[0].hp == 95 and foes[1].max_hp - foes[1].hp == 40,
+			"Power Slash applies a single primary hit and one splash")
+
+
+func slash_cases() -> void:
+	var index := Stage.POWER_SLASH
+	for test in ["cancel", "miss", "inside", "outside", "retarget", "evade", "dodge", "shield"]:
+		setup(index)
+		for b in [original, preview]:
+			for frame in Stage.INPUT_FRAMES[index]: b._process(DT)
+			stage.drive(b, index, Stage.INPUT_FRAMES[index])
+			b._process(DT)
+			var warrior: Dictionary = b.heroes[0]
+			var first: Dictionary = b.enemies[0]
+			var second: Dictionary = b.enemies[1]
+			match test:
+				"cancel": warrior.hp = 0
+				"miss": first.pos.x += 60
+				"inside": second.pos = first.pos + Vector2(149,0)
+				"outside": second.pos = first.pos + Vector2(150,0)
+				"retarget":
+					first.hp = 0
+					second.pos = warrior.pos + Vector2(112,0)
+				"evade": second.evade = 1.0
+				"dodge": first.evade = 1.0
+				"shield": first.shield = 200
+			for frame in 10: b._process(DT)
+		var expected := ["slash_draw"]
+		if test not in ["cancel", "miss", "dodge"]: expected.append("slash_hit")
+		if test in ["inside", "dodge", "shield"]: expected.append("slash_splash")
+		verify(combat(preview) == combat(original) and played == expected
+			and not preview.sound.moving.has("slash_draw"), "Power Slash " + test)
+		if test == "dodge":
+			verify(preview.cues.has("slash_splash") and not preview.cues.has("slash_hit"),
+				"splash still lands when only the main target dodges")
+		if test == "retarget":
+			verify(preview.cues.has("slash_hit") and preview.cues.slash_hit.at ==
+				preview.enemies[1].pos-Vector2(0,60), "sweep lands on the replacement target")
 
 
 func edge_cases() -> void:
@@ -117,6 +162,7 @@ func run() -> void:
 		for speed in [1, 2]:
 			for index in Stage.STAGES.size():
 				run_take(index, speed)
+	slash_cases()
 	edge_cases()
 	print("SKILL_SHOWCASE_CHECK: ", "FAIL" if failed else "PASS", " (", checks, " assertions)")
 	quit(1 if failed else 0)

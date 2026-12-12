@@ -1,9 +1,10 @@
 extends Node
 ## Local audio rig for the isolated showcase. Each mono cue includes its room tail.
 const CUES := ["fire_charge", "fire_flight", "fire_hit", "vault_lift", "vault_hit",
-	"hymn", "chime", "suppress", "break"]
+	"hymn", "chime", "suppress", "break", "slash_draw", "slash_hit", "slash_splash"]
 # One quiet return from across the field gives each impact a sense of space.
-const RETURNS := {"fire_hit":0.185, "vault_hit":0.124, "hymn":0.151, "suppress":0.235, "break":0.117}
+const RETURNS := {"fire_hit":0.185, "vault_hit":0.124, "hymn":0.151, "suppress":0.235,
+	"break":0.117, "slash_hit":0.164, "slash_splash":0.109}
 const CHORD := [1.0, 1.25992, 1.49831, 2.0]
 const VOICES := 16
 var directory := "res://tools/skill_showcase/audio"
@@ -70,7 +71,7 @@ func _play(kind: String, at: Vector2, reflected: bool) -> void:
 		if kind == "chime":
 			voice.pitch_scale = CHORD[chime % CHORD.size()]
 			chime += 1
-		if kind in ["fire_flight", "vault_lift"]:
+		if kind in ["fire_flight", "vault_lift", "slash_draw"]:
 			moving[kind] = voice
 		voice.play()
 		return

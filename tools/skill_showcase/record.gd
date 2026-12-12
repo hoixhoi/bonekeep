@@ -5,12 +5,15 @@ const Stage = preload("res://tools/skill_showcase/stage.gd")
 const LENGTH := 150
 const FPS := 30
 const PREVIEWS := [25, 36, 42, 47, 52, 60, 68, 73, 81, 92, 108, 133]
+const SLASH_PREVIEWS := [25, 36, 41, 44, 45, 47, 49, 52, 55, 58, 65, 76, 89, 110]
 const EXPECTED := [
 	["fire_charge","fire_flight","fire_hit"],
 	["vault_lift","vault_hit"],
 	["hymn","chime","chime","chime","chime"],
 	["suppress","break"],
+	["slash_draw","slash_hit","slash_splash"],
 ]
+var takes := [0, 1, 2, 3]
 var stage := Stage.new()
 var battle: Node
 var current := 0
@@ -27,6 +30,7 @@ func setup() -> void:
 	progress.save_path = "user://showcase.cfg"
 	progress.reduce_motion = OS.get_cmdline_user_args().has("--reduced")
 	for arg in OS.get_cmdline_user_args():
+		if arg == "--skill=power-slash": takes = [Stage.POWER_SLASH]
 		if arg.begins_with("--stills="):
 			stills = arg.trim_prefix("--stills=")
 			DirAccess.make_dir_recursive_absolute(stills)
@@ -49,8 +53,8 @@ func _process(_delta: float) -> bool:
 	if not pending.is_empty():
 		if root.get_texture().get_image().save_png(pending) != OK: failed = true
 		pending = ""
-	while current < LENGTH*4:
-		var chapter := current/LENGTH
+	while current < LENGTH*takes.size():
+		var chapter: int = takes[current/LENGTH]
 		var tick := current%LENGTH
 		if tick == 0:
 			sounds.clear()
@@ -69,7 +73,7 @@ func _process(_delta: float) -> bool:
 			failed = failed or not ok
 		current += 1
 		if stills.is_empty(): return false
-		if tick in PREVIEWS:
+		if tick in (SLASH_PREVIEWS if chapter == Stage.POWER_SLASH else PREVIEWS):
 			pending = stills.path_join("%d-%d.png" % [chapter,tick])
 			return false
 	print("SHOWCASE ", "FAIL" if failed else "PASS", " frames=",current)

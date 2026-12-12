@@ -151,9 +151,49 @@ def suppress(rng):
     yield "break", crack, 0.51, 0.41
 
 
+def slash(rng):
+    # A rising open fifth broadens into a rush of air just before release.
+    t = timeline(0.32)
+    rise = np.interp(t, [0, 0.042, 0.173, 0.276, 0.32], [0, 0.17, 0.36, 1, 0.14])
+    pitch = 110 * 2 ** (1.52 * (t / 0.30)**1.8)
+    draw = 0.47 * sine(t, pitch) + 0.22 * sine(t, pitch * 1.501)
+    draw += 0.11 * sine(t, pitch * 4.02) + 0.32 * noise(rng, t, 130, 740)
+    draw += (t / 0.30)**3 * (0.49 * noise(rng, t, 780, 3800) + 0.16 * noise(rng, t, 4300, 10500))
+    yield "slash_draw", draw * rise, 0.55, 0.12
+
+    # A short, bright cut followed by a pitched thump. Let the paired metal
+    # partials drift apart above the rumble as the initial rush subsides.
+    t = timeline(2.1)
+    hit = 0.89 * noise(rng, t, 3000, 12500) * decay(t, 0.021, 0.0003)
+    hit += 0.66 * noise(rng, t, 460, 2900) * decay(t, 0.069, 0.001)
+    hit += 0.37 * sine(t, 390 + 4400 * np.exp(-t * 39)) * decay(t, 0.043, 0.0006)
+    body = 55 + 162 * np.exp(-t * 38)
+    hit += (1.44 * sine(t, body) + 0.62 * sine(t, body * 2.014)) * decay(t, 0.29, 0.007)
+    hit += 0.52 * noise(rng, t, 44, 165) * decay(t, 0.39, 0.023)
+    for hz, level, length in [(660, 0.18, 0.41), (1318, 0.16, 0.36),
+                              (2137, 0.11, 0.25), (3569, 0.068, 0.19)]:
+        pair = sine(t, hz) + 0.66 * sine(t, hz * 1.0045)
+        hit += level * pair * decay(t, length, 0.006)
+    yield "slash_hit", hit, 0.88, 0.38
+
+    # The secondary hit shares the release tick. Delay the spark cluster
+    # within the sample so its brightest notes follow the primary transient.
+    t = timeline(1.2)
+    splash = np.zeros_like(t)
+    shimmer = 0.57 * sine(t, 988 + 2400 * np.exp(-t * 55)) * decay(t, 0.077)
+    shimmer += 0.33 * noise(rng, t, 1300, 8200) * decay(t, 0.078)
+    mix(splash, 0.034, shimmer)
+    spark = timeline(0.15)
+    for _ in range(24):
+        at = 0.042 + min(0.48, rng.exponential(0.129))
+        glint = sine(spark, rng.uniform(1550, 4700)) + 0.57 * noise(rng, spark, 2800, 9400)
+        mix(splash, at, glint * decay(spark, 0.012, 0.0004) * 0.47 * np.exp(-at * 3))
+    yield "slash_splash", splash, 0.24, 0.32
+
+
 def render(folder):
     folder.mkdir(parents=True, exist_ok=True)
-    for seed, group in enumerate((fire, vault, hymn, suppress), 493):
+    for seed, group in enumerate((fire, vault, hymn, suppress, slash), 493):
         rng = np.random.default_rng(seed)
         for name, wave, level, wet in group(rng):
             if wet:
