@@ -501,8 +501,8 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 
 func _sniper_muzzle(h: Dictionary) -> Vector2:
 	var sprite := Fighter.sprite("sniper", Fighter.atlas.sniper.poses.attack_impact)
-	# The barrel tip lies on the right edge, 30% down the firing pose.
-	var tip: Vector2 = (sprite.region.size * Vector2(0.99, 0.30) - sprite.pivot) * h.height / sprite.base_height
+	# Suppress Fire starts at the right edge, 40% down the revised impact pose.
+	var tip: Vector2 = (sprite.region.size * Vector2(0.99, 0.40) - sprite.pivot) * h.height / sprite.base_height
 	var motion := _actor_motion(h)
 	var world_foot := _reaction_foot(h) + Vector2(camera_x, 0)
 	return Transform2D(motion.angle, motion.scale, 0.0, world_foot) * tip

@@ -25,11 +25,11 @@ roster. Tap a slot, then a hero to assign them. Picking an equipped hero swaps
 the two slots. The numbered badges update as you edit.
 [View the party picker](previews/v29/party.png).
 
-Dragoon, Rune Witch, Bard and Trapper share the starter party’s larger heads
-and shorter limbs across the roster, Camp and battle.
-[Compare their hero cards](previews/v29/frostfall_heroes.png).
-Rogue, Druid, Gunner, Samurai and Frost Mage use the same proportions throughout
-their walking, attack and casting animations. [Compare the five hero cards](previews/v29/crystal_inferno_heroes.png).
+All 20 heroes now share the starter party’s larger heads and shorter limbs
+across the roster, Camp and battle. Compare the original and revised cards
+for [the Frostfall party](previews/v29/frostfall_heroes.png),
+[Rogue through Frost Mage](previews/v29/crystal_inferno_heroes.png)
+and [Paladin, Priest, Beast Tamer and the Sky Ruins party](previews/v29/roster_heroes.png).
 
 | Region | Stages | Heroes added |
 |---|---|---|

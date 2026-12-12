@@ -8,13 +8,6 @@ const FLOOR_Y := 595.0
 const MAX_HEIGHT := 160.0
 const MAX_WIDTH := 171.0
 
-# These idle frames have faint alpha throughout their transparent margins.
-# Measurements are relative to the frame, so atlas packing can move the sprite.
-const INFERNO_SILHOUETTES := {
-	"priest": Rect2(45, 4, 224, 282),
-	"beast_tamer": Rect2(47, 12, 186, 273),
-}
-
 
 static func draw(canvas: CanvasItem, party: Array[int], breath: float = 0.0) -> void:
 	for slot in range(party.size()):
@@ -32,8 +25,6 @@ static func draw_hero(canvas: CanvasItem, hero: int, box: Rect2, in_camp: bool =
 		var bounds: Array = actor.preview_bounds
 		visible = Rect2(bounds[0], bounds[1], bounds[2], bounds[3])
 		visible.position -= frame.position
-	elif INFERNO_SILHOUETTES.has(kind):
-		visible = INFERNO_SILHOUETTES[kind]
 
 	var factor := minf(box.size.x / visible.size.x, box.size.y / visible.size.y)
 	var scale := Vector2(factor, factor * (1.0 + breath * 0.012))

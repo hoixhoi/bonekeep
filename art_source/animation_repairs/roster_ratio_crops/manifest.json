@@ -1,0 +1,1687 @@
+{
+  "generator": "OpenAI image generation",
+  "sources": {
+    "art_source/animation_repairs/roster_ratio_crops/paladin.png": {
+      "sha256": "04d7f974a2e74953e74f4563427e9ff60e45a8d085628df8ed1c17dbe9387557"
+    },
+    "art_source/animation_repairs/roster_ratio_crops/priest.png": {
+      "sha256": "5ee74fd6d9e989a0f12619718fca76ad3d7166f578018898daeaf874f71a7a96"
+    },
+    "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png": {
+      "sha256": "27754144986265d23733a47823065f0a894490f98c19ebcc7201f00a5834119a"
+    },
+    "art_source/animation_repairs/roster_ratio_crops/valkyrie.png": {
+      "sha256": "4bd5fba95fe911e5e39a5802d9b3dd67860b304d3b8c458f29cd2a7e6d9a3b54"
+    },
+    "art_source/animation_repairs/roster_ratio_crops/monk.png": {
+      "sha256": "6b471c08f56ca7fd7d925b6acf803fec71b28e5070603cd65b18dd4298683288"
+    },
+    "art_source/animation_repairs/roster_ratio_crops/alchemist.png": {
+      "sha256": "361eb6e3fe0d26686bcde89f553228565ae4de72f48a5d9314b174ae07f50c91"
+    },
+    "art_source/animation_repairs/roster_ratio_crops/sniper.png": {
+      "sha256": "ecd8cb0ca489dea6bf8c5fb6099a15b94436820750208f113ff770a725538a95"
+    }
+  },
+  "corrections": {
+    "paladin": {
+      "0": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          19,
+          10,
+          162,
+          164
+        ],
+        "pivot": [
+          92,
+          163
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          220,
+          9,
+          159,
+          165
+        ],
+        "pivot": [
+          89,
+          164
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          426,
+          9,
+          148,
+          165
+        ],
+        "pivot": [
+          84,
+          164
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          638,
+          10,
+          124,
+          164
+        ],
+        "pivot": [
+          61,
+          163
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          827,
+          10,
+          146,
+          164
+        ],
+        "pivot": [
+          84,
+          163
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          1040,
+          11,
+          120,
+          161
+        ],
+        "pivot": [
+          59,
+          160
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          19,
+          197,
+          161,
+          157
+        ],
+        "pivot": [
+          90,
+          157
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          208,
+          200,
+          184,
+          152
+        ],
+        "pivot": [
+          78,
+          152
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          424,
+          197,
+          151,
+          157
+        ],
+        "pivot": [
+          83,
+          157
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          631,
+          194,
+          137,
+          163
+        ],
+        "pivot": [
+          79,
+          163
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          825,
+          193,
+          150,
+          166
+        ],
+        "pivot": [
+          79,
+          165
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          1020,
+          204,
+          159,
+          144
+        ],
+        "pivot": [
+          87,
+          142
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          18,
+          395,
+          163,
+          129
+        ],
+        "pivot": [
+          81,
+          148
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          210,
+          414,
+          180,
+          91
+        ],
+        "pivot": [
+          86,
+          77
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          428,
+          376,
+          144,
+          168
+        ],
+        "pivot": [
+          76,
+          167
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          621,
+          376,
+          158,
+          167
+        ],
+        "pivot": [
+          78,
+          165
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          810,
+          383,
+          180,
+          154
+        ],
+        "pivot": [
+          65,
+          131
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/paladin.png",
+        "crop": [
+          1023,
+          390,
+          153,
+          139
+        ],
+        "pivot": [
+          73,
+          131
+        ]
+      }
+    },
+    "priest": {
+      "0": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          51,
+          15,
+          228,
+          282
+        ],
+        "pivot": [
+          106,
+          281
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          377,
+          15,
+          236,
+          283
+        ],
+        "pivot": [
+          113,
+          282
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          713,
+          15,
+          224,
+          282
+        ],
+        "pivot": [
+          108,
+          281
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1046,
+          15,
+          217,
+          282
+        ],
+        "pivot": [
+          102,
+          280
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1383,
+          20,
+          204,
+          272
+        ],
+        "pivot": [
+          114,
+          270
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1664,
+          26,
+          302,
+          261
+        ],
+        "pivot": [
+          112,
+          260
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          56,
+          331,
+          217,
+          276
+        ],
+        "pivot": [
+          105,
+          274
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          389,
+          324,
+          212,
+          290
+        ],
+        "pivot": [
+          98,
+          289
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          705,
+          322,
+          240,
+          294
+        ],
+        "pivot": [
+          103,
+          292
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1041,
+          330,
+          227,
+          279
+        ],
+        "pivot": [
+          126,
+          275
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1362,
+          344,
+          245,
+          250
+        ],
+        "pivot": [
+          123,
+          276
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1658,
+          397,
+          314,
+          144
+        ],
+        "pivot": [
+          157,
+          142
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          57,
+          638,
+          215,
+          288
+        ],
+        "pivot": [
+          106,
+          286
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          388,
+          634,
+          213,
+          297
+        ],
+        "pivot": [
+          111,
+          295
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          690,
+          634,
+          269,
+          297
+        ],
+        "pivot": [
+          114,
+          296
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1047,
+          647,
+          215,
+          270
+        ],
+        "pivot": [
+          116,
+          258
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1377,
+          640,
+          215,
+          284
+        ],
+        "pivot": [
+          103,
+          283
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/priest.png",
+        "crop": [
+          1711,
+          641,
+          208,
+          282
+        ],
+        "pivot": [
+          94,
+          280
+        ]
+      }
+    },
+    "beast_tamer": {
+      "0": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          54,
+          9,
+          196,
+          273
+        ],
+        "pivot": [
+          129,
+          272
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          356,
+          9,
+          203,
+          274
+        ],
+        "pivot": [
+          134,
+          273
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          665,
+          9,
+          195,
+          273
+        ],
+        "pivot": [
+          113,
+          272
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          972,
+          9,
+          190,
+          273
+        ],
+        "pivot": [
+          106,
+          272
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          1275,
+          13,
+          195,
+          265
+        ],
+        "pivot": [
+          111,
+          263
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          1533,
+          14,
+          289,
+          263
+        ],
+        "pivot": [
+          105,
+          262
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          57,
+          305,
+          191,
+          266
+        ],
+        "pivot": [
+          120,
+          264
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          367,
+          303,
+          180,
+          270
+        ],
+        "pivot": [
+          103,
+          269
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          645,
+          306,
+          234,
+          264
+        ],
+        "pivot": [
+          119,
+          263
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          952,
+          310,
+          230,
+          255
+        ],
+        "pivot": [
+          122,
+          254
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          1246,
+          323,
+          252,
+          229
+        ],
+        "pivot": [
+          126,
+          254
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          1534,
+          370,
+          286,
+          135
+        ],
+        "pivot": [
+          143,
+          133
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          48,
+          592,
+          208,
+          276
+        ],
+        "pivot": [
+          134,
+          274
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          342,
+          606,
+          231,
+          248
+        ],
+        "pivot": [
+          110,
+          246
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          629,
+          623,
+          266,
+          213
+        ],
+        "pivot": [
+          132,
+          211
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          967,
+          619,
+          200,
+          222
+        ],
+        "pivot": [
+          93,
+          221
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          1284,
+          594,
+          176,
+          272
+        ],
+        "pivot": [
+          97,
+          270
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/beast_tamer.png",
+        "crop": [
+          1591,
+          593,
+          172,
+          273
+        ],
+        "pivot": [
+          93,
+          272
+        ]
+      }
+    },
+    "valkyrie": {
+      "0": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          35,
+          12,
+          160,
+          194
+        ],
+        "pivot": [
+          88,
+          193
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          264,
+          11,
+          165,
+          195
+        ],
+        "pivot": [
+          93,
+          194
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          501,
+          10,
+          152,
+          197
+        ],
+        "pivot": [
+          81,
+          195
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          734,
+          11,
+          148,
+          195
+        ],
+        "pivot": [
+          81,
+          194
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          964,
+          16,
+          150,
+          185
+        ],
+        "pivot": [
+          86,
+          183
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          1167,
+          18,
+          207,
+          181
+        ],
+        "pivot": [
+          85,
+          179
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          38,
+          233,
+          155,
+          188
+        ],
+        "pivot": [
+          75,
+          186
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          270,
+          232,
+          152,
+          190
+        ],
+        "pivot": [
+          75,
+          189
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          495,
+          226,
+          164,
+          202
+        ],
+        "pivot": [
+          78,
+          201
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          729,
+          236,
+          159,
+          181
+        ],
+        "pivot": [
+          93,
+          179
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          951,
+          250,
+          177,
+          154
+        ],
+        "pivot": [
+          88,
+          178
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          1163,
+          275,
+          215,
+          104
+        ],
+        "pivot": [
+          108,
+          103
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          40,
+          450,
+          150,
+          189
+        ],
+        "pivot": [
+          80,
+          187
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          262,
+          463,
+          168,
+          164
+        ],
+        "pivot": [
+          66,
+          162
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          472,
+          469,
+          210,
+          152
+        ],
+        "pivot": [
+          79,
+          151
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          719,
+          463,
+          178,
+          163
+        ],
+        "pivot": [
+          69,
+          162
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          965,
+          448,
+          149,
+          193
+        ],
+        "pivot": [
+          79,
+          191
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/valkyrie.png",
+        "crop": [
+          1198,
+          449,
+          145,
+          192
+        ],
+        "pivot": [
+          72,
+          191
+        ]
+      }
+    },
+    "monk": {
+      "0": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          46,
+          9,
+          216,
+          286
+        ],
+        "pivot": [
+          134,
+          285
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          355,
+          8,
+          217,
+          288
+        ],
+        "pivot": [
+          134,
+          287
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          669,
+          9,
+          207,
+          286
+        ],
+        "pivot": [
+          129,
+          285
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          986,
+          9,
+          190,
+          286
+        ],
+        "pivot": [
+          110,
+          284
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          1275,
+          23,
+          230,
+          257
+        ],
+        "pivot": [
+          128,
+          256
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          1565,
+          25,
+          269,
+          254
+        ],
+        "pivot": [
+          129,
+          253
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          57,
+          316,
+          195,
+          280
+        ],
+        "pivot": [
+          105,
+          279
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          378,
+          314,
+          171,
+          284
+        ],
+        "pivot": [
+          98,
+          283
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          659,
+          316,
+          227,
+          279
+        ],
+        "pivot": [
+          106,
+          278
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          970,
+          320,
+          223,
+          271
+        ],
+        "pivot": [
+          126,
+          270
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          1260,
+          352,
+          260,
+          207
+        ],
+        "pivot": [
+          130,
+          254
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          1553,
+          394,
+          293,
+          124
+        ],
+        "pivot": [
+          146,
+          122
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          53,
+          619,
+          202,
+          282
+        ],
+        "pivot": [
+          110,
+          281
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          342,
+          636,
+          242,
+          248
+        ],
+        "pivot": [
+          133,
+          246
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          642,
+          622,
+          261,
+          276
+        ],
+        "pivot": [
+          83,
+          274
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          974,
+          632,
+          214,
+          256
+        ],
+        "pivot": [
+          115,
+          254
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          1303,
+          616,
+          175,
+          288
+        ],
+        "pivot": [
+          103,
+          286
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/monk.png",
+        "crop": [
+          1612,
+          617,
+          174,
+          286
+        ],
+        "pivot": [
+          106,
+          285
+        ]
+      }
+    },
+    "alchemist": {
+      "0": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          46,
+          9,
+          143,
+          196
+        ],
+        "pivot": [
+          74,
+          195
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          281,
+          9,
+          146,
+          196
+        ],
+        "pivot": [
+          77,
+          195
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          512,
+          8,
+          156,
+          198
+        ],
+        "pivot": [
+          81,
+          197
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          748,
+          8,
+          155,
+          197
+        ],
+        "pivot": [
+          84,
+          195
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          978,
+          10,
+          168,
+          194
+        ],
+        "pivot": [
+          90,
+          192
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          1190,
+          10,
+          216,
+          194
+        ],
+        "pivot": [
+          76,
+          193
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          42,
+          224,
+          151,
+          194
+        ],
+        "pivot": [
+          85,
+          193
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          273,
+          224,
+          162,
+          193
+        ],
+        "pivot": [
+          96,
+          192
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          500,
+          225,
+          179,
+          192
+        ],
+        "pivot": [
+          89,
+          191
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          741,
+          227,
+          169,
+          188
+        ],
+        "pivot": [
+          96,
+          187
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          966,
+          240,
+          191,
+          162
+        ],
+        "pivot": [
+          95,
+          186
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          1193,
+          270,
+          209,
+          101
+        ],
+        "pivot": [
+          104,
+          100
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          35,
+          436,
+          166,
+          198
+        ],
+        "pivot": [
+          91,
+          197
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          264,
+          442,
+          179,
+          185
+        ],
+        "pivot": [
+          95,
+          184
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          480,
+          441,
+          220,
+          188
+        ],
+        "pivot": [
+          80,
+          186
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          738,
+          448,
+          176,
+          173
+        ],
+        "pivot": [
+          75,
+          173
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          984,
+          437,
+          155,
+          195
+        ],
+        "pivot": [
+          78,
+          194
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/alchemist.png",
+        "crop": [
+          1221,
+          437,
+          154,
+          195
+        ],
+        "pivot": [
+          78,
+          194
+        ]
+      }
+    },
+    "sniper": {
+      "0": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          23,
+          10,
+          182,
+          191
+        ],
+        "pivot": [
+          92,
+          190
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          251,
+          9,
+          185,
+          192
+        ],
+        "pivot": [
+          93,
+          191
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          491,
+          9,
+          162,
+          192
+        ],
+        "pivot": [
+          85,
+          190
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          721,
+          10,
+          161,
+          190
+        ],
+        "pivot": [
+          88,
+          188
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          941,
+          12,
+          178,
+          187
+        ],
+        "pivot": [
+          91,
+          187
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          1157,
+          13,
+          205,
+          184
+        ],
+        "pivot": [
+          84,
+          183
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          24,
+          222,
+          181,
+          189
+        ],
+        "pivot": [
+          92,
+          187
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          253,
+          223,
+          180,
+          187
+        ],
+        "pivot": [
+          85,
+          186
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          476,
+          223,
+          192,
+          187
+        ],
+        "pivot": [
+          85,
+          187
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          709,
+          224,
+          184,
+          185
+        ],
+        "pivot": [
+          93,
+          184
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          940,
+          237,
+          180,
+          159
+        ],
+        "pivot": [
+          90,
+          184
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          1154,
+          267,
+          211,
+          98
+        ],
+        "pivot": [
+          106,
+          96
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          29,
+          430,
+          170,
+          195
+        ],
+        "pivot": [
+          80,
+          195
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          260,
+          443,
+          166,
+          168
+        ],
+        "pivot": [
+          66,
+          167
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          466,
+          447,
+          213,
+          161
+        ],
+        "pivot": [
+          77,
+          161
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          717,
+          453,
+          169,
+          149
+        ],
+        "pivot": [
+          78,
+          148
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          951,
+          431,
+          159,
+          192
+        ],
+        "pivot": [
+          83,
+          191
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/roster_ratio_crops/sniper.png",
+        "crop": [
+          1179,
+          432,
+          161,
+          190
+        ],
+        "pivot": [
+          87,
+          189
+        ]
+      }
+    }
+  }
+}
