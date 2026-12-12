@@ -86,10 +86,19 @@ def offsets(data, cues):
         rate, sample = wavfile.read(ROOT / "assets" / "skill_audio" / (name + ".wav"))
         assert rate == RATE
         cue = sample[:STEP * 2].astype(float)
-        window = data[(frame - 2) * STEP:(frame + 6) * STEP].sum(axis=1)
-        start = int(np.argmax(correlate(window, cue, mode="valid")))
-        score = np.corrcoef(window[start:start+len(cue)], cue)[0, 1]
-        if not score > 0.14:
+        window = data[(frame - 2) * STEP:(frame + 6) * STEP].sum(axis=1, dtype=float)
+        # Normalize each window before selecting the peak. A raw dot product
+        # favors louder harmonics later in swells such as Holy Light.
+        cue -= cue.mean()
+        n = len(cue)
+        sums = np.r_[0, np.cumsum(window)]
+        energy = np.r_[0, np.cumsum(window**2)]
+        variance = energy[n:] - energy[:-n] - (sums[n:] - sums[:-n])**2 / n
+        norm = np.sqrt((cue @ cue) * np.maximum(variance, 1e-8))
+        scores = correlate(window, cue, mode="valid") / norm
+        start = int(np.argmax(scores))
+        score = scores[start]
+        if not score > 0.5:
             raise RuntimeError(f"Missing onset for {name} at frame {frame}, correlation {score:.2f}")
         delays.append(start - 2 * STEP)
     return np.array(delays)
