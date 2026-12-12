@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/reaction_battle.gd" id="1_campaign"]
+[ext_resource type="Script" path="res://scripts/skill_reaction_battle.gd" id="1_campaign"]
 
 [node name="CampaignBattle" type="Node2D"]
 texture_filter = 1

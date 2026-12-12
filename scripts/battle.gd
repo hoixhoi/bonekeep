@@ -413,7 +413,8 @@ func _tick_projectiles(dt: float) -> void:
 							_hurt(other,_skill_value(2,38),Color("#ffa65a"))
 				if shot["skill"] == 12:
 					target["root"] = 0.7 if target["boss"] else 2.4
-					_fx("heal",target["pos"],target["pos"]+Vector2(0,-58),Color("#8eff5c"),0.5)
+					if not _uses_projectile_mesh(shot):
+						_fx("heal",target["pos"],target["pos"]+Vector2(0,-58),Color("#8eff5c"),0.5)
 				if shot["skill"] == 15:
 					_fx("cleave",target["pos"],target["pos"],Color("#ff9f44"),0.55)
 					for other in enemies:
@@ -1542,8 +1543,12 @@ func _draw_actors() -> void:
 					draw_arc(Vector2.ZERO,53,0,TAU,28,Color("#ff6b64"),3)
 					draw_set_transform(Vector2.ZERO)
 
+func _uses_projectile_mesh(_shot: Dictionary) -> bool:
+	return false
+
 func _draw_projectiles() -> void:
 	for shot in projectiles:
+		if _uses_projectile_mesh(shot): continue
 		var pos := _screen(shot["pos"])
 		var direction: Vector2 = (shot["aim"]-shot["pos"]).normalized()
 		var color: Color = shot["color"]

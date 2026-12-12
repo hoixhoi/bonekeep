@@ -1,8 +1,8 @@
 extends RefCounted
 ## Effects use the combat clock. Draw order is explicit on both sides of a sprite.
-const Batch = preload("res://tools/skill_showcase/batch.gd")
-const Flame = preload("res://tools/skill_showcase/flame.gdshader")
-const Envelope = preload("res://tools/skill_showcase/combustion.gdshader")
+const Batch = preload("res://scripts/skill_fx/batch.gd")
+const Flame = preload("res://scripts/skill_fx/flame.gdshader")
+const Envelope = preload("res://scripts/skill_fx/combustion.gdshader")
 # The effect batches use screen coordinates until submission to Godot.
 const DOWN := Vector3(0,1,0)
 const UP := Vector3(0,-1,0)
@@ -42,6 +42,12 @@ func _init(layers: Node) -> void:
 	fire.material_override = plasma
 	fire.visible = false
 	layers.front_world.add_child(fire)
+
+# One batch per side, plus the two meshes used by the Fireball shader.
+# They remain pooled between casts and leave the shared worlds on restart.
+func dispose() -> void:
+	for node in [back.surface,front.surface,core,fire]:
+		node.free()
 
 func clear_flames() -> void:
 	core.visible = false

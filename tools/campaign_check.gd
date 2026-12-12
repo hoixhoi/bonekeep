@@ -100,6 +100,9 @@ func run() -> void:
 	for y in [285, 424, 563, 702]:
 		tap(game, Vector2(735, y))
 	verify(p.auto_enabled and p.default_speed == 2 and not p.show_damage and p.reduce_motion, "all preferences toggle")
+	verify(p.skill_sound, "skill sound defaults on for existing saves")
+	tap(game, Vector2(735, 800))
+	verify(not p.skill_sound, "mute skill sounds")
 	p.hero_ranks[3] = p.MAX_RANK
 	p.skill_ranks[7] = p.MAX_SKILL_RANK
 	verify(not p.upgrade_hero(3) and not p.upgrade_skill(7), "upgrade caps enforced")
@@ -112,6 +115,7 @@ func run() -> void:
 	verify(game.battle.enemies.is_empty() and game.battle.max_waves == 3 and game.battle.road.phase == "travel", "campaign begins with travel before its encounters and boss")
 	verify(game.battle.hero_max_hp[0] == p.hero_hp(0) and game.battle.hero_damage[0] == p.hero_attack(0), "campaign uses upgraded hero stats")
 	verify(game.battle._skill_value(0, 100) == roundi(100*p.skill_power(0)), "campaign uses upgraded skill power")
+	verify(game.battle.sound.muted, "campaign honors mute preference")
 	verify(game.battle.auto_mode and game.battle.speed == 2, "campaign uses saved Auto and speed options")
 	var gems_before: int = p.gems
 	simulate(game)
@@ -145,6 +149,7 @@ func run() -> void:
 	defaults()
 	p.load_progress()
 	verify(p.coins == coins_before and p.gems == gems_before and p.hero_ranks[0] == 1 and p.skill_ranks[0] == 1 and p.stars[0] == 3, "save reload preserves wallet and progression")
+	verify(not p.skill_sound, "mute survives reload")
 	verify(p.auto_enabled and p.default_speed == 1 and not p.show_damage and p.reduce_motion, "save reload preserves battle and display options")
 	# Later stages are achievable with the permanent upgrades they encourage.
 	p.hero_ranks.assign(p._validated_list([8, 8, 8, 8, 8, 8, 8, 8], p.BASE_HP.size(), p.MAX_RANK))

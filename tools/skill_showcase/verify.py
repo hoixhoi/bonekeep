@@ -72,7 +72,7 @@ def verify(path, skill=None):
 
     for frame, names in CUES[skill].items():
         for name in names:
-            rate, sound = wavfile.read(Path(__file__).parent / "audio" / (name + ".wav"))
+            rate, sound = wavfile.read(Path(__file__).resolve().parents[2] / "assets" / "skill_audio" / (name + ".wav"))
             assert rate == 48000
             cue = sound[:4700].astype(float)
             window = stereo[(frame-2)*step:(frame+6)*step].sum(axis=1)

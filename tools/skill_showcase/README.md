@@ -1,10 +1,65 @@
-# Small Heroes · Skill previews
+# Small Heroes · Skill effects and spatial sound
+
+[View the full roster](../../previews/v29/skill_roster.jpg)
+
+Campaign and both practice routes use `scripts/skill_reaction_battle.gd`.
+This subclass observes accepted responses, actual releases, recipients and
+projectile impacts from `reaction_battle.gd`. The capture tools add a title
+and stage the encounter. All game effects use the same runtime.
+
+## Review all 40 skills
+
+Import the project in Godot 4.7.2 first. Use the Compatibility renderer and a
+graphical display for stills or movies. Python 3, NumPy, SciPy, FFprobe and
+FFmpeg with libx264 and AAC are required for movie encoding and verification.
+From the project root on Linux, run
+
+```sh
+python3 tools/skill_showcase/roster.py --check
+python3 tools/skill_showcase/roster.py --stills /tmp/skill-stills
+python3 tools/skill_showcase/roster.py
+```
+
+The last command writes `recordings/v29-skills.mp4`, a 90-second review at
+540 × 960, 24 fps with 48 kHz stereo. The encoder measures mixer delay and
+checks the decoded chapter names, frame count, sound onset, peak and channel
+separation. Each of the 40 chapters runs for 2.25 seconds. The review uses
+logical skill order. Recover and Sidestep stay on the right in the battle HUD.
+
+Use `--ids 0,4,23` to select individual skills. Set `--work /tmp/skill-reel` to
+keep the raw capture and timing log. Add `--encode-only` to re-encode that
+capture. All runs use temporary save directories. Keep recordings outside Git.
+
+| Start | Heroes |
+| --- | --- |
+| 0 s | Warrior, Wizard, Cleric, Ranger |
+| 18 s | Paladin, Rogue, Druid, Gunner |
+| 36 s | Samurai, Frost Mage, Priest, Beast Tamer |
+| 54 s | Valkyrie, Monk, Alchemist, Sniper |
+| 72 s | Dragoon, Rune Witch, Bard, Trapper |
+
+The headless check compares 8,640 simulation steps with the original combat
+controller across both speeds and motion settings. It also checks cue order,
+mesh creation and cleanup, pause, actual responses and revivals.
+
+## Runtime
+
+The skill meshes in `scripts/skill_fx/` share the two existing transparent
+3D layers with defensive responses and wolf effects. The combat clock drives
+flight, contact, protection windows and particle decay. **Reduce motion**
+retains the original compact cues and skips the additional mesh batches.
+**Skill sounds** controls audio independently. Existing saves default to sound
+on. The save schema remains 4.
+
+The 55 mono samples in `assets/skill_audio/` include eight projectile launch
+sounds and the five approved skills’ original cues. The game positions voices
+in 3D relative to the battlefield, adds quieter reflections and limits the
+combined effects on a dedicated bus. Regenerate the samples with
+`python3 tools/skill_showcase/synth.py` using NumPy and SciPy.
+
+## Original four-skill showcase
 
 [View the four scenes](../../previews/v29/skill_showcase.png)
-
-The 20-second reel uses the campaign controller, full portrait HUD and the
-current hero sprites. A separate battle subclass adds the effects for review.
-Normal battles and practice routes never instantiate it.
 
 | Start | Skill | What to watch and listen for |
 | --- | --- | --- |
@@ -36,10 +91,6 @@ their expected combat frames.
 
 ## Render the four-skill reel
 
-Use Godot 4.7.2 with the Compatibility renderer, a graphical display, Python 3
-and FFmpeg with libx264 and AAC. Import the project once before the first
-capture. From the project root on Linux, run
-
 ```sh
 python3 tools/skill_showcase/render.py
 ```
@@ -50,14 +101,7 @@ space. It compensates for the measured 40 ms mixer delay at 30 fps and writes
 `recordings/v29-skill-showcase.mp4` with four chapters, 864 × 1536 video
 and 48 kHz stereo sound. Recordings stay outside Git.
 
-The checked-in mono cues are ready to play. To regenerate them, run
-`python3 tools/skill_showcase/synth.py` with NumPy and SciPy. The generator
-uses seeded noise, oscillators, plucked harmonics and impulse responses.
-Godot places each voice in the listener's 3D scene and adds quieter reflections
-from the opposite side. The two transparent battle viewports carry the meshes
-behind and in front of the sprites.
-
-## Check
+## Check the original takes
 
 Run `python3 tools/skill_showcase/verify.py` after encoding. This uses FFprobe,
 FFmpeg, NumPy and SciPy to check the chapters, decode all 600 frames, check

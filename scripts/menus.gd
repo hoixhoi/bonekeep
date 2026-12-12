@@ -342,13 +342,14 @@ func _input(event: InputEvent) -> void:
 		"heroes":
 			_handle_heroes_tap(pos)
 		"options":
-			for i in range(4):
-				if Rect2(28, 241 + i * 139, 808, 116).has_point(pos):
+			for i in 5:
+				if _option_rect(i).has_point(pos):
 					match i:
 						0: Progress.auto_enabled = not Progress.auto_enabled
 						1: Progress.default_speed = 2 if Progress.default_speed == 1 else 1
 						2: Progress.show_damage = not Progress.show_damage
 						3: Progress.reduce_motion = not Progress.reduce_motion
+						4: Progress.skill_sound = not Progress.skill_sound
 					Progress.save_progress()
 	queue_redraw()
 
@@ -759,21 +760,29 @@ func _draw_party_picker() -> void:
 	_button(PARTY_DONE, "Done", true, true, 30)
 
 
+func _option_rect(index: int) -> Rect2:
+	return Rect2(28, 241 + index * 126, 808, 112)
+
+
 func _draw_options() -> void:
 	_text("MAKE YOURSELF AT HOME", Vector2(34, 171), 31, GOLD)
 	_text("Your preferences are saved automatically.", Vector2(35, 210), 24, MUTED)
-	var titles := ["Auto skills", "Battle speed", "Damage numbers", "Reduce idle motion"]
-	var hints := ["Let your party choose when to cast.", "Start each battle at your preferred pace.", "Show floating damage and healing values.", "Reduce idle bobbing; keep action animations."]
-	var values := ["ON" if Progress.auto_enabled else "OFF", "×%d" % Progress.default_speed, "ON" if Progress.show_damage else "OFF", "ON" if Progress.reduce_motion else "OFF"]
-	var active := [Progress.auto_enabled, Progress.default_speed == 2, Progress.show_damage, Progress.reduce_motion]
-	for i in range(4):
-		var y := 241 + i * 139
-		_frame(Rect2(28, y, 808, 116), Color("#768399"))
-		_text(titles[i], Vector2(55, y + 44), 29, PALE)
-		_text(hints[i], Vector2(55, y + 84), 22, MUTED)
-		_button(Rect2(665, y + 22, 143, 72), values[i], true, active[i], 27)
-	_frame(Rect2(28, 828, 808, 452), GOLD)
-	_text("A FIELD GUIDE FOR SMALL HEROES", Vector2(56, 882), 28, GOLD)
+	var titles := ["Auto skills", "Battle speed", "Damage numbers", "Reduce motion", "Skill sounds"]
+	var hints := ["Let your party choose when to cast.", "Start each battle at your preferred pace.",
+		"Show floating damage and healing values.", "Simplify skill effects and camera movement.",
+		"Play spatial sound effects when heroes use skills."]
+	var active := [Progress.auto_enabled, Progress.default_speed == 2, Progress.show_damage,
+		Progress.reduce_motion, Progress.skill_sound]
+	for i in titles.size():
+		var rect := _option_rect(i)
+		var y := rect.position.y
+		var value := "×%d" % Progress.default_speed if i == 1 else ("ON" if active[i] else "OFF")
+		_frame(rect, Color("#768399"))
+		_text(titles[i], Vector2(55, y + 42), 29, PALE)
+		_text(hints[i], Vector2(55, y + 82), 22, MUTED)
+		_button(Rect2(665, y + 20, 143, 72), value, true, active[i], 27)
+	_frame(Rect2(28, 881, 808, 409), GOLD)
+	_text("A FIELD GUIDE FOR SMALL HEROES", Vector2(56, 929), 28, GOLD)
 	var guide := [
 		["01", "Lead the charge", "Heroes walk and attack automatically. Defeat the boss."],
 		["02", "Choose the right moment", "Targeting is automatic. Watch PREPARE, then respond at NOW."],
@@ -781,7 +790,7 @@ func _draw_options() -> void:
 		["04", "Earn your stars", "Clear, keep all four alive, and finish with at least 70% HP."]
 	]
 	for i in range(4):
-		var y := 933 + i * 84
+		var y := 977 + i * 77
 		_center(guide[i][0], Rect2(56, y - 13, 47, 45), 26, GOLD)
 		_text(guide[i][1], Vector2(124, y + 3), 24, PALE)
 		_text(guide[i][2], Vector2(124, y + 33), 20, MUTED)

@@ -51,6 +51,7 @@ var auto_enabled := false
 var default_speed := 1
 var show_damage := true
 var reduce_motion := false
+var skill_sound := true
 var last_save_error := OK
 
 
@@ -95,6 +96,7 @@ func load_progress() -> void:
 	default_speed = clampi(int(config.get_value("options", "speed", 1)), 1, 2)
 	show_damage = bool(config.get_value("options", "damage_numbers", true))
 	reduce_motion = bool(config.get_value("options", "reduce_motion", false))
+	skill_sound = bool(config.get_value("options", "skill_sound", true))
 	if migrated:
 		save_progress()
 	changed.emit()
@@ -154,6 +156,7 @@ func save_progress() -> void:
 	config.set_value("options", "speed", default_speed)
 	config.set_value("options", "damage_numbers", show_damage)
 	config.set_value("options", "reduce_motion", reduce_motion)
+	config.set_value("options", "skill_sound", skill_sound)
 	var temporary := save_path + ".tmp"
 	last_save_error = config.save(temporary)
 	if last_save_error == OK:

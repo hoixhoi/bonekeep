@@ -1,6 +1,7 @@
 extends RefCounted
 ## One unshaded triangle batch on each side of the characters. Screen coordinates
 ## here use Y down, and positive Z points towards the orthographic camera.
+var surface := MeshInstance3D.new()
 var mesh := ArrayMesh.new()
 var ink := StandardMaterial3D.new()
 var vertices := PackedVector3Array()
@@ -13,7 +14,6 @@ func _init(world: Node3D) -> void:
 	ink.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ink.cull_mode = BaseMaterial3D.CULL_DISABLED
 	ink.no_depth_test = true
-	var surface := MeshInstance3D.new()
 	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	surface.mesh = mesh
 	surface.material_override = ink

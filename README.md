@@ -61,11 +61,13 @@ Sky Vault traces the Dragoon’s leap to its landing. Healing Hymn marks the
 recipients at their feet, and Suppress Fire shows a violet spark when the Sniper
 interrupts a cast. [View the skills in battle](previews/v29/skills.png).
 
-The separate [four-skill showcase](tools/skill_showcase/README.md) previews
-cinematic 3D effects and spatial audio for Fireball, Sky Vault, Healing Hymn
-and Suppress Fire. Regular battles retain their current presentation.
-[View stills from the showcase](previews/v29/skill_showcase.png) or the
-[standalone Warrior Power Slash preview](previews/v29/power_slash.png).
+All 40 skills now have 3D effects and spatial sound in campaign and practice
+battles on v29. In **Options**, turn off **Skill sounds** to mute them or
+turn on **Reduce motion** to use the simpler effects. Both preferences are
+saved on this device.
+
+[View all 40 skills](previews/v29/skill_roster.jpg) ·
+[Record or test the roster](tools/skill_showcase/README.md)
 
 | Winter hero | Skills |
 |---|---|

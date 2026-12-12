@@ -1,7 +1,7 @@
 extends RefCounted
 ## Power Slash. The blade cuts a tilted disc with a hot edge in front of
 ## the enemy and sparks that travel around both sides of the fighters.
-const Batch = preload("res://tools/skill_showcase/batch.gd")
+const Batch = preload("res://scripts/skill_fx/batch.gd")
 const WHITE := Color("#fffdec")
 const GOLD := Color("#ffda52")
 const AMBER := Color("#ff8314")

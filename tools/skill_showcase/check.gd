@@ -146,6 +146,49 @@ func edge_cases() -> void:
 	verify(played.is_empty(), "rejected skill stays silent")
 
 
+func lifecycle_cases() -> void:
+	# During boss defeat the controller stops advancing living cast poses.
+	setup(0)
+	for b in [original,preview]:
+		for frame in Stage.INPUT_FRAMES[0]: b._process(DT)
+		stage.drive(b,0,Stage.INPUT_FRAMES[0])
+		b._process(DT)
+		b.state = "finishing"
+		for frame in 30: b._process(DT)
+	verify(combat(preview) == combat(original) and played == ["fire_charge"]
+		and preview.cues.is_empty() and preview.sound.moving.is_empty(),
+		"a frozen cast pose cannot restart its audio after a boss falls")
+
+	# The charge lock is shorter than the protection window.
+	setup(Stage.POWER_SLASH)
+	for b in [original,preview]:
+		verify(b.use_skill(0,1), "first Guard accepted")
+		for frame in 22: b._process(DT)
+		verify(b.use_skill(0,1), "same hero can refresh Guard")
+	verify(played == ["skill_1","skill_1"] and combat(preview) == combat(original)
+		and preview.bursts.filter(func(e): return e.id == 1 and e.age < 0.85).size() == 1,
+		"consecutive guards leave only the refreshed shield")
+
+	setup(Stage.POWER_SLASH)
+	for b in [original,preview]:
+		b.presentation.hitstop_left = 0.07
+		verify(b.use_skill(0,1), "guard buffered during a Perfect")
+	verify(played.is_empty(), "buffered response does not emit on input")
+	for b in [original,preview]:
+		for frame in 5: b._process(DT)
+	verify(combat(preview) == combat(original) and played == ["skill_1"],
+		"buffered response emits once on acceptance")
+
+	setup(Stage.POWER_SLASH)
+	verify(preview.use_skill(3,1), "multi-target projectile cast")
+	for frame in 13: preview._process(DT)
+	verify(not preview.flights.is_empty() and played == ["launch_7"], "one launch for multiple arrows")
+	for enemy in preview.enemies: enemy.hp = 0
+	preview._process(DT)
+	verify(preview.flights.is_empty() and preview.sound.moving.is_empty()
+		and played == ["launch_7"], "cleared wave retires flights without a false impact")
+
+
 func run() -> void:
 	var progress := root.get_node("Progress")
 	progress.save_path = "user://showcase_check.cfg"
@@ -164,5 +207,6 @@ func run() -> void:
 				run_take(index, speed)
 	slash_cases()
 	edge_cases()
+	lifecycle_cases()
 	print("SKILL_SHOWCASE_CHECK: ", "FAIL" if failed else "PASS", " (", checks, " assertions)")
 	quit(1 if failed else 0)
