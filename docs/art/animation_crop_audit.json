@@ -1,0 +1,1528 @@
+{
+  "status": "Complete original-crop audit: 54 actors / 798 frames. 79 corrections registered here (74 generated Inferno repairs and 5 source-only recrops); legacy and Tyrant corrections in linked manifests.",
+  "baseline_commit": "c13d4bf2d5c00baaaf292bdae7945ac2c6d6188a",
+  "audited_actors": 54,
+  "audited_existing_frames": 798,
+  "audit_methods": [
+    "visual inspection of all798 existing crops in six actor contact sheets",
+    "source sheet review for Inferno9",
+    "visible pixel component and overlapping-window analysis; disconnected effects are not automatically deleted"
+  ],
+  "corrections": {
+    "samurai": {
+      "5": {
+        "path": "art_source/animation_repairs/crops/samurai_0.png",
+        "crop": [
+          512,
+          0,
+          537,
+          512
+        ],
+        "pivot": [
+          210,
+          463.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/samurai_0.png",
+        "crop": [
+          1049,
+          0,
+          487,
+          512
+        ],
+        "pivot": [
+          186,
+          463.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crops/samurai_0.png",
+        "crop": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          260,
+          406.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "10": {
+        "path": "art_source/animation_repairs/crops/samurai_1.png",
+        "crop": [
+          0,
+          0,
+          512,
+          520
+        ],
+        "pivot": [
+          280,
+          508.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crops/samurai_1.png",
+        "crop": [
+          512,
+          0,
+          512,
+          520
+        ],
+        "pivot": [
+          288,
+          523.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crops/samurai_1.png",
+        "crop": [
+          1024,
+          0,
+          512,
+          520
+        ],
+        "pivot": [
+          251,
+          500.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crops/samurai_1.png",
+        "crop": [
+          0,
+          520,
+          529,
+          504
+        ],
+        "pivot": [
+          247,
+          423.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/samurai_1.png",
+        "crop": [
+          529,
+          520,
+          565,
+          504
+        ],
+        "pivot": [
+          225,
+          426.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/samurai_1.png",
+        "crop": [
+          1094,
+          520,
+          442,
+          504
+        ],
+        "pivot": [
+          210,
+          424.75
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crops/samurai_extra.png",
+        "crop": [
+          0,
+          0,
+          1029,
+          887
+        ],
+        "pivot": [
+          415,
+          780.5833
+        ],
+        "scale": 0.48,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/samurai_extra.png",
+        "crop": [
+          1029,
+          0,
+          745,
+          887
+        ],
+        "pivot": [
+          441,
+          780.5833
+        ],
+        "scale": 0.48,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 7
+      }
+    },
+    "frost_mage": {
+      "5": {
+        "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+        "crop": [
+          512,
+          0,
+          564,
+          512
+        ],
+        "pivot": [
+          213,
+          448.25
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+        "crop": [
+          1076,
+          0,
+          460,
+          512
+        ],
+        "pivot": [
+          219,
+          462.25
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+        "crop": [
+          1040,
+          0,
+          496,
+          514
+        ],
+        "pivot": [
+          250,
+          492.25
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+        "crop": [
+          0,
+          514,
+          486,
+          510
+        ],
+        "pivot": [
+          250,
+          459.25
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+        "crop": [
+          486,
+          514,
+          628,
+          510
+        ],
+        "pivot": [
+          254,
+          457.25
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/frost_mage_1.png",
+        "crop": [
+          1114,
+          514,
+          422,
+          510
+        ],
+        "pivot": [
+          171,
+          467.25
+        ],
+        "scale": 0.8,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crops/frost_mage_extra.png",
+        "crop": [
+          0,
+          0,
+          1038,
+          887
+        ],
+        "pivot": [
+          390,
+          766.4167
+        ],
+        "scale": 0.48,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/frost_mage_extra.png",
+        "crop": [
+          1038,
+          0,
+          736,
+          887
+        ],
+        "pivot": [
+          382,
+          766.4167
+        ],
+        "scale": 0.48,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 5
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crops/frost_mage_0.png",
+        "crop": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          250,
+          446.25
+        ],
+        "scale": 0.8,
+        "standing_foot_gap": 5,
+        "reason": "Final enlarged crop review confirmed the adjacent pose cape/hair at the original crop right edge. Replaced with isolated generated attack windup, retaining complete staff/whip and reviewed actor scale/anchor."
+      }
+    },
+    "priest": {
+      "5": {
+        "path": "art_source/animation_repairs/crops/priest_0.png",
+        "crop": [
+          480,
+          0,
+          570,
+          478
+        ],
+        "pivot": [
+          230,
+          475.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/priest_0.png",
+        "crop": [
+          1050,
+          0,
+          486,
+          478
+        ],
+        "pivot": [
+          220,
+          475.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crops/priest_0.png",
+        "crop": [
+          454,
+          478,
+          642,
+          546
+        ],
+        "pivot": [
+          316,
+          482.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/priest_0.png",
+        "crop": [
+          1096,
+          478,
+          440,
+          546
+        ],
+        "pivot": [
+          174,
+          482.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crops/priest_1.png",
+        "crop": [
+          512,
+          0,
+          518,
+          498
+        ],
+        "pivot": [
+          278,
+          475.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crops/priest_1.png",
+        "crop": [
+          1030,
+          0,
+          506,
+          498
+        ],
+        "pivot": [
+          245,
+          477.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crops/priest_1.png",
+        "crop": [
+          0,
+          498,
+          494,
+          526
+        ],
+        "pivot": [
+          260,
+          449.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/priest_1.png",
+        "crop": [
+          494,
+          498,
+          564,
+          526
+        ],
+        "pivot": [
+          256,
+          449.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/priest_1.png",
+        "crop": [
+          1058,
+          498,
+          478,
+          526
+        ],
+        "pivot": [
+          212,
+          447.0732
+        ],
+        "scale": 0.82,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 14
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crops/priest_0.png",
+        "crop": [
+          0,
+          0,
+          480,
+          478
+        ],
+        "pivot": [
+          235,
+          474.0732
+        ],
+        "scale": 0.82,
+        "standing_foot_gap": 14,
+        "reason": "Final enlarged crop review confirmed the adjacent pose cape/hair at the original crop right edge. Replaced with isolated generated attack windup, retaining complete staff/whip and reviewed actor scale/anchor."
+      },
+      "10": {
+        "path": "assets/characters/heroes/priest.png",
+        "crop": [
+          627,
+          627,
+          293,
+          298
+        ],
+        "pivot": [
+          156.5,
+          312
+        ],
+        "scale": 1.0,
+        "reason": "Original falling crop includes the next down pose gold edge at right and a faint tip of the following row special effect. Crop ends in empty source gaps; complete falling body, thrown staff and its legitimate trail are retained."
+      }
+    },
+    "beast_tamer": {
+      "5": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+        "crop": [
+          512,
+          0,
+          550,
+          512
+        ],
+        "pivot": [
+          208,
+          516.7792
+        ],
+        "scale": 0.77,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+        "crop": [
+          1062,
+          0,
+          474,
+          512
+        ],
+        "pivot": [
+          203,
+          516.7792
+        ],
+        "scale": 0.77,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+        "crop": [
+          510,
+          512,
+          550,
+          512
+        ],
+        "pivot": [
+          220,
+          461.7792
+        ],
+        "scale": 0.77,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+        "crop": [
+          1060,
+          512,
+          476,
+          512
+        ],
+        "pivot": [
+          230,
+          461.7792
+        ],
+        "scale": 0.77,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+        "crop": [
+          1024,
+          0,
+          512,
+          542
+        ],
+        "pivot": [
+          256,
+          537.9178
+        ],
+        "scale": 0.73,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+        "crop": [
+          0,
+          542,
+          512,
+          482
+        ],
+        "pivot": [
+          235,
+          412.9178
+        ],
+        "scale": 0.73,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+        "crop": [
+          512,
+          542,
+          602,
+          482
+        ],
+        "pivot": [
+          223,
+          412.9178
+        ],
+        "scale": 0.73,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_1.png",
+        "crop": [
+          1114,
+          542,
+          422,
+          482
+        ],
+        "pivot": [
+          171,
+          413.9178
+        ],
+        "scale": 0.73,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 16
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crops/beast_tamer_0.png",
+        "crop": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          250,
+          515.7792
+        ],
+        "scale": 0.77,
+        "standing_foot_gap": 16,
+        "reason": "Final enlarged crop review confirmed the adjacent pose cape/hair at the original crop right edge. Replaced with isolated generated attack windup, retaining complete staff/whip and reviewed actor scale/anchor."
+      }
+    },
+    "flame_imp": {
+      "5": {
+        "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+        "crop": [
+          512,
+          0,
+          516,
+          490
+        ],
+        "pivot": [
+          268,
+          491.3333
+        ],
+        "scale": 0.75,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 31
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+        "crop": [
+          1028,
+          0,
+          508,
+          490
+        ],
+        "pivot": [
+          262,
+          491.3333
+        ],
+        "scale": 0.75,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 31
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+        "crop": [
+          510,
+          490,
+          516,
+          534
+        ],
+        "pivot": [
+          265,
+          483.3333
+        ],
+        "scale": 0.75,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 31
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/flame_imp_0.png",
+        "crop": [
+          1026,
+          490,
+          510,
+          534
+        ],
+        "pivot": [
+          264,
+          485.3333
+        ],
+        "scale": 0.75,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 31
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crops/flame_imp_1.png",
+        "crop": [
+          0,
+          502,
+          512,
+          522
+        ],
+        "pivot": [
+          270,
+          435.3333
+        ],
+        "scale": 0.75,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 31
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/flame_imp_1.png",
+        "crop": [
+          512,
+          502,
+          534,
+          522
+        ],
+        "pivot": [
+          278,
+          435.3333
+        ],
+        "scale": 0.75,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 31
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/flame_imp_1.png",
+        "crop": [
+          1046,
+          502,
+          490,
+          522
+        ],
+        "pivot": [
+          244,
+          434.3333
+        ],
+        "scale": 0.75,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action.",
+        "standing_foot_gap": 31
+      }
+    },
+    "lava_slime": {
+      "5": {
+        "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+        "crop": [
+          512,
+          0,
+          527,
+          512
+        ],
+        "pivot": [
+          338,
+          485.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+        "crop": [
+          1039,
+          0,
+          497,
+          512
+        ],
+        "pivot": [
+          251,
+          482.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+        "crop": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          328,
+          466.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/lava_slime_0.png",
+        "crop": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          266,
+          469.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "10": {
+        "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+        "crop": [
+          0,
+          0,
+          512,
+          513
+        ],
+        "pivot": [
+          260,
+          517.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original falling crop contains a clipped neighboring wing fragment at its left boundary; replaced with isolated generated falling pose."
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+        "crop": [
+          1024,
+          0,
+          512,
+          513
+        ],
+        "pivot": [
+          256,
+          519.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+        "crop": [
+          0,
+          513,
+          512,
+          511
+        ],
+        "pivot": [
+          260,
+          464.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+        "crop": [
+          512,
+          513,
+          512,
+          511
+        ],
+        "pivot": [
+          288,
+          474.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/lava_slime_1.png",
+        "crop": [
+          1024,
+          513,
+          512,
+          511
+        ],
+        "pivot": [
+          266,
+          474.3889
+        ],
+        "scale": 0.72,
+        "standing_foot_gap": 19,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      }
+    },
+    "hellhound": {
+      "5": {
+        "path": "art_source/animation_repairs/crops/hellhound_0.png",
+        "crop": [
+          504,
+          0,
+          522,
+          512
+        ],
+        "pivot": [
+          296,
+          487.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/hellhound_0.png",
+        "crop": [
+          1026,
+          0,
+          510,
+          512
+        ],
+        "pivot": [
+          254,
+          488.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crops/hellhound_0.png",
+        "crop": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          280,
+          461.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original cast-windup crop contains a clipped neighboring tail flame at its left boundary; replaced with isolated generated cast-windup pose."
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crops/hellhound_0.png",
+        "crop": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          268,
+          468.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/hellhound_0.png",
+        "crop": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          266,
+          461.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crops/hellhound_1.png",
+        "crop": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          266,
+          511.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/hellhound_1.png",
+        "crop": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          268,
+          446.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/hellhound_1.png",
+        "crop": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          276,
+          444.5079
+        ],
+        "scale": 0.63,
+        "standing_foot_gap": 23,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      }
+    },
+    "fire_drake": {
+      "4": {
+        "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+        "crop": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          260,
+          516.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "5": {
+        "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+        "crop": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          268,
+          521.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+        "crop": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          266,
+          513.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+        "crop": [
+          0,
+          512,
+          508,
+          512
+        ],
+        "pivot": [
+          260,
+          439.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+        "crop": [
+          508,
+          512,
+          546,
+          512
+        ],
+        "pivot": [
+          272,
+          443.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crops/fire_drake_0.png",
+        "crop": [
+          1054,
+          512,
+          482,
+          512
+        ],
+        "pivot": [
+          236,
+          448.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+        "crop": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          268,
+          508.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+        "crop": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "pivot": [
+          266,
+          508.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+        "crop": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          260,
+          457.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+        "crop": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          268,
+          486.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crops/fire_drake_1.png",
+        "crop": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "pivot": [
+          266,
+          454.7647
+        ],
+        "scale": 0.68,
+        "standing_foot_gap": 25,
+        "reason": "Original uniform atlas crop clips this pose or includes neighboring sprite/effect pixels; regenerated isolated pose preserves actor design and action."
+      }
+    },
+    "whirlwind": {
+      "5": {
+        "path": "assets/characters/enemies/whirlwind.png",
+        "crop": [
+          324,
+          373,
+          326,
+          211
+        ],
+        "pivot": [
+          146.5,
+          210
+        ],
+        "scale": 1.0,
+        "reason": "Original source rock from attack impact crosses the regular cell boundary. Separate source windows retain the complete rock in frame5 and remove its clipped fragment from frame6, preserving all original artwork and source anchor."
+      },
+      "6": {
+        "path": "assets/characters/enemies/whirlwind.png",
+        "crop": [
+          650,
+          357,
+          264,
+          227
+        ],
+        "pivot": [
+          133.5,
+          226
+        ],
+        "scale": 1.0,
+        "reason": "Original source rock from attack impact crosses the regular cell boundary. Separate source windows retain the complete rock in frame5 and remove its clipped fragment from frame6, preserving all original artwork and source anchor."
+      },
+      "13": {
+        "path": "assets/characters/enemies/whirlwind.png",
+        "crop": [
+          350,
+          900,
+          240,
+          354
+        ],
+        "pivot": [
+          120.5,
+          299
+        ],
+        "scale": 1.0,
+        "reason": "Original special windup crop includes the neighboring special impact rim at right and clips its own upper ring. Source window restores the complete upper ring and ends in the gap before the next spiral."
+      },
+      "14": {
+        "path": "assets/characters/enemies/whirlwind.png",
+        "crop": [
+          590,
+          940,
+          370,
+          314
+        ],
+        "pivot": [
+          193.5,
+          260
+        ],
+        "scale": 1.0,
+        "reason": "Original special impact crop clips its own left and right spiral edges. Expanded source window restores the full spiral inside the gaps separating adjacent poses; detached rocks retained."
+      }
+    }
+  },
+  "sources": {
+    "art_source/animation_repairs/crops/samurai_0.png": {
+      "sha256": "1d96ae62ae28bbadb09d38c7359774b2262e2e7c51535fe530ebe51863b185ac",
+      "prompt": "Create exactly SIX isolated sprite poses of the SAME black-haired samurai in black red gold armor with a crimson scarf and katana, using the reference ONLY for exact character identity and pixel-art style. This is a NEW six-pose layout, NOT the original sixteen-pose sheet. A landscape canvas with THREE equally spaced columns and TWO equally spaced rows. The six poses, strictly row-major, are: top left attack anticipation; top middle attack impact; top right recovery; bottom left spell anticipation; bottom middle spell impact; bottom right hurt recoil. Match the corresponding existing poses in the reference as closely as possible, preserve all weapons and original colored effects. All face RIGHT. Make EACH sprite and its entire effect SMALL: only central 60% of its cell, at least20% clear transparent gutters to every cell edge. Complete full bodies, weapons and effects, no clipped silhouettes, no overlapping neighboring sprites. Consistent body proportions and body scale across all six. High quality detailed crisp pixel RPG art with dark outlines. Transparent background throughout. EXACTLY SIX figures. No labels, no numbers, no cell borders, no floor or shadows, no checkerboard, no scene.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/samurai_1.png": {
+      "sha256": "c02f888714490f980877277151f68c10be811560f6c27325c0e63db70872bdf7",
+      "prompt": "Create exactly SIX isolated sprite poses of the SAME black-haired samurai in black red gold armor with a crimson scarf and katana, using the reference ONLY for exact character identity and pixel-art style. This is a NEW six-pose layout, NOT the original sixteen-pose sheet. A landscape canvas with THREE equally spaced columns and TWO equally spaced rows. The six poses, strictly row-major, are: top left falling backwards; top middle lying defeated; top right victory; bottom left special attack charging; bottom middle special attack impact; bottom right defensive guard. Match the corresponding existing poses in the reference as closely as possible, preserve all weapons and original colored effects. All face RIGHT. Make EACH sprite and its entire effect SMALL: only central 60% of its cell, at least20% clear transparent gutters to every cell edge. Complete full bodies, weapons and effects, no clipped silhouettes, no overlapping neighboring sprites. Consistent body proportions and body scale across all six. High quality detailed crisp pixel RPG art with dark outlines. Transparent background throughout. EXACTLY SIX figures. No labels, no numbers, no cell borders, no floor or shadows, no checkerboard, no scene.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/samurai_extra.png": {
+      "sha256": "20290328fcaff3ecccf5d1087b4392ad2eb399c583a85c5a8a0416eb6ad7da4e",
+      "prompt": "Create exactly TWO isolated sprites of this SAME reference character. Preserve precise clothing, hair, face, equipment, proportions and pixel art style. TWO columns,ONE row. LEFT: cast impact, low forward katana strike with a complete red crescent arc swirling around his body, legs braced. RIGHT: standing hurt recoil, leaning backwards clutching chest, eyes shut in pain, BOTH FEET ON GROUND, no floating or falling. Right-facing character in both poses. Full bodies and all weapons/effects entirely inside each half, keep central60% of each half occupied and wide clear transparent padding. These are separate sprites. Truly transparent background, NO soft glow/bloom, no shadow, no scene, no labels. Keep body scale same across both. NOT an atlas of16, only2 poses.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/frost_mage_0.png": {
+      "sha256": "fb34538e1f7d63f6fca19542824afa83b4611572c3cc452353e0d46636cf7b40",
+      "prompt": "Create exactly SIX isolated sprite poses of the SAME silver-haired female frost mage in a blue hood and blue white gold robes with a crystal staff, using the reference ONLY for exact character identity and pixel-art style. This is a NEW six-pose layout, NOT the original sixteen-pose sheet. A landscape canvas with THREE equally spaced columns and TWO equally spaced rows. The six poses, strictly row-major, are: top left attack anticipation; top middle attack impact; top right recovery; bottom left spell anticipation; bottom middle spell impact; bottom right hurt recoil. Match the corresponding existing poses in the reference as closely as possible, preserve all weapons and original colored effects. All face RIGHT. Make EACH sprite and its entire effect SMALL: only central 60% of its cell, at least20% clear transparent gutters to every cell edge. Complete full bodies, weapons and effects, no clipped silhouettes, no overlapping neighboring sprites. Consistent body proportions and body scale across all six. High quality detailed crisp pixel RPG art with dark outlines. Transparent background throughout. EXACTLY SIX figures. No labels, no numbers, no cell borders, no floor or shadows, no checkerboard, no scene.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/frost_mage_1.png": {
+      "sha256": "674222cdb8b3f1fde5958c6e822683bffb1976d45ad17536d39e44bcd46ad8ff",
+      "prompt": "Create exactly SIX isolated game sprites of this SAME character using reference for exact identity, original pose designs, equipment and pixel-art style. NEW six-pose layout with THREE equally spaced columns, TWO equally spaced rows. Strict row-major order: top left falling backwards from original row3col3; top middle lying defeated from row3col4; top right victory from row4col1; bottom left special charging from row4col2; bottom middle special impact from row4col3; bottom right defensive guard from row4col4. Preserve the character's proportions and RIGHT-facing direction. Every pose has a COMPLETE intact silhouette and weapon/effect. Each body AND effect fit into central60% of its cell; leave very generous empty transparent margins. Do not recreate the16pose originalsheet. NO background glow, NO blurred bloom, NO gradients outside sprites, NO scene, NO floor, NO labels or gridlines. All empty space fully transparent. Effects use compact hard-edged pixel clusters close to body. Six independent figures, no overlapping and no cutoffs. Same body scale across all six.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/frost_mage_extra.png": {
+      "sha256": "31d7fc3b5106f727fceefc0c0e0b1981f02691f9e9e02938a4df8b8d8319d6c1",
+      "prompt": "Create exactly TWO isolated sprites of this SAME reference character. Preserve precise clothing, hair, face, equipment, proportions and pixel art style. TWO columns,ONE row. LEFT: cast impact, forcefully thrusting crystal staff forward to the RIGHT, a compact icy starburst at staff tip, feet firmly planted. RIGHT: standing hurt recoil, bent torso clutching chest, eyes shut in pain, staff beside her, BOTH FEET ON GROUND, no falling. Right-facing character in both poses. Full bodies and all weapons/effects entirely inside each half, keep central60% of each half occupied and wide clear transparent padding. These are separate sprites. Truly transparent background, NO soft glow/bloom, no shadow, no scene, no labels. Keep body scale same across both. NOT an atlas of16, only2 poses.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/priest_0.png": {
+      "sha256": "c0b4151f3cd0aa54ad86760aa2b847644863cdc0d93b11353331672ee1cb44e0",
+      "prompt": "Create exactly SIX isolated game sprites of this SAME character using reference for exact identity, original pose designs, equipment and pixel-art style. NEW six-pose layout with THREE equally spaced columns, TWO equally spaced rows. Strict row-major order: top left attack anticipation pose from original row2col1; top middle attack impact from row2col2; top right recovery from row2col3; bottom left spell anticipation from row2col4; bottom middle spell impact from row3col1; bottom right standing hurt recoil from row3col2, FEET STILL ON GROUND. Preserve the character's proportions and RIGHT-facing direction. Every pose has a COMPLETE intact silhouette and weapon/effect. Each body AND effect fit into central60% of its cell; leave very generous empty transparent margins. Do not recreate the16pose originalsheet. NO background glow, NO blurred bloom, NO gradients outside sprites, NO scene, NO floor, NO labels or gridlines. All empty space fully transparent. Effects use compact hard-edged pixel clusters close to body. Six independent figures, no overlapping and no cutoffs. Same body scale across all six.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/priest_1.png": {
+      "sha256": "fefae84f874026827df3a2ad8ae42447c924da6ddd2f3be7ccb09cc2155e674a",
+      "prompt": "Create exactly SIX isolated game sprites of this SAME character using reference for exact identity, original pose designs, equipment and pixel-art style. NEW six-pose layout with THREE equally spaced columns, TWO equally spaced rows. Strict row-major order: top left falling backwards from original row3col3; top middle lying defeated from row3col4; top right victory from row4col1; bottom left special charging from row4col2; bottom middle special impact from row4col3; bottom right defensive guard from row4col4. Preserve the character's proportions and RIGHT-facing direction. Every pose has a COMPLETE intact silhouette and weapon/effect. Each body AND effect fit into central60% of its cell; leave very generous empty transparent margins. Do not recreate the16pose originalsheet. NO background glow, NO blurred bloom, NO gradients outside sprites, NO scene, NO floor, NO labels or gridlines. All empty space fully transparent. Effects use compact hard-edged pixel clusters close to body. Six independent figures, no overlapping and no cutoffs. Same body scale across all six.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/beast_tamer_0.png": {
+      "sha256": "794b461795b7a208407a4045a642a5722b338c5481aba791c0b6542971a74faa",
+      "prompt": "Draw exactly SIX separately isolated sprites matching the attached beast tamer character. Use the original design, colors, facing RIGHT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: attack anticipation; attack impact; recovery; spell anticipation; spell impact; standing hurt recoil, feet still touching ground. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep whip whole, separate green-cloaked hero and blue spectral-wolf effect together within same cell. Hurt pose clutches torso standing, not falling.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/beast_tamer_1.png": {
+      "sha256": "dcede9b8ffbaae277b9ca26f07a18afd60903632151b880bf0cd842500d51bb8",
+      "prompt": "Draw exactly SIX separately isolated sprites matching the attached beast tamer character. Use the original design, colors, facing RIGHT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: falling; lying defeated; victory; special charging; special impact; defensive guard. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep whip whole, separate green-cloaked hero and blue spectral-wolf effect together within same cell. Hurt pose clutches torso standing, not falling.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/flame_imp_0.png": {
+      "sha256": "7be67bdde8765adb6f242150480ab478dba0eac1e20a682b297182633a3f5621",
+      "prompt": "Draw exactly SIX separately isolated sprites matching the attached flame imp character. Use the original design, colors, facing LEFT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: attack anticipation; attack impact; recovery; spell anticipation; spell impact; standing hurt recoil, feet still touching ground. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep entire wings, tail and fire within own cell; compact effects rather than giant flame clouds. Hurt pose stands or crouches on own feet, not upside down.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/flame_imp_1.png": {
+      "sha256": "ae7d1981ac192b297a6fa76fbd9f11d25d5571deeaf99e21a8e3aefb4f9efda1",
+      "prompt": "Draw exactly SIX separately isolated sprites matching the attached flame imp character. Use the original design, colors, facing LEFT, equipment/body parts, same detailed pixel art style. Only the six requested actions in row-major order: falling; lying defeated; victory; special charging; special impact; defensive guard. STRICT THREE columns by TWO rows on transparent canvas. Every figure INCLUDING complete weapon and compact spell effect is contained in central60% of one cell, with large clear transparent margins. Leave empty space between every silhouette. NO diffuse glow/bloom in background; background must be transparent alpha0, no floor, no scenes, no labels, no border. Keep each action's body scale equal. Preserve anatomy and identity. Original pose16sheet is reference ONLY; create exactly SIX figures, not16. Keep entire wings, tail and fire within own cell; compact effects rather than giant flame clouds. Hurt pose stands or crouches on own feet, not upside down.",
+      "generator": "image_gen",
+      "review": "inspected generated poses; nonuniform windows isolate neighboring figures"
+    },
+    "art_source/animation_repairs/crops/lava_slime_0.png": {
+      "sha256": "eed4aec9b2c8be078afe8859932b07c50aabbaf25141db0ccc2eb0cb1b1b398a",
+      "generator": "image_gen",
+      "generated_path": "/workspace/generated_images/exec-97fd5b86-4bd2-4d12-8450-df4775bec39f.png",
+      "generation_order": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "prompt_record": "Generated by root agent; exact prompt retained by parent task if available.",
+      "review": "Inspected complete silhouettes against source design and original idle body scale; manually anchored body feet."
+    },
+    "art_source/animation_repairs/crops/lava_slime_1.png": {
+      "sha256": "2fee2ed23a83ffe4e06a6cee0c96580c53ebdea6f09af166b3e95f0f36a64523",
+      "generator": "image_gen",
+      "generated_path": "/workspace/generated_images/exec-2d428c23-919d-4211-86b8-5d2b4ae473b4.png",
+      "generation_order": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "prompt_record": "Generated by root agent; exact prompt retained by parent task if available.",
+      "review": "Inspected complete silhouettes against source design and original idle body scale; manually anchored body feet."
+    },
+    "art_source/animation_repairs/crops/hellhound_0.png": {
+      "sha256": "df88638d7445dc1ee9dfd23cdb2552079c40dd589791c78271ac2b664a31eec6",
+      "generator": "image_gen",
+      "generated_path": "/workspace/generated_images/exec-57e93850-5ada-40cc-9174-81584daef71a.png",
+      "generation_order": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "prompt_record": "Generated by root agent; exact prompt retained by parent task if available.",
+      "review": "Inspected complete silhouettes against source design and original idle body scale; manually anchored body feet."
+    },
+    "art_source/animation_repairs/crops/hellhound_1.png": {
+      "sha256": "654e3b3cdc4ee5ccfef129e32a119d5cd3bd4c811ac264b30c14d5d2d2d3dfab",
+      "generator": "image_gen",
+      "generated_path": "/workspace/generated_images/exec-f8d6fb5e-a856-44e8-bf10-8e412e281cc6.png",
+      "generation_order": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "prompt_record": "Generated by root agent; exact prompt retained by parent task if available.",
+      "review": "Inspected complete silhouettes against source design and original idle body scale; manually anchored body feet."
+    },
+    "art_source/animation_repairs/crops/fire_drake_0.png": {
+      "sha256": "be806fbff9ce1ab2c1d19dee8ae978141a6394d8b84ec9069835117cbca5cbac",
+      "generator": "image_gen",
+      "generated_path": "/workspace/generated_images/exec-3cb13b3a-0d1c-4404-bf94-ff31728869d6.png",
+      "generation_order": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "prompt_record": "Generated by root agent; exact prompt retained by parent task if available.",
+      "review": "Inspected complete silhouettes against source design and original idle body scale; manually anchored body feet."
+    },
+    "art_source/animation_repairs/crops/fire_drake_1.png": {
+      "sha256": "79a3493d6deb5f8e0c2bc2be3561333a315fb2e19a507335d014a3e396d14afb",
+      "generator": "image_gen",
+      "generated_path": "/workspace/generated_images/exec-a1397ae5-8d9d-45fd-902b-63df25fc37ed.png",
+      "generation_order": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "prompt_record": "Generated by root agent; exact prompt retained by parent task if available.",
+      "review": "Inspected complete silhouettes against source design and original idle body scale; manually anchored body feet."
+    }
+  },
+  "remaining_actors": [],
+  "external_corrections_manifest": "art_source/animation_repairs/legacy_crops/manifest.json",
+  "notes": [
+    "Original PNG sources preserved. Only selected confirmed damaged frame indices replaced.",
+    "Generated sources areRGBA. Black/colored backgroundRGB underalpha0 is transparent; do not infer opacity from viewer backdrop.",
+    "Eight corrected Inferno actor contact sheets reviewed against original idle/walking poses. Final packed atlas and runtime visual review remains the parent task."
+  ],
+  "actor_reviews": {
+    "samurai": {
+      "body_scale": "Reviewed generated crops beside original 0\u20133 at identical render scale; consistent body and head proportions.",
+      "foot_anchor": "Generated foot coordinate includes original standing foot-to-pivot gap; gap measured from clean idle frames, in original source pixels.",
+      "standing_foot_gap": 7,
+      "isolated_cells": "Inspected generated source silhouettes and nonuniform crop windows; no neighboring limbs or truncated action effects."
+    },
+    "frost_mage": {
+      "body_scale": "Reviewed generated crops beside original 0\u20133 at identical render scale; consistent body and head proportions.",
+      "foot_anchor": "Generated foot coordinate includes original standing foot-to-pivot gap; gap measured from clean idle frames, in original source pixels.",
+      "standing_foot_gap": 5,
+      "isolated_cells": "Inspected generated source silhouettes and nonuniform crop windows; no neighboring limbs or truncated action effects."
+    },
+    "priest": {
+      "body_scale": "Reviewed generated crops beside original 0\u20133 at identical render scale; consistent body and head proportions.",
+      "foot_anchor": "Generated foot coordinate includes original standing foot-to-pivot gap; gap measured from clean idle frames, in original source pixels.",
+      "standing_foot_gap": 14,
+      "isolated_cells": "Inspected generated source silhouettes and nonuniform crop windows; no neighboring limbs or truncated action effects."
+    },
+    "beast_tamer": {
+      "body_scale": "Reviewed generated crops beside original 0\u20133 at identical render scale; consistent body and head proportions.",
+      "foot_anchor": "Generated foot coordinate includes original standing foot-to-pivot gap; gap measured from clean idle frames, in original source pixels.",
+      "standing_foot_gap": 16,
+      "isolated_cells": "Inspected generated source silhouettes and nonuniform crop windows; no neighboring limbs or truncated action effects."
+    },
+    "flame_imp": {
+      "body_scale": "Reviewed generated crops beside original 0\u20133 at identical render scale; consistent body and head proportions.",
+      "foot_anchor": "Generated foot coordinate includes original standing foot-to-pivot gap; gap measured from clean idle frames, in original source pixels.",
+      "standing_foot_gap": 31,
+      "isolated_cells": "Inspected generated source silhouettes and nonuniform crop windows; no neighboring limbs or truncated action effects."
+    },
+    "lava_slime": {
+      "body_scale": "Generated poses reviewed alongside original idle at identical display scale.",
+      "foot_anchor": "Generated foot coordinates retain the clean original idle foot-to-pivot gap.",
+      "standing_foot_gap": 19,
+      "isolated_cells": "All repaired crop boundaries transparent at alpha>8; detached effects retained."
+    },
+    "hellhound": {
+      "body_scale": "Generated poses reviewed alongside original idle at identical display scale.",
+      "foot_anchor": "Generated foot coordinates retain the clean original idle foot-to-pivot gap.",
+      "standing_foot_gap": 23,
+      "isolated_cells": "All repaired crop boundaries transparent at alpha>8; detached effects retained."
+    },
+    "fire_drake": {
+      "body_scale": "Generated poses reviewed alongside original idle at identical display scale.",
+      "foot_anchor": "Generated foot coordinates retain the clean original idle foot-to-pivot gap.",
+      "standing_foot_gap": 25,
+      "isolated_cells": "All repaired crop boundaries transparent at alpha>8; detached effects retained."
+    },
+    "whirlwind": {
+      "body_scale": "Unchanged original pixels; no generated artwork.",
+      "foot_anchor": "Original source anchor preserved exactly by crop delta.",
+      "isolated_cells": "Source gaps separate frames5/6 and13/14; complete rocks, upper windup ring, and impact spiral retained in their own windows."
+    }
+  },
+  "external_corrections_manifests": [
+    "art_source/animation_repairs/legacy_crops/manifest.json",
+    "art_source/animation_repairs/tyrant_crops/manifest.json"
+  ],
+  "original_metrics": "art_source/animation_repairs/crops/original_crop_metrics.json",
+  "inferno_overlap_metrics": "art_source/animation_repairs/crops/inferno_source_overlap_metrics.json",
+  "generated_boundary_check": {
+    "frames_checked": 74,
+    "alpha_threshold": 8,
+    "nontransparent_boundary_pixels": 0,
+    "note": "Each repair crop boundary lies in transparent space; full silhouette, equipment, and effects remain inside the crop."
+  }
+}

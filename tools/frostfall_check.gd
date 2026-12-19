@@ -83,17 +83,15 @@ func run() -> void:
 	await process_frame
 	menu.show_page("heroes")
 	for hero in range(20):
-		tap(menu,menu._region_tab_rect(hero/4,true).get_center())
-		tap(menu,Vector2(110+(hero%4)*207,185))
+		tap(menu, menu._hero_card_rect(hero).get_center())
 		verify(menu.selected_hero==hero,"hero training card is reachable %d" % hero)
-	tap(menu,Vector2(430,1350))
-	tap(menu,menu._party_page_rect(2).get_center())
-	verify(menu.party_page==2,"third party page opens for winter heroes")
+	tap(menu, menu.HERO_PARTY_RECT.get_center())
+	verify(menu.party_modal, "party roster opens for winter heroes")
 	for hero in range(16,20):
-		tap(menu,Vector2(100+(hero-16)*188,380))
-		tap(menu,Vector2(135+(hero-16)*194.5,700))
+		tap(menu,menu._party_slot_rect(hero-16).get_center())
+		tap(menu,menu._hero_card_rect(hero).get_center())
 		verify(p.party[hero-16]==hero,"winter party assignment by touch %d" % hero)
-	tap(menu,Vector2(430,1245))
+	tap(menu,menu.PARTY_DONE.get_center())
 	menu.show_page("stages")
 	tap(menu,menu._region_tab_rect(4).get_center())
 	verify(menu.stage_page==4,"fifth Frostfall chapter tab is reachable")
@@ -109,6 +107,7 @@ func run() -> void:
 		var h: Dictionary = b.heroes[slot]
 		if id == 36:
 			b.heroes[0].hp = 0
+			b.heroes[0].pos.x = b.camera_x+12
 			Fighter.state(b.heroes[0],"down")
 			b.heroes[3].hp -= 400
 		var before_hp: int = b._enemy_hp()
@@ -117,6 +116,8 @@ func run() -> void:
 		verify(is_equal_approx(h.mp,mp-Battle.COST[id]) and not b.use_skill(slot,id%2,false),"MP and cooldown paid once %d" % id)
 		verify(b._response_role(slot)==-1 and h.charges==2,"winter skill uses MP and leaves response charges untouched %d" % id)
 		verify(b._enemy_hp()==before_hp,"skill waits for its release event %d" % id)
+		if id == 36:
+			verify(not b.effects.any(func(fx): return fx.kind=="healing_hymn"),"Hymn has no healing cues before release")
 		b.paused = true
 		var cd: float = h.cd[id%2]
 		advance(b,0.2)
@@ -125,8 +126,13 @@ func run() -> void:
 		advance(b,0.85)
 		match id:
 			32,33,34,35,38,39: verify(b._enemy_hp()<before_hp,"skill causes real damage %d" % id)
-			36: verify(b.heroes[0].hp>0 and b.heroes[0].regen_time>0 and b.heroes[3].hp>b.heroes[3].max_hp-400,"Hymn revives and heals with regeneration")
-			37: verify(b.heroes[0].get("valor_time",0.0)>5.0,"Anthem buffs the living party")
+			36:
+				verify(b.heroes[0].hp>0 and b.heroes[0].regen_time>0 and b.heroes[3].hp>b.heroes[3].max_hp-400,"Hymn revives and heals with regeneration")
+				verify(b.effects.filter(func(fx): return fx.kind=="healing_hymn" and fx.caster==h.id).size()==1,"one Hymn connects the casting Bard to the party")
+				verify(b.heroes[0].pos.x>b.camera_x+12 and b._hymn_foot(b.heroes[0])==b._reaction_foot(b.heroes[0]),"Hymn marks the revived ally at their visible landing")
+			37:
+				verify(b.heroes[0].get("valor_time",0.0)>5.0,"Anthem buffs the living party")
+				verify(not b.effects.any(func(fx): return fx.kind=="healing_hymn"),"Valor Anthem uses its own attack buff cue")
 		if id in [34,39]: verify(b.enemies[0].root>0,"frost control roots the target %d" % id)
 		if id == 35: verify(b.enemies[0].stun>0,"Hex Burst briefly stuns")
 		if id == 33:
@@ -134,6 +140,20 @@ func run() -> void:
 			b._hurt(h,100,Color.WHITE)
 			verify(h.hp==hp and h.evade>0,"Sky Vault evades incoming damage")
 		if id == 38: verify(b.stats.projectiles_fired==3 and b.stats.projectile_hits==3,"Piercing Bolt hits three enemies")
+	fixture(b)
+	var previous_reduced: bool = p.reduce_motion
+	p.reduce_motion = false
+	b.heroes[0].pos.x -= 90
+	b.use_skill(2,0)
+	advance(b,0.22)
+	b.use_skill(0,1)
+	advance(b,0.18)
+	var dragoon: Dictionary = b.heroes[0]
+	var ground_offset: Vector2 = b._frost_motion(dragoon).ground_offset
+	verify(b.effects.any(func(fx): return fx.kind=="healing_hymn") and ground_offset.length()>10 and b._hymn_foot(dragoon).is_equal_approx(b._reaction_foot(dragoon)+ground_offset),"campaign Hymn follows the Dragoon's shadow during a simultaneous Sky Vault")
+	p.reduce_motion = true
+	verify(b._hymn_foot(dragoon)==b._reaction_foot(dragoon),"campaign reduced motion anchors Hymn to the grounded Dragoon")
+	p.reduce_motion = previous_reduced
 	fixture(b)
 	var old_power: int = p.skill_ranks[37]
 	p.skill_ranks[37]=3
@@ -179,7 +199,8 @@ func run() -> void:
 	menu.battle.set_process(false)
 	menu._return_from_battle()
 	await process_frame
-	verify(menu.start_trial(),"standalone original reaction trial remains reachable")
+	tap(menu,menu._trial_rect().get_center())
+	verify(is_instance_valid(menu.battle) and menu.battle.practice_run,"Camp trial button starts reward-free practice")
 	verify(not menu.battle.campaign_mode and menu.battle.heroes[0].kind=="warrior" and menu.battle.heroes[3].kind=="ranger" and menu.battle.hero_max_hp[0]==452,"standalone trial retains its fixed original party and stats")
 	menu.battle.set_process(false)
 	menu._return_from_battle()
@@ -196,13 +217,33 @@ func run() -> void:
 	verify(menu.battle!=null and menu.battle.practice_run and menu.battle.stage_id==27 and menu.battle.heroes[0].hero_index==16 and menu.battle.heroes[3].hero_index==19,"camp launches the winter practice party independently of the saved party")
 	b=menu.battle
 	b.set_process(false)
+	var ally: Dictionary = b.heroes[0]
+	ally.hp -= 50
+	ally.recent_time = 2.0
+	ally.recent_loss = 50
+	var injury: Dictionary = b._combat_hint()
+	verify(injury.phase=="INJURED" and injury.actor_action.contains("Healing Hymn") and not injury.highlight,"winter injury names the Bard's actual healing skill")
+	ally.hp = 0
+	injury = b._combat_hint()
+	verify(injury.phase=="ALLY DOWN" and not injury.timed and not injury.highlight,"a fallen winter ally has an untimed revival cue")
+	ally.hp = ally.max_hp
+	ally.recent_time = 0.0
+	ally.recent_loss = 0
 	b.auto_mode=true
 	var seconds := 0.0
+	var saw_practice_warning := false
 	while b.state not in ["won","lost"] and seconds<600:
 		b._process(0.1)
 		seconds+=0.1
+		if not saw_practice_warning:
+			var hint: Dictionary = b._combat_hint()
+			if not hint.is_empty() and not hint.recovery:
+				saw_practice_warning = true
+				verify(hint.phase=="INCOMING" and hint.hero==-1 and not hint.highlight and hint.detail.contains("MP") and hint.detail.to_lower().contains("cooldown"),"winter warning describes the incoming attack and the party's MP/cooldown skills")
+	verify(saw_practice_warning,"practice showed a real warning during the run")
 	verify(b.state=="won" and b.road.cleared==4 and b.boss.hp==0,"baseline winter party can finish chapter 28 practice")
 	verify(p.party==party and [p.coins,p.gems]==wallet and p.stars[27]==0 and FileAccess.get_file_as_bytes(SAVE)==saved,"practice victory leaves wallet, stars, party and saved bytes unchanged")
+	verify(b.result_reward.to_lower().contains("practice") and not b.result_reward.contains("+"),"practice result reports completion without claiming a reward")
 	print("FROSTFALL PRACTICE: ",b.state," in ",snapped(seconds,0.1),"s; HP ",b._party_hp())
 	menu._return_from_battle()
 	await process_frame

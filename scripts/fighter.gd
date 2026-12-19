@@ -66,10 +66,10 @@ static func tick(unit: Dictionary, dt: float) -> bool:
 static func busy(unit: Dictionary) -> bool:
 	return unit["state"] in ["attack", "cast", "special", "revive", "stun", "down", "dead", "victory"]
 
-static func frame(unit: Dictionary, reduced_idle: bool = false) -> int:
+static func frame(unit: Dictionary, reduced_idle: bool = false, poses_override: Dictionary = {}) -> int:
 	# Boss AI kind and visual skin are independent; use the skin's pose map.
 	var data: Dictionary = atlas[unit.get("skin",unit["kind"])]
-	var poses: Dictionary = data["poses"]
+	var poses: Dictionary = data["poses"] if poses_override.is_empty() else poses_override
 	match unit["state"]:
 		"down", "dead": return poses["falling"] if unit["anim"] < 0.20 else poses["down"]
 		"revive": return poses["down"] if unit["anim"] < 0.18 else (poses["falling"] if unit["anim"] < 0.40 else poses["idle"][0])
@@ -77,12 +77,17 @@ static func frame(unit: Dictionary, reduced_idle: bool = false) -> int:
 		"stun": return poses["hurt"]
 		"attack", "cast", "special":
 			var special: bool = unit["state"] == "special"
+			var before_recovery: bool = unit["anim"] < unit["windup"] + 0.20
+			# The vault levels the spear in flight. Retain original frames for combat bounds.
+			if poses_override.is_empty() and unit["skill"] == 33 and unit["state"] == "cast":
+				if unit["anim"] >= unit["windup"]*0.25 and before_recovery:
+					return poses["attack_impact"]
 			# v10 marks ranged basic attacks as cast. They still use attack poses;
 			# damage/projectile timing remains controlled by the release event.
 			var magic: bool = unit["state"] == "cast" and unit["skill"] >= 0 and unit["skill"] not in [8,10,14,16,22,24,26,30,31,32,38]
 			if not unit["released"]:
 				return poses["special_windup"] if special else poses["cast_windup" if magic else "attack_windup"]
-			if unit["anim"] < unit["windup"] + 0.20:
+			if before_recovery:
 				return poses["special_impact"] if special else poses["cast_impact" if magic else "attack_impact"]
 			return poses["recovery"]
 	if unit["hurt"] > 0: return poses["hurt"]

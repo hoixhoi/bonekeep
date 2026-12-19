@@ -126,11 +126,16 @@ func check_battle() -> void:
 	verify(not Fighter.tick(unit,0.16),"Sky Vault has no early release")
 	var before := unit.duplicate(true)
 	var motion: Dictionary = battle._frost_motion(unit)
+	var poses: Dictionary = Fighter.atlas.dragoon.poses
+	verify(Fighter.frame(unit)==poses.attack_impact and Fighter.frame(unit,false,poses)==poses.cast_windup,"Sky Vault levels the rendered spear while preserving the original combat bounds pose")
+	verify(not battle.effects.any(func(fx): return fx.kind=="vault_impact"),"airborne trail precedes the impact cue")
 	verify(unit == before and unit["pos"] == start and target["hp"] == target_hp,"airborne rendering changes neither position nor damage")
 	verify(motion["ground_offset"].is_equal_approx((landed-start)*0.5) and is_equal_approx(motion["offset"].y-motion["ground_offset"].y,-42),"Sky Vault visibly travels toward landing at the top of a 42px arc")
 	verify(motion["shadow_scale"] < 0.8,"vault shadow contracts while airborne")
+	verify(battle._hymn_foot(unit).is_equal_approx(battle._screen(start)+motion.ground_offset),"Hymn tracks the projected ground position of an airborne recipient")
 	progress.reduce_motion = true
 	verify(battle._frost_motion(unit)["offset"] == Vector2.ZERO,"reduced motion suppresses the vault travel and lift")
+	verify(battle._hymn_foot(unit)==battle._screen(start),"reduced motion keeps the healing mark with the stationary recipient")
 	progress.reduce_motion = false
 	unit["anim"] = unit["windup"]-0.00001
 	var final_air: Dictionary = battle._frost_motion(unit)
@@ -138,7 +143,12 @@ func check_battle() -> void:
 	verify(Fighter.tick(unit,0.00001),"original windup still emits the release once")
 	battle._release_action(unit)
 	verify(unit["pos"] == landed and target["hp"] == target_hp-245 and unit["evade"] == 1.6,"release owns the unchanged landing, damage and evade duration")
+	verify(battle.effects.any(func(fx): return fx.kind=="vault_impact" and fx.b==target.pos+Vector2(0,-65)),"Sky Vault impact marks the struck target at release")
 	verify(battle._frost_motion(unit)["offset"] == Vector2.ZERO and not Fighter.tick(unit,0.01),"post-release motion rests on actual feet without a second release")
+	unit.anim = unit.windup + 0.18
+	verify(Fighter.frame(unit) == poses.attack_impact, "Sky Vault holds the leveled spear through the impact pose")
+	unit.anim = unit.windup + 0.21
+	verify(Fighter.frame(unit) == poses.recovery, "Sky Vault moves directly from impact to recovery")
 	# The render preview follows the same living-target fallback used by release.
 	unit["pos"] = start
 	Fighter.attack(unit,target["id"],33)

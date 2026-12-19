@@ -15,6 +15,8 @@ var events: Array[Dictionary]=[]
 var reduced_motion := false
 # Shared by the cached wolf effects; both layers still use these two viewports.
 var external_active := false
+# The wolf and skill meshes can be active independently in the same layers.
+var skills := false
 var warning: Dictionary = {}
 var warning_meshes: Dictionary = {}
 var hex_mesh: ArrayMesh
@@ -63,7 +65,7 @@ func clear() -> void:
 		event.back.free(); event.front.free()
 	events.clear()
 	clear_warning()
-	if is_instance_valid(back_view) and not external_active:
+	if is_instance_valid(back_view) and not external_active and not skills:
 		back_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		front_view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 
@@ -77,13 +79,13 @@ func _update_viewports() -> void:
 	if not is_instance_valid(back_view): return
 	# Pixel-art telegraphs need only half resolution, with no multisampling.
 	# Restore full quality whenever response events or wolf fire share these views.
-	var warning_only := events.is_empty() and not warning.is_empty() and not external_active
+	var warning_only := events.is_empty() and not warning.is_empty() and not external_active and not skills
 	var size := SIZE/2 if warning_only else SIZE
 	var msaa := Viewport.MSAA_DISABLED if warning_only else Viewport.MSAA_2X
 	for view in [back_view,front_view]:
 		if view.size!=size: view.size=size
 		if view.msaa_3d!=msaa: view.msaa_3d=msaa
-	var mode := SubViewport.UPDATE_DISABLED if events.is_empty() and warning.is_empty() and not external_active else SubViewport.UPDATE_ALWAYS
+	var mode := SubViewport.UPDATE_DISABLED if events.is_empty() and warning.is_empty() and not external_active and not skills else SubViewport.UPDATE_ALWAYS
 	back_view.render_target_update_mode=mode
 	front_view.render_target_update_mode=mode
 
@@ -367,6 +369,6 @@ func tick(dt: float, camera_x: float, actor_anchors: Dictionary) -> void:
 	_update_viewports()
 
 func draw_pass(canvas: CanvasItem, front: bool) -> void:
-	if events.is_empty() and warning.is_empty() and not external_active: return
+	if events.is_empty() and warning.is_empty() and not external_active and not skills: return
 	var view: SubViewport=front_view if front else back_view
 	canvas.draw_texture_rect(view.get_texture(),Rect2(Vector2.ZERO,Vector2(SIZE)),false)

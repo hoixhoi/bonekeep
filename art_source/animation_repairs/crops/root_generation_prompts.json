@@ -1,0 +1,77 @@
+{
+  "generator": "image_gen",
+  "jobs": [
+    {
+      "actor": "lava_slime",
+      "group": 0,
+      "output": "/workspace/generated_images/exec-97fd5b86-4bd2-4d12-8450-df4775bec39f.png",
+      "reference": "assets/characters/enemies/lava_slime.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME lava slime in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: attack anticipation, attack impact, recovery, spell anticipation, spell impact, standing hurt recoil. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "reviewed crop repair"
+    },
+    {
+      "actor": "lava_slime",
+      "group": 1,
+      "output": "/workspace/generated_images/exec-2d428c23-919d-4211-86b8-5d2b4ae473b4.png",
+      "reference": "assets/characters/enemies/lava_slime.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME lava slime in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: falling, lying defeated, victory roar, special charging, special impact, defensive guard. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "reviewed crop repair"
+    },
+    {
+      "actor": "hellhound",
+      "group": 0,
+      "output": "/workspace/generated_images/exec-57e93850-5ada-40cc-9174-81584daef71a.png",
+      "reference": "assets/characters/enemies/hellhound.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME hellhound in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: attack anticipation, attack impact, recovery, spell anticipation, spell impact, standing hurt recoil. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "reviewed crop repair"
+    },
+    {
+      "actor": "hellhound",
+      "group": 1,
+      "output": "/workspace/generated_images/exec-f8d6fb5e-a856-44e8-bf10-8e412e281cc6.png",
+      "reference": "assets/characters/enemies/hellhound.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME hellhound in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: falling, lying defeated, victory roar, special charging, special impact, defensive guard. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "reviewed crop repair"
+    },
+    {
+      "actor": "fire_drake",
+      "group": 0,
+      "output": "/workspace/generated_images/exec-3cb13b3a-0d1c-4404-bf94-ff31728869d6.png",
+      "reference": "assets/characters/enemies/fire_drake.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME fire drake in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: attack anticipation, attack impact, recovery, spell anticipation, spell impact, standing hurt recoil. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "reviewed crop repair"
+    },
+    {
+      "actor": "fire_drake",
+      "group": 1,
+      "output": "/workspace/generated_images/exec-a1397ae5-8d9d-45fd-902b-63df25fc37ed.png",
+      "reference": "assets/characters/enemies/fire_drake.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME fire drake in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: falling, lying defeated, victory roar, special charging, special impact, defensive guard. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "reviewed crop repair"
+    },
+    {
+      "actor": "infernal_tyrant",
+      "group": 0,
+      "output": "/workspace/generated_images/exec-64e50371-fe77-4acc-aa8d-eb1a1f437a5c.png",
+      "reference": "assets/characters/bosses/infernal_tyrant.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME infernal tyrant in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: attack anticipation, attack impact, recovery, spell anticipation, spell impact, standing hurt recoil. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "unused alternate; retained in generation output directory"
+    },
+    {
+      "actor": "infernal_tyrant",
+      "group": 1,
+      "output": "/workspace/generated_images/exec-2b37c42d-8f1d-4b3f-9ff6-38183d12eb2f.png",
+      "reference": "assets/characters/bosses/infernal_tyrant.png",
+      "prompt": "Create SIX isolated sprites of the EXACT SAME infernal tyrant in the reference. Preserve its design, anatomy, equipment, proportions, palette and crisp detailed pixel-art style. All face LEFT. New sheet THREE COLUMNS by TWO ROWS, row-major actions: falling, lying defeated, victory roar, special charging, special impact, defensive guard. Use corresponding poses of the original sixteen-pose sheet as guide. Full body including wings, tail, claws and fire effects must remain ENTIRELY inside the central 60 percent of each cell. Wide completely transparent gutters, NO touching neighboring poses. All six bodies same scale. Effects compact, hard edged, fully visible. Transparent background, no bloom haze in gutters, no ground, no cast shadows, no labels, no grid. Exactly SIX poses. Do not reproduce the 16-pose layout.",
+      "transparent_background": true,
+      "usage": "unused alternate; retained in generation output directory"
+    }
+  ]
+}

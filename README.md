@@ -12,9 +12,24 @@ At camp, choose **TRY FROSTFALL** to play **chapter 28, Frostfall Keep** with
 Dragoon, Rune Witch, Bard and Trapper at base stats. This isolated practice run
 gives no rewards or campaign progress. The Stage 1 trial remains available.
 
-For campaign play, use **Heroes → Choose your party** to assign any four of the
-twenty heroes. Training and campaign navigation expose five regions; the party
-picker spans three pages. New heroes can join earlier unlocked stages.
+Camp groups both trials under **Practice • No rewards**. In Campaign, the
+underlined region tab shows which six chapters are on screen.
+[View the v29 menus](previews/v29/menus.png).
+
+The **Heroes** screen shows all 20 heroes. Filter by role or sort by level or
+name, then select a hero to preview their next level. Tap a skill to see its
+effect and gem cost before upgrading. [View the Heroes screen](previews/v29/heroes.png).
+
+**Choose your party** shows your four equipped heroes above the same five-column
+roster. Tap a slot, then a hero to assign them. Picking an equipped hero swaps
+the two slots. The numbered badges update as you edit.
+[View the party picker](previews/v29/party.png).
+
+All 20 heroes now share the starter party’s larger heads and shorter limbs
+across the roster, Camp and battle. Compare the original and revised cards
+for [the Frostfall party](previews/v29/frostfall_heroes.png),
+[Rogue through Frost Mage](previews/v29/crystal_inferno_heroes.png)
+and [Paladin, Priest, Beast Tamer and the Sky Ruins party](previews/v29/roster_heroes.png).
 
 | Region | Stages | Heroes added |
 |---|---|---|
@@ -35,6 +50,25 @@ two MP/cooldown skills, including Sky Vault, Hex Burst, Valor Anthem and Frost
 Snare in the right column. Auto/A, ×2/F, pause via Space/Esc and Reduce Motion
 remain available.
 
+During a reaction warning, match the symbol in the banner to the right-hand
+skill on the indicated hero. Wait through **PREPARE**, then act on **NOW**.
+**SUCCESS** appears when the response resolves. [Compare the combat HUD](previews/v29/combat.png).
+
+The lower battle bar uses a common head scale across all 20 hero portraits.
+[Compare the portrait framing](previews/v29/portraits.png).
+
+Sky Vault traces the Dragoon’s leap to its landing. Healing Hymn marks the
+recipients at their feet, and Suppress Fire shows a violet spark when the Sniper
+interrupts a cast. [View the skills in battle](previews/v29/skills.png).
+
+All 40 skills now have 3D effects and spatial sound in campaign and practice
+battles on v29. In **Options**, turn off **Skill sounds** to mute them or
+turn on **Reduce motion** to use the simpler effects. Both preferences are
+saved on this device.
+
+[View all 40 skills](previews/v29/skill_roster.jpg) ·
+[Record or test the roster](tools/skill_showcase/README.md)
+
 | Winter hero | Skills |
 |---|---|
 | Dragoon | Glacier Thrust · Sky Vault |
@@ -51,8 +85,9 @@ save directory remain unchanged. Saves written by the earlier 27.0.0/27.1.0
 releases receive an explicit Frostfall ID migration. See
 [the integration notes](docs/v27_v26_integration.md) for its scope and limits.
 
-The ten winter actors retain their sixteen-pose animation sheets, foot-anchored
-movement and Sky Vault arc. Six detailed panoramas, a proportioned snow road,
+All 54 visual actors use eighteen isolated poses with actor-specific atlas sizes;
+their original source sheets remain preserved. Winter actors retain foot-anchored
+movement and the Sky Vault arc. Six detailed panoramas, a proportioned snow road,
 foreground crystals and two depths of snowfall provide the winter scenery.
 Reduce Motion disables decorative body transforms and freezes snow. Existing
 artwork and source-image hashes are preserved.
@@ -78,6 +113,10 @@ No gameplay recording is required by these tools.
 UI and environment maps through `tools/build_assets.py`. Sources and provenance
 remain under `art_source/`; exclude `.godot`/`.import` caches, saves and builds
 from Git. `MANIFEST.json` still describes the original v20 package.
+
+See [the display asset repair notes](docs/art/animation_repairs.md) for the
+972-frame atlas contract, opaque floors, preserved gameplay geometry, and
+reproduction commands.
 
 See [Frostfall mechanics](docs/frostfall_v27.md),
 [Sky Ruins mechanics](docs/sky_ruins_v26.md),
