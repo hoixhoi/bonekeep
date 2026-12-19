@@ -63,13 +63,13 @@ func run() -> void:
 	old.set_value("options","reduce_motion",true)
 	old.save(SAVE)
 	p.load_progress()
-	verify(p.hero_ranks.size()==20 and p.hero_ranks.slice(0,8)==[1,2,3,4,5,6,7,8] and p.hero_ranks.slice(8)==[0,0,0,0,0,0,0,0,0,0,0,0],"v20 hero upgrades migrate without loss")
-	verify(p.skill_ranks.size()==40 and p.skill_ranks[14]==2 and p.skill_ranks[39]==0,"v20 skills extend with untrained winter skills")
-	verify(p.stars.size()==30 and p.stars[11]==1 and p.stars[12]==0 and p.is_unlocked(12) and not p.is_unlocked(13),"v20 stars open the retained Inferno chapter thirteen only")
+	verify(p.hero_ranks.size()==24 and p.hero_ranks.slice(0,8)==[1,2,3,4,5,6,7,8] and p.hero_ranks.slice(8)==p._validated_list([],16,p.MAX_RANK),"v20 hero upgrades migrate without loss")
+	verify(p.skill_ranks.size()==48 and p.skill_ranks[14]==2 and p.skill_ranks[39]==0,"v20 skills extend with untrained winter skills")
+	verify(p.stars.size()==36 and p.stars[11]==1 and p.stars[12]==0 and p.is_unlocked(12) and not p.is_unlocked(13),"v20 stars open the retained Inferno chapter thirteen only")
 	verify(p.coins==12640 and p.gems==512 and p.party==[7,4,6,2] and p.reduce_motion,"wallet, party and preferences survive migration")
 	verify(p._validated_party([19,19,99,-1,17])==[19,17,0,1],"winter IDs validate and duplicate/invalid IDs repair")
-	verify(not p.choose_hero(0,20) and not p.upgrade_hero(20) and not p.upgrade_skill(40),"expanded bounds reject invalid IDs")
-	verify(Battle.HERO_NAMES.size()==20 and Battle.SKILL_NAMES.size()==40 and Battle.RoadStage.BOSSES.size()==30,"complete campaign and skill tables")
+	verify(not p.choose_hero(0,p.BASE_HP.size()) and not p.upgrade_hero(p.BASE_HP.size()) and not p.upgrade_skill(p.BASE_HP.size()*2),"expanded bounds reject invalid IDs")
+	verify(Battle.HERO_NAMES.size()==24 and Battle.SKILL_NAMES.size()==48 and Battle.RoadStage.BOSSES.size()==36,"complete campaign and skill tables")
 	for hero in range(16,20):
 		verify(p.upgrade_hero(hero) and p.upgrade_skill(hero*2+1),"winter hero and second skill upgrade %d" % hero)
 	p.party.assign([16,17,18,19])
@@ -192,7 +192,7 @@ func run() -> void:
 	var saved := FileAccess.get_file_as_bytes(SAVE)
 	var wallet := [p.coins,p.gems]
 	var party: Array = p.party.duplicate()
-	tap(menu,menu._practice_rect().get_center())
+	tap(menu,menu._frost_practice_rect().get_center())
 	verify(menu.battle!=null and menu.battle.practice_run and menu.battle.stage_id==27 and menu.battle.heroes[0].hero_index==16 and menu.battle.heroes[3].hero_index==19,"camp launches the winter practice party independently of the saved party")
 	b=menu.battle
 	b.set_process(false)
@@ -232,7 +232,7 @@ func run() -> void:
 		print("FROSTFALL STAGE ",stage+1,": ",b.state," in ",snapped(seconds,0.1),"s; HP ",b._party_hp())
 		menu._return_from_battle()
 		await process_frame
-	verify(p.cleared_stages()==30 and p.next_stage()==29,"full campaign completion ends at chapter thirty")
+	verify(p.cleared_stages()==30 and p.next_stage()==30 and p.is_unlocked(30),"Frostfall completion opens Sunken Reach")
 	p.save_progress()
 	p.load_progress()
 	verify(p.stars[29]>0 and p.party==[16,17,18,19],"final chapter and winter party survive reload")

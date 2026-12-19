@@ -166,12 +166,12 @@ func run() -> void:
 	verify(game.state=="lost" and not game.road.boss_defeated,"party defeat cannot award stage victory")
 	# Atlas data is ready for every required actor and action.
 	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Fighter.MAP_PATH))["actors"]
-	var atlas_ok := atlas.size()==54
+	var atlas_ok := atlas.size()==64
 	for kind in atlas:
-		atlas_ok = atlas_ok and atlas[kind]["frames"].size()==(16 if atlas[kind]["layout"]=="actions16" else 10)
+		atlas_ok = atlas_ok and atlas[kind]["frames"].size()=={"actions16":16,"legacy10":10,"actions5":5}[atlas[kind]["layout"]]
 		for box in atlas[kind]["frames"]:
 			atlas_ok = atlas_ok and box[2]>0 and box[3]>0
-	verify(atlas_ok,"all fifty-four actor types have their authored 10 or 16 poses")
+	verify(atlas_ok,"all sixty-four actor types have their authored 5, 10 or 16 poses")
 	for suffix in ["", ".tmp"]:
 		var path: String = ProjectSettings.globalize_path(p.save_path+suffix)
 		if FileAccess.file_exists(path): DirAccess.remove_absolute(path)

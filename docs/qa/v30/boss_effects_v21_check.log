@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+V21 FULL RUN auto: {"battle_seconds":89.4166666666629,"earned_coins":144,"hp":1379,"responses":{"disrupt":2,"evade":2,"guard":2,"heal":0,"missed":2,"perfect":4},"stars":3,"state":"won","threats":["slam","howl","pounce","slam","howl","pounce","rend","slam"],"wall_frames":5580}
+V21 FULL RUN manual: {"battle_seconds":115.933333333328,"earned_coins":144,"hp":1364,"responses":{"disrupt":3,"evade":3,"guard":3,"heal":1,"missed":1,"perfect":9},"stars":3,"state":"won","threats":["slam","howl","pounce","slam","howl","pounce","rend","slam","howl","pounce"],"wall_frames":7196}
+BOSS EFFECTS V21 CHECK: PASS (59 assertions)

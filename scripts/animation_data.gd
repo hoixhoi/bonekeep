@@ -27,6 +27,7 @@ const SHEETS = {
     "assets/characters/enemies/hellhound.png": preload("res://assets/characters/enemies/hellhound.png"),
     "assets/characters/enemies/lava_slime.png": preload("res://assets/characters/enemies/lava_slime.png"),
     "assets/characters/enemies/mushroom.png": preload("res://assets/characters/enemies/mushroom.png"),
+    "assets/characters/enemies/sunken_monsters.png": preload("res://assets/characters/enemies/sunken_monsters.png"),
     "assets/characters/enemies/whirlwind.png": preload("res://assets/characters/enemies/whirlwind.png"),
     "assets/characters/enemies/windridge_a.png": preload("res://assets/characters/enemies/windridge_a.png"),
     "assets/characters/enemies/windridge_b.png": preload("res://assets/characters/enemies/windridge_b.png"),
@@ -47,6 +48,7 @@ const SHEETS = {
     "assets/characters/heroes/rogue.png": preload("res://assets/characters/heroes/rogue.png"),
     "assets/characters/heroes/samurai.png": preload("res://assets/characters/heroes/samurai.png"),
     "assets/characters/heroes/sniper.png": preload("res://assets/characters/heroes/sniper.png"),
+    "assets/characters/heroes/sunken_heroes.png": preload("res://assets/characters/heroes/sunken_heroes.png"),
     "assets/characters/heroes/valkyrie.png": preload("res://assets/characters/heroes/valkyrie.png")
 }
 const DATA = {
@@ -10171,5 +10173,969 @@ const DATA = {
       "path": "art_source/frostfall/refined_enemies/frost_king.png",
       "sha256": "b1249eb403e8d9d90517877a91dd5b4713fa7322c8a181098b09b381a4910a19"
     }
+  },
+  "corsair": {
+    "sheet": "assets/characters/heroes/sunken_heroes.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        16,
+        10,
+        176,
+        263
+      ],
+      [
+        294,
+        12,
+        184,
+        261
+      ],
+      [
+        547,
+        15,
+        199,
+        257
+      ],
+      [
+        821,
+        26,
+        273,
+        246
+      ],
+      [
+        1094,
+        95,
+        294,
+        178
+      ]
+    ],
+    "pivots": [
+      [
+        88.0,
+        262
+      ],
+      [
+        92.0,
+        260
+      ],
+      [
+        99.5,
+        256
+      ],
+      [
+        136.5,
+        245
+      ],
+      [
+        147.0,
+        177
+      ]
+    ],
+    "base_height": 263,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/heroes.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "07354c55bad770e50fc5d4f0fcbda1c554ba9f25f99a8bbb28db40127cee4dca"
+    },
+    "preview_bounds": [
+      16,
+      10,
+      176,
+      263
+    ],
+    "portrait": [
+      65,
+      40,
+      110,
+      176
+    ]
+  },
+  "tidecaller": {
+    "sheet": "assets/characters/heroes/sunken_heroes.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        18,
+        298,
+        210,
+        239
+      ],
+      [
+        275,
+        297,
+        203,
+        241
+      ],
+      [
+        531,
+        299,
+        225,
+        238
+      ],
+      [
+        802,
+        313,
+        292,
+        224
+      ],
+      [
+        1094,
+        340,
+        307,
+        200
+      ]
+    ],
+    "pivots": [
+      [
+        105.0,
+        238
+      ],
+      [
+        101.5,
+        240
+      ],
+      [
+        112.5,
+        237
+      ],
+      [
+        146.0,
+        223
+      ],
+      [
+        153.5,
+        199
+      ]
+    ],
+    "base_height": 239,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/heroes.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "07354c55bad770e50fc5d4f0fcbda1c554ba9f25f99a8bbb28db40127cee4dca"
+    },
+    "preview_bounds": [
+      18,
+      298,
+      210,
+      239
+    ],
+    "portrait": [
+      61,
+      301,
+      110,
+      176
+    ]
+  },
+  "pearlkeeper": {
+    "sheet": "assets/characters/heroes/sunken_heroes.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        16,
+        565,
+        199,
+        259
+      ],
+      [
+        275,
+        569,
+        207,
+        255
+      ],
+      [
+        530,
+        575,
+        221,
+        249
+      ],
+      [
+        782,
+        579,
+        312,
+        245
+      ],
+      [
+        1094,
+        625,
+        303,
+        201
+      ]
+    ],
+    "pivots": [
+      [
+        99.5,
+        258
+      ],
+      [
+        103.5,
+        254
+      ],
+      [
+        110.5,
+        248
+      ],
+      [
+        156.0,
+        244
+      ],
+      [
+        151.5,
+        200
+      ]
+    ],
+    "base_height": 259,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/heroes.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "07354c55bad770e50fc5d4f0fcbda1c554ba9f25f99a8bbb28db40127cee4dca"
+    },
+    "preview_bounds": [
+      16,
+      565,
+      199,
+      259
+    ],
+    "portrait": [
+      57,
+      579,
+      110,
+      176
+    ]
+  },
+  "harpooner": {
+    "sheet": "assets/characters/heroes/sunken_heroes.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        22,
+        857,
+        234,
+        245
+      ],
+      [
+        276,
+        856,
+        228,
+        244
+      ],
+      [
+        519,
+        865,
+        258,
+        236
+      ],
+      [
+        777,
+        873,
+        298,
+        227
+      ],
+      [
+        1094,
+        942,
+        303,
+        166
+      ]
+    ],
+    "pivots": [
+      [
+        117.0,
+        244
+      ],
+      [
+        114.0,
+        243
+      ],
+      [
+        129.0,
+        235
+      ],
+      [
+        149.0,
+        226
+      ],
+      [
+        151.5,
+        165
+      ]
+    ],
+    "base_height": 245,
+    "category": "heroes",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/heroes.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "07354c55bad770e50fc5d4f0fcbda1c554ba9f25f99a8bbb28db40127cee4dca"
+    },
+    "preview_bounds": [
+      22,
+      857,
+      234,
+      245
+    ],
+    "portrait": [
+      91,
+      858,
+      110,
+      176
+    ]
+  },
+  "reef_crab": {
+    "sheet": "assets/characters/enemies/sunken_monsters.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        9,
+        16,
+        230,
+        152
+      ],
+      [
+        266,
+        17,
+        241,
+        153
+      ],
+      [
+        541,
+        12,
+        223,
+        162
+      ],
+      [
+        764,
+        16,
+        287,
+        154
+      ],
+      [
+        1065,
+        56,
+        231,
+        114
+      ]
+    ],
+    "pivots": [
+      [
+        115.0,
+        151
+      ],
+      [
+        120.5,
+        152
+      ],
+      [
+        111.5,
+        161
+      ],
+      [
+        143.5,
+        153
+      ],
+      [
+        115.5,
+        113
+      ]
+    ],
+    "base_height": 152,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/monsters.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "ffe4fb2deecfc9a22a8092c3313f6f646de62c13fba2ff9eea6db78aea4a598a"
+    },
+    "preview_bounds": [
+      9,
+      16,
+      230,
+      152
+    ]
+  },
+  "lantern_eel": {
+    "sheet": "assets/characters/enemies/sunken_monsters.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        26,
+        201,
+        194,
+        153
+      ],
+      [
+        262,
+        201,
+        247,
+        148
+      ],
+      [
+        557,
+        200,
+        175,
+        154
+      ],
+      [
+        772,
+        195,
+        271,
+        159
+      ],
+      [
+        1073,
+        242,
+        219,
+        109
+      ]
+    ],
+    "pivots": [
+      [
+        97.0,
+        152
+      ],
+      [
+        123.5,
+        147
+      ],
+      [
+        87.5,
+        153
+      ],
+      [
+        135.5,
+        158
+      ],
+      [
+        109.5,
+        108
+      ]
+    ],
+    "base_height": 153,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/monsters.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "ffe4fb2deecfc9a22a8092c3313f6f646de62c13fba2ff9eea6db78aea4a598a"
+    },
+    "preview_bounds": [
+      26,
+      201,
+      194,
+      153
+    ]
+  },
+  "drowned_mariner": {
+    "sheet": "assets/characters/enemies/sunken_monsters.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        8,
+        373,
+        219,
+        182
+      ],
+      [
+        272,
+        380,
+        221,
+        175
+      ],
+      [
+        546,
+        360,
+        187,
+        194
+      ],
+      [
+        766,
+        366,
+        285,
+        189
+      ],
+      [
+        1065,
+        437,
+        232,
+        115
+      ]
+    ],
+    "pivots": [
+      [
+        109.5,
+        181
+      ],
+      [
+        110.5,
+        174
+      ],
+      [
+        93.5,
+        193
+      ],
+      [
+        142.5,
+        188
+      ],
+      [
+        116.0,
+        114
+      ]
+    ],
+    "base_height": 182,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/monsters.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "ffe4fb2deecfc9a22a8092c3313f6f646de62c13fba2ff9eea6db78aea4a598a"
+    },
+    "preview_bounds": [
+      8,
+      373,
+      219,
+      182
+    ]
+  },
+  "tide_jelly": {
+    "sheet": "assets/characters/enemies/sunken_monsters.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        44,
+        578,
+        158,
+        173
+      ],
+      [
+        275,
+        589,
+        231,
+        150
+      ],
+      [
+        557,
+        572,
+        207,
+        186
+      ],
+      [
+        764,
+        571,
+        277,
+        178
+      ],
+      [
+        1072,
+        631,
+        225,
+        111
+      ]
+    ],
+    "pivots": [
+      [
+        79.0,
+        172
+      ],
+      [
+        115.5,
+        149
+      ],
+      [
+        103.5,
+        185
+      ],
+      [
+        138.5,
+        177
+      ],
+      [
+        112.5,
+        110
+      ]
+    ],
+    "base_height": 173,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/monsters.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "ffe4fb2deecfc9a22a8092c3313f6f646de62c13fba2ff9eea6db78aea4a598a"
+    },
+    "preview_bounds": [
+      44,
+      578,
+      158,
+      173
+    ]
+  },
+  "shell_golem": {
+    "sheet": "assets/characters/enemies/sunken_monsters.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        8,
+        759,
+        221,
+        175
+      ],
+      [
+        266,
+        762,
+        235,
+        172
+      ],
+      [
+        534,
+        758,
+        215,
+        176
+      ],
+      [
+        766,
+        764,
+        282,
+        168
+      ],
+      [
+        1060,
+        800,
+        238,
+        133
+      ]
+    ],
+    "pivots": [
+      [
+        110.5,
+        174
+      ],
+      [
+        117.5,
+        171
+      ],
+      [
+        107.5,
+        175
+      ],
+      [
+        141.0,
+        167
+      ],
+      [
+        119.0,
+        132
+      ]
+    ],
+    "base_height": 175,
+    "category": "enemies",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/monsters.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "ffe4fb2deecfc9a22a8092c3313f6f646de62c13fba2ff9eea6db78aea4a598a"
+    },
+    "preview_bounds": [
+      8,
+      759,
+      221,
+      175
+    ]
+  },
+  "abyss_sovereign": {
+    "sheet": "assets/characters/enemies/sunken_monsters.png",
+    "layout": "actions5",
+    "frames": [
+      [
+        9,
+        949,
+        221,
+        197
+      ],
+      [
+        261,
+        954,
+        256,
+        199
+      ],
+      [
+        517,
+        943,
+        247,
+        202
+      ],
+      [
+        764,
+        959,
+        287,
+        186
+      ],
+      [
+        1062,
+        1016,
+        236,
+        133
+      ]
+    ],
+    "pivots": [
+      [
+        110.5,
+        196
+      ],
+      [
+        128.0,
+        198
+      ],
+      [
+        123.5,
+        201
+      ],
+      [
+        143.5,
+        185
+      ],
+      [
+        118.0,
+        132
+      ]
+    ],
+    "base_height": 197,
+    "category": "bosses",
+    "poses": {
+      "idle": [
+        0
+      ],
+      "walk": [
+        0,
+        1
+      ],
+      "attack_windup": 2,
+      "attack_impact": 3,
+      "recovery": 0,
+      "cast_windup": 2,
+      "cast_impact": 3,
+      "hurt": 1,
+      "falling": 4,
+      "down": 4,
+      "victory": 2,
+      "special_windup": 2,
+      "special_impact": 3,
+      "guard": 2,
+      "evade": 1
+    },
+    "source": {
+      "path": "art_source/sunken_reach/monsters.png",
+      "release": "30.0.0",
+      "generator": "OpenAI image generation",
+      "sha256": "ffe4fb2deecfc9a22a8092c3313f6f646de62c13fba2ff9eea6db78aea4a598a"
+    },
+    "preview_bounds": [
+      9,
+      949,
+      221,
+      197
+    ]
   }
 }

@@ -4,6 +4,7 @@ signal menu_requested
 ## Small Heroes: Windridge Pass. All coordinates use the 864 x 1536 canvas.
 
 const Frost = preload("res://scripts/frostfall_data.gd")
+const Sunken = preload("res://scripts/sunken_reach_data.gd")
 const Inferno = preload("res://scripts/inferno_content.gd")
 const SkyContent = preload("res://scripts/sky_ruins_content.gd")
 const Ui = preload("res://scripts/ui_assets.gd")
@@ -11,16 +12,16 @@ const CHARACTERS = Ui.CAMP_CAST
 const GOLD = Color("#e8c47c")
 const PALE = Color("#f3edd6")
 const NAVY = Color("#081526")
-const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Inferno.HERO_NAMES + SkyContent.HERO_NAMES + Frost.HERO_NAMES
-const HERO_KINDS = ["warrior", "wizard", "cleric", "ranger", "paladin", "rogue", "druid", "gunner", "samurai", "frost_mage", "priest", "beast_tamer", "valkyrie", "monk", "alchemist", "sniper"] + Frost.HERO_KINDS
-const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP + SkyContent.HERO_HP + Frost.HP
-const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + [100.0, 420.0, 380.0, 280.0] + [120.0, 100.0, 152.0, 128.0] + Frost.MP
-const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL + SkyContent.HERO_LEVEL + Frost.LEVEL
+const HERO_NAMES = ["Warrior", "Wizard", "Cleric", "Ranger", "Paladin", "Rogue", "Druid", "Gunner"] + Inferno.HERO_NAMES + SkyContent.HERO_NAMES + Frost.HERO_NAMES + Sunken.HERO_NAMES
+const HERO_KINDS = ["warrior", "wizard", "cleric", "ranger", "paladin", "rogue", "druid", "gunner", "samurai", "frost_mage", "priest", "beast_tamer", "valkyrie", "monk", "alchemist", "sniper"] + Frost.HERO_KINDS + Sunken.HERO_KINDS
+const HERO_MAX_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP + SkyContent.HERO_HP + Frost.HP + Sunken.HP
+const HERO_MAX_MP = [100.0, 160.0, 140.0, 120.0, 100.0, 120.0, 140.0, 120.0] + [100.0, 420.0, 380.0, 280.0] + [120.0, 100.0, 152.0, 128.0] + Frost.MP + Sunken.MP
+const HERO_LEVELS = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL + SkyContent.HERO_LEVEL + Frost.LEVEL + Sunken.LEVEL
 const HERO_POS = [Vector2(135, 507), Vector2(103, 662), Vector2(102, 815), Vector2(170, 936)]
 const HERO_HEIGHTS = [145.0, 154.0, 164.0, 147.0]
-const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK + SkyContent.HERO_ATTACK + Frost.ATTACK
-const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + [1.15, 1.65, 1.85, 1.25] + [1.25, 1.10, 1.70, 1.45] + Frost.RATE
-const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + [Color("#ff6d62"), Color("#74daff"), Color("#ffdb73"), Color("#8bebb6")] + [Color("#85dcff"), Color("#ffd260"), Color("#9af64e"), Color("#ff796c")] + Frost.COLORS
+const HERO_DAMAGE = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK + SkyContent.HERO_ATTACK + Frost.ATTACK + Sunken.ATTACK
+const HERO_RATE = [1.35, 1.6, 1.9, 1.04, 1.55, 0.95, 1.65, 1.25] + [1.15, 1.65, 1.85, 1.25] + [1.25, 1.10, 1.70, 1.45] + Frost.RATE + Sunken.RATE
+const HERO_COLORS = [Color("#ffc876"), Color("#7cdaff"), Color("#80ff67"), Color("#beff77"), Color("#ffe384"), Color("#b990ff"), Color("#96ff75"), Color("#ffad6e")] + [Color("#ff6d62"), Color("#74daff"), Color("#ffdb73"), Color("#8bebb6")] + [Color("#85dcff"), Color("#ffd260"), Color("#9af64e"), Color("#ff796c")] + Frost.COLORS + Sunken.COLORS
 # Atlas regions preserve the generated alpha; no characters are baked into the scene.
 const REGIONS = {
 	"warrior": Rect2(21, 146, 426, 264), "wizard": Rect2(451, 124, 311, 274),
@@ -29,16 +30,16 @@ const REGIONS = {
 	"skeleton": Rect2(435, 480, 269, 262), "wolf": Rect2(771, 528, 438, 226),
 	"necromancer": Rect2(1271, 415, 310, 339), "slime": Rect2(1710, 606, 202, 140)
 }
-const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + ["Blade Storm", "Guard Stance", "Ice Lance", "Blizzard", "Holy Light", "Sanctuary", "Whip Lash", "Summon Fang"] + ["Sky Pierce", "Aegis Wing", "Meteor Fist", "Chi Guard", "Acid Flask", "Elixir Mist", "Piercing Shot", "Suppress Fire"] + Frost.SKILL_NAMES
-const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + [["Blade", "Storm"], ["Guard", "Stance"], ["Ice Lance", ""], ["Blizzard", ""], ["Holy", "Light"], ["Sanctuary", ""], ["Whip", "Lash"], ["Summon", "Fang"]] + [["Sky", "Pierce"], ["Aegis", "Wing"], ["Meteor", "Fist"], ["Chi", "Guard"], ["Acid", "Flask"], ["Elixir", "Mist"], ["Piercing", "Shot"], ["Suppress", "Fire"]] + Frost.SKILL_LINES
-const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + [28.0, 0.0, 38.0, 0.0, 40.0, 0.0, 26.0, 0.0] + [28.0, 0.0, 24.0, 0.0, 30.0, 0.0, 32.0, 0.0] + Frost.COST
-const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + [8.0, 11.0, 9.0, 11.0, 12.0, 12.0, 7.0, 10.0] + [8.0, 10.0, 7.0, 11.0, 9.0, 12.0, 9.0, 11.0] + Frost.COOLDOWN
-const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + ["flame_imp", "lava_slime", "fire_drake", "hellhound"] + ["gargoyle", "harpy", "arcane_eye", "whirlwind", "brass_automaton"] + Frost.ENEMY_TYPES
+const SKILL_NAMES = ["Power Slash", "Shield Bash", "Fireball", "Thunder", "Heal", "Holy Shield", "Rain Arrow", "Multi Shot", "Holy Smite", "Divine Barrier", "Swift Strike", "Shadow Step", "Nature's Wrath", "Rejuvenate", "Buckshot", "Grenade"] + ["Blade Storm", "Guard Stance", "Ice Lance", "Blizzard", "Holy Light", "Sanctuary", "Whip Lash", "Summon Fang"] + ["Sky Pierce", "Aegis Wing", "Meteor Fist", "Chi Guard", "Acid Flask", "Elixir Mist", "Piercing Shot", "Suppress Fire"] + Frost.SKILL_NAMES + Sunken.SKILL_NAMES
+const SKILL_LINES = [["Power", "Slash"], ["Shield", "Bash"], ["Fireball", ""], ["Thunder", ""], ["Heal", ""], ["Holy", "Shield"], ["Rain", "Arrow"], ["Multi", "Shot"], ["Holy", "Smite"], ["Divine", "Barrier"], ["Swift", "Strike"], ["Shadow", "Step"], ["Nature's", "Wrath"], ["Rejuve-", "nate"], ["Buckshot", ""], ["Grenade", ""]] + [["Blade", "Storm"], ["Guard", "Stance"], ["Ice Lance", ""], ["Blizzard", ""], ["Holy", "Light"], ["Sanctuary", ""], ["Whip", "Lash"], ["Summon", "Fang"]] + [["Sky", "Pierce"], ["Aegis", "Wing"], ["Meteor", "Fist"], ["Chi", "Guard"], ["Acid", "Flask"], ["Elixir", "Mist"], ["Piercing", "Shot"], ["Suppress", "Fire"]] + Frost.SKILL_LINES + Sunken.SKILL_LINES
+const COST = [24.0, 18.0, 32.0, 42.0, 30.0, 36.0, 28.0, 20.0, 28.0, 36.0, 22.0, 30.0, 30.0, 34.0, 24.0, 38.0] + [28.0, 0.0, 38.0, 0.0, 40.0, 0.0, 26.0, 0.0] + [28.0, 0.0, 24.0, 0.0, 30.0, 0.0, 32.0, 0.0] + Frost.COST + Sunken.COST
+const COOLDOWN = [8.0, 10.0, 8.0, 13.0, 10.0, 12.0, 11.0, 7.0, 8.0, 13.0, 6.0, 11.0, 9.0, 12.0, 7.0, 11.0] + [8.0, 11.0, 9.0, 11.0, 12.0, 12.0, 7.0, 10.0] + [8.0, 10.0, 7.0, 11.0, 9.0, 12.0, 9.0, 11.0] + Frost.COOLDOWN + Sunken.COOLDOWN
+const ENEMY_TYPES = ["orc", "goblin", "skeleton", "wolf", "skeleton", "necromancer", "slime", "slime", "golem", "bat", "mushroom", "wraith"] + ["flame_imp", "lava_slime", "fire_drake", "hellhound"] + ["gargoyle", "harpy", "arcane_eye", "whirlwind", "brass_automaton"] + Frost.ENEMY_TYPES + Sunken.ENEMY_TYPES
 const ENEMY_POS = [Vector2(615, 529), Vector2(580, 653), Vector2(779, 604), Vector2(585, 809), Vector2(703, 738), Vector2(773, 835), Vector2(657, 932), Vector2(764, 901)]
-const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + [150.0, 115.0, 225.0, 190.0] + [236.0, 210.0, 176.0, 185.0, 235.0] + Frost.ENEMY_HEIGHT
-const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + [290, 360, 420, 390] + [440, 350, 340, 360, 520] + Frost.ENEMY_HP
-const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + [32, 34, 40, 38] + [39, 35, 37, 35, 43] + Frost.ENEMY_DAMAGE
-const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + [2.3, 2.8, 2.6, 1.95] + [2.65, 1.95, 2.6, 2.25, 2.9] + Frost.ENEMY_RATE
+const ENEMY_HEIGHT = [224.0, 134.0, 150.0, 140.0, 146.0, 197.0, 82.0, 74.0, 233.0, 130.0, 162.0, 183.0] + [150.0, 115.0, 225.0, 190.0] + [236.0, 210.0, 176.0, 185.0, 235.0] + Frost.ENEMY_HEIGHT + Sunken.ENEMY_HEIGHT
+const ENEMY_HP = [380, 165, 175, 235, 175, 230, 90, 90, 390, 175, 280, 260] + [290, 360, 420, 390] + [440, 350, 340, 360, 520] + Frost.ENEMY_HP + Sunken.ENEMY_HP
+const ENEMY_DAMAGE = [34, 18, 21, 25, 21, 22, 12, 12, 33, 23, 25, 27] + [32, 34, 40, 38] + [39, 35, 37, 35, 43] + Frost.ENEMY_DAMAGE + Sunken.ENEMY_DAMAGE
+const ENEMY_RATE = [2.7, 2.3, 2.6, 1.8, 2.6, 3.0, 2.6, 2.8, 2.5, 1.7, 2.8, 2.5] + [2.3, 2.8, 2.6, 1.95] + [2.65, 1.95, 2.6, 2.25, 2.9] + Frost.ENEMY_RATE + Sunken.ENEMY_RATE
 
 const Fighter = preload("res://scripts/fighter.gd")
 const FrostMotion = preload("res://scripts/frostfall_motion.gd")
@@ -47,10 +48,10 @@ const Projectile = preload("res://scripts/projectile.gd")
 const World = preload("res://scripts/parallax_world.gd")
 const FORMATION = [Vector2(310,718),Vector2(170,637),Vector2(92,844),Vector2(172,797)]
 const TRAVEL_SPEED = 96.0
-const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + [105.0, 360.0, 310.0, 275.0] + [138.0, 96.0, 345.0, 440.0] + Frost.REACH
-const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + [132.0, 113.0, 110.0, 125.0] + [130.0, 139.0, 115.0, 119.0] + Frost.MOVE
-const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + [148.0, 150.0, 158.0, 145.0] + [163.0, 151.0, 148.0, 149.0] + Frost.HEIGHT
-const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + [205.0, 900.0, 525.0, 530.0, 900.0, 900.0, 385.0, 900.0] + [540.0, 900.0, 185.0, 900.0, 500.0, 900.0, 620.0, 600.0] + Frost.SKILL_REACH
+const REACH = [92.0,345.0,295.0,390.0,102.0,86.0,330.0,390.0] + [105.0, 360.0, 310.0, 275.0] + [138.0, 96.0, 345.0, 440.0] + Frost.REACH + Sunken.REACH
+const MOVE = [125.0,113.0,110.0,120.0,112.0,157.0,114.0,118.0] + [132.0, 113.0, 110.0, 125.0] + [130.0, 139.0, 115.0, 119.0] + Frost.MOVE + Sunken.MOVE
+const ACTOR_HEIGHT = [143.0,145.0,155.0,137.0,158.0,137.0,158.0,137.0] + [148.0, 150.0, 158.0, 145.0] + [163.0, 151.0, 148.0, 149.0] + Frost.HEIGHT + Sunken.HEIGHT
+const SKILL_REACH = [125.0,116.0,455.0,530.0,900.0,900.0,580.0,475.0,139.0,900.0,122.0,370.0,490.0,900.0,480.0,490.0] + [205.0, 900.0, 525.0, 530.0, 900.0, 900.0, 385.0, 900.0] + [540.0, 900.0, 185.0, 900.0, 500.0, 900.0, 620.0, 600.0] + Frost.SKILL_REACH + Sunken.SKILL_REACH
 var road = RoadStage.new()
 var stage_id := 0
 var max_waves := 2
@@ -104,7 +105,8 @@ func reset_game() -> void:
 		collection.clear()
 	boss = {}
 	for i in range(4):
-		var roster: int = Frost.HERO_OFFSET+i if practice_run else Progress.party[i]
+		var practice_offset: int = Sunken.HERO_OFFSET if stage_id >= Sunken.STAGE_OFFSET else Frost.HERO_OFFSET
+		var roster: int = practice_offset+i if practice_run else Progress.party[i]
 		hero_max_hp.append(HERO_MAX_HP[roster] if practice_run else Progress.hero_hp(roster))
 		hero_max_mp.append(float(HERO_MAX_MP[roster]) if practice_run else Progress.hero_mp(roster))
 		hero_levels.append(HERO_LEVELS[roster] if practice_run else Progress.hero_level(roster))
@@ -317,7 +319,9 @@ func _spawn_encounter() -> void:
 	stats["encounters"] += 1
 	var stage: Dictionary = Progress.STAGES[stage_id]
 	var roster: Array = stage["roster"]
-	if stage_id >= Frost.STAGE_OFFSET:
+	if stage_id >= Sunken.STAGE_OFFSET:
+		roster = Sunken.ENCOUNTERS[stage_id-Sunken.STAGE_OFFSET][wave-1]
+	elif stage_id >= Frost.STAGE_OFFSET:
 		roster = Frost.ENCOUNTERS[stage_id-Frost.STAGE_OFFSET][wave-1]
 	elif stage_id >= 18:
 		roster = SkyContent.ENCOUNTERS[stage_id-18][wave-1]
@@ -331,9 +335,9 @@ func _spawn_encounter() -> void:
 		var source: int = roster[i if stage_id >= 6 else (i+(wave-1)*2) % roster.size()]
 		var hp := roundi(ENEMY_HP[source] * stage["hp"] * (0.72+0.1*wave))
 		var kind: String = ENEMY_TYPES[source]
-		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","flame_imp","fire_drake","arcane_eye","whirlwind","ice_wraith","frost_drake"] else (100.0 if kind in ["golem","gargoyle","brass_automaton","snow_yeti"] else (91.0 if kind in ["orc","wolf","hellhound","snow_wolf"] else 75.0))
+		var reach := 315.0 if kind in ["necromancer","mushroom","wraith","flame_imp","fire_drake","arcane_eye","whirlwind","ice_wraith","frost_drake","lantern_eel","tide_jelly"] else (100.0 if kind in ["golem","gargoyle","brass_automaton","snow_yeti","shell_golem"] else (91.0 if kind in ["orc","wolf","hellhound","snow_wolf"] else 75.0))
 		var pos := Vector2(camera_x+925+(i/3)*130,[675,797,866,623,752,838][i])
-		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind in ["bat","harpy","whirlwind","frost_drake"] else (98 if kind == "hellhound" else (88 if kind in ["wolf","snow_wolf"] else 72)),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
+		var e: Dictionary = Fighter.make(next_enemy_id,kind,false,pos,hp,roundi(ENEMY_DAMAGE[source]*stage["damage"]*0.88),reach,112 if kind in ["bat","harpy","whirlwind","frost_drake","lantern_eel"] else (98 if kind == "hellhound" else (88 if kind in ["wolf","snow_wolf"] else 72)),ENEMY_RATE[source],ENEMY_HEIGHT[source]*0.73)
 		enemies.append(e)
 		next_enemy_id += 1
 		wave_max_hp += hp
@@ -425,6 +429,15 @@ func _tick_projectiles(dt: float) -> void:
 
 func _projectile_hit(shot: Dictionary, target: Dictionary) -> void:
 	_hurt(target,shot["damage"],shot["color"])
+	if shot.skill == 42:
+		for other in enemies:
+			if other.hp <= 0 or other.pos.distance_to(target.pos) > 165: continue
+			if other.id != target.id: _hurt(other,_skill_value(42,80),shot.color)
+			other.root = maxf(other.root,0.55 if other.boss else 1.5)
+		_fx("tide",target.pos,target.pos+Vector2(0,-60),shot.color,0.75)
+	elif shot.skill == 46 and target.hp > 0:
+		target.root = maxf(target.root,0.8 if target.boss else 2.4)
+		_fx("snare",target.pos,target.pos+Vector2(0,-45),shot.color,0.65)
 	if shot.skill == 18 and target.hp > 0:
 		target.root = maxf(target.root, 0.65 if target.boss else 1.8)
 		_fx("ice_burst", target.pos, target.pos + Vector2(0,-65), shot.color, 0.65)
@@ -493,6 +506,10 @@ func _hurt(u: Dictionary, damage: int, color: Color) -> void:
 			u["rewarded"] = true
 
 func _boss_special(u: Dictionary) -> void:
+	if stage_id >= Sunken.STAGE_OFFSET:
+		stats["boss_specials"] += 1
+		_sunken_boss_special(u)
+		return
 	if stage_id >= Frost.STAGE_OFFSET:
 		stats["boss_specials"] += 1
 		_frost_boss_special(u)
@@ -688,11 +705,42 @@ func _frost_boss_special(u: Dictionary) -> void:
 					_launch(u,h,roundi(u["damage"]*0.45),"dark",Color("#c9abff"))
 			_fx("sigil",u["pos"],u["pos"]+Vector2(0,-110),ice,0.85)
 
+func _sunken_boss_special(u: Dictionary) -> void:
+	var sea := Color("#64e5dc")
+	var power := 1.12 if u.enraged else 1.0
+	var target := _target(u)
+	match stage_id - Sunken.STAGE_OFFSET:
+		0, 4: # Wreckbreaker / Warden: heavy contact and a nearby shockwave.
+			if target.is_empty(): return
+			for h in heroes:
+				if h.hp > 0 and h.pos.distance_to(target.pos) < 195:
+					_hurt(h,roundi(u.damage*1.65*power),sea)
+			_fx("meteor",u.pos,target.pos,sea,0.75)
+		1: # Voltfin's surge follows each living hero; dodge at release.
+			for h in heroes:
+				if h.hp > 0: _launch(u,h,roundi(u.damage*1.15*power),"bolt",sea)
+		2: # The captain's anchor pins the nearest hero.
+			if target.is_empty(): return
+			_hurt(target,roundi(u.damage*1.8*power),Color("#ffb18c"))
+			target.root = maxf(target.root,1.3)
+			_fx("whip",u.pos+Vector2(0,-90),target.pos,Color("#ffb18c"),0.7)
+		3: # Luma pulses across the party with a brief root.
+			for h in heroes:
+				if h.hp <= 0: continue
+				_hurt(h,roundi(u.damage*1.05*power),Color("#d59aff"))
+				h.root = maxf(h.root,0.8)
+				_fx("tide",u.pos,h.pos,Color("#d59aff"),0.8)
+		5: # The Sovereign's fan of ink intensifies on enrage.
+			for h in heroes:
+				if h.hp > 0:
+					_launch(u,h,roundi(u.damage*1.25*power),"dark",Color("#c995f5"))
+			_fx("tide",u.pos,u.pos+Vector2(-120,-60),Color("#c995f5"),0.9)
+
 func _skill_value(skill: int, amount: int) -> int:
 	return amount if practice_run else roundi(amount*Progress.skill_power(skill))
 
 func _skill_range(skill: int) -> float:
-	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16,26,32] and road.phase == "boss" else 0.0)
+	return SKILL_REACH[skill] + (36.0 if skill in [0,1,8,10,16,26,32,40] and road.phase == "boss" else 0.0)
 
 func can_cast(hero: int, slot: int) -> bool:
 	if hero < 0 or hero > 3 or slot < 0 or slot > 1: return false
@@ -700,7 +748,7 @@ func can_cast(hero: int, slot: int) -> bool:
 	var id: int = h["hero_index"]*2+slot
 	if state != "battle" or paused or h["hp"] <= 0 or h["cd"][slot] > 0 or h["mp"] < COST[id]: return false
 	if h["stun"] > 0 or h["state"] in ["cast","revive"]: return false
-	return id in [4,5,9,13,20,36,37] or not _target(h,_skill_range(id)).is_empty()
+	return id in [4,5,9,13,20,36,37,44] or not _target(h,_skill_range(id)).is_empty()
 
 func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	if not can_cast(hero,slot):
@@ -719,7 +767,7 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 
 func _release_skill(h: Dictionary, id: int) -> void:
 	var target := _find_unit(h["target"])
-	if id not in [4,5,9,13,20,36,37] and (target.is_empty() or target["hp"] <= 0):
+	if id not in [4,5,9,13,20,36,37,44] and (target.is_empty() or target["hp"] <= 0):
 		target = _target(h,_skill_range(id))
 	var color: Color = HERO_COLORS[h["hero_index"]]
 	match id:
@@ -908,6 +956,24 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			available.sort_custom(func(a,b): return h["pos"].distance_squared_to(a["pos"]) < h["pos"].distance_squared_to(b["pos"]))
 			for i in range(mini(3,available.size())):
 				_launch(h,available[i],_skill_value(id,150),"arrow",color,id)
+		40: # Broadside: a fast sabre strike and tightly bounded splash.
+			if target.is_empty() or h.pos.distance_to(target.pos) > _skill_range(id)+30: return
+			_hurt(target,_skill_value(id,240),color)
+			_fx("cleave",h.pos+Vector2(15,-65),target.pos+Vector2(0,-65),color,0.55)
+			for e in enemies:
+				if e.hp > 0 and e.id != target.id and e.pos.distance_to(target.pos) < 145:
+					_hurt(e,_skill_value(id,95),color)
+		42:
+			if not target.is_empty(): _launch(h,target,_skill_value(id,205),"bolt",color,id)
+		44: # Lifeline owns revival; Pearl Mend only heals living allies.
+			for ally in heroes:
+				if ally.hp <= 0: continue
+				var amount := mini(_skill_value(id,185),ally.max_hp-ally.hp)
+				ally.hp += amount
+				if amount > 0: _float(ally.pos+Vector2(0,-100),"+%d" % amount,color)
+				_fx("pearl",ally.pos,ally.pos+Vector2(0,-70),color,0.85)
+		46:
+			if not target.is_empty(): _launch(h,target,_skill_value(id,285),"arrow",color,id)
 
 func _auto_frost_cast() -> bool:
 	for slot in range(heroes.size()):
@@ -918,7 +984,7 @@ func _auto_frost_cast() -> bool:
 		if heroes[slot]["hero_index"] == 18 and heroes[slot].get("valor_time",0.0) <= 0:
 			if use_skill(slot,1,false): return true
 	for slot in [1,3,0,2]:
-		if heroes[slot]["hero_index"] < Frost.HERO_OFFSET or heroes[slot]["hero_index"] == 18: continue
+		if heroes[slot]["hero_index"] < Frost.HERO_OFFSET or heroes[slot]["hero_index"] >= Sunken.HERO_OFFSET or heroes[slot]["hero_index"] == 18: continue
 		for skill in range(2):
 			if use_skill(slot,skill,false): return true
 	return false
@@ -1196,7 +1262,7 @@ func _draw_effects() -> void:
 				draw_line(a,tip,color,7)
 				draw_line(a,tip,Color(PALE,color.a),2)
 				draw_colored_polygon(PackedVector2Array([tip+dir*25,tip-dir*14+dir.orthogonal()*15,tip-dir*6,tip-dir*14-dir.orthogonal()*15]),color)
-			"sigil", "frost", "snare":
+			"sigil", "frost", "snare", "tide":
 				var radius := 42.0+t*30.0
 				draw_arc(b,radius,0,TAU,36,color,3)
 				draw_arc(b,radius*0.78,0,TAU,36,Color(color,0.5*color.a),2)
@@ -1240,7 +1306,7 @@ func _draw_effects() -> void:
 				draw_polyline(pts, Color(color.r, color.g, color.b, color.a * 0.25), 19.0)
 				draw_polyline(pts, color, 7.0)
 				draw_polyline(pts, Color(1, 1, 1, color.a), 2.0)
-			"heal":
+			"heal", "pearl":
 				for j in range(4):
 					var center := b + Vector2(sin(j * 2.1) * 57, 50 - t * 65 + cos(j * 2.0) * 42)
 					draw_rect(Rect2(center - Vector2(4, 14), Vector2(8, 28)), color)
@@ -1318,7 +1384,8 @@ func _draw() -> void:
 	_draw_projectiles()
 	_draw_effects()
 	World.draw_front(self,camera_x,Progress.STAGES[stage_id]["tint"],Rect2(0,0,864,949),stage_id)
-	if stage_id >= Frost.STAGE_OFFSET: World.draw_snow(self,clock,Progress.reduce_motion)
+	if stage_id >= Sunken.STAGE_OFFSET: World.draw_bubbles(self,clock,Progress.reduce_motion)
+	elif stage_id >= Frost.STAGE_OFFSET: World.draw_snow(self,clock,Progress.reduce_motion)
 	_draw_top()
 	_draw_party_bar()
 	_draw_cards()
@@ -1541,7 +1608,7 @@ func _draw_controls() -> void:
 	draw_circle(Vector2(164,1436),4,Color("#90ff9c") if auto_mode else Color("#6a707a"))
 	_frame(Rect2(268,1412,328,99),GOLD)
 	_center("Brave Hearts" if stage_id >= Frost.STAGE_OFFSET else "Small Heroes",Rect2(277,1426,310,28),24,GOLD)
-	var caption := "SHINE BEYOND WINTER" if stage_id >= Frost.STAGE_OFFSET else "ADVANCING  ›"
+	var caption := "BEYOND THE LAST LIGHT" if stage_id >= Sunken.STAGE_OFFSET else ("SHINE BEYOND WINTER" if stage_id >= Frost.STAGE_OFFSET else "ADVANCING  ›")
 	if state == "ready": caption = "START JOURNEY"
 	elif state in ["won","lost"]: caption = "BACK TO CAMPAIGN" if managed_run else "PLAY AGAIN"
 	elif road.phase == "encounter": caption = "FIGHTING THE HORDE"

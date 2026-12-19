@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AWAKENING NATURAL RUN: {"battle_seconds":89.4166666666629,"earned_coins":144,"hp":1379,"reached_enrage":true,"responses":{"disrupt":2,"evade":2,"guard":2,"heal":0,"missed":2,"perfect":4},"stars":3,"state":"won","threats":["slam","howl","pounce","slam","howl","pounce","rend","slam"],"wall_frames":5580}
+WOLF AWAKENING V23 CHECK: PASS (47 assertions)

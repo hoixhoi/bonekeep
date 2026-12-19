@@ -1,0 +1,26 @@
+{
+  "heroes": {
+    "path": "art_source/sunken_reach/heroes.png",
+    "release": "30.0.0",
+    "generator": "OpenAI image generation",
+    "sha256": "07354c55bad770e50fc5d4f0fcbda1c554ba9f25f99a8bbb28db40127cee4dca"
+  },
+  "monsters": {
+    "path": "art_source/sunken_reach/monsters.png",
+    "release": "30.0.0",
+    "generator": "OpenAI image generation",
+    "sha256": "ffe4fb2deecfc9a22a8092c3313f6f646de62c13fba2ff9eea6db78aea4a598a"
+  },
+  "scenes": {
+    "path": "art_source/sunken_reach/scenes.png",
+    "release": "30.0.0",
+    "generator": "OpenAI image generation",
+    "sha256": "66e47ab406068595a012bc71a0a1214de58b9d6ca27920205dfb219b17e931d3"
+  },
+  "skills": {
+    "path": "art_source/sunken_reach/skills.png",
+    "release": "30.0.0",
+    "generator": "OpenAI image generation",
+    "sha256": "7e9483819946745c3c0ccb64dbb6e99e6d15514adfec4964005938f13fb3e90e"
+  }
+}

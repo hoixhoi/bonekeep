@@ -41,7 +41,7 @@ func run() -> void:
 	verify(p.coins==2460 and p.gems==52 and p.hero_ranks.size()==p.BASE_HP.size() and p.hero_ranks[3]==4 and p.hero_ranks[7]==0,"old save keeps wallet and existing hero ranks")
 	verify(p.skill_ranks.size()==p.BASE_HP.size()*2 and p.skill_ranks[3]==2 and p.stars.size()==p.STAGES.size() and p.stars[4]==1,"old skill ranks and stage stars expand safely")
 	verify(p.party==[0,1,2,3] and not p.is_unlocked(6),"default party and chapter lock survive migration")
-	verify(p._validated_party([5,5,20,-3])==[5,0,1,2],"invalid and duplicate party entries repair safely")
+	verify(p._validated_party([5,5,p.BASE_HP.size(),-3])==[5,0,1,2],"invalid and duplicate party entries repair safely")
 	var menu = load("res://scenes/game.tscn").instantiate()
 	root.add_child(menu)
 	menu.set_process(false)

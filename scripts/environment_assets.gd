@@ -55,3 +55,17 @@ const FROSTFALL_REFINED = {
     "summit": preload("res://assets/environments/frostfall/refined/summit.png"),
     "throne": preload("res://assets/environments/frostfall/refined/throne.png")
 }
+const SUNKEN_REACH = {
+    "citadel": preload("res://assets/environments/sunken_reach/citadel.png"),
+    "citadel_floor": preload("res://assets/environments/sunken_reach/citadel_floor.png"),
+    "coral": preload("res://assets/environments/sunken_reach/coral.png"),
+    "coral_floor": preload("res://assets/environments/sunken_reach/coral_floor.png"),
+    "harbor": preload("res://assets/environments/sunken_reach/harbor.png"),
+    "harbor_floor": preload("res://assets/environments/sunken_reach/harbor_floor.png"),
+    "shore": preload("res://assets/environments/sunken_reach/shore.png"),
+    "shore_floor": preload("res://assets/environments/sunken_reach/shore_floor.png"),
+    "throne": preload("res://assets/environments/sunken_reach/throne.png"),
+    "throne_floor": preload("res://assets/environments/sunken_reach/throne_floor.png"),
+    "trench": preload("res://assets/environments/sunken_reach/trench.png"),
+    "trench_floor": preload("res://assets/environments/sunken_reach/trench_floor.png")
+}

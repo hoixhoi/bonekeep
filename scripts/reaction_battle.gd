@@ -493,7 +493,7 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	return true
 
 func _release_skill(h: Dictionary, id: int) -> void:
-	if h.hero_index >= Frost.HERO_OFFSET:
+	if Rules.RESPONSES[h.hero_index] < 0:
 		# Healing Hymn rises from the same actual fallen feet as the shared Recover path.
 		var fallen := {}
 		if id == 36:
@@ -526,8 +526,8 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			_sync_response_fx(0.0)
 			_response_success("Disrupt",perfect,"Attack cancelled • enemy exposed" if perfect else "Attack cancelled")
 		_hurt(target,_skill_value(id,45),Color("#88dfff"))
-		if h.hero_index == 9:
-			# Blizzard keeps Disrupt timing, adding a short frost root on release.
+		if h.hero_index in [9,21]:
+			# Blizzard / Undertow keeps Disrupt timing, adding a short frost root on release.
 			for e in enemies:
 				if e.hp > 0 and e.pos.distance_to(target.pos) < 165:
 					e.root = maxf(e.root, 0.5 if e.boss else 1.4)
@@ -541,7 +541,7 @@ func _release_skill(h: Dictionary, id: int) -> void:
 		var fallen_offset: Vector2=_reaction_foot(target)-_screen(target.pos) if down else Vector2.ZERO
 		var bonus := roundi(float(target.recent_loss)*0.65) if target.recent_time>0 else 0
 		var cleared_wound: bool = bonus>0 and target.wound>0
-		var amount: int = mini(target.max_hp-target.hp,_skill_value(id,135)+bonus)
+		var amount: int = mini(target.max_hp-target.hp,_skill_value(id,220 if h.hero_index == 22 else 135)+bonus)
 		target.hp+=amount
 		if bonus>0:
 			response_stats.heal+=1
@@ -564,7 +564,7 @@ func _release_skill(h: Dictionary, id: int) -> void:
 			target.elixir_tick = 1.0
 			target.elixir_amount = _skill_value(id,22)
 			_fx("elixir",target.pos,target.pos+Vector2(0,-65),HERO_COLORS[14],0.9)
-		if h.hero_index == 10:
+		if h.hero_index in [10,22]:
 			target.shield = mini(_skill_value(id, 160), target.shield + _skill_value(id, 55))
 			_fx("holy_light", target.pos, target.pos + Vector2(0,-70), Color("#ffdf80"), 0.9)
 		return
@@ -859,10 +859,10 @@ func _auto_cast() -> void:
 	if _auto_frost_cast(): return
 	if road.phase=="travel": return
 	for hero in range(heroes.size()):
-		if heroes[hero].hero_index >= Frost.HERO_OFFSET: continue
+		if _response_role(hero) < 0: continue
 		# Cleric's remaining skill is a shield, useful when the party is injured.
 		if heroes[hero].hero_index==2 and _party_hp()>=_party_max()*0.75: continue
-		if heroes[hero].hero_index==10 and _party_hp()>=_party_max()*0.82: continue
+		if heroes[hero].hero_index in [10,22] and _party_hp()>=_party_max()*0.82: continue
 		if use_skill(hero,1-_response_slot(hero),false): return
 
 func _toggle_pause() -> void:
@@ -998,7 +998,7 @@ func _draw_cards() -> void:
 		draw_rect(Rect2(x + 8, 1083, 88, 138), Color("#122642"))
 		var portrait: Dictionary = Fighter.portrait(h["kind"])
 		draw_texture_rect_region(portrait["texture"],Rect2(x + 9,1084,85,136),portrait["region"],Color.WHITE if h["hp"] > 0 else Color(0.4,0.4,0.5))
-		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11,14,17] else (18 if h.hero_index >= 8 else 20), GOLD)
+		_text(HERO_NAMES[h["hero_index"]], Vector2(x + 107, 1101), 14 if h.hero_index in [9,11,14,17,21,22,23] else (18 if h.hero_index >= 8 else 20), GOLD)
 		_text("Lv. %d" % hero_levels[i], Vector2(x + 109, 1139), 20, PALE)
 		_bar(Rect2(x + 108, 1150, 89, 18), h["hp"], hero_max_hp[i], Color("#51df3d"), true)
 		_text("HP", Vector2(x + 108, 1194), 17, Color("#b3e8f9"))
@@ -1265,9 +1265,9 @@ func _draw() -> void:
 	if state=="ready" and not paused:
 		_frame(Rect2(66,291,732,617),GOLD,Color(0.02,0.045,0.08,0.97))
 		_center(Progress.STAGES[stage_id].name.to_upper() if campaign_mode else "REACTION TRIAL",Rect2(90,315,684,49),38,GOLD)
-		_center(("Winter party • fixed base stats • no rewards" if practice_run else "Your selected party • permanent upgrades apply") if campaign_mode else "Four original heroes • fixed test stats",Rect2(92,374,680,32),22,PALE)
+		_center((("Seafarers" if stage_id >= Sunken.STAGE_OFFSET else "Winter party") + " • fixed base stats • no rewards" if practice_run else "Your selected party • permanent upgrades apply") if campaign_mode else "Four original heroes • fixed test stats",Rect2(92,374,680,32),22,PALE)
 		var winter_skills := false
-		for h in heroes: winter_skills = winter_skills or h.hero_index >= Frost.HERO_OFFSET
+		for h in heroes: winter_skills = winter_skills or Rules.RESPONSES[h.hero_index] < 0
 		var lessons := ["Raised weapon: Warrior / Guard", "Gathering magic: Wizard / Disrupt", "Low crouch: Ranger / Sidestep", "After injury: Cleric / Recover"]
 		if campaign_mode:
 			for i in range(4): lessons[i]="%s / %s • key %d" % [HERO_NAMES[heroes[i].hero_index],_response_name(i),i*2+2]

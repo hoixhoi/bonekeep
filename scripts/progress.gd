@@ -5,16 +5,17 @@ signal changed
 const Inferno = preload("res://scripts/inferno_content.gd")
 const SkyContent = preload("res://scripts/sky_ruins_content.gd")
 const Frost = preload("res://scripts/frostfall_data.gd")
-const HERO_COUNT = 20
+const Sunken = preload("res://scripts/sunken_reach_data.gd")
+const HERO_COUNT = 24
 const SKILL_COUNT = HERO_COUNT * 2
 
-const BASE_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP + SkyContent.HERO_HP + Frost.HP
-const BASE_MP = [100, 160, 140, 120, 100, 120, 140, 120] + Inferno.HERO_MP + SkyContent.HERO_MP + Frost.MP
-const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK + SkyContent.HERO_ATTACK + Frost.ATTACK
-const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL + SkyContent.HERO_LEVEL + Frost.LEVEL
+const BASE_HP = [452, 320, 310, 336, 562, 428, 466, 396] + Inferno.HERO_HP + SkyContent.HERO_HP + Frost.HP + Sunken.HP
+const BASE_MP = [100, 160, 140, 120, 100, 120, 140, 120] + Inferno.HERO_MP + SkyContent.HERO_MP + Frost.MP + Sunken.MP
+const BASE_ATTACK = [28, 23, 13, 21, 33, 25, 22, 30] + Inferno.HERO_ATTACK + SkyContent.HERO_ATTACK + Frost.ATTACK + Sunken.ATTACK
+const BASE_LEVEL = [18, 18, 17, 18, 20, 19, 19, 18] + Inferno.HERO_LEVEL + SkyContent.HERO_LEVEL + Frost.LEVEL + Sunken.LEVEL
 const MAX_RANK = 20
 const MAX_SKILL_RANK = 5
-const RELEASE_VERSION = "27.2.0"
+const RELEASE_VERSION = "30.0.0"
 const STAGES = [
 	{"name": "Greenwood Trail", "region": "GREENWOOD", "description": "Follow the woodland road and face Fenfang, the Alpha.", "level": 17, "waves": 3, "hp": 0.95, "damage": 0.75, "roster": [2, 5, 3], "coins": 120, "gems": 3, "tint": Color(0.9, 1.0, 0.9)},
 	{"name": "Ruined Outpost", "region": "THE BORDERLANDS", "description": "Reclaim the outpost from its skeletal guards.", "level": 18, "waves": 2, "hp": 1.05, "damage": 0.85, "roster": [1, 2, 4, 6, 7], "coins": 170, "gems": 4, "tint": Color(1.0, 0.93, 0.85)},
@@ -28,7 +29,7 @@ const STAGES = [
 	{"name": "Echoing Chasm", "region": "THE SHATTERED BRIDGE", "description": "Cross the abyss and silence the wings below.", "level": 31, "waves": 4, "hp": 2.15, "damage": 1.40, "roster": [9, 9, 11, 8, 9], "coins": 1050, "gems": 18, "tint": Color(0.87, 0.88, 1.0)},
 	{"name": "Lantern Ruins", "region": "THE LOST SHRINE", "description": "Follow the lanterns to their spectral keeper.", "level": 32, "waves": 4, "hp": 2.30, "damage": 1.46, "roster": [11, 8, 10, 11, 9, 8], "coins": 1200, "gems": 20, "tint": Color(0.90, 1.0, 0.98)},
 	{"name": "Crystal Heart", "region": "THE PRISM THRONE", "description": "Shatter the Regent and free the cavern's heart.", "level": 34, "waves": 5, "hp": 2.45, "damage": 1.52, "roster": [8, 11, 10, 9, 8, 11], "coins": 1500, "gems": 24, "tint": Color(1.0, 0.9, 1.0)}
-] + Inferno.STAGES + SkyContent.STAGES + Frost.STAGES
+] + Inferno.STAGES + SkyContent.STAGES + Frost.STAGES + Sunken.STAGES
 
 # Deliberate encounter compositions give each cavern route a different rhythm.
 const CAVE_ENCOUNTERS = [

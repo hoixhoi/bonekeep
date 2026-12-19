@@ -1,0 +1,179 @@
+{
+	"captures": [
+		{
+			"name": "camp",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "camp with seafarers and both expansion practice buttons",
+			"stage": -1
+		},
+		{
+			"name": "campaign_sunken",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "six new stage cards and all six campaign tabs",
+			"stage": -1
+		},
+		{
+			"name": "throne_details",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "final stage boss preview and roster",
+			"stage": -1
+		},
+		{
+			"name": "training_corsair",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "new hero portrait, equipment and two skills",
+			"stage": -1
+		},
+		{
+			"name": "training_tidecaller",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "new hero portrait, equipment and two skills",
+			"stage": -1
+		},
+		{
+			"name": "training_pearlkeeper",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "new hero portrait, equipment and two skills",
+			"stage": -1
+		},
+		{
+			"name": "training_harpooner",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "new hero portrait, equipment and two skills",
+			"stage": -1
+		},
+		{
+			"name": "party_frost_sunken",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "eight winter and seafaring heroes on the last picker page",
+			"stage": -1
+		},
+		{
+			"name": "chapter_31_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "natural first encounter with new scenery, heroes and monsters",
+			"stage": 31
+		},
+		{
+			"name": "chapter_32_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "natural first encounter with new scenery, heroes and monsters",
+			"stage": 32
+		},
+		{
+			"name": "chapter_33_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "natural first encounter with new scenery, heroes and monsters",
+			"stage": 33
+		},
+		{
+			"name": "chapter_34_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "natural first encounter with new scenery, heroes and monsters",
+			"stage": 34
+		},
+		{
+			"name": "chapter_35_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "natural first encounter with new scenery, heroes and monsters",
+			"stage": 35
+		},
+		{
+			"name": "chapter_36_combat",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "natural first encounter with new scenery, heroes and monsters",
+			"stage": 36
+		},
+		{
+			"name": "abyss_sovereign",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "Abyss Sovereign after the full five encounters",
+			"stage": 36
+		},
+		{
+			"name": "paused",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "paused final boss battle",
+			"stage": 36
+		},
+		{
+			"name": "reduced_motion",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "final boss battle with decorative motion disabled",
+			"stage": 36
+		},
+		{
+			"name": "scenery_31_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "scroll extremes and clipped preview gutters",
+			"stage": -1
+		},
+		{
+			"name": "scenery_32_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "scroll extremes and clipped preview gutters",
+			"stage": -1
+		},
+		{
+			"name": "scenery_33_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "scroll extremes and clipped preview gutters",
+			"stage": -1
+		},
+		{
+			"name": "scenery_34_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "scroll extremes and clipped preview gutters",
+			"stage": -1
+		},
+		{
+			"name": "scenery_35_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "scroll extremes and clipped preview gutters",
+			"stage": -1
+		},
+		{
+			"name": "scenery_36_scroll",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "scroll extremes and clipped preview gutters",
+			"stage": -1
+		}
+	],
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"passed": true,
+	"type": "native Compatibility PNG fixtures; no gameplay video",
+	"version": "30.0.0"
+}

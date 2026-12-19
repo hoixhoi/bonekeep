@@ -5,10 +5,10 @@ config_version=5
 [application]
 
 config/name="Small Heroes - Crystal Caverns"
-config/version="27.2.0"
+config/version="30.0.0"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/description="v27.2: Complete v26 campaign plus Frostfall stages 25-30. Twenty heroes, forty skills, preserved reactions and explicit save migration."
+config/description="v30: Sunken Reach stages 31-36. Twenty-four heroes, forty-eight skills, new sea monsters and preserved campaign saves."
 
 [autoload]
 

@@ -21,6 +21,7 @@ const FROST_BACKDROPS = [Env.FROSTFALL_REFINED["approach"], Env.FROSTFALL_REFINE
 const SNOW = Env.FROSTFALL_REFINED["snow"]
 const FROST_NEAR = Env.FROSTFALL_REFINED["foreground"]
 const FROST_LIGHT = [Color("#e6f3ff"), Color("#c9dcff"), Color("#d2fff3"), Color.WHITE, Color("#e3d5ff"), Color("#c8e6ff")]
+const SUNKEN_KEYS = ["shore", "coral", "harbor", "trench", "citadel", "throne"]
 const VIEW = Vector2(864,949)
 const MOUNTAIN_SPEED := 0.08
 const CASTLE_SPEED := 0.14
@@ -29,6 +30,14 @@ const ROAD_SPEED := 1.0
 const FOREGROUND_SPEED := 1.22
 
 static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 30:
+		var key: String = SUNKEN_KEYS[clampi(stage-30,0,5)]
+		var backdrop: Texture2D = Env.SUNKEN_REACH[key]
+		canvas.draw_rect(clip,Color("#092e46")*tint)
+		# Keep the landmark above the lane and preserve the panorama's 3:2 ratio.
+		_quad(canvas,backdrop,Rect2(-190-clampf(camera*0.025,0,120),0,1425,950),0,1,false,tint,tint,clip)
+		_strip(canvas,Env.SUNKEN_REACH[key+"_floor"],Rect2(0,640,1536,336),camera*ROAD_SPEED,tint,80,949,clip)
+		return
 	if stage >= 24:
 		var backdrop: Texture2D = FROST_BACKDROPS[clampi(stage-24,0,5)]
 		canvas.draw_rect(clip,Color("#101e46")*tint)
@@ -70,6 +79,10 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 	_strip(canvas,ROAD,Rect2(0,554,1536,395),camera*ROAD_SPEED,tint,50,949,clip)
 
 static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
+	if stage >= 30:
+		var floor_art: Texture2D = floor_texture(stage)
+		_strip(canvas,floor_art,Rect2(0,923,1536,336),camera*FOREGROUND_SPEED+390,Color(0.55,0.65,0.72)*tint,20,949,clip)
+		return
 	if stage >= 24:
 		# Clear upper pixels keep the foreground below combat while the crystals pass faster.
 		var width := 1152.0
@@ -90,6 +103,7 @@ static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WH
 	_strip(canvas,FOREGROUND,Rect2(0,614,1152,384),camera*FOREGROUND_SPEED+390,tint,0,949,clip)
 
 static func floor_texture(stage: int) -> Texture2D:
+	if stage >= 30: return Env.SUNKEN_REACH[SUNKEN_KEYS[clampi(stage-30,0,5)]+"_floor"]
 	if stage >= 24: return SNOW
 	if stage >= 18: return SKY_RUINS_FLOOR
 	return INFERNO_FLOOR if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
@@ -101,6 +115,13 @@ static func draw_hud_backdrop(canvas: CanvasItem, stage: int = 0) -> void:
 static func draw_snow(canvas: CanvasItem, time: float, reduced: bool) -> void:
 	for flake in winter_snow(time,reduced):
 		canvas.draw_rect(flake.rect,flake.color)
+
+static func draw_bubbles(canvas: CanvasItem, time: float, reduced: bool) -> void:
+	var age := 0.0 if reduced else time
+	for i in range(24):
+		var x := fposmod(i*137.0+sin(age*0.6+i)*9.0,854)+5
+		var y := 125+fposmod(i*89.0-age*(9+i%7),810)
+		canvas.draw_arc(Vector2(x,y),2+i%3,0,TAU,10,Color(0.5,0.94,1.0,0.26),1.0)
 
 static func winter_backdrop_rect(camera: float, source_size: Vector2) -> Rect2:
 	var width := 1344.0
