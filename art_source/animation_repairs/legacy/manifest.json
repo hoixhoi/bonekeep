@@ -1,0 +1,1262 @@
+{
+  "warrior": {
+    "path": "art_source/animation_repairs/legacy/warrior.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          51,
+          109,
+          361,
+          293
+        ],
+        "pivot": [
+          174.9367088607595,
+          293.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          497,
+          111,
+          338,
+          290
+        ],
+        "pivot": [
+          190.5,
+          289
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          909,
+          111,
+          305,
+          291
+        ],
+        "pivot": [
+          167.0,
+          290
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1304,
+          134,
+          459,
+          268
+        ],
+        "pivot": [
+          168.5,
+          267
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          66,
+          584,
+          346,
+          217
+        ],
+        "pivot": [
+          179.5,
+          216
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          478,
+          499,
+          300,
+          301
+        ],
+        "pivot": [
+          161.0,
+          300
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          877,
+          530,
+          450,
+          268
+        ],
+        "pivot": [
+          163.5,
+          267
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1369,
+          526,
+          316,
+          274
+        ],
+        "pivot": [
+          156.0,
+          273
+        ]
+      }
+    ],
+    "scale": 0.5392491467576792,
+    "source_sha256": "cd1cf216beefc272814484b7893ab55810c48286513f35f7069a7f2d2f2bc555",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/heroes/core_heroes.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "cleric": {
+    "path": "art_source/animation_repairs/legacy/cleric.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          72,
+          115,
+          299,
+          305
+        ],
+        "pivot": [
+          110.20552147239265,
+          305.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          499,
+          131,
+          336,
+          289
+        ],
+        "pivot": [
+          163.0,
+          288
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          925,
+          124,
+          287,
+          296
+        ],
+        "pivot": [
+          121.5,
+          295
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1292,
+          134,
+          457,
+          286
+        ],
+        "pivot": [
+          137.0,
+          285
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          57,
+          563,
+          336,
+          242
+        ],
+        "pivot": [
+          125.5,
+          241
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          478,
+          540,
+          354,
+          265
+        ],
+        "pivot": [
+          154.0,
+          264
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          878,
+          529,
+          519,
+          276
+        ],
+        "pivot": [
+          158.5,
+          275
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1417,
+          512,
+          291,
+          295
+        ],
+        "pivot": [
+          132.0,
+          294
+        ]
+      }
+    ],
+    "scale": 0.5344262295081967,
+    "source_sha256": "bbaf30970ac7088628243ab93bcfc1bb3e589f46caa33782900dd3f63c5399bb",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/heroes/core_heroes.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "wizard": {
+    "path": "art_source/animation_repairs/legacy/wizard.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          57,
+          99,
+          360,
+          350
+        ],
+        "pivot": [
+          137.51445086705203,
+          350.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          504,
+          102,
+          345,
+          347
+        ],
+        "pivot": [
+          127.0,
+          346
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          911,
+          117,
+          280,
+          332
+        ],
+        "pivot": [
+          131.0,
+          331
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1264,
+          122,
+          489,
+          327
+        ],
+        "pivot": [
+          154.5,
+          326
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          50,
+          556,
+          374,
+          257
+        ],
+        "pivot": [
+          104.5,
+          256
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          484,
+          512,
+          350,
+          299
+        ],
+        "pivot": [
+          145.5,
+          298
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          850,
+          517,
+          551,
+          296
+        ],
+        "pivot": [
+          149.0,
+          295
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1404,
+          512,
+          335,
+          301
+        ],
+        "pivot": [
+          138.0,
+          300
+        ]
+      }
+    ],
+    "scale": 0.4942857142857143,
+    "source_sha256": "83f343c122eb7674592cd8bbdf89e62137f26a7f14c48055755e7e91980865d9",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/heroes/core_heroes.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "ranger": {
+    "path": "art_source/animation_repairs/legacy/ranger.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          100,
+          118,
+          275,
+          293
+        ],
+        "pivot": [
+          152.8202614379085,
+          293.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          524,
+          124,
+          285,
+          287
+        ],
+        "pivot": [
+          131.5,
+          286
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          936,
+          113,
+          314,
+          298
+        ],
+        "pivot": [
+          131.5,
+          297
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1317,
+          110,
+          444,
+          301
+        ],
+        "pivot": [
+          139.0,
+          300
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          74,
+          565,
+          333,
+          232
+        ],
+        "pivot": [
+          124.5,
+          231
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          496,
+          544,
+          326,
+          257
+        ],
+        "pivot": [
+          159.5,
+          256
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          875,
+          500,
+          522,
+          303
+        ],
+        "pivot": [
+          184.0,
+          302
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1451,
+          517,
+          269,
+          285
+        ],
+        "pivot": [
+          132.0,
+          284
+        ]
+      }
+    ],
+    "scale": 0.5221843003412969,
+    "source_sha256": "39b272a62f1e6325f0486b063448d5a76cf9b73d8f6234bfc11190a67f2e40db",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/heroes/core_heroes.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "orc": {
+    "path": "art_source/animation_repairs/legacy/orc.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          60,
+          162,
+          287,
+          274
+        ],
+        "pivot": [
+          146.41489361702128,
+          274.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          459,
+          148,
+          340,
+          288
+        ],
+        "pivot": [
+          188.5,
+          287
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          963,
+          45,
+          273,
+          393
+        ],
+        "pivot": [
+          147.0,
+          392
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1313,
+          154,
+          431,
+          282
+        ],
+        "pivot": [
+          313.0,
+          281
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          61,
+          546,
+          364,
+          283
+        ],
+        "pivot": [
+          174.0,
+          282
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          505,
+          472,
+          329,
+          353
+        ],
+        "pivot": [
+          183.0,
+          352
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          855,
+          547,
+          485,
+          277
+        ],
+        "pivot": [
+          381.5,
+          276
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1401,
+          582,
+          338,
+          243
+        ],
+        "pivot": [
+          196.0,
+          242
+        ]
+      }
+    ],
+    "scale": 0.5145985401459854,
+    "source_sha256": "137597cfcdee5ec0f06af9a97ec9fd7938c0cd58bd1d119cd959818dd67dab3c",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/enemies/windridge_a.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "skeleton": {
+    "path": "art_source/animation_repairs/legacy/skeleton.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          76,
+          115,
+          262,
+          260
+        ],
+        "pivot": [
+          119.08333333333334,
+          260.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          486,
+          115,
+          271,
+          260
+        ],
+        "pivot": [
+          160.5,
+          259
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          963,
+          60,
+          214,
+          316
+        ],
+        "pivot": [
+          106.0,
+          315
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1305,
+          122,
+          401,
+          253
+        ],
+        "pivot": [
+          305.0,
+          252
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          74,
+          595,
+          334,
+          209
+        ],
+        "pivot": [
+          223.0,
+          208
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          519,
+          463,
+          248,
+          341
+        ],
+        "pivot": [
+          132.5,
+          340
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          870,
+          533,
+          452,
+          271
+        ],
+        "pivot": [
+          329.0,
+          270
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1431,
+          572,
+          277,
+          232
+        ],
+        "pivot": [
+          174.5,
+          231
+        ]
+      }
+    ],
+    "scale": 0.46153846153846156,
+    "source_sha256": "31bc71965121d45ff7a4473b52a84192a78e97ecb3dce58f8387da190c4a5d60",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/enemies/windridge_a.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "goblin": {
+    "path": "art_source/animation_repairs/legacy/goblin.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          93,
+          181,
+          246,
+          223
+        ],
+        "pivot": [
+          120.06578947368422,
+          223.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          526,
+          171,
+          279,
+          233
+        ],
+        "pivot": [
+          149.5,
+          232
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          946,
+          211,
+          295,
+          196
+        ],
+        "pivot": [
+          173.0,
+          195
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1354,
+          156,
+          326,
+          251
+        ],
+        "pivot": [
+          222.5,
+          250
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          78,
+          569,
+          267,
+          251
+        ],
+        "pivot": [
+          100.0,
+          250
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          550,
+          517,
+          242,
+          304
+        ],
+        "pivot": [
+          130.5,
+          303
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          905,
+          556,
+          404,
+          267
+        ],
+        "pivot": [
+          292.0,
+          266
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1424,
+          621,
+          277,
+          202
+        ],
+        "pivot": [
+          163.5,
+          201
+        ]
+      }
+    ],
+    "scale": 0.5112107623318386,
+    "source_sha256": "e063d70f139504d1eae8074849b967f24c81d27824cfb158409154f992bf7f85",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/enemies/windridge_a.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "wolf": {
+    "path": "art_source/animation_repairs/legacy/wolf.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          22,
+          204,
+          364,
+          209
+        ],
+        "pivot": [
+          151.41463414634146,
+          209.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          457,
+          192,
+          382,
+          218
+        ],
+        "pivot": [
+          191.5,
+          217
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          931,
+          151,
+          364,
+          262
+        ],
+        "pivot": [
+          233.5,
+          261
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1342,
+          141,
+          413,
+          271
+        ],
+        "pivot": [
+          241.0,
+          270
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          48,
+          608,
+          382,
+          199
+        ],
+        "pivot": [
+          245.5,
+          198
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          469,
+          512,
+          369,
+          299
+        ],
+        "pivot": [
+          202.0,
+          298
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          882,
+          546,
+          472,
+          223
+        ],
+        "pivot": [
+          414.0,
+          222
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1386,
+          556,
+          363,
+          257
+        ],
+        "pivot": [
+          216.5,
+          256
+        ]
+      }
+    ],
+    "scale": 0.5885167464114832,
+    "source_sha256": "e89e9cfea1c0af70a98190a9351614d7e855afd4d73a9b322195430c740541e1",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/enemies/windridge_b.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "necromancer": {
+    "path": "art_source/animation_repairs/legacy/necromancer.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          93,
+          96,
+          250,
+          321
+        ],
+        "pivot": [
+          144.9700460829493,
+          321.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          514,
+          77,
+          253,
+          340
+        ],
+        "pivot": [
+          127.5,
+          339
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          943,
+          101,
+          261,
+          316
+        ],
+        "pivot": [
+          143.5,
+          315
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1241,
+          161,
+          482,
+          256
+        ],
+        "pivot": [
+          350.0,
+          255
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          64,
+          518,
+          343,
+          305
+        ],
+        "pivot": [
+          177.5,
+          304
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          510,
+          433,
+          263,
+          390
+        ],
+        "pivot": [
+          129.0,
+          389
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          820,
+          518,
+          516,
+          304
+        ],
+        "pivot": [
+          351.0,
+          303
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1390,
+          503,
+          342,
+          319
+        ],
+        "pivot": [
+          212.0,
+          318
+        ]
+      }
+    ],
+    "scale": 0.67601246105919,
+    "source_sha256": "ceba9e22b91695aa02eee155d187a9a5fdeae1a9d1c0f646321e318b96a5e603",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/enemies/windridge_b.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "slime": {
+    "path": "art_source/animation_repairs/legacy/slime.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          83,
+          268,
+          322,
+          168
+        ],
+        "pivot": [
+          160.2,
+          168.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          490,
+          242,
+          280,
+          194
+        ],
+        "pivot": [
+          200.0,
+          193
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          894,
+          249,
+          292,
+          187
+        ],
+        "pivot": [
+          146.5,
+          186
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1242,
+          242,
+          511,
+          205
+        ],
+        "pivot": [
+          134.5,
+          204
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          103,
+          615,
+          269,
+          203
+        ],
+        "pivot": [
+          41.0,
+          202
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          474,
+          556,
+          311,
+          267
+        ],
+        "pivot": [
+          173.0,
+          266
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          852,
+          587,
+          466,
+          233
+        ],
+        "pivot": [
+          264.5,
+          232
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1348,
+          597,
+          379,
+          218
+        ],
+        "pivot": [
+          185.0,
+          217
+        ]
+      }
+    ],
+    "scale": 0.625,
+    "source_sha256": "8fb6818ae123ac8a934dc8c1d251a3964a3bc73a386c5cf447929afd3215db72",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/enemies/windridge_b.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump."
+  },
+  "bone_king": {
+    "path": "art_source/animation_repairs/legacy/bone_king.png",
+    "frames": [
+      {
+        "role": "idle_2",
+        "crop": [
+          117,
+          145,
+          255,
+          258
+        ],
+        "pivot": [
+          83.07261410788382,
+          258.0
+        ]
+      },
+      {
+        "role": "recovery",
+        "crop": [
+          491,
+          149,
+          310,
+          252
+        ],
+        "pivot": [
+          174.5,
+          251
+        ]
+      },
+      {
+        "role": "cast_windup",
+        "crop": [
+          996,
+          136,
+          238,
+          264
+        ],
+        "pivot": [
+          95.5,
+          263
+        ]
+      },
+      {
+        "role": "cast_impact",
+        "crop": [
+          1395,
+          148,
+          319,
+          254
+        ],
+        "pivot": [
+          166.5,
+          253
+        ]
+      },
+      {
+        "role": "falling",
+        "crop": [
+          76,
+          605,
+          369,
+          218
+        ],
+        "pivot": [
+          151.5,
+          217
+        ]
+      },
+      {
+        "role": "special_windup",
+        "crop": [
+          557,
+          490,
+          274,
+          318
+        ],
+        "pivot": [
+          121.0,
+          317
+        ]
+      },
+      {
+        "role": "special_impact",
+        "crop": [
+          909,
+          611,
+          374,
+          200
+        ],
+        "pivot": [
+          220.5,
+          199
+        ]
+      },
+      {
+        "role": "guard",
+        "crop": [
+          1439,
+          540,
+          265,
+          271
+        ],
+        "pivot": [
+          114.0,
+          270
+        ]
+      }
+    ],
+    "scale": 0.9341085271317829,
+    "source_sha256": "6a3ba80ed57a4ff0478145d2f57c6eda4baf925f343eb7c6344073206588ae16",
+    "generator": "OpenAI image generation",
+    "reference": "assets/characters/bosses/bone_king.png",
+    "notes": "Generated eight distinct poses. Crop windows inspected from raw output; uniform scale based on first alternate idle. Foot pivot estimated from bottom opaque foot pixels. Alternate idle uses the original idle ground line and horizontal silhouette center offset to avoid a new anchor jump.",
+    "rejected_sources": [
+      {
+        "path": "art_source/animation_repairs/legacy/bone_king_rejected_overlap.png",
+        "reason": "Casting effect crossed adjacent pose window; regenerated without detached effects."
+      }
+    ]
+  }
+}

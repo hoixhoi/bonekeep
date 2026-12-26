@@ -21,17 +21,21 @@ const FROST_BACKDROPS = [Env.FROSTFALL_REFINED["approach"], Env.FROSTFALL_REFINE
 const SNOW = Env.FROSTFALL_REFINED["snow"]
 const FROST_NEAR = Env.FROSTFALL_REFINED["foreground"]
 const FROST_LIGHT = [Color("#e6f3ff"), Color("#c9dcff"), Color("#d2fff3"), Color.WHITE, Color("#e3d5ff"), Color("#c8e6ff")]
-const SUNKEN_KEYS = ["shore", "coral", "harbor", "trench", "citadel", "throne"]
+const Sunken = preload("res://scripts/sunken_reach_data.gd")
 const VIEW = Vector2(864,949)
 const MOUNTAIN_SPEED := 0.08
 const CASTLE_SPEED := 0.14
 const WOODLAND_SPEED := 0.46
 const ROAD_SPEED := 1.0
 const FOREGROUND_SPEED := 1.22
+const FLOOR_EDGE_RISE := 72.0
+const FLOOR_EDGE_HEIGHT := 128.0
+const FLOOR_EDGES = [Env.WINDRIDGE["terrain_edge"], Env.CRYSTAL_CAVERNS["terrain_edge"],
+	Env.INFERNO["terrain_edge"], Env.SKY_RUINS["terrain_edge"], Env.FROSTFALL_REFINED["terrain_edge"]]
 
 static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
-	if stage >= 30:
-		var key: String = SUNKEN_KEYS[clampi(stage-30,0,5)]
+	if stage >= Sunken.STAGE_OFFSET:
+		var key: String = Sunken.SCENES[clampi(stage-Sunken.STAGE_OFFSET,0,Sunken.SCENES.size()-1)]
 		var backdrop: Texture2D = Env.SUNKEN_REACH[key]
 		canvas.draw_rect(clip,Color("#092e46")*tint)
 		# Keep the landmark above the lane and preserve the panorama's 3:2 ratio.
@@ -43,20 +47,19 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 		canvas.draw_rect(clip,Color("#101e46")*tint)
 		# One landmark per stage. Bounded drift keeps the full lane covered at both ends.
 		_quad(canvas,backdrop,winter_backdrop_rect(camera,backdrop.get_size()),0,1,false,tint,tint,clip)
-		# Preserve the road's authored proportions and blend its distant edge into the scene.
-		_strip(canvas,SNOW,winter_road_rect(),camera*ROAD_SPEED,FROST_LIGHT[clampi(stage-24,0,5)]*tint,96,949,clip)
+		_draw_floor(canvas,stage,winter_road_rect(),camera,FROST_LIGHT[clampi(stage-24,0,5)]*tint,clip)
 		return
 	if stage >= 18:
 		var backdrop: Texture2D = SKY_RUINS_BACKDROPS[clampi(stage-18,0,5)]
 		canvas.draw_rect(clip,Color("#b783aa"))
 		_strip(canvas,backdrop,Rect2(0,0,1050,1050),camera*0.10,tint,0,949,clip)
-		_strip(canvas,SKY_RUINS_FLOOR,Rect2(0,555,1536,394),camera*ROAD_SPEED,tint,65,949,clip)
+		_draw_floor(canvas,stage,Rect2(0,555,1536,394),camera,tint,clip)
 		return
 	if stage >= 12:
 		var backdrop: Texture2D = INFERNO_BACKDROPS[clampi(stage-12,0,5)]
 		canvas.draw_rect(clip,Color("#261822"))
 		_strip(canvas,backdrop,Rect2(0,0,1050,1050),camera*0.10,tint,0,949,clip)
-		_strip(canvas,INFERNO_FLOOR,Rect2(0,555,1536,394),camera*ROAD_SPEED,tint,65,949,clip)
+		_draw_floor(canvas,stage,Rect2(0,555,1536,394),camera,tint,clip)
 		return
 	if stage >= 6:
 		var cave := clampi(stage-6,0,CAVE_BACKDROPS.size()-1)
@@ -67,7 +70,7 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 		var height := width * backdrop.get_height() / backdrop.get_width()
 		_strip(canvas,backdrop,Rect2(0,35,width,height),camera*0.10+160,tint,0,949,clip)
 		_strip(canvas,CAVE_NEAR,Rect2(0,330,1310,406),camera*WOODLAND_SPEED+240,Color(0.7,0.82,1.0,0.57)*CAVE_NEAR_TINTS[cave]*tint,0,735,clip)
-		_strip(canvas,CAVE_FLOOR,Rect2(0,553,1536,396),camera*ROAD_SPEED,CAVE_NEAR_TINTS[cave]*tint,75,949,clip)
+		_draw_floor(canvas,stage,Rect2(0,553,1536,396),camera,CAVE_NEAR_TINTS[cave]*tint,clip)
 		return
 	canvas.draw_rect(clip,Color("#10294f") * tint)
 	_quad(canvas,SKY,Rect2(0,80,864,590),0,1,false,tint,tint,clip)
@@ -75,11 +78,10 @@ static func draw_back(canvas: CanvasItem, camera: float, tint: Color = Color.WHI
 	# A single landmark, never repeated or wrapped at the end of a panorama.
 	_quad(canvas,CASTLE,Rect2(96-floorf(camera*CASTLE_SPEED),176,828,552),0,1,false,tint,tint,clip)
 	_strip(canvas,WOODLAND,Rect2(0,305,1152,320),camera*WOODLAND_SPEED+100,tint,0,949,clip)
-	# The top of the road blends into the forest floor instead of cutting a hard seam.
-	_strip(canvas,ROAD,Rect2(0,554,1536,395),camera*ROAD_SPEED,tint,50,949,clip)
+	_draw_floor(canvas,stage,Rect2(0,554,1536,395),camera,tint,clip)
 
 static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WHITE, clip: Rect2 = Rect2(0,0,864,949), stage: int = 0) -> void:
-	if stage >= 30:
+	if stage >= Sunken.STAGE_OFFSET:
 		var floor_art: Texture2D = floor_texture(stage)
 		_strip(canvas,floor_art,Rect2(0,923,1536,336),camera*FOREGROUND_SPEED+390,Color(0.55,0.65,0.72)*tint,20,949,clip)
 		return
@@ -103,10 +105,20 @@ static func draw_front(canvas: CanvasItem, camera: float, tint: Color = Color.WH
 	_strip(canvas,FOREGROUND,Rect2(0,614,1152,384),camera*FOREGROUND_SPEED+390,tint,0,949,clip)
 
 static func floor_texture(stage: int) -> Texture2D:
-	if stage >= 30: return Env.SUNKEN_REACH[SUNKEN_KEYS[clampi(stage-30,0,5)]+"_floor"]
+	if stage >= Sunken.STAGE_OFFSET: return Env.SUNKEN_REACH[Sunken.SCENES[clampi(stage-Sunken.STAGE_OFFSET,0,Sunken.SCENES.size()-1)]+"_floor"]
 	if stage >= 24: return SNOW
 	if stage >= 18: return SKY_RUINS_FLOOR
 	return INFERNO_FLOOR if stage >= 12 else (CAVE_FLOOR if stage >= 6 else ROAD)
+
+static func floor_edge_texture(stage: int) -> Texture2D:
+	return FLOOR_EDGES[clampi(stage / 6,0,FLOOR_EDGES.size()-1)]
+
+static func _draw_floor(canvas: CanvasItem, stage: int, rect: Rect2, camera: float, tint: Color, clip: Rect2) -> void:
+	var travel := camera * ROAD_SPEED
+	_strip(canvas,floor_texture(stage),rect,travel,tint,0,VIEW.y,clip)
+	# The edge shares the lane's horizontal coordinates, including mirrored tile boundaries.
+	var edge := Rect2(rect.position - Vector2(0,FLOOR_EDGE_RISE),Vector2(rect.size.x,FLOOR_EDGE_HEIGHT))
+	_strip(canvas,floor_edge_texture(stage),edge,travel,tint,0,VIEW.y,clip)
 
 static func draw_hud_backdrop(canvas: CanvasItem, stage: int = 0) -> void:
 	canvas.draw_texture_rect(floor_texture(stage),Rect2(0,949,864,587),false,Color("#667084"))

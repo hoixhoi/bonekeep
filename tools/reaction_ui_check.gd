@@ -39,11 +39,17 @@ func run() -> void:
 	var e=threat("slam",1.6)
 	var hint: Dictionary=b._combat_hint()
 	verify(hint.hero==0 and not hint.now and hint.highlight,"slam prepares the Guard button")
+	verify(hint.phase=="PREPARE" and hint.role==0,"the initial cue identifies the Guard response and its timing")
 	verify(hint.title.contains("SLAM") and hint.instruction.contains("PREPARE"),"warning identifies attack and preparation")
 	e.anim=e.windup-0.5; hint=b._combat_hint()
 	verify(hint.now and hint.instruction.contains("NOW"),"effective Guard window asks for action")
-	b.use_skill(0,1)
+	verify(hint.phase=="NOW","the cue changes phase as the response window opens")
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = true
+	touch.position = b._skill_rect(hint.hero,b._response_slot(hint.hero)).get_center()
+	b._input(touch)
 	verify(b.response_feedback_serial==0 and b._combat_hint().instruction.contains("ACTIVE"),"Guard press is active without premature success")
+	verify(b.heroes[0].charges==1 and b._combat_hint().phase=="ACTIVE" and not b._combat_hint().highlight,"the right button spends one charge and stops demanding input")
 	advance(0.6)
 	verify(b.response_feedback=="GUARD SUCCESS" and b.response_detail.contains("75%"),"partial block feedback reports actual mitigation")
 	verify(b.response_feedback_serial==1,"one success per resolved block")
@@ -57,7 +63,7 @@ func run() -> void:
 	advance(0.2)
 	verify(b.response_feedback.contains("DISRUPT SUCCESS") and b._combat_hint().is_empty(),"interrupt success cancels warning at hit time")
 	setup(); e=threat("howl",0.04)
-	verify(not b._combat_hint().highlight and not b._combat_hint().instruction.contains("NOW"),"late Disrupt is not highlighted as a viable response")
+	verify(b._combat_hint().phase=="TOO LATE" and not b._combat_hint().highlight and not b._combat_hint().instruction.contains("NOW"),"late Disrupt is not highlighted as a viable response")
 	b.use_skill(1,1); advance(0.3)
 	verify(b.response_feedback_serial==0,"failed late interrupt never displays success")
 	setup(); e=threat("pounce",0.2)
@@ -80,7 +86,14 @@ func run() -> void:
 	verify(b.response_feedback=="REVIVE SUCCESS","actual revival gets success feedback")
 	setup(); e=threat("slam",0.5); b.heroes[0].charges=0; b.heroes[0].recharge=8
 	hint=b._combat_hint()
-	verify(not hint.highlight and hint.instruction.contains("RECHARGING"),"empty charges keep warning but do not mark an unusable button")
+	verify(hint.phase=="RECHARGING" and not hint.highlight and hint.instruction.contains("RECHARGING"),"empty charges keep warning but do not mark an unusable button")
+	b.heroes[0].charges=1
+	b.heroes[0].stun=1.0
+	hint=b._combat_hint()
+	verify(hint.phase=="NOT READY" and not hint.highlight,"a stunned responder retains the warning without a call to tap")
+	b.heroes[0].hp=0
+	hint=b._combat_hint()
+	verify(hint.phase=="DOWN" and not hint.highlight,"a down trial responder is identified even during the NOW window")
 	setup(); e=threat("pounce",0.2); b.enemies[0].hp=0
 	verify(b._combat_hint().is_empty(),"enemy death removes stale warning")
 	setup(); e=threat("slam",0.2); b.use_skill(0,1); advance(0.3)

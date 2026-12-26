@@ -268,10 +268,26 @@ func _reaction_foot(u: Dictionary) -> Vector2:
 	# Keep an on-screen reacting actor visible. Knockdown ticks commit this
 	# bounded foot to the combat position so standing up cannot reveal an old anchor.
 	if (u.hp<=0 or not _reaction_animation(u).is_empty()) and anchor.x>=0 and anchor.x<=864:
-		var data: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))
-		var scale_factor: float=u.height/data.base_height
-		var left: float=data.pivot.x*scale_factor
-		var right: float=(data.region.size.x-data.pivot.x)*scale_factor
+		var actor: Dictionary=Fighter.atlas[u.get("skin",u.kind)]
+		var reference: Dictionary=actor.get("visibility_reference",{})
+		var left: float
+		var right: float
+		if reference.is_empty():
+			var data: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))
+			var scale_factor: float=u.height/data.base_height
+			left=data.pivot.x*scale_factor
+			right=(data.region.size.x-data.pivot.x)*scale_factor
+		else:
+			# This clamp can change u.pos. Keep its original pose cadence and extents
+			# independent of repaired crops and newly authored display frames.
+			var extents: Array=reference.extents[_reaction_frame(u,reference.poses)]
+			var scale_factor: float=u.height/float(reference.base_height)
+			# Match the original Vector2/Rect2 single-precision component rounding
+			# before scalar arithmetic, including fractional authored foot pivots.
+			var original_pivot: float=Vector2(float(extents[0]),0).x
+			var original_width: float=Vector2(float(extents[0])+float(extents[1]),0).x
+			left=original_pivot*scale_factor
+			right=(original_width-original_pivot)*scale_factor
 		foot.x=clampf(foot.x,8.0+left,856.0-right)
 	return foot
 
@@ -284,98 +300,89 @@ func _separate(units: Array[Dictionary], dt: float) -> void:
 		movable.append(u)
 	super._separate(movable,dt)
 
-func _trial_combat_hint() -> Dictionary:
-	if state!="battle" or presentation.cutscene_locked(): return {}
-	var e := _active_threat()
-	var hint: Dictionary = {}
-	if not e.is_empty():
-		var hero: int = {"slam":0,"howl":1,"pounce":3,"rend":0}[e.move_key]
-		var left: float = maxf(0,e.windup-e.anim)
-		var move_name: String = {"slam":"SLAM","howl":"CAST" if e.kind=="necromancer" else "HOWL","pounce":"POUNCE","rend":"REND"}[e.move_key]
-		var enemy_name: String = RoadStage.BOSSES[stage_id].name if e.boss else str(e.kind).capitalize()
-		# Give enough time for an effective response; existing perfect windows are unchanged.
-		var window: float = {0:0.75,1:0.9,3:0.55}[hero]
-		hint={"hero":hero,"title":"%s • %s IN %.1fs" % [enemy_name,move_name,left],"remaining":left,"duration":e.windup,"now":left<=window,"recovery":false}
-	else:
-		var target := _healing_target()
-		if target.is_empty() or (target.hp>0 and target.recent_time<=0): return {}
-		hint={"hero":2,"title":"ALLY DOWN • REVIVE" if target.hp<=0 else "INJURED • RECOVERY WINDOW","remaining":target.recent_time,"duration":3.2,"now":true,"recovery":true}
-	var hero: int = hint.hero
-	var h: Dictionary = heroes[hero]
-	var active: bool = (hero==0 and guard_left>0) or (hero==3 and evade_left>0) or (hero in [1,2] and h.state=="cast" and not h.released and h.skill==[3,4][hero-1])
-	hint.available=can_cast(hero,Rules.RESPONSE_SLOT[hero])
-	hint.highlight=hint.available and not active and not (hero==1 and hint.remaining<=0.16)
-	var action: String = Rules.NAMES[hero]
-	hint.detail="Key %d • press the right response skill" % (hero*2+2)
-	if active:
-		hint.instruction=HERO_NAMES[hero]+" • "+action+" ACTIVE"
-		hint.detail="Wait for the response to resolve"
-	elif h.hp<=0:
-		hint.instruction=HERO_NAMES[hero]+" • DOWN"
-		hint.detail=action+" unavailable"
-	elif h.charges<=0:
-		hint.instruction=action+" • RECHARGING"
-		hint.detail="Ready in %.1fs" % h.recharge
-	elif hero==1 and hint.remaining<=0.16:
-		hint.instruction="Impact imminent"
-		hint.detail="Disrupt needs time to reach the enemy"
-	elif not hint.available:
-		hint.instruction=action+" • NOT READY"
-		hint.detail="Wait for the hero to be ready"
-	else:
-		hint.instruction=HERO_NAMES[hero]+" • "+action+(" NOW" if hint.now else " — PREPARE")
-		if not hint.now: hint.detail="Wait for NOW, then press the highlighted skill"
-	return hint
-
 func _combat_hint() -> Dictionary:
-	if not campaign_mode: return _trial_combat_hint()
-	if state!="battle" or presentation.cutscene_locked(): return {}
-	var e := _active_threat()
-	var hint: Dictionary = {}
+	if state != "battle" or presentation.cutscene_locked(): return {}
+	var enemy := _active_threat()
+	var hint: Dictionary
 	var role := 2
-	if not e.is_empty():
-		role={"slam":0,"howl":1,"pounce":3,"rend":0}[e.move_key]
-		var hero := _reply_hero(e)
-		if hero>=0: role=_response_role(hero)
-		var left: float = maxf(0,e.windup-e.anim)
-		var move_name: String = {"slam":"SLAM","howl":"CAST" if e.kind=="necromancer" else "HOWL","pounce":"POUNCE","rend":"REND"}[e.move_key]
-		if campaign_mode and e.boss and stage_id>0:
-			var data: Dictionary=RoadStage.BOSSES[stage_id]
-			move_name=data.get("enraged_move",data.move) if e.enraged else data.move
-		var enemy_name: String = RoadStage.BOSSES[stage_id].name if e.boss else str(e.kind).capitalize()
-		var window: float = {0:0.75,1:0.9,3:0.55}[role]
-		hint={"hero":hero,"title":"%s • %s IN %.1fs" % [enemy_name,move_name,left],"remaining":left,"duration":e.windup,"now":left<=window,"recovery":false}
-	else:
+	var hero: int
+	if enemy.is_empty():
 		var target := _healing_target()
-		if target.is_empty() or (target.hp>0 and target.recent_time<=0): return {}
-		hint={"hero":_response_hero(2),"title":"ALLY DOWN • REVIVE" if target.hp<=0 else "INJURED • RECOVERY WINDOW","remaining":target.recent_time,"duration":3.2,"now":true,"recovery":true}
-	var hero: int = hint.hero
-	var action: String = _response_name(hero) if hero >= 0 else Rules.NAMES[role]
-	hint.available=false; hint.highlight=false
-	if hero<0:
-		hint.instruction=action+" unavailable"
-		hint.detail="No living hero with this response • adjust your party at camp"
-		return hint
-	var h: Dictionary = heroes[hero]
-	var active: bool = (role==0 and guard_left>0) or (role==3 and evade_left>0) or (role in [1,2] and h.state=="cast" and not h.released and h.skill==h.hero_index*2+_response_slot(hero))
-	hint.available=can_cast(hero,_response_slot(hero))
-	hint.highlight=hint.available and not active and not (role==1 and hint.remaining<=0.16)
-	hint.detail="Key %d • press the right response skill" % (hero*2+2)
-	if active:
-		hint.instruction=HERO_NAMES[h.hero_index]+" • "+action+" ACTIVE"
-		hint.detail="Wait for the response to resolve"
-	elif h.charges<=0:
-		hint.instruction=action+" • RECHARGING"
-		hint.detail="Ready in %.1fs" % h.recharge
-	elif role==1 and hint.remaining<=0.16:
-		hint.instruction="Impact imminent"
-		hint.detail="Disrupt needs time to reach the enemy"
-	elif not hint.available:
-		hint.instruction=action+" • NOT READY"
-		hint.detail="Wait for the hero to be ready"
+		if target.is_empty() or (target.hp > 0 and target.recent_time <= 0): return {}
+		hero = _response_hero(role) if campaign_mode else role
+		var title := "ALLY DOWN • REVIVE" if target.hp <= 0 else "INJURED • RECOVERY WINDOW"
+		hint = {"title": title, "caption": title, "remaining": target.recent_time, "duration": 3.2,
+			"now": true, "recovery": true, "timed": target.hp > 0}
 	else:
-		hint.instruction=HERO_NAMES[h.hero_index]+" • "+action+(" NOW" if hint.now else " — PREPARE")
-		if not hint.now: hint.detail="Wait for NOW, then press the highlighted skill"
+		role = {"slam": 0, "howl": 1, "pounce": 3, "rend": 0}[enemy.move_key]
+		hero = _reply_hero(enemy) if campaign_mode else role
+		if hero >= 0: role = _response_role(hero)
+		var move_name: String = {"slam": "SLAM", "howl": "CAST" if enemy.kind == "necromancer" else "HOWL",
+			"pounce": "POUNCE", "rend": "REND"}[enemy.move_key]
+		if campaign_mode and enemy.boss and stage_id > 0:
+			var data: Dictionary = RoadStage.BOSSES[stage_id]
+			move_name = data.get("enraged_move", data.move) if enemy.enraged else data.move
+		var enemy_name: String = RoadStage.BOSSES[stage_id].name if enemy.boss else str(enemy.kind).capitalize()
+		var remaining: float = maxf(0.0, enemy.windup - enemy.anim)
+		var window: float = {0: 0.75, 1: 0.9, 3: 0.55}[role]
+		var attack := move_name if enemy.boss else "%s • %s" % [enemy_name, move_name]
+		hint = {"title": "%s • %s IN %.1fs" % [enemy_name, move_name, remaining],
+			"caption": "%s • %.1fs" % [attack, remaining], "remaining": remaining, "duration": enemy.windup,
+			"now": remaining <= window, "recovery": false, "timed": true}
+
+	hint.hero = hero
+	hint.role = role
+	hint.available = false
+	hint.highlight = false
+	if hero < 0:
+		if practice_run:
+			hint.detail = "Winter skills use MP and cooldowns"
+			hint.phase = "INCOMING"
+			hint.actor_action = hint.caption
+			if hint.recovery:
+				hint.phase = "INJURED" if hint.timed else "ALLY DOWN"
+				hint.actor_action = "Bard • Healing Hymn" if heroes[2].hp > 0 else "Bard is down"
+			hint.caption = hint.detail
+			hint.instruction = hint.phase + " • " + hint.actor_action
+		else:
+			hint.phase = "UNAVAILABLE"
+			hint.actor_action = Rules.NAMES[role]
+			hint.instruction = hint.actor_action + " unavailable"
+			hint.detail = "No living hero with this response"
+		return hint
+
+	var h: Dictionary = heroes[hero]
+	var action := _response_name(hero)
+	hint.actor_action = HERO_NAMES[h.hero_index] + " • " + action
+	var casting: bool = role in [1,2] and h.state == "cast" and not h.released and h.skill == h.hero_index * 2 + _response_slot(hero)
+	var active: bool = casting or (role == 0 and guard_left > 0) or (role == 3 and evade_left > 0)
+	var late: bool = role == 1 and hint.remaining <= 0.16
+	hint.available = can_cast(hero, _response_slot(hero))
+	hint.highlight = hint.available and not active and not late
+	if active:
+		hint.phase = "ACTIVE"
+		hint.instruction = hint.actor_action + " ACTIVE"
+		hint.detail = "Wait for the response to resolve"
+	elif h.hp <= 0:
+		hint.phase = "DOWN"
+		hint.instruction = HERO_NAMES[h.hero_index] + " • DOWN"
+		hint.detail = action + " unavailable"
+	elif h.charges <= 0:
+		hint.phase = "RECHARGING"
+		hint.instruction = action + " • RECHARGING"
+		hint.detail = "Ready in %.1fs" % h.recharge
+	elif late:
+		hint.phase = "TOO LATE"
+		hint.instruction = "Impact imminent"
+		hint.detail = "Disrupt needs time to reach the enemy"
+	elif not hint.available:
+		hint.phase = "NOT READY"
+		hint.instruction = action + " • NOT READY"
+		hint.detail = "Wait for the hero to be ready"
+	else:
+		hint.phase = "NOW" if hint.now else "PREPARE"
+		hint.instruction = hint.actor_action + (" NOW" if hint.now else " — PREPARE")
+		hint.detail = "Key %d • press the right response skill" % (hero * 2 + 2) if hint.now else "Wait for NOW, then press the highlighted skill"
 	return hint
 
 func _skill_value(_skill: int, amount: int) -> int:
@@ -492,6 +499,14 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	queue_redraw()
 	return true
 
+func _sniper_muzzle(h: Dictionary) -> Vector2:
+	var sprite := Fighter.sprite("sniper", Fighter.atlas.sniper.poses.attack_impact)
+	# Suppress Fire starts at the right edge, 40% down the revised impact pose.
+	var tip: Vector2 = (sprite.region.size * Vector2(0.99, 0.40) - sprite.pivot) * h.height / sprite.base_height
+	var motion := _actor_motion(h)
+	var world_foot := _reaction_foot(h) + Vector2(camera_x, 0)
+	return Transform2D(motion.angle, motion.scale, 0.0, world_foot) * tip
+
 func _release_skill(h: Dictionary, id: int) -> void:
 	if Rules.RESPONSES[h.hero_index] < 0:
 		# Healing Hymn rises from the same actual fallen feet as the shared Recover path.
@@ -512,22 +527,24 @@ func _release_skill(h: Dictionary, id: int) -> void:
 		var target := _find_unit(h.target)
 		if target.is_empty() or target.hp<=0: return
 		var cast_point: Vector2=_reaction_foot(target)+Vector2(camera_x-25,-target.height*0.67)
-		var staff_tip: Vector2=_reaction_foot(h)+Vector2(camera_x+h.height*0.78,-h.height*0.60)
 		if h.hero_index == 15:
-			for shot in range(3):
-				_fx("rifle",staff_tip+Vector2(0,shot*7),cast_point+Vector2(0,shot*7),HERO_COLORS[15],0.2)
+			_fx("suppress_fire", _sniper_muzzle(h), cast_point, HERO_COLORS[15], 0.20)
 		else:
+			var staff_tip: Vector2=_reaction_foot(h)+Vector2(camera_x+h.height*0.78,-h.height*0.60)
 			_fx("thunder",staff_tip,cast_point,Color("#88dfff"),0.18)
 		if target.state=="special" and not target.released and Rules.MOVES[target.move_key].interruptible:
 			var perfect: bool = target.windup-target.anim<=0.6
 			response_stats.disrupt+=1
 			_break_threat(target,perfect)
-			response_fx.spawn("disrupt",cast_point,-1,perfect)
+			if h.hero_index == 15:
+				_fx("cast_break", cast_point, cast_point, Color("#cc84ff"), 0.34)
+			else:
+				response_fx.spawn("disrupt",cast_point,-1,perfect)
 			_sync_response_fx(0.0)
 			_response_success("Disrupt",perfect,"Attack cancelled • enemy exposed" if perfect else "Attack cancelled")
 		_hurt(target,_skill_value(id,45),Color("#88dfff"))
 		if h.hero_index in [9,21]:
-			# Blizzard / Undertow keeps Disrupt timing, adding a short frost root on release.
+			# Blizzard and Undertow briefly root nearby enemies on release.
 			for e in enemies:
 				if e.hp > 0 and e.pos.distance_to(target.pos) < 165:
 					e.root = maxf(e.root, 0.5 if e.boss else 1.4)
@@ -729,6 +746,9 @@ func _fx(kind: String, start: Vector2, end: Vector2, color: Color, duration: flo
 
 func _guard_anchor(u: Dictionary) -> Vector2:
 	return _reaction_foot(u)+Vector2(camera_x+38,-u.height*0.52)
+
+func _effect_foot(ally: Dictionary) -> Vector2:
+	return _reaction_foot(ally)
 
 func _sync_response_fx(dt: float) -> void:
 	if not is_instance_valid(response_fx): return
@@ -1027,65 +1047,147 @@ func _draw_cards() -> void:
 			_center(SKILL_LINES[id][0], Rect2(rect.position.x - 2, 1336, 94, 28), 18 if h.hero_index >= 8 else 20, PALE)
 			_center(SKILL_LINES[id][1], Rect2(rect.position.x - 2, 1362, 94, 24), 18 if h.hero_index >= 8 else 21, PALE)
 
+func _response_icon(hero: int, role: int) -> Texture2D:
+	if hero >= 0 and heroes[hero].hero_index >= 8:
+		return Ui.SKILLS[heroes[hero].hero_index * 2 + _response_slot(hero)]
+	return Ui.RESPONSES[role]
+
+func _draw_response_glyph(hero: int, role: int, rect: Rect2, guard_cue: bool, tint := Color.WHITE) -> void:
+	if role != 0 or not guard_cue:
+		draw_texture_rect(_response_icon(hero, role), rect, false, tint)
+		return
+	# A single shield silhouette identifies Guard in both the warning and the right skill.
+	var center := rect.get_center()
+	var factor := Vector2.ONE * minf(rect.size.x, rect.size.y) / 100.0
+	var shield := PackedVector2Array([Vector2(0,-47),Vector2(19,-35),Vector2(41,-30),
+		Vector2(39,4),Vector2(32,21),Vector2(17,37),Vector2(0,49),
+		Vector2(-17,37),Vector2(-32,21),Vector2(-39,4),Vector2(-41,-30),Vector2(-19,-35)])
+	draw_set_transform(center, 0, factor)
+	draw_colored_polygon(shield, Color("#ffe29a"))
+	draw_set_transform(center, 0, factor * 0.83)
+	draw_colored_polygon(shield, Color("#2b2630"))
+	draw_set_transform(center, 0, factor * 0.69)
+	draw_colored_polygon(shield, Color("#ffcf56"))
+	draw_colored_polygon(PackedVector2Array([Vector2(0,-47),Vector2(19,-35),Vector2(41,-30),
+		Vector2(39,4),Vector2(32,21),Vector2(17,37),Vector2(0,49)]), Color("#ae722d"))
+	draw_set_transform(Vector2.ZERO)
+
 func _draw_response_card(hero: int, slot: int) -> void:
-	var h: Dictionary=heroes[hero]
-	var r := _skill_rect(hero,slot)
+	var h: Dictionary = heroes[hero]
+	var r := _skill_rect(hero, slot)
 	var role := _response_role(hero)
-	var color: Color=HERO_COLORS[h.hero_index]
-	_frame(r,color,Color("#163048"))
-	_center("RESPONSE",Rect2(r.position+Vector2(3,1),Vector2(83,18)),12,color)
-	draw_texture_rect(Ui.SKILLS[h.hero_index*2+slot] if h.hero_index >= 8 else Ui.RESPONSES[role],Rect2(r.position+Vector2(18,20),Vector2(53,53)),false)
-	for i in range(2): draw_circle(r.position+Vector2(31+i*26,77),6,color if h.charges>i else Color("#43516a"))
-	if h.charges<2:
-		var width: float=70*(1.0-h.recharge/Rules.CHARGE_TIME[role])
-		draw_rect(Rect2(r.position+Vector2(10,88),Vector2(width,3)),color)
-	if h.hp<=0 or h.charges<=0:
-		draw_rect(r,Color(0,0.02,0.07,0.6))
-		_center("DOWN" if h.hp<=0 else str(ceili(h.recharge)),Rect2(r.position+Vector2(0,20),Vector2(89,40)),25,PALE)
+	var color: Color = HERO_COLORS[h.hero_index]
+	var hint := boss_vfx_hint
+	var suggested: bool = not paused and hint.get("hero", -1) == hero
+	var selected: bool = suggested and hint.highlight
+	var act_now: bool = selected and hint.now
+	var trim := Color("#ffc447") if selected else color
+	if selected:
+		draw_rect(r.grow(2 if act_now else 1), trim, false, 5 if act_now else 2)
+	_frame(r, trim, NAVY if selected else Color("#163048"))
+	if act_now:
+		draw_rect(Rect2(r.position + Vector2(5,3), Vector2(79,26)), trim)
+		_hint_text("NOW", Rect2(r.position + Vector2(5,1), Vector2(79,27)), 24, NAVY, true)
+		_draw_response_glyph(hero, role, Rect2(r.position + Vector2(22,30), Vector2(45,45)), true)
+	elif selected:
+		_draw_response_glyph(hero, role, Rect2(r.position + Vector2(13,8), Vector2(63,63)), true)
+	else:
+		_draw_response_glyph(hero, role, Rect2(r.position + Vector2(18,19), Vector2(53,53)), suggested and hint.phase == "ACTIVE")
+		_center("RESPONSE", Rect2(r.position + Vector2(3,1), Vector2(83,18)), 12, trim)
+	for i in range(2):
+		var center := r.position + Vector2(31 + i * 26, 78)
+		draw_circle(center, 6, trim if h.charges > i else Color("#192738"))
+		draw_arc(center, 6, 0, TAU, 12, trim, 1.5)
+	if h.charges < 2:
+		var track := Rect2(r.position + Vector2(10,88), Vector2(69,3))
+		draw_rect(track, Color("#425167"))
+		var fraction: float = clampf(1.0 - h.recharge / Rules.CHARGE_TIME[role], 0.0, 1.0)
+		draw_rect(Rect2(track.position, Vector2(track.size.x * fraction, track.size.y)), color)
+	if h.hp <= 0 or h.charges <= 0:
+		draw_rect(r, Color(0,0.02,0.07,0.6))
+		_center("DOWN" if h.hp <= 0 else str(ceili(h.recharge)), Rect2(r.position + Vector2(0,20), Vector2(89,40)), 25, PALE)
 	if h.hero_index >= 8:
 		var lines: Array = SKILL_LINES[h.hero_index*2+slot]
-		_center(lines[0],Rect2(r.position.x-2,1331,94,22),17,PALE)
+		if h.hero_index >= Sunken.HERO_OFFSET:
+			_hint_text(lines[0],Rect2(r.position.x-2,1331,94,22),17,PALE)
+		else:
+			_center(lines[0],Rect2(r.position.x-2,1331,94,22),17,PALE)
 		if not lines[1].is_empty(): _center(lines[1],Rect2(r.position.x-2,1350,94,20),17,PALE)
 		_center("%d / 2" % h.charges,Rect2(r.position.x,1370 if not lines[1].is_empty() else 1359,89,19),14,color)
 	else:
 		_center(_response_name(hero),Rect2(r.position.x-3,1336,96,28),21,PALE)
 		_center("%d / 2" % h.charges,Rect2(r.position.x,1362,89,24),18,color)
-	var hint := boss_vfx_hint
-	if not paused and not hint.is_empty() and hint.hero==hero and hint.highlight:
-		if role==0 and not boss_vfx_warning.is_empty():
-			var energy: float=boss_vfx_warning.energy
-			draw_rect(r.grow(6),Color("#ffb64e",energy*0.18),false,10)
-			draw_rect(r.grow(3),Color("#ffde86",energy),false,4)
-		else: draw_rect(r.grow(3),GOLD,false,4)
-		if hint.now:
-			draw_rect(Rect2(r.position+Vector2(9,3),Vector2(71,24)),NAVY)
-			_center("NOW",Rect2(r.position+Vector2(9,3),Vector2(71,24)),19,GOLD)
+
+func _hint_text(value: String, rect: Rect2, size: int, color: Color, bold: bool = false) -> void:
+	var font := ThemeDB.fallback_font
+	var width := font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	if width > rect.size.x - 4.0:
+		size = maxi(1, floori(size * (rect.size.x - 4.0) / width))
+	var baseline := Vector2(rect.position.x, rect.get_center().y + (font.get_ascent(size) - font.get_descent(size)) * 0.5)
+	if bold:
+		draw_string_outline(font, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size, 2, color)
+	draw_string(font, baseline, value, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size, color)
+
+func _draw_warning_banner(hint: Dictionary) -> void:
+	var act_now: bool = hint.phase == "NOW"
+	var actionable: bool = hint.highlight
+	var trim := Color("#ffc447") if actionable else Color("#a4b9ca")
+	var text_color := NAVY if act_now else PALE
+	var panel := Rect2(60,282,744,174)
+	_frame(panel, trim, Color("#0b1727"))
+	if act_now:
+		draw_rect(Rect2(219,294,573,150), Color("#ffca51"))
+	draw_line(Vector2(218,301), Vector2(218,437), trim, 2)
+	var tile := Rect2(85,304,113,113)
+	_frame(tile, trim, NAVY)
+	var glyph_rect := tile.grow(-10)
+	if practice_run and hint.hero < 0:
+		var center := glyph_rect.get_center()
+		if hint.recovery:
+			draw_rect(Rect2(center - Vector2(32,10), Vector2(64,20)), Color("#a4ffba"))
+			draw_rect(Rect2(center - Vector2(10,32), Vector2(20,64)), Color("#a4ffba"))
+		else:
+			draw_colored_polygon(PackedVector2Array([center + Vector2(0,-36),
+				center + Vector2(39,31),center + Vector2(-39,31)]), GOLD)
+			_hint_text("!", Rect2(center - Vector2(20,23), Vector2(40,52)), 38, NAVY, true)
+	else:
+		var tint := Color.WHITE if actionable or hint.phase == "ACTIVE" else Color("#a4afb8")
+		_draw_response_glyph(hint.hero, hint.role, glyph_rect, actionable or hint.phase == "ACTIVE", tint)
+	if actionable:
+		_hint_text("KEY %d" % (hint.hero * 2 + 2), Rect2(85,418,113,26), 17, trim, true)
+	var show_detail: bool = not actionable and hint.detail != hint.caption
+	_hint_text(hint.phase, Rect2(228,295,552,52), 63 if actionable else 36, text_color, true)
+	_hint_text(hint.actor_action, Rect2(228,347,552,34), 29, text_color, true)
+	var caption_color := text_color if act_now else trim
+	_hint_text(hint.caption, Rect2(228,383,552,28), 23, caption_color)
+	if show_detail:
+		_hint_text(hint.detail, Rect2(228,411,552,22), 18, PALE)
+	if hint.timed:
+		var fraction: float = clampf(hint.remaining / hint.duration, 0.0, 1.0)
+		if not hint.recovery: fraction = 1.0 - fraction
+		var track := Rect2(235,435 if show_detail else 422,537,7)
+		draw_rect(track.grow(1), NAVY if act_now else trim)
+		draw_rect(track, Color("#384451"))
+		draw_rect(Rect2(track.position, Vector2(track.size.x * fraction, track.size.y)), Color("#ffdc84"))
 
 func _draw_reaction_prompts() -> void:
 	if paused or state not in ["battle","finishing"] or presentation.cutscene_locked(): return
 	var hint := boss_vfx_hint
-	if not hint.is_empty():
-		var color: Color = Color("#9aff80") if hint.recovery else Color("#ffd087")
-		_frame(Rect2(66,282,732,122),color,Color("#091828"))
-		# Sky boss titles include longer names; retain a readable countdown.
-		_center(hint.title,Rect2(87,292,690,29),21 if campaign_mode and stage_id >= 18 else 25,color)
-		_center(hint.instruction,Rect2(87,325,690,41),32,PALE)
-		_center(hint.detail,Rect2(87,371,690,25),20,color)
-		if hint.remaining>0:
-			draw_rect(Rect2(89,398,686,3),Color("#344453"))
-			draw_rect(Rect2(89,398,686*clampf(hint.remaining/hint.duration,0,1),3),color)
-	if response_feedback_left>0:
-		var compact: bool = not hint.is_empty()
-		var y: float = 410.0 if compact else 282.0
-		var height: float = 56.0 if compact else 74.0
-		var color := Color("#a4ffba")
-		draw_rect(Rect2(102,y,660,height),Color("#082d25"))
-		draw_rect(Rect2(102,y,660,height),color,false,3)
-		_center(response_feedback,Rect2(112,y+3,640,27 if compact else 33),25 if compact else 29,color)
-		_center(response_detail,Rect2(112,y+(30 if compact else 43),640,23),17 if compact else 20,PALE)
+	if not hint.is_empty(): _draw_warning_banner(hint)
+	if response_feedback_left <= 0: return
+	var y := 461.0 if not hint.is_empty() else 282.0
+	var success := Color("#a4ffba")
+	var panel := Rect2(102,y,660,72)
+	draw_rect(panel, Color("#092c25"))
+	draw_rect(panel, success, false, 2)
+	var center := Vector2(144,y+36)
+	draw_circle(center, 20, success)
+	draw_polyline(PackedVector2Array([center + Vector2(-10,0), center + Vector2(-3,7), center + Vector2(10,-8)]), NAVY, 4, true)
+	_hint_text(response_feedback, Rect2(174,y+4,568,36), 28, success, true)
+	_hint_text(response_detail, Rect2(174,y+40,568,26), 20, PALE)
 
-func _reaction_frame(u: Dictionary) -> int:
-	var poses: Dictionary=Fighter.atlas[u.get("skin",u.kind)].poses
+func _reaction_frame(u: Dictionary, poses_override: Dictionary = {}) -> int:
+	var poses: Dictionary=Fighter.atlas[u.get("skin",u.kind)].poses if poses_override.is_empty() else poses_override
 	# Death always takes priority over temporary walking or stun animations.
 	if u.hp<=0: return poses.falling if u.dead_time<0.20 else poses.down
 	var awakening := _awakening_progress(u)
@@ -1096,7 +1198,7 @@ func _reaction_frame(u: Dictionary) -> int:
 		var duration: float=animation.duration
 		match animation.kind:
 			"revive":
-				return Fighter.frame(u,Progress.reduce_motion)
+				return Fighter.frame(u,Progress.reduce_motion,poses)
 			"disrupt", "failed":
 				if elapsed<0.10: return poses.hurt
 				if elapsed<0.18: return poses.falling
@@ -1128,7 +1230,7 @@ func _reaction_frame(u: Dictionary) -> int:
 		if u.move_key=="howl": return poses.cast_windup
 		if u.move_key=="pounce": return poses.walk[1%poses.walk.size()]
 		return poses.special_windup
-	return Fighter.frame(u,Progress.reduce_motion)
+	return Fighter.frame(u,Progress.reduce_motion,poses_override)
 
 func _sprite_rect(u: Dictionary) -> Rect2:
 	var d: Dictionary=Fighter.sprite(u.get("skin",u.kind),_reaction_frame(u))
@@ -1152,7 +1254,7 @@ func _draw_actor_sprite(u: Dictionary, data: Dictionary, foot: Vector2, tint: Co
 				tint=tint.lerp(Color(1.24,0.79,0.70,tint.a),0.35 if _awakening_progress(u)>=0.0 else 0.19)
 		WolfMotion.draw_body(self,data,u.height,tint,float(motion.get("bend",0.0)))
 	else:
-		draw_texture_rect_region(data.texture,Rect2(-data.pivot*scale_factor,data.region.size*scale_factor),data.region,tint)
+		Fighter.draw_sprite(self, data, Rect2(-data.pivot*scale_factor,data.region.size*scale_factor), tint)
 	if u.boss and u.hp>0: boss_effects.draw_body(self,data,scale_factor,float(motion.get("bend",0.0)))
 	draw_set_transform(Vector2.ZERO)
 
@@ -1228,6 +1330,7 @@ func _draw_actors() -> void:
 		if FrostMotion.applies(u):
 			var winter := _frost_motion(u)
 			_shadow(pos+winter.ground_offset,(62.0 if u.boss else 39.0)*winter.shadow_scale)
+			_draw_vault_trail(pos,winter)
 		else:
 			_shadow(pos,62 if u.boss else 39)
 		_draw_actor_sprite(u,data,pos,tint)
@@ -1266,16 +1369,26 @@ func _draw() -> void:
 		_frame(Rect2(66,291,732,617),GOLD,Color(0.02,0.045,0.08,0.97))
 		_center(Progress.STAGES[stage_id].name.to_upper() if campaign_mode else "REACTION TRIAL",Rect2(90,315,684,49),38,GOLD)
 		_center((("Seafarers" if stage_id >= Sunken.STAGE_OFFSET else "Winter party") + " • fixed base stats • no rewards" if practice_run else "Your selected party • permanent upgrades apply") if campaign_mode else "Four original heroes • fixed test stats",Rect2(92,374,680,32),22,PALE)
-		var winter_skills := false
-		for h in heroes: winter_skills = winter_skills or Rules.RESPONSES[h.hero_index] < 0
+		var winter_count := 0
 		var lessons := ["Raised weapon: Warrior / Guard", "Gathering magic: Wizard / Disrupt", "Low crouch: Ranger / Sidestep", "After injury: Cleric / Recover"]
 		if campaign_mode:
-			for i in range(4): lessons[i]="%s / %s • key %d" % [HERO_NAMES[heroes[i].hero_index],_response_name(i),i*2+2]
+			for i in range(heroes.size()):
+				var identity: int = heroes[i].hero_index
+				if Rules.RESPONSES[identity] < 0:
+					winter_count += 1
+					lessons[i] = "%s • %s / %s • keys %d / %d" % [HERO_NAMES[identity], SKILL_NAMES[identity*2], SKILL_NAMES[identity*2+1], i*2+1, i*2+2]
+				else:
+					lessons[i] = "%s / %s • key %d" % [HERO_NAMES[identity], _response_name(i), i*2+2]
 		for i in range(4):
-			_center(lessons[i],Rect2(92,446+i*60,680,37),25,PALE)
-		_center("Winter skills: MP / cooldown • responses: right side" if winter_skills else "Responses always on the RIGHT • keys 2 / 4 / 6 / 8",Rect2(92,706,680,35),23,GOLD)
-		_center("Watch the warning. Prepare, then act on NOW.",Rect2(92,754,680,33),24,PALE)
-		_center("Successful responses show immediate feedback.",Rect2(92,797,680,30),21,PALE)
+			_hint_text(lessons[i], Rect2(92,446+i*60,680,37), 25, PALE)
+		if winter_count == heroes.size():
+			_center("Winter skills use MP and cooldowns", Rect2(92,706,680,35), 25, GOLD)
+			_center("Watch the enemy attack countdown.", Rect2(92,754,680,33), 24, PALE)
+			_center("Use either skill when its icon is ready.", Rect2(92,797,680,30), 21, PALE)
+		else:
+			_center("Winter skills use MP • responses use charges" if winter_count > 0 else "Responses always on the RIGHT • keys 2 / 4 / 6 / 8", Rect2(92,706,680,35), 23, GOLD)
+			_center("Watch the warning. Prepare, then act on NOW.", Rect2(92,754,680,33), 24, PALE)
+			_center("Successful responses show immediate feedback.", Rect2(92,797,680,30), 21, PALE)
 		_center("Press START JOURNEY below.",Rect2(92,851,680,30),24,GOLD)
 
 func _draw_boss_cinematic() -> void:

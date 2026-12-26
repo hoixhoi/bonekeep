@@ -19,6 +19,48 @@ MONSTERS = ['reef_crab', 'lantern_eel', 'drowned_mariner', 'tide_jelly',
 SCENES = ['shore', 'coral', 'harbor', 'trench', 'citadel', 'throne']
 SKILLS = ['broadside', 'slipstream', 'riptide', 'undertow', 'pearl_mend',
           'lifeline', 'anchor_shot', 'reef_guard']
+# The attack and fallen silhouettes are staggered on the source sheets.
+# Coordinates are left, top, right, bottom in the original PNG.
+WINDOWS = {
+    ('corsair', 3): (777, 0, 1110, 280),
+    ('corsair', 4): (1110, 158, 1402, 280),
+    ('tidecaller', 3): (777, 280, 1100, 550),
+    ('tidecaller', 4): (1100, 419, 1402, 550),
+    ('pearlkeeper', 3): (777, 550, 1104, 835),
+    ('pearlkeeper', 4): (1104, 689, 1402, 835),
+    ('harpooner', 2): (515, 835, 761, 1122),
+    ('harpooner', 3): (761, 835, 1080, 1122),
+    ('harpooner', 4): (1080, 970, 1402, 1122),
+    ('reef_crab', 2): (517, 0, 771, 185),
+    ('reef_crab', 3): (771, 0, 1058, 185),
+    ('tide_jelly', 2): (517, 563, 748, 750),
+    ('tide_jelly', 3): (748, 563, 1058, 758),
+    ('shell_golem', 2): (517, 750, 764, 940),
+    ('abyss_sovereign', 1): (254, 940, 500, 1208),
+    ('abyss_sovereign', 2): (500, 940, 740, 1208),
+    ('abyss_sovereign', 3): (740, 940, 1058, 1208),
+}
+# Only the tips of these attacks extend above the next pose. Keep them as
+# separate source rectangles so the feet of the next pose stay out of combat.
+IMPACT_TIPS = {
+    'corsair': [1110, 80, 24, 115],
+    'tidecaller': [1100, 313, 40, 129],
+    'pearlkeeper': [1104, 590, 29, 145],
+    'harpooner': [1080, 881, 48, 125],
+}
+# Horizontal foot anchors, independent of the length of weapons and spell trails.
+ANCHOR_X = {
+    'corsair': [125, 388, 651, 929, 1250],
+    'tidecaller': [117, 388, 649, 924, 1250],
+    'pearlkeeper': [110, 380, 639, 893, 1250],
+    'harpooner': [117, 366, 612, 860, 1240],
+    'reef_crab': [124, 386, 663, 951, 1180],
+    'lantern_eel': [129, 393, 646, 947, 1180],
+    'drowned_mariner': [139, 408, 620, 959, 1180],
+    'tide_jelly': [126, 358, 641, 969, 1180],
+    'shell_golem': [120, 388, 642, 963, 1180],
+    'abyss_sovereign': [125, 378, 630, 931, 1180],
+}
 POSES = {'idle': [0], 'walk': [0, 1], 'attack_windup': 2,
          'attack_impact': 3, 'recovery': 0, 'cast_windup': 2,
          'cast_impact': 3, 'hurt': 1, 'falling': 4, 'down': 4,
@@ -53,15 +95,14 @@ def main():
             for row, name in enumerate(names):
                 frames, pivots = [], []
                 for col in range(5):
-                    x, y, right, bottom = xs[col], ys[row], xs[col+1], ys[row+1]
-                    if name == 'harpooner' and col == 3:
-                        right = 1075  # Exclude the adjacent down pose's left boot.
+                    x, y, right, bottom = WINDOWS.get(
+                        (name, col), (xs[col], ys[row], xs[col+1], ys[row+1]))
                     box = sheet.crop((x, y, right, bottom)).getchannel('A').point(
                         lambda a: 255 if a > 64 else 0).getbbox()
                     assert box, (name, col)
                     left, top, end, foot = box
                     frames.append([x+left, y+top, end-left, foot-top])
-                    pivots.append([(end-left)*0.5, foot-top-1])
+                    pivots.append([ANCHOR_X[name][col]-x-left, foot-top-1])
                 actor = {'sheet': sheet_path, 'layout': 'actions5',
                          'frames': frames, 'pivots': pivots,
                          'base_height': frames[0][3],
@@ -70,6 +111,7 @@ def main():
                          'poses': dict(POSES), 'source': record(source),
                          'preview_bounds': frames[0]}
                 if name in HEROES:
+                    actor['impact_tip'] = IMPACT_TIPS[name]
                     portrait = [[65, 40, 110, 176], [61, 301, 110, 176],
                                 [57, 579, 110, 176], [91, 858, 110, 176]][row]
                     actor['portrait'] = portrait

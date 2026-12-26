@@ -408,7 +408,8 @@ func check_role_availability() -> void:
 	var hint: Dictionary = b._combat_hint()
 	verify(b._response_hero(1) == -1 and hint.get("hero", -2) == -1
 		and not hint.get("available", true) and not hint.get("highlight", true)
-		and not str(hint.get("instruction", "")).is_empty() and not str(hint.get("detail", "")).is_empty(),
+		and hint.phase == "UNAVAILABLE" and hint.role == 1 and not str(hint.detail).is_empty()
+		and b._response_icon(hint.hero, hint.role) == b.Ui.RESPONSES[1],
 		"missing Disrupt gives an explanatory unavailable prompt without invalid indexing")
 	var charges: Array = []
 	for hero in b.heroes: charges.append(hero.charges)
@@ -436,6 +437,13 @@ func check_role_availability() -> void:
 		"missing Recover leaves injury feedback safe and explicitly unavailable")
 	b._auto_cast()
 	verify(b.heroes[0].hp == 1, "Auto does not substitute an unrelated hero for missing Recover")
+	# A themed interrupt can occupy any slot; use that hero's skill art.
+	p.party.assign([16, 17, 15, 19])
+	arena()
+	threat("howl", 0.5)
+	hint = b._combat_hint()
+	verify(hint.hero == 2 and hint.phase == "NOW" and b._response_icon(hint.hero, hint.role) == b.Ui.SKILLS[31],
+		"reordered Sniper uses the Suppress Fire icon for the interrupt cue")
 	# Every role resolves the reordered provider, including the second roster quartet.
 	p.party.assign([7, 4, 6, 5])
 	for role in [0, 1, 3]:
@@ -462,7 +470,9 @@ func check_reset_and_trial() -> void:
 	b.response_stats.guard = 5
 	b.buffered_skills[0] = 1
 	b.threat_history.append("howl")
+	b.road.phase = "encounter"
 	b.state = "lost"
+	verify(b._route_status() == "PARTY DEFEATED", "a lost battle takes priority over the current road phase")
 	b._primary_action()
 	verify(b.stage_id == 7 and b.state == "ready" and b.road.phase == "travel" and b.road.distance == 0
 		and b.enemies.is_empty() and b.auto_mode and b.speed == 2,

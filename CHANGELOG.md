@@ -1,3 +1,13 @@
+# v30.0.0 — Sunken Reach
+
+- Added chapters 31–36, from Wrecklight Shore to The Abyssal Throne. Each chapter has its own scenery, encounters, boss fight and rewards.
+- Added Corsair, Tidecaller, Pearlkeeper and Harpooner with eight skills. Their right responses provide timed dodge, interruption, recovery/revival and guard. Frostfall retains its two MP/cooldown skills per hero.
+- Added five ordinary sea monsters and Thalassar, the Abyss Sovereign, new sprite atlases, portraits, skill icons, six panoramas and matching road crops. Preserved earlier artwork and recorded new source hashes.
+- Integrated v29 history and retained its repaired animation atlases, chibi presentation, roster menus and filters, portrait framing, reaction HUD, and cinematic effects/spatial sound for the existing forty skills.
+- Expanded the campaign to 36 stages, 24 heroes and 48 skill slots. Existing IDs, schema 4, save directory, wallet, upgrades, selected party and preferences—including Skill sounds—remain intact. New slots start at zero.
+- Added a reward-free Sunken Reach camp practice run with the fixed base party, while retaining Frostfall practice and the Stage 1 trial.
+- Added isolated-save coverage and desktop capture tools for the expansion. See `VALIDATION.md` and `docs/qa/v30` for executed checks and limitations.
+
 # v27.2.0 — restore v26 continuity
 
 - Integrated the complete v26 history, retaining Boss effects, wolf fire/awakening, campaign reactions, Inferno Bastion and Sky Ruins.

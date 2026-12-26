@@ -105,7 +105,7 @@ func run() -> void:
 	fixture()
 	game.heroes[0]["hp"] = 0
 	Fighter.state(game.heroes[0],"down")
-	verify(Fighter.frame(game.heroes[0])==8,"fallen hero uses defeated pose")
+	verify(Fighter.frame(game.heroes[0])==Fighter.atlas[game.heroes[0].kind].poses.falling,"fallen hero starts with falling pose")
 	verify(game.use_skill(2,0),"cleric casts revival heal")
 	advance(0.45)
 	verify(game.heroes[0]["hp"]==85 and game.heroes[0]["state"]=="revive","heal revives and starts recovery animation")
@@ -168,10 +168,10 @@ func run() -> void:
 	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Fighter.MAP_PATH))["actors"]
 	var atlas_ok := atlas.size()==64
 	for kind in atlas:
-		atlas_ok = atlas_ok and atlas[kind]["frames"].size()=={"actions16":16,"legacy10":10,"actions5":5}[atlas[kind]["layout"]]
+		atlas_ok = atlas_ok and atlas[kind]["frames"].size()=={"actions18":18,"actions5":5}[atlas[kind]["layout"]]
 		for box in atlas[kind]["frames"]:
 			atlas_ok = atlas_ok and box[2]>0 and box[3]>0
-	verify(atlas_ok,"all sixty-four actor types have their authored 5, 10 or 16 poses")
+	verify(atlas_ok,"all sixty-four actor types have their declared authored poses")
 	for suffix in ["", ".tmp"]:
 		var path: String = ProjectSettings.globalize_path(p.save_path+suffix)
 		if FileAccess.file_exists(path): DirAccess.remove_absolute(path)

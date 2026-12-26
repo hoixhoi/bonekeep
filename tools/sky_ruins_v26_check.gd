@@ -110,21 +110,19 @@ func migration() -> void:
 
 func menus() -> void:
 	menu.show_page("heroes")
-	tap(menu, menu._region_tab_rect(3, true).get_center())
-	verify(menu.hero_page == 3 and menu.selected_hero == 12, "fourth training region opens by touch")
+	verify(menu._visible_heroes().slice(12, 16) == [12, 13, 14, 15], "the roster includes all four Sky training cards")
 	for i in range(4):
-		tap(menu, Vector2(110 + i * 207, 185))
+		tap(menu, menu._hero_card_rect(12 + i).get_center())
 		verify(menu.selected_hero == 12 + i, "Sky hero %d training card responds" % (12 + i))
-	tap(menu, Vector2(420, 1350))
-	verify(menu.party_modal and menu.party_page == 1, "Sky training opens the second eight-hero picker page")
-	tap(menu, Vector2(725, 965))
-	verify(p.party == [15,13,14,12], "last hero swaps from the bottom picker row without duplication")
-	tap(menu, Vector2(135, 700))
-	verify(p.party[0] == 8, "Inferno heroes remain available on the upper picker row")
-	tap(menu, Vector2(200, 1150))
-	tap(menu, Vector2(135, 700))
-	verify(p.party[0] == 0, "legacy heroes remain available on the first picker page")
-	tap(menu, Vector2(430, 1245))
+	tap(menu, menu.HERO_PARTY_RECT.get_center())
+	verify(menu.party_modal, "Sky training opens the party roster")
+	tap(menu, menu._hero_card_rect(15).get_center())
+	verify(p.party == [15,13,14,12], "Sniper swaps into the first slot without duplication")
+	tap(menu, menu._hero_card_rect(8).get_center())
+	verify(p.party[0] == 8, "Inferno heroes are available in the same roster")
+	tap(menu, menu._hero_card_rect(0).get_center())
+	verify(p.party[0] == 0, "the same picker also equips the Warrior")
+	tap(menu, menu.PARTY_DONE.get_center())
 	menu.show_page("stages")
 	tap(menu, menu._region_tab_rect(3).get_center())
 	verify(menu.stage_page == 3, "fourth campaign region opens by touch")
@@ -206,8 +204,27 @@ func skills() -> void:
 	b._begin_threat(e,"howl")
 	e.anim = e.windup - 0.45
 	verify(b.use_skill(3,1), "Suppress Fire accepts an interruptible threat")
+	verify(not b.effects.any(func(fx): return fx.kind in ["suppress_fire", "cast_break"]),
+		"Suppress Fire waits for the rifle release before showing tracers or a broken cast")
 	advance(0.2)
 	verify(b.response_stats.disrupt == 1 and e.released and e.stun > 0, "Suppress Fire cancels the real windup on release")
+	var bursts: Array = b.effects.filter(func(fx): return fx.kind == "suppress_fire")
+	var breaks: Array = b.effects.filter(func(fx): return fx.kind == "cast_break")
+	verify(bursts.size() == 1 and breaks.size() == 1 and bursts[0].b == breaks[0].a,
+		"one rifle burst connects to the violet break at the interrupted cast point")
+	e = arena()
+	b._begin_threat(e,"howl")
+	e.anim = e.windup - 0.04
+	# A shield lets the rifle finish firing after the howl's damage resolves.
+	b.heroes[3].shield = 999
+	verify(b.use_skill(3,1), "Sniper can fire near the end of a cast")
+	advance(0.20)
+	verify(b.effects.any(func(fx): return fx.kind == "suppress_fire") and not b.effects.any(func(fx): return fx.kind == "cast_break")
+		and b.response_stats.disrupt == 0, "late rifle fire shows tracers without a successful interrupt")
+	e = arena()
+	b._begin_threat(e,"slam")
+	verify(not b.use_skill(3,1) and not b.effects.any(func(fx): return fx.kind in ["suppress_fire", "cast_break"]),
+		"an uninterruptible attack cannot trigger either Sniper cue")
 	arena()
 	b.heroes[0].hp = 0
 	b.heroes[0].state = "down"

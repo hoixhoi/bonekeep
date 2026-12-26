@@ -7,7 +7,7 @@
       "suite": "animation_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 1825
+      "assertions": 9709
     },
     {
       "suite": "reaction_animation_check",
@@ -19,7 +19,7 @@
       "suite": "reaction_ui_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 35
+      "assertions": 40
     },
     {
       "suite": "reaction_check",
@@ -31,7 +31,13 @@
       "suite": "campaign_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 44
+      "assertions": 64
+    },
+    {
+      "suite": "heroes_menu_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 177
     },
     {
       "suite": "gameplay_check",
@@ -43,7 +49,7 @@
       "suite": "crystal_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 67
+      "assertions": 69
     },
     {
       "suite": "travel_response_check",
@@ -89,9 +95,9 @@
     },
     {
       "suite": "campaign_reactions_v24_check",
-      "exit_code": 1,
-      "passed": false,
-      "assertions": 0
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 856
     },
     {
       "suite": "inferno_v25_check",
@@ -103,19 +109,19 @@
       "suite": "sky_ruins_v26_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 116
+      "assertions": 121
     },
     {
       "suite": "frostfall_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 134
+      "assertions": 145
     },
     {
       "suite": "frostfall_motion_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 1442
+      "assertions": 1449
     },
     {
       "suite": "frostfall_world_check",
@@ -133,9 +139,9 @@
       "suite": "sunken_reach_v30_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 113
+      "assertions": 128
     }
   ],
-  "assertions": 5151,
-  "passed": false
+  "assertions": 14133,
+  "passed": true
 }

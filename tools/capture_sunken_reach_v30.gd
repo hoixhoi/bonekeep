@@ -2,7 +2,6 @@ extends SceneTree
 ## Native desktop stills for the v30 Sunken Reach expansion. No video.
 const OUT := "res://previews/v30"
 const World = preload("res://scripts/parallax_world.gd")
-const REGIONS := ["windridge", "caverns", "inferno", "sky_ruins", "frostfall", "sunken"]
 const SEA_PARTY := [20,21,22,23]
 const SEA_KINDS := ["corsair", "tidecaller", "pearlkeeper", "harpooner"]
 var p: Node
@@ -10,6 +9,67 @@ var menu: Node
 var b: Node
 var failed := false
 var captures: Array[Dictionary] = []
+
+# One-page design reference drawn with the same assets as the playable campaign.
+class FieldGuide extends Node2D:
+	const Sea = preload("res://scripts/sunken_reach_data.gd")
+	const Fighter = preload("res://scripts/fighter.gd")
+	const Env = preload("res://scripts/environment_assets.gd")
+	const Ui = preload("res://scripts/ui_assets.gd")
+	const GOLD = Color("#ffda8d")
+	const IVORY = Color("#fff5db")
+	const TEAL = Color("#87e1de")
+
+	func label(value: String, x: float, y: float, size: int, color: Color, width := -1.0) -> void:
+		var align := HORIZONTAL_ALIGNMENT_CENTER if width > 0 else HORIZONTAL_ALIGNMENT_LEFT
+		var font := ThemeDB.fallback_font
+		draw_string_outline(font,Vector2(x,y),value,align,width,size,4,Color("#03101d"))
+		draw_string(font,Vector2(x,y),value,align,width,size,color)
+
+	func actor(kind: String, center_x: float, bottom: float, height: float, width: float) -> void:
+		var data := Fighter.sprite(kind,0)
+		var source: Rect2 = data.region
+		var size := source.size * minf(height/source.size.y,width/source.size.x)
+		draw_set_transform(Vector2(center_x,bottom),0,Vector2(1,0.13))
+		draw_circle(Vector2.ZERO,size.x*0.46,Color("#0209179a"))
+		draw_set_transform(Vector2.ZERO)
+		Fighter.draw_sprite(self,data,Rect2(Vector2(center_x-size.x*0.5,bottom-size.y),size))
+
+	func _draw() -> void:
+		draw_rect(Rect2(0,0,864,1536),Color("#071827"))
+		draw_texture_rect(Env.SUNKEN_REACH.coral,Rect2(0,-134,864,576),false,Color("#4a7090"))
+		draw_rect(Rect2(0,0,864,442),Color("#04172855"))
+		label("SMALL HEROES    •    V30",0,40,22,TEAL,864)
+		label("SUNKEN REACH",0,110,66,GOLD,864)
+		draw_rect(Rect2(0,327,864,162),Color("#091c30"))
+		draw_line(Vector2(0,327),Vector2(864,327),GOLD,2)
+		for i in Sea.HERO_KINDS.size():
+			var x := 24.0+i*206.0
+			actor(Sea.HERO_KINDS[i],x+99,321,176,178)
+			label(Sea.HERO_NAMES[i],x,364,27,Sea.COLORS[i],198)
+			for slot in 2:
+				var index := 2*i+slot
+				var icon := Rect2(x+16,379+49*slot,38,38)
+				draw_rect(icon.grow(2),GOLD)
+				draw_texture_rect(Ui.SKILLS[Sea.SKILL_OFFSET+index],icon,false)
+				label(Sea.SKILL_NAMES[index],x+65,icon.position.y+26,19,IVORY)
+			if i > 0: draw_line(Vector2(x-4,345),Vector2(x-4,467),Color("#37506b"),2)
+		for i in Sea.STAGES.size():
+			var y := 490.0+171.0*i
+			var stage: Dictionary = Sea.STAGES[i]
+			var boss: Dictionary = Sea.BOSSES[i]
+			var panel := Rect2(23,y,818,161)
+			draw_rect(panel,Color("#102b40"))
+			draw_rect(panel,Color("#476481"),false,2)
+			var view := Rect2(27,y+4,239,153)
+			draw_texture_rect(Env.SUNKEN_REACH[Sea.SCENES[i]],view,false)
+			draw_rect(Rect2(27,y+4,55,41),Color("#031323e0"))
+			label(str(Sea.STAGE_OFFSET+i+1),27,y+33,24,GOLD,55)
+			label(stage.region,288,y+32,17,TEAL)
+			label(stage.name,288,y+70,31,IVORY)
+			label(boss.name,288,y+110,22,GOLD)
+			label(boss.move,288,y+138,17,Color("#b8cde0"))
+			actor(boss.kind,746,y+144,131,158)
 
 class SceneryCanvas extends Node2D:
 	const BACK = Color("#101d31")
@@ -81,12 +141,16 @@ func start_combat(stage: int, party: Array, practice: bool = false) -> bool:
 	while b.road.phase=="travel" and b.state=="battle" and elapsed<60:
 		b._process(0.1)
 		elapsed += 0.1
-	for frame in range(12 if stage>=24 else 30): b._process(0.1)
+	for frame in range(31): b._process(0.1)
 	verify(b.enemies.any(func(enemy): return enemy.hp>0),"chapter %d reaches a real first encounter with living enemies" % (stage+1))
 	return true
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
+	var guide := FieldGuide.new()
+	root.add_child(guide)
+	await capture("sunken_reach","new heroes, skills, routes and bosses from the campaign assets")
+	guide.free()
 	p = root.get_node("Progress")
 	p.save_path = "user://v30_stills.cfg"
 	p.party.assign(SEA_PARTY)
@@ -110,13 +174,11 @@ func run() -> void:
 	menu.stage_modal = true
 	await capture("throne_details","final stage boss preview and roster")
 	menu.show_page("heroes")
-	menu.hero_page = 5
 	for i in range(4):
 		menu.selected_hero = SEA_PARTY[i]
-		await capture("training_"+SEA_KINDS[i],"new hero portrait, equipment and two skills")
+		await capture("training_"+SEA_KINDS[i],"new hero, level preview and two skills")
 	menu.party_modal = true
-	menu.party_page = 2
-	await capture("party_frost_sunken","eight winter and seafaring heroes on the last picker page")
+	await capture("party_frost_sunken","all 24 heroes in the party picker with the seafarers equipped")
 	menu.party_modal = false
 	for stage in range(30,36):
 		if not await start_combat(stage,SEA_PARTY): continue

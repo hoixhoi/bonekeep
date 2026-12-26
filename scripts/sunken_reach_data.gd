@@ -17,9 +17,8 @@ const MOVE = [142.0, 115.0, 112.0, 105.0]
 const HEIGHT = [151.0, 158.0, 155.0, 158.0]
 const COLORS = [Color("#ffb18c"), Color("#65e5e5"), Color("#ffe2bd"), Color("#eac075")]
 const ROLES = ["DUELIST • SABRE", "ARCANIST • TIDES", "SUPPORT • PEARLS", "DEFENDER • HARPOON"]
-const HERO_NOTES = ["No crown. No master. Only the open sea.", "Even the deepest current can change course.", "A little light can bring a sailor home.", "Plant your feet. Hold against the tide."]
 const SKILL_NAMES = ["Broadside", "Slipstream", "Riptide", "Undertow", "Pearl Mend", "Lifeline", "Anchor Shot", "Reef Guard"]
-const SKILL_LINES = [["Broadside", ""], ["Slipstream", ""], ["Riptide", ""], ["Undertow", ""], ["Pearl", "Mend"], ["Lifeline", ""], ["Anchor", "Shot"], ["Reef", "Guard"]]
+const SKILL_LINES = [["Broadside", ""], ["Slipstream", ""], ["Riptide", ""], ["Undertow", ""], ["Pearl", "Mend"], ["Lifeline", ""], ["Anchor", "Shot"], ["Reef Guard", ""]]
 const SKILL_NOTES = [["Sabre strike + nearby splash", "Timed party dodge"], ["Water burst + area root", "Interrupt + short root"], ["Heal every living ally", "Heal / revive + pearl shield"], ["Heavy harpoon + root", "Timed party guard"]]
 const COST = [28.0, 0.0, 36.0, 0.0, 38.0, 0.0, 30.0, 0.0]
 const COOLDOWN = [7.0, 10.0, 9.0, 11.0, 10.0, 12.0, 8.0, 11.0]
@@ -32,11 +31,11 @@ const ENEMY_HEIGHT = [142.0, 167.0, 192.0, 185.0, 248.0]
 const LENGTHS = [3300.0, 3600.0, 3900.0, 4200.0, 4550.0, 4900.0]
 const SCENES = ["shore", "coral", "harbor", "trench", "citadel", "throne"]
 const STAGES = [
-	{"name":"Wrecklight Shore", "region":"THE LAST SAFE HARBOR", "description":"Follow the broken lighthouse into the rising tide.", "level":43, "waves":3, "hp":2.65, "damage":1.65, "roster":[26,28,27], "coins":2850, "gems":42, "tint":Color.WHITE},
-	{"name":"Coral Labyrinth", "region":"THE LIVING REEF", "description":"Trace a path through coral arches and electric shoals.", "level":44, "waves":3, "hp":2.75, "damage":1.70, "roster":[27,26,29], "coins":3100, "gems":44, "tint":Color.WHITE},
-	{"name":"Bellwreck Harbor", "region":"THE DROWNED FLEET", "description":"Silence the bell that calls the lost crews home.", "level":45, "waves":4, "hp":2.85, "damage":1.75, "roster":[28,26,30,27], "coins":3350, "gems":46, "tint":Color.WHITE},
-	{"name":"Lantern Trench", "region":"BELOW THE LAST LIGHT", "description":"Follow the living lanterns across the dark ravine.", "level":46, "waves":4, "hp":2.95, "damage":1.80, "roster":[29,27,28], "coins":3650, "gems":48, "tint":Color.WHITE},
-	{"name":"Pearl Citadel", "region":"THE SUBMERGED SANCTUARY", "description":"Wake the pearl gates and break their shellbound guards.", "level":47, "waves":4, "hp":3.05, "damage":1.85, "roster":[30,29,26,28], "coins":4000, "gems":50, "tint":Color.WHITE},
+	{"name":"Wrecklight Shore", "region":"THE LAST SAFE HARBOR", "description":"Reach the lighthouse before the tide turns.", "level":43, "waves":3, "hp":2.65, "damage":1.65, "roster":[26,28,27], "coins":2850, "gems":42, "tint":Color.WHITE},
+	{"name":"Coral Labyrinth", "region":"THE LIVING REEF", "description":"Dodge electric eels beneath the coral arches.", "level":44, "waves":3, "hp":2.75, "damage":1.70, "roster":[27,26,29], "coins":3100, "gems":44, "tint":Color.WHITE},
+	{"name":"Bellwreck Harbor", "region":"THE DROWNED FLEET", "description":"Silence the bell that summons the lost fleet.", "level":45, "waves":4, "hp":2.85, "damage":1.75, "roster":[28,26,30,27], "coins":3350, "gems":46, "tint":Color.WHITE},
+	{"name":"Lantern Trench", "region":"BELOW THE LAST LIGHT", "description":"Follow the living lanterns across the trench.", "level":46, "waves":4, "hp":2.95, "damage":1.80, "roster":[29,27,28], "coins":3650, "gems":48, "tint":Color.WHITE},
+	{"name":"Pearl Citadel", "region":"THE SUBMERGED SANCTUARY", "description":"Break the sentries guarding the pearl gates.", "level":47, "waves":4, "hp":3.05, "damage":1.85, "roster":[30,29,26,28], "coins":4000, "gems":50, "tint":Color.WHITE},
 	{"name":"The Abyssal Throne", "region":"THE CROWN BENEATH", "description":"Defy the Sovereign. Return the stolen dawn.", "level":48, "waves":5, "hp":3.20, "damage":1.92, "roster":[26,27,28,29,30], "coins":4600, "gems":60, "tint":Color.WHITE}
 ]
 const ENCOUNTERS = [

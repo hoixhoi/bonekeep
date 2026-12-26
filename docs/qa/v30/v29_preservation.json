@@ -1,0 +1,15 @@
+{
+  "baseline": "944c7b9a0aa6c7caa668cdea3784120cd77bcd4f",
+  "retained_catalog_groups": {
+    "actors": true,
+    "environments": true,
+    "effects": true,
+    "ui_portraits": true,
+    "ui_responses": true,
+    "ui_skills": true,
+    "camp_courtyard": true
+  },
+  "baseline_images_checked": 392,
+  "changed_or_deleted_baseline_images": [],
+  "passed": true
+}

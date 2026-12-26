@@ -108,12 +108,10 @@ func run() -> void:
 	menu.stage_page = 3
 	await capture("sky_campaign", "all six Sky route cards and fourth regional tab")
 	menu.show_page("heroes")
-	menu.hero_page = 3
 	menu.selected_hero = 14
-	await capture("sky_heroes", "four Sky heroes with Alchemist training and both ability names")
+	await capture("sky_heroes", "hero roster with Alchemist selected and both ability names")
 	menu.party_modal = true
-	menu.party_page = 1
-	await capture("sky_party_picker", "all eight Inferno and Sky candidates on the second party page")
+	await capture("sky_party_picker", "the full hero roster with the equipped Sky party")
 	menu.party_modal = false
 	for id in range(18,24):
 		await stage(id)

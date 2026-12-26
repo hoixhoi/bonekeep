@@ -1,6 +1,13 @@
 {
 	"captures": [
 		{
+			"name": "sunken_reach",
+			"png_result": 0,
+			"preserves_simulation": true,
+			"purpose": "new heroes, skills, routes and bosses from the campaign assets",
+			"stage": -1
+		},
+		{
 			"name": "camp",
 			"png_result": 0,
 			"preserves_simulation": true,
@@ -25,35 +32,35 @@
 			"name": "training_corsair",
 			"png_result": 0,
 			"preserves_simulation": true,
-			"purpose": "new hero portrait, equipment and two skills",
+			"purpose": "new hero, level preview and two skills",
 			"stage": -1
 		},
 		{
 			"name": "training_tidecaller",
 			"png_result": 0,
 			"preserves_simulation": true,
-			"purpose": "new hero portrait, equipment and two skills",
+			"purpose": "new hero, level preview and two skills",
 			"stage": -1
 		},
 		{
 			"name": "training_pearlkeeper",
 			"png_result": 0,
 			"preserves_simulation": true,
-			"purpose": "new hero portrait, equipment and two skills",
+			"purpose": "new hero, level preview and two skills",
 			"stage": -1
 		},
 		{
 			"name": "training_harpooner",
 			"png_result": 0,
 			"preserves_simulation": true,
-			"purpose": "new hero portrait, equipment and two skills",
+			"purpose": "new hero, level preview and two skills",
 			"stage": -1
 		},
 		{
 			"name": "party_frost_sunken",
 			"png_result": 0,
 			"preserves_simulation": true,
-			"purpose": "eight winter and seafaring heroes on the last picker page",
+			"purpose": "all 24 heroes in the party picker with the seafarers equipped",
 			"stage": -1
 		},
 		{

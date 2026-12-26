@@ -73,17 +73,18 @@ func migration() -> void:
 	for option in ["auto","reduce_motion"]: save.set_value("options",option,true)
 	save.set_value("options","speed",2)
 	save.set_value("options","damage_numbers",false)
+	save.set_value("options","skill_sound",false)
 	verify(save.save(SAVE)==OK,"v27.2 save fixture writes")
 	p.load_progress()
 	verify(p.hero_ranks==ranks+[0,0,0,0],"all 20 previous ranks retain their IDs; four zero slots append")
 	verify(p.skill_ranks==skills+[0,0,0,0,0,0,0,0],"all 40 previous skill ranks survive")
 	verify(p.stars==stars+[0,0,0,0,0,0],"all 30 previous stage results survive")
 	verify(p.party==[19,12,17,8] and p.coins==17342 and p.gems==612,"mixed legacy party and wallet survive exactly")
-	verify(p.auto_enabled and p.default_speed==2 and p.reduce_motion and not p.show_damage,"all saved options survive")
+	verify(p.auto_enabled and p.default_speed==2 and p.reduce_motion and not p.show_damage and not p.skill_sound,"all saved options survive")
 	verify(p.next_stage()==30 and p.is_unlocked(30) and not p.is_unlocked(31),"Frostfall completion opens only Wrecklight Shore")
 	p.save_progress()
 	p.load_progress()
-	verify(p.hero_ranks==ranks+[0,0,0,0] and p.stars==stars+[0,0,0,0,0,0],"v30 reload does not relocate old IDs")
+	verify(not p.skill_sound and p.hero_ranks==ranks+[0,0,0,0] and p.stars==stars+[0,0,0,0,0,0],"v30 reload does not relocate old IDs")
 	verify(not p.choose_hero(0,24) and not p.upgrade_hero(24) and not p.upgrade_skill(48),"new upper bounds reject invalid IDs")
 	for i in range(4): verify(p.choose_hero(i,20+i),"new hero joins selected party %d" % i)
 	verify(p.upgrade_hero(23) and p.upgrade_skill(47),"last hero and response skill can be trained")
@@ -96,21 +97,27 @@ func migration() -> void:
 	p.default_speed=1
 	p.reduce_motion=false
 	p.show_damage=true
+	p.skill_sound=true
 
 func menus() -> void:
 	menu.show_page("heroes")
-	tap(menu,menu._region_tab_rect(5,true).get_center())
-	verify(menu.hero_page==5 and menu.selected_hero==20,"sixth training region opens by touch")
+	verify(menu._visible_heroes()==range(24),"all seafarers appear in the unfiltered roster")
 	for i in range(4):
-		tap(menu,Vector2(110+i*207,185))
+		tap(menu,menu._hero_card_rect(20+i).get_center())
 		verify(menu.selected_hero==20+i,"seafarer training card responds %d" % i)
+		for side in range(2):
+			tap(menu,menu._hero_skill_rect(side).get_center())
+			verify(menu.hero_skill_detail==side and menu._hero_skill_name(20+i,side)==Sea.SKILL_NAMES[i*2+side],"skill detail shows the correct seafaring skill")
+			tap(menu,menu.HERO_SKILL_CLOSE_RECT.get_center())
 	for page in range(6):
 		verify(Rect2(0,0,864,1536).encloses(menu._region_tab_rect(page)),"campaign region tab fits viewport %d" % page)
-	tap(menu,Vector2(430,1350))
-	verify(menu.party_modal and menu.party_page==2,"seafarers share third party page with winter heroes")
-	tap(menu,Vector2(135,965))
-	verify(p.party[0]==20,"Corsair is reachable in lower picker row")
-	tap(menu,Vector2(430,1245))
+	tap(menu,menu.HERO_PARTY_RECT.get_center())
+	verify(menu.party_modal,"full party roster opens")
+	tap(menu,menu._hero_card_rect(23).get_center())
+	verify(p.party==[23,21,22,20],"last roster card swaps Harpooner into slot one")
+	tap(menu,menu._hero_card_rect(20).get_center())
+	verify(p.party==PARTY,"Corsair is reachable in lower picker row")
+	tap(menu,menu.PARTY_DONE.get_center())
 	menu.show_page("stages")
 	tap(menu,menu._region_tab_rect(5).get_center())
 	verify(menu.stage_page==5,"sixth campaign tab opens by touch")
@@ -125,6 +132,7 @@ func menus() -> void:
 		verify(b._response_name(slot)==Sea.SKILL_NAMES[slot*2+1],"new response name matches hero %d" % slot)
 	for stage in range(30,36):
 		verify(World.floor_texture(stage).resource_path.ends_with(Sea.SCENES[stage-30]+"_floor.png"),"stage routes to its own sea floor %d" % stage)
+		verify(ThemeDB.fallback_font.get_string_size(p.STAGES[stage].description,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x <= 418,"objective fits the combat header %d" % stage)
 		verify(Sea.ENCOUNTERS[stage-30].size()==p.STAGES[stage].waves,"stage has exact authored encounter count %d" % stage)
 
 func skills() -> void:

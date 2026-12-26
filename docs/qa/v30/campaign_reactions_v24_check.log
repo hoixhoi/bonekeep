@@ -35,11 +35,5 @@ V24 AUTO STAGE 32: won waves=3 boss=true seconds=68.9
 V24 AUTO STAGE 33: won waves=4 boss=true seconds=84.8
 V24 AUTO STAGE 34: won waves=4 boss=true seconds=84.5
 V24 AUTO STAGE 35: won waves=4 boss=true seconds=99.6
-V24 AUTO STAGE 36: lost waves=4 boss=false seconds=79.9
-FAIL: upgraded Auto smoke clears every encounter and boss in stage 36
-FAIL: stage 36 victory applies first-clear reward through the menu
-FAIL: stage 36 duplicate result cannot award twice
-FAIL: all normal stages complete through the real menu lifecycle
-FAIL: retreat keeps earned coins without inventing another clear or gem reward
-FAIL: save reload retains campaign wallet, all clears, roster, and upgrades
-CAMPAIGN REACTIONS V24: FAIL (854 assertions)
+V24 AUTO STAGE 36: won waves=5 boss=true seconds=112.1
+CAMPAIGN REACTIONS V24: PASS (856 assertions)

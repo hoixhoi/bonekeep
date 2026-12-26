@@ -1,0 +1,1207 @@
+{
+  "generator": "OpenAI image generation",
+  "sources": {
+    "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png": {
+      "sha256": "a38e1e01d77a2a0094a90f0a6c00730cb32ecf854fd4289e969ff31cbf36bac8"
+    },
+    "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png": {
+      "sha256": "be4c8012e4ecdae4069ac0e68a448ed484968e320111281c4edcb334f370bc62"
+    },
+    "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png": {
+      "sha256": "1cb50cbcb9bb97f1dd69209e6bc93cfee5f1adc18d8f25de0e74c69e3397940d"
+    },
+    "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png": {
+      "sha256": "805c4fe7dbd00772a22c34ab01a204eabb04f3e07197c9b1215156b18ac33d87"
+    },
+    "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png": {
+      "sha256": "838778e08adbbcdd0bd5e8223909be228418ed39e95e1baf210a5c1e78304d32"
+    }
+  },
+  "corrections": {
+    "rogue": {
+      "0": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          23,
+          8,
+          135,
+          146
+        ],
+        "pivot": [
+          80,
+          145
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          205,
+          9,
+          135,
+          144
+        ],
+        "pivot": [
+          80,
+          143
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          393,
+          8,
+          123,
+          147
+        ],
+        "pivot": [
+          71,
+          146
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          578,
+          8,
+          118,
+          147
+        ],
+        "pivot": [
+          64,
+          146
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          761,
+          10,
+          115,
+          142
+        ],
+        "pivot": [
+          69,
+          141
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          943,
+          9,
+          116,
+          145
+        ],
+        "pivot": [
+          63,
+          144
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          29,
+          175,
+          124,
+          139
+        ],
+        "pivot": [
+          66,
+          138
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          197,
+          183,
+          151,
+          123
+        ],
+        "pivot": [
+          49,
+          122
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          394,
+          176,
+          122,
+          137
+        ],
+        "pivot": [
+          66,
+          136
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          568,
+          172,
+          138,
+          144
+        ],
+        "pivot": [
+          71,
+          143
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          742,
+          175,
+          153,
+          138
+        ],
+        "pivot": [
+          64,
+          137
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          934,
+          179,
+          133,
+          131
+        ],
+        "pivot": [
+          77,
+          130
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          20,
+          353,
+          142,
+          108
+        ],
+        "pivot": [
+          68,
+          120
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          194,
+          370,
+          158,
+          75
+        ],
+        "pivot": [
+          75,
+          74
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          389,
+          334,
+          132,
+          147
+        ],
+        "pivot": [
+          75,
+          146
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          577,
+          336,
+          120,
+          142
+        ],
+        "pivot": [
+          68,
+          141
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          736,
+          339,
+          166,
+          137
+        ],
+        "pivot": [
+          59,
+          136
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/rogue.png",
+        "crop": [
+          941,
+          344,
+          119,
+          126
+        ],
+        "pivot": [
+          59,
+          125
+        ]
+      }
+    },
+    "druid": {
+      "0": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          24,
+          8,
+          180,
+          187
+        ],
+        "pivot": [
+          88,
+          186
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          253,
+          9,
+          180,
+          185
+        ],
+        "pivot": [
+          88,
+          184
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          489,
+          8,
+          166,
+          187
+        ],
+        "pivot": [
+          85,
+          186
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          716,
+          8,
+          171,
+          187
+        ],
+        "pivot": [
+          81,
+          186
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          944,
+          8,
+          172,
+          188
+        ],
+        "pivot": [
+          91,
+          187
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          1175,
+          9,
+          168,
+          186
+        ],
+        "pivot": [
+          87,
+          185
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          40,
+          217,
+          148,
+          178
+        ],
+        "pivot": [
+          88,
+          177
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          242,
+          218,
+          203,
+          175
+        ],
+        "pivot": [
+          79,
+          174
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          485,
+          216,
+          175,
+          180
+        ],
+        "pivot": [
+          90,
+          179
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          714,
+          217,
+          175,
+          178
+        ],
+        "pivot": [
+          84,
+          177
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          928,
+          224,
+          204,
+          164
+        ],
+        "pivot": [
+          78,
+          163
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          1171,
+          223,
+          177,
+          166
+        ],
+        "pivot": [
+          92,
+          164
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          26,
+          433,
+          176,
+          154
+        ],
+        "pivot": [
+          89,
+          164
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          244,
+          457,
+          198,
+          105
+        ],
+        "pivot": [
+          97,
+          103
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          490,
+          420,
+          164,
+          180
+        ],
+        "pivot": [
+          83,
+          180
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          712,
+          417,
+          179,
+          185
+        ],
+        "pivot": [
+          82,
+          185
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          924,
+          430,
+          213,
+          159
+        ],
+        "pivot": [
+          82,
+          159
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/druid.png",
+        "crop": [
+          1170,
+          434,
+          178,
+          152
+        ],
+        "pivot": [
+          82,
+          150
+        ]
+      }
+    },
+    "gunner": {
+      "0": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          11,
+          8,
+          156,
+          148
+        ],
+        "pivot": [
+          68,
+          147
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          189,
+          9,
+          156,
+          146
+        ],
+        "pivot": [
+          68,
+          145
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          382,
+          8,
+          126,
+          149
+        ],
+        "pivot": [
+          65,
+          147
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          561,
+          8,
+          123,
+          148
+        ],
+        "pivot": [
+          58,
+          147
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          738,
+          8,
+          125,
+          148
+        ],
+        "pivot": [
+          64,
+          147
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          918,
+          9,
+          122,
+          146
+        ],
+        "pivot": [
+          63,
+          145
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          19,
+          179,
+          140,
+          136
+        ],
+        "pivot": [
+          66,
+          135
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          189,
+          179,
+          156,
+          137
+        ],
+        "pivot": [
+          68,
+          136
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          376,
+          177,
+          137,
+          141
+        ],
+        "pivot": [
+          71,
+          140
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          557,
+          176,
+          131,
+          142
+        ],
+        "pivot": [
+          66,
+          141
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          722,
+          179,
+          157,
+          137
+        ],
+        "pivot": [
+          59,
+          136
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          914,
+          179,
+          129,
+          136
+        ],
+        "pivot": [
+          66,
+          135
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          19,
+          349,
+          140,
+          126
+        ],
+        "pivot": [
+          64,
+          134
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          191,
+          362,
+          152,
+          101
+        ],
+        "pivot": [
+          74,
+          99
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          380,
+          340,
+          130,
+          145
+        ],
+        "pivot": [
+          64,
+          144
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          559,
+          341,
+          127,
+          142
+        ],
+        "pivot": [
+          68,
+          141
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          720,
+          345,
+          162,
+          135
+        ],
+        "pivot": [
+          59,
+          133
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/gunner.png",
+        "crop": [
+          915,
+          356,
+          127,
+          112
+        ],
+        "pivot": [
+          55,
+          111
+        ]
+      }
+    },
+    "samurai": {
+      "0": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          36,
+          10,
+          240,
+          282
+        ],
+        "pivot": [
+          147,
+          281
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          348,
+          11,
+          240,
+          280
+        ],
+        "pivot": [
+          147,
+          279
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          672,
+          10,
+          215,
+          282
+        ],
+        "pivot": [
+          134,
+          281
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          986,
+          10,
+          211,
+          282
+        ],
+        "pivot": [
+          132,
+          281
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          1292,
+          11,
+          223,
+          280
+        ],
+        "pivot": [
+          132,
+          279
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          1568,
+          12,
+          296,
+          279
+        ],
+        "pivot": [
+          120,
+          278
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          41,
+          315,
+          230,
+          279
+        ],
+        "pivot": [
+          139,
+          277
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          347,
+          312,
+          242,
+          284
+        ],
+        "pivot": [
+          138,
+          283
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          634,
+          316,
+          291,
+          276
+        ],
+        "pivot": [
+          140,
+          275
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          963,
+          325,
+          257,
+          259
+        ],
+        "pivot": [
+          149,
+          257
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          1266,
+          345,
+          275,
+          219
+        ],
+        "pivot": [
+          145,
+          246
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          1568,
+          377,
+          296,
+          154
+        ],
+        "pivot": [
+          145,
+          152
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          29,
+          616,
+          253,
+          283
+        ],
+        "pivot": [
+          149,
+          281
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          347,
+          614,
+          241,
+          287
+        ],
+        "pivot": [
+          131,
+          285
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          637,
+          637,
+          285,
+          241
+        ],
+        "pivot": [
+          97,
+          238
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          968,
+          637,
+          248,
+          240
+        ],
+        "pivot": [
+          127,
+          238
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          1297,
+          616,
+          214,
+          283
+        ],
+        "pivot": [
+          133,
+          281
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/samurai.png",
+        "crop": [
+          1611,
+          617,
+          209,
+          280
+        ],
+        "pivot": [
+          125,
+          278
+        ]
+      }
+    },
+    "frost_mage": {
+      "0": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          49,
+          17,
+          263,
+          268
+        ],
+        "pivot": [
+          137,
+          267
+        ],
+        "preview_full_frame": true
+      },
+      "1": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          411,
+          18,
+          263,
+          266
+        ],
+        "pivot": [
+          137,
+          265
+        ]
+      },
+      "2": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          777,
+          17,
+          255,
+          268
+        ],
+        "pivot": [
+          132,
+          266
+        ]
+      },
+      "3": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1143,
+          18,
+          248,
+          266
+        ],
+        "pivot": [
+          128,
+          265
+        ]
+      },
+      "4": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1493,
+          21,
+          271,
+          261
+        ],
+        "pivot": [
+          124,
+          260
+        ]
+      },
+      "5": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1826,
+          24,
+          330,
+          255
+        ],
+        "pivot": [
+          141,
+          252
+        ]
+      },
+      "6": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          58,
+          325,
+          245,
+          259
+        ],
+        "pivot": [
+          122,
+          258
+        ]
+      },
+      "7": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          404,
+          311,
+          277,
+          287
+        ],
+        "pivot": [
+          134,
+          286
+        ]
+      },
+      "8": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          741,
+          328,
+          327,
+          252
+        ],
+        "pivot": [
+          137,
+          250
+        ]
+      },
+      "9": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1145,
+          326,
+          244,
+          256
+        ],
+        "pivot": [
+          120,
+          254
+        ]
+      },
+      "10": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1495,
+          342,
+          268,
+          224
+        ],
+        "pivot": [
+          134,
+          257
+        ]
+      },
+      "11": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1833,
+          383,
+          316,
+          143
+        ],
+        "pivot": [
+          156,
+          141
+        ]
+      },
+      "12": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          61,
+          619,
+          240,
+          277
+        ],
+        "pivot": [
+          124,
+          275
+        ]
+      },
+      "13": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          407,
+          632,
+          272,
+          250
+        ],
+        "pivot": [
+          122,
+          249
+        ]
+      },
+      "14": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          732,
+          633,
+          346,
+          249
+        ],
+        "pivot": [
+          140,
+          248
+        ]
+      },
+      "15": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1149,
+          649,
+          235,
+          216
+        ],
+        "pivot": [
+          128,
+          215
+        ]
+      },
+      "16": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1504,
+          623,
+          249,
+          269
+        ],
+        "pivot": [
+          134,
+          267
+        ]
+      },
+      "17": {
+        "path": "art_source/animation_repairs/crystal_inferno_ratio_crops/frost_mage.png",
+        "crop": [
+          1871,
+          623,
+          239,
+          268
+        ],
+        "pivot": [
+          121,
+          267
+        ]
+      }
+    }
+  }
+}
