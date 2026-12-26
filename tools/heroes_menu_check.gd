@@ -180,5 +180,6 @@ func run() -> void:
 	train()
 	choose_party()
 	menu.free()
+	await preload("res://tools/audio_test.gd").drain(self)
 	print("HEROES_MENU_CHECK: ", "FAIL" if failed else "PASS", " (", assertions, " assertions)")
 	quit(1 if failed else 0)

@@ -351,5 +351,6 @@ func run() -> void:
 	await journeys()
 	menu.queue_free()
 	await process_frame
+	await preload("res://tools/audio_test.gd").drain(self)
 	print("SKY_RUINS_V26_CHECK: ", "FAIL" if failed else "PASS", " (", checks, " assertions)")
 	quit(1 if failed else 0)

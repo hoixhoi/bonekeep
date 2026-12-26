@@ -193,5 +193,6 @@ func run() -> void:
 	verify(p.stars.size() == p.STAGES.size() and p.stars[17] > 0 and p.party == [8,9,10,11], "completed Inferno progress survives reload")
 	menu.queue_free()
 	await process_frame
+	await preload("res://tools/audio_test.gd").drain(self)
 	print("INFERNO_V25_CHECK: ","FAIL" if failed else "PASS"," (",checks," assertions)")
 	quit(1 if failed else 0)

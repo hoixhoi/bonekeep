@@ -79,6 +79,34 @@ actors, with explicit semantic aliases. Scenery uses bounded panorama drift,
 matching scrolling road crops and decorative bubbles that freeze with Reduce
 Motion. See [the source notes](../art_source/sunken_reach/README.md).
 
+## Music and sound
+
+The new instrumental music and effects were generated with OpenAI Sound.
+Music was edited at phrase boundaries, crossfaded for looping, matched to
+about −19 LUFS and encoded as 48 kHz stereo Ogg Vorbis. The game crossfades
+themes over 0.75 seconds and keeps the tempo constant at both battle speeds.
+
+| Music | When it plays | Playback |
+|---|---|---|
+| Camp | Camp, Heroes, Campaign selection and Options | 36 s loop |
+| Road | Chapters 1–30, Frostfall practice and the Stage 1 trial | 48 s loop |
+| Sunken Reach | Chapters 31–36 and sea practice | 50 s loop |
+| Boss | Boss introduction through the fight | 33⅓ s loop |
+| Victory and defeat | Results, including practice | 3.6 s or 3.8 s, once |
+
+The seven general effects cover menu taps, upgrades and perfect responses,
+basic melee strikes, hits, bow releases, boss roars and timed warnings.
+The warning sounds once per enemy threat when its prompt reads **NOW**.
+Recovery prompts and unavailable responses stay quiet. Each general effect
+has a single voice to keep simultaneous hits from piling up.
+
+The eight new skill cues use 48 kHz mono WAVs placed in the 3D battlefield.
+Slipstream and Reef Guard sound when the charge is spent. Anchor Shot
+sounds at launch and Riptide splashes on impact. Broadside, Undertow,
+Pearl Mend and Lifeline sound once per successful release. Pause freezes
+music, general effects, spatial voices and their reflections together.
+See the [audio controls](../previews/v30/audio_options.png).
+
 ## Integration contract
 
 | Data | New zero-based IDs | Previous IDs preserved |

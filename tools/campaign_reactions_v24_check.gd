@@ -609,5 +609,6 @@ func run() -> void:
 		var path := ProjectSettings.globalize_path(SAVE + suffix)
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
+	await preload("res://tools/audio_test.gd").drain(self)
 	print("CAMPAIGN REACTIONS V24: ", "FAIL" if failed else "PASS", " (", checks, " assertions)")
 	quit(1 if failed else 0)

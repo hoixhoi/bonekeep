@@ -6,6 +6,7 @@
 - Integrated v29 history and retained its repaired animation atlases, chibi presentation, roster menus and filters, portrait framing, reaction HUD, and cinematic effects/spatial sound for the existing forty skills.
 - Expanded the campaign to 36 stages, 24 heroes and 48 skill slots. Existing IDs, schema 4, save directory, wallet, upgrades, selected party and preferences—including Skill sounds—remain intact. New slots start at zero.
 - Added a reward-free Sunken Reach camp practice run with the fixed base party, while retaining Frostfall practice and the Stage 1 trial.
+- Added original music for Camp, the road, Sunken Reach and boss fights, plus victory and defeat cues. Added menu and battle effects, a timed response alert and spatial audio for all eight sea skills. Music, general effects and skill sounds have independent saved controls.
 - Added isolated-save coverage and desktop capture tools for the expansion. See `VALIDATION.md` and `docs/qa/v30` for executed checks and limitations.
 
 # v27.2.0 — restore v26 continuity

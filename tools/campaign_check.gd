@@ -172,6 +172,6 @@ func run() -> void:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
 	game.queue_free()
-	await process_frame
+	await preload("res://tools/audio_test.gd").drain(self)
 	print("CAMPAIGN_CHECK: ", "FAIL" if failed else "PASS", " (", checks, " assertions)")
 	quit(1 if failed else 0)

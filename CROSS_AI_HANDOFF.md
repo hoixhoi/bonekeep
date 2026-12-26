@@ -43,7 +43,8 @@ Schema remains **4**. The application name remains
 `Small Heroes - Crystal Caverns` to retain the user directory. Current v27.2/v29
 saves preserve all twenty ranks, forty skill ranks and thirty stage results,
 then append four, eight and six zero entries respectively. Preserve all options,
-including `skill_sound`, and retain selected-party IDs.
+including `skill_sound`, and retain selected-party IDs. The optional `music` and
+`effects` keys inherit `skill_sound` on older saves, then persist independently.
 
 Only schema-4 saves with exact release `27.0.0` or `27.1.0` use the published-v27
 migration. Winter hero/rank IDs 8–11 move to 16–19, skill/rank IDs 16–23 move to
@@ -73,6 +74,14 @@ independently. Decorative bubbles use the combat clock and freeze under Reduce
 Motion. Retain existing winter movement, snowfall, Sky Vault's arc, v29 skill
 presentation and sound preferences.
 
+The menu owns one `scripts/game_audio.gd` node. It crossfades the loops in
+`assets/audio/music/` and handles non-spatial effects in `assets/audio/effects/`.
+Managed battle scenes signal boss arrivals, pause changes and combat cues.
+The separate 3D player in `scripts/skill_fx/sound.gd` handles all 48 skills.
+Keep the eight Sound-generated `skill_40.wav` through `skill_47.wav` files
+alongside the 55 v29 samples. The v29 synthesizer only rebuilds the older set.
+The master limiter in `default_bus_layout.tres` protects the combined signal.
+
 ## Verification and delivery
 
 Run `tools/build_assets.py --check` and `tools/run_checks.py` with output
@@ -80,6 +89,9 @@ Run `tools/build_assets.py --check` and `tools/run_checks.py` with output
 `sunken_reach_v30_check` covers legacy save retention, new IDs, actual casts,
 responses, touch navigation, mixed parties, practice isolation, complete
 campaign routes and duplicate-reward prevention.
+The `audio_v30_check` suite captures the stereo mix through Godot's Dummy
+driver. Tests that destroy a playing menu should await `audio_test.gd`'s
+`drain` helper before exiting so the mixer can release its buffers.
 
 `tools/capture_sunken_reach_v30.gd` writes native Compatibility stills under
 `previews/v30`, using a graphical display and isolated XDG profiles. Review menus,

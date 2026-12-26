@@ -19,6 +19,10 @@ const RECOVERY := [4,13,21,29]
 const SUPPORT := [5,20,37]+RECOVERY
 
 signal played(kind: String, at: Vector2)
+signal sound_effect(kind: String)
+signal boss_arrived
+signal audio_paused(value: bool)
+var warned_threat := -1
 var art: Bursts
 var sound: Sound
 var cues: Dictionary = {}
@@ -38,6 +42,7 @@ func reset_game() -> void:
 		add_child(sound)
 	sound.clear()
 	sound.muted = not Progress.skill_sound
+	warned_threat = -1
 	cues.clear()
 	bursts.clear()
 	flights.clear()
@@ -79,6 +84,7 @@ func use_skill(hero: int, slot: int, feedback: bool = true) -> bool:
 	var caster: Dictionary = heroes[hero]
 	if caster.charges < charges and _response_role(hero) in [0,3]:
 		var id: int = caster.hero_index*2+slot
+		if id in [41,47]: _cue("skill_%d" % id,_chest(caster))
 		# Skills without a cinematic renderer keep the parent controller's art.
 		if id not in GUARDS and id not in DODGES: return true
 		# A second Guard can be paid before the previous window expires.
@@ -128,7 +134,13 @@ func _release_skill(h: Dictionary, id: int) -> void:
 	collecting = true
 	super._release_skill(h,id)
 	collecting = false
-	if id == 0:
+	# The seafarers retain their existing art. Anchor Shot sounds on launch,
+	# Riptide on contact, and the other casts when the controller creates an effect.
+	if id == 46 and projectiles.size() > previous:
+		_cue("skill_46",projectiles[previous].pos)
+	elif id in [40,43,44,45] and effects.size() > first:
+		_cue("skill_%d" % id,_chest(h) if id == 44 else effects[first].b)
+	elif id == 0:
 		_slash(h,first)
 	elif id in MISSILES:
 		for i in range(previous,projectiles.size()):
@@ -193,7 +205,11 @@ func _projectile_hit(shot: Dictionary, target: Dictionary) -> void:
 	collecting = shot.hero and (shot.skill in MISSILES or shot.skill == 2)
 	super._projectile_hit(shot,target)
 	collecting = false
-	if shot.hero and shot.skill == 2:
+	if shot.hero and shot.skill == 42:
+		_cue("skill_42",_chest(target))
+	elif shot.skill == -1:
+		sound_effect.emit("hit")
+	elif shot.hero and shot.skill == 2:
 		_end("fire_flight")
 		if not struck.is_empty(): _start("fire_hit",shot.aim,2.38)
 	elif shot.hero and shot.skill in MISSILES and not struck.is_empty():
@@ -206,6 +222,8 @@ func _projectile_hit(shot: Dictionary, target: Dictionary) -> void:
 
 func _launch(owner: Dictionary, target: Dictionary, damage: int, kind: String, color: Color, skill: int = -1) -> void:
 	super._launch(owner,target,damage,kind,color,skill)
+	if skill == -1 and (kind == "arrow" or owner.kind == "harpooner"):
+		sound_effect.emit("bow")
 	if owner.hero and skill == 23:
 		# Counterattacks launch from the response resolver, after the dodge.
 		var counter: Dictionary = projectiles.back()
@@ -219,6 +237,9 @@ func _launch(owner: Dictionary, target: Dictionary, damage: int, kind: String, c
 func _fx(kind: String, start: Vector2, end: Vector2, color: Color, duration: float = 0.6) -> void:
 	super._fx(kind,start,end,color,duration)
 	match kind:
+		"slash":
+			if not collecting: sound_effect.emit("strike")
+		"enemy_hit": sound_effect.emit("hit")
 		"vault_impact":
 			_end("vault_lift")
 			_start("vault_hit",end,2.15,end+Vector2(0,65))
@@ -325,9 +346,22 @@ func _step(dt: float) -> void:
 			if ally.hp > 0: _cue("chime",_hymn_foot(ally)+Vector2(camera_x,0))
 			song.chimes += 1
 
+func _spawn_boss() -> void:
+	super._spawn_boss()
+	boss_arrived.emit()
+
+func _response_success(action: String, perfect: bool, detail: String) -> void:
+	super._response_success(action,perfect,detail)
+	if perfect: sound_effect.emit("success")
+
 func _process(delta: float) -> void:
-	sound.set_frozen(paused)
+	if paused != sound.frozen:
+		sound.set_frozen(paused)
+		audio_paused.emit(paused)
 	super._process(delta)
+	if not paused and warned_threat != threat_serial and boss_vfx_hint.get("phase") == "NOW" and not boss_vfx_hint.recovery:
+		warned_threat = threat_serial
+		sound_effect.emit("warning")
 
 func _draw_world() -> void:
 	super._draw_world()

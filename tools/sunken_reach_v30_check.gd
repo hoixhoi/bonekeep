@@ -10,6 +10,7 @@ var menu: Node
 var b: Node
 var checks := 0
 var failed := false
+var cues: Array[String] = []
 
 func _initialize() -> void: call_deferred("run")
 
@@ -29,6 +30,7 @@ func advance(seconds: float) -> void:
 	for i in range(ceili(seconds*60)): b._process(1.0/60.0)
 
 func arena(stage: int = 30) -> Dictionary:
+	cues.clear()
 	b.stage_id = stage
 	b.reset_game()
 	b.presentation.enabled = false
@@ -81,6 +83,7 @@ func migration() -> void:
 	verify(p.stars==stars+[0,0,0,0,0,0],"all 30 previous stage results survive")
 	verify(p.party==[19,12,17,8] and p.coins==17342 and p.gems==612,"mixed legacy party and wallet survive exactly")
 	verify(p.auto_enabled and p.default_speed==2 and p.reduce_motion and not p.show_damage and not p.skill_sound,"all saved options survive")
+	verify(not p.music_enabled and not p.effects_enabled,"legacy muted saves stay quiet")
 	verify(p.next_stage()==30 and p.is_unlocked(30) and not p.is_unlocked(31),"Frostfall completion opens only Wrecklight Shore")
 	p.save_progress()
 	p.load_progress()
@@ -98,6 +101,8 @@ func migration() -> void:
 	p.reduce_motion=false
 	p.show_damage=true
 	p.skill_sound=true
+	p.effects_enabled=true
+	p.music_enabled=true
 
 func menus() -> void:
 	menu.show_page("heroes")
@@ -136,6 +141,7 @@ func menus() -> void:
 		verify(Sea.ENCOUNTERS[stage-30].size()==p.STAGES[stage].waves,"stage has exact authored encounter count %d" % stage)
 
 func skills() -> void:
+	b.played.connect(func(kind: String, _at: Vector2): cues.append(kind))
 	for slot in range(4):
 		arena()
 		if slot==2:
@@ -149,8 +155,10 @@ func skills() -> void:
 		var cd: float=b.heroes[slot].cd[0]
 		advance(0.25)
 		verify(b.heroes[slot].cd[0]==cd and b._enemy_hp()==hp,"pause freezes cast and cooldown %d" % slot)
+		verify(cues.is_empty(),"no sound during windup, rejected repeat or pause %d" % slot)
 		b.paused=false
 		advance(0.85)
+		verify(cues == ["skill_%d" % (40+2*slot)],"one cue per attack or party heal %d" % slot)
 		match slot:
 			0: verify(b.enemies[0].hp==4760 and b.enemies[1].hp==4905,"Broadside primary and splash damage release once")
 			1: verify(b.enemies[0].hp==4795 and b.enemies[1].hp==4920 and b.enemies[1].root>0,"Riptide splashes and roots on projectile impact")
@@ -165,6 +173,7 @@ func skills() -> void:
 		verify(b.use_skill(entry[0],1),"right response accepts visible threat: "+entry[1])
 		verify(b.heroes[entry[0]].charges==1 and b.heroes[entry[0]].mp==mp,"right response spends one charge, no MP")
 		advance(0.5)
+		verify(cues == ["skill_%d" % (41+2*entry[0])],"response cue once for "+entry[1])
 		verify(b._party_hp()==hp and b.response_stats[{"pounce":"evade","howl":"disrupt","slam":"guard"}[entry[1]]]==1,"response counters real release: "+entry[1])
 		if entry[0]==1: verify(e.root>0,"Undertow adds a bounded root after interruption")
 	arena()
@@ -173,6 +182,7 @@ func skills() -> void:
 	Fighter.state(b.heroes[0],"down")
 	verify(b.use_skill(2,1),"Lifeline accepts fallen ally")
 	advance(0.25)
+	verify(cues == ["skill_45"],"Lifeline cue plays once on revival")
 	verify(b.heroes[0].hp==220 and b.heroes[0].shield==55 and b.heroes[0].state=="revive" and b.heroes[0].pos.x<300,"Lifeline revives with shield at actual landing position")
 	arena()
 	p.skill_ranks[46]=2
@@ -251,5 +261,6 @@ func run() -> void:
 	await journeys()
 	menu.queue_free()
 	await process_frame
+	await preload("res://tools/audio_test.gd").drain(self)
 	print("SUNKEN_REACH_V30_CHECK: ","FAIL" if failed else "PASS"," (",checks," assertions)")
 	quit(1 if failed else 0)

@@ -279,5 +279,6 @@ func run() -> void:
 	verify(p.stars[29]>0 and p.party==[16,17,18,19],"final chapter and winter party survive reload")
 	menu.queue_free()
 	await process_frame
+	await preload("res://tools/audio_test.gd").drain(self)
 	print("FROSTFALL_CHECK: ","FAIL" if failed else "PASS"," (",checks," assertions)")
 	quit(1 if failed else 0)

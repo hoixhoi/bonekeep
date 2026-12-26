@@ -51,11 +51,12 @@ retains the original compact cues and skips the additional mesh batches.
 **Skill sounds** controls audio independently. Existing saves default to sound
 on. The save schema remains 4.
 
-The 55 mono samples in `assets/skill_audio/` include eight projectile launch
+The 55 original v29 mono samples in `assets/skill_audio/` include eight projectile launch
 sounds and the five approved skills’ original cues. The game positions voices
 in 3D relative to the battlefield, adds quieter reflections and limits the
 combined effects on a dedicated bus. Regenerate the samples with
-`python3 tools/skill_showcase/synth.py` using NumPy and SciPy.
+`python3 tools/skill_showcase/synth.py` using NumPy and SciPy. This script
+leaves the eight Sound-generated v30 samples for skills 40–47 untouched.
 
 ## Original four-skill showcase
 

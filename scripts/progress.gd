@@ -53,6 +53,8 @@ var default_speed := 1
 var show_damage := true
 var reduce_motion := false
 var skill_sound := true
+var music_enabled := true
+var effects_enabled := true
 var last_save_error := OK
 
 
@@ -98,6 +100,9 @@ func load_progress() -> void:
 	show_damage = bool(config.get_value("options", "damage_numbers", true))
 	reduce_motion = bool(config.get_value("options", "reduce_motion", false))
 	skill_sound = bool(config.get_value("options", "skill_sound", true))
+	# Respect a player's previous mute choice until they set these independently.
+	music_enabled = bool(config.get_value("options", "music", skill_sound))
+	effects_enabled = bool(config.get_value("options", "effects", skill_sound))
 	if migrated:
 		save_progress()
 	changed.emit()
@@ -158,6 +163,8 @@ func save_progress() -> void:
 	config.set_value("options", "damage_numbers", show_damage)
 	config.set_value("options", "reduce_motion", reduce_motion)
 	config.set_value("options", "skill_sound", skill_sound)
+	config.set_value("options", "music", music_enabled)
+	config.set_value("options", "effects", effects_enabled)
 	var temporary := save_path + ".tmp"
 	last_save_error = config.save(temporary)
 	if last_save_error == OK:

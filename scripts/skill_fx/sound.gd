@@ -7,6 +7,7 @@ const CUES := ["fire_charge", "fire_flight", "fire_hit", "vault_lift", "vault_hi
 	"skill_17", "skill_18", "skill_19", "skill_20", "skill_21", "skill_22", "skill_23",
 	"skill_24", "skill_25", "skill_26", "skill_27", "skill_28", "skill_29", "skill_30",
 	"skill_32", "skill_34", "skill_35", "skill_37", "skill_38", "skill_39",
+	"skill_40", "skill_41", "skill_42", "skill_43", "skill_44", "skill_45", "skill_46", "skill_47",
 	"launch_7", "launch_12", "launch_14", "launch_18", "launch_24", "launch_28", "launch_30", "launch_38"]
 # One quiet return from across the field gives each impact a sense of space.
 const RETURNS := {"fire_hit":0.185, "vault_hit":0.124, "hymn":0.151, "suppress":0.235,

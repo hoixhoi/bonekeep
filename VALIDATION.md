@@ -1,6 +1,6 @@
 # Sunken Reach v30.0.0 validation
 
-**All 23 suites passed with 14,133 assertions.** Godot 4.7.2.stable.official.ed1daf0bf
+**All 24 suites passed with 14,195 assertions.** Godot 4.7.2.stable.official.ed1daf0bf
 ran the checks with isolated XDG profiles.
 The [aggregate report](docs/qa/v30/test_results.json) and [individual logs](docs/qa/v30)
 record each exit code and assertion count. The [illustrated guide](previews/v30/sunken_reach.png)
@@ -30,6 +30,22 @@ shows the new party, their skills, and the six routes with their bosses.
   filters, name and level sorting, training costs, caps, party edits and reloads.
   Earlier reaction, animation, boss, wolf, travel and regional checks remain in
   the full run.
+
+## Music and effects
+
+The [audio suite](docs/qa/v30/audio_v30_check.log) checks four loops, two
+single-play endings, the seven general effects and all eight seafaring samples.
+It reads stereo frames from Godot's Master bus with the Dummy audio driver.
+It verifies audible output across a loop boundary, silence on pause and mute,
+normal pitch at ×2, saved preferences, boss and result transitions, and one
+alert per actionable threat. A stress test plays all eight spatial cues with
+boss music and general effects to check the final limiter.
+
+The Sunken Reach suite checks that actual casts and responses send one cue
+each and remain silent during windup and pause. The earlier skill showcase
+passed 3,125 assertions. The [Options screen](previews/v30/audio_options.png)
+was inspected in a native 864 × 1536 Compatibility render. The four edited
+music loops were also decoded and auditioned across their joins.
 
 ## Presentation and art
 
@@ -63,6 +79,7 @@ python3 tools/build_assets.py --check
 python3 -m unittest discover -s tools -p 'test_build_assets.py'
 python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v30
 python3 tools/skill_showcase/roster.py --check --godot /absolute/path/to/godot
+godot --headless --audio-driver Dummy --script res://tools/skill_showcase/check.gd
 ```
 
 Run the following checks with a graphical display. The temporary profile keeps
@@ -75,7 +92,8 @@ godot --path . --rendering-method gl_compatibility --audio-driver Dummy --resolu
 godot --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 864x1536 --script res://tools/display_actor_check.gd -- --output="$profile/actors"
 ```
 
-Testing covered desktop simulation and software rendering. Mobile and Web
-exports, device performance, endurance and audible playback remain untested.
+Testing covered desktop simulation, the engine's stereo mix and software
+rendering. Mobile and Web exports, device performance, endurance and physical
+speaker playback remain untested.
 No gameplay recording or export was produced. The [v27.2 report](docs/art/history/validation_v27_2.md)
 is preserved with the earlier QA history.

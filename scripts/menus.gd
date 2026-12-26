@@ -8,6 +8,7 @@ const World = preload("res://scripts/parallax_world.gd")
 const REACTIONS = preload("res://scripts/reaction_rules.gd")
 const Frost = preload("res://scripts/frostfall_data.gd")
 const Sunken = preload("res://scripts/sunken_reach_data.gd")
+const GameAudio = preload("res://scripts/game_audio.gd")
 const CAMPAIGN_SCENE = preload("res://scenes/campaign_battle.tscn")
 const TRIAL_SCENE = preload("res://scenes/reaction_test.tscn")
 const GOLD = Color("#e8c47c")
@@ -56,6 +57,7 @@ var hero_sort := 0
 var hero_sort_open := false
 var hero_skill_detail := -1
 var battle: Node2D
+var audio := GameAudio.new()
 var run_complete_handled := false
 var clock := 0.0
 var toast := ""
@@ -63,6 +65,7 @@ var toast_time := 0.0
 
 
 func _ready() -> void:
+	add_child(audio)
 	selected_stage = _home_stage()
 	stage_page = selected_stage / 6
 	Progress.changed.connect(queue_redraw)
@@ -170,6 +173,7 @@ func _notification(what: int) -> void:
 func show_page(page: String) -> void:
 	if page not in SCREENS or is_instance_valid(battle):
 		return
+	if page != screen: audio.play_effect("tap")
 	screen = page
 	stage_modal = false
 	party_modal = false
@@ -192,14 +196,7 @@ func start_stage(stage: int, practice: bool = false) -> bool:
 	party_modal = false
 	screen = "battle"
 	battle = CAMPAIGN_SCENE.instantiate()
-	battle.stage_id = stage
-	battle.managed_run = true
-	battle.practice_run = practice
-	battle.battle_finished.connect(_on_battle_finished)
-	battle.menu_requested.connect(_return_from_battle)
-	add_child(battle)
-	if practice: battle.start_battle()
-	queue_redraw()
+	_enter_battle(stage, practice)
 	return true
 
 
@@ -212,21 +209,30 @@ func start_trial() -> bool:
 	party_modal = false
 	screen = "battle"
 	battle = TRIAL_SCENE.instantiate()
-	battle.stage_id = 0
+	_enter_battle(0, true)
+	return true
+
+
+func _enter_battle(stage: int, practice: bool) -> void:
+	battle.stage_id = stage
 	battle.managed_run = true
-	battle.practice_run = true
+	battle.practice_run = practice
 	battle.battle_finished.connect(_on_battle_finished)
 	battle.menu_requested.connect(_return_from_battle)
+	battle.boss_arrived.connect(audio.boss_arrived)
+	battle.sound_effect.connect(audio.play_effect)
+	battle.audio_paused.connect(audio.set_frozen)
+	audio.play_music("reach" if stage >= Sunken.STAGE_OFFSET else "road")
 	add_child(battle)
-	battle.start_battle()
+	if practice: battle.start_battle()
 	queue_redraw()
-	return true
 
 
 func _on_battle_finished(victory: bool, report: Dictionary) -> void:
 	if run_complete_handled or not is_instance_valid(battle):
 		return
 	run_complete_handled = true
+	audio.play_music("victory" if victory else "defeat")
 	if battle.practice_run:
 		battle.result_reward = "Practice complete • campaign progress unchanged"
 		battle.queue_redraw()
@@ -250,6 +256,7 @@ func _return_from_battle() -> void:
 	battle.hide()
 	battle.queue_free()
 	battle = null
+	audio.back_to_menu()
 	screen = "stages" if finished else "home"
 	stage_modal = false
 	party_modal = false
@@ -286,6 +293,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if hero_skill_detail >= 0:
 		if HERO_SKILL_CLOSE_RECT.has_point(pos) or not HERO_SKILL_PANEL.has_point(pos):
+			audio.play_effect("tap")
 			hero_skill_detail = -1
 			toast_time = 0
 		elif HERO_SKILL_UPGRADE_RECT.has_point(pos):
@@ -293,6 +301,7 @@ func _input(event: InputEvent) -> void:
 		queue_redraw()
 		return
 	if hero_sort_open:
+		audio.play_effect("tap")
 		for i in range(HERO_SORT_OPTIONS.size()):
 			if _hero_sort_option_rect(i).has_point(pos):
 				hero_sort = i
@@ -302,19 +311,23 @@ func _input(event: InputEvent) -> void:
 		return
 	if party_modal:
 		if PARTY_CLOSE.has_point(pos) or PARTY_DONE.has_point(pos) or not PARTY_PANEL.has_point(pos):
+			audio.play_effect("tap")
 			party_modal = false
 		else:
 			for slot in range(Progress.party.size()):
 				if _party_slot_rect(slot).has_point(pos):
+					audio.play_effect("tap")
 					selected_slot = slot
 			for hero in range(ART.HERO_NAMES.size()):
 				if _hero_card_rect(hero).has_point(pos):
+					audio.play_effect("tap")
 					Progress.choose_hero(selected_slot, hero)
 					break
 		queue_redraw()
 		return
 	if stage_modal:
 		if Rect2(724, 257, 74, 72).has_point(pos) or not Rect2(55, 248, 754, 1040).has_point(pos):
+			audio.play_effect("tap")
 			stage_modal = false
 		elif Rect2(104, 1121, 656, 93).has_point(pos):
 			if not start_stage(selected_stage):
@@ -334,6 +347,7 @@ func _input(event: InputEvent) -> void:
 			elif _trial_rect().has_point(pos):
 				start_trial()
 			elif CAMP_CONTINUE_RECT.has_point(pos):
+				audio.play_effect("tap")
 				selected_stage = _home_stage()
 				stage_page = selected_stage / 6
 				stage_modal = true
@@ -343,16 +357,19 @@ func _input(event: InputEvent) -> void:
 				show_page("heroes")
 		"stages":
 			for page in range(REGION_NAMES.size()):
-				if _region_tab_rect(page).has_point(pos): stage_page = page
+				if _region_tab_rect(page).has_point(pos):
+					audio.play_effect("tap")
+					stage_page = page
 			for i in range(stage_page * 6,mini((stage_page + 1) * 6,Progress.STAGES.size())):
 				if _stage_rect(i).has_point(pos):
+					audio.play_effect("tap")
 					selected_stage = i
 					stage_modal = true
 					break
 		"heroes":
 			_handle_heroes_tap(pos)
 		"options":
-			for i in 5:
+			for i in 7:
 				if _option_rect(i).has_point(pos):
 					match i:
 						0: Progress.auto_enabled = not Progress.auto_enabled
@@ -360,17 +377,22 @@ func _input(event: InputEvent) -> void:
 						2: Progress.show_damage = not Progress.show_damage
 						3: Progress.reduce_motion = not Progress.reduce_motion
 						4: Progress.skill_sound = not Progress.skill_sound
+						5: Progress.effects_enabled = not Progress.effects_enabled
+						6: Progress.music_enabled = not Progress.music_enabled
 					Progress.save_progress()
+					audio.play_effect("tap")
 	queue_redraw()
 
 
 func _handle_heroes_tap(pos: Vector2) -> void:
 	if _hero_filter_rect(HERO_FILTERS.size()).has_point(pos):
+		audio.play_effect("tap")
 		hero_sort_open = true
 		toast_time = 0
 		return
 	for i in range(HERO_FILTERS.size()):
 		if _hero_filter_rect(i).has_point(pos):
+			audio.play_effect("tap")
 			hero_filter = i
 			var matches := _visible_heroes()
 			if selected_hero not in matches:
@@ -381,12 +403,14 @@ func _handle_heroes_tap(pos: Vector2) -> void:
 	var heroes := _visible_heroes()
 	for direction in [-1, 1]:
 		if _hero_arrow_rect(direction).has_point(pos):
+			audio.play_effect("tap")
 			var index := heroes.find(selected_hero)
 			selected_hero = heroes[posmod(index + direction, heroes.size())]
 			toast_time = 0
 			return
 	for i in range(heroes.size()):
 		if _hero_card_rect(i).has_point(pos):
+			audio.play_effect("tap")
 			selected_hero = heroes[i]
 			toast_time = 0
 			return
@@ -395,16 +419,19 @@ func _handle_heroes_tap(pos: Vector2) -> void:
 		if Progress.hero_ranks[selected_hero] >= Progress.MAX_RANK:
 			_notify("This hero has reached the maximum level.")
 		elif Progress.upgrade_hero(selected_hero):
+			audio.play_effect("success")
 			_notify("%s reached level %d!" % [ART.HERO_NAMES[selected_hero], Progress.hero_level(selected_hero)])
 		else:
 			_notify("Need more coins? Replay a cleared stage.")
 		return
 	for display_slot in range(2):
 		if _hero_skill_rect(display_slot).has_point(pos):
+			audio.play_effect("tap")
 			hero_skill_detail = display_slot
 			toast_time = 0
 			return
 	if HERO_PARTY_RECT.has_point(pos):
+		audio.play_effect("tap")
 		party_modal = true
 		selected_slot = 0
 		toast_time = 0
@@ -415,6 +442,7 @@ func _upgrade_selected_skill() -> void:
 	if Progress.skill_ranks[id] >= Progress.MAX_SKILL_RANK:
 		_notify("This skill is fully mastered.")
 	elif Progress.upgrade_skill(id):
+		audio.play_effect("success")
 		_notify(_hero_skill_name(selected_hero, hero_skill_detail) + " upgraded!")
 	else:
 		_notify("Earn gems from first clears and better star scores.")
@@ -779,12 +807,15 @@ func _option_rect(index: int) -> Rect2:
 func _draw_options() -> void:
 	_text("MAKE YOURSELF AT HOME", Vector2(34, 171), 31, GOLD)
 	_text("Your preferences are saved automatically.", Vector2(35, 210), 24, MUTED)
-	var titles := ["Auto skills", "Battle speed", "Damage numbers", "Reduce motion", "Skill sounds"]
+	var titles := ["Auto skills", "Battle speed", "Damage numbers", "Reduce motion", "Skill sounds",
+		"Sound effects", "Music"]
 	var hints := ["Let your party choose when to cast.", "Start each battle at your preferred pace.",
 		"Show floating damage and healing values.", "Simplify skill effects and camera movement.",
-		"Play spatial sound effects when heroes use skills."]
+		"Play spatial sound effects when heroes use skills.",
+		"Hear taps, attacks and the cue to respond at NOW.",
+		"Play camp, journey, boss and result themes."]
 	var active := [Progress.auto_enabled, Progress.default_speed == 2, Progress.show_damage,
-		Progress.reduce_motion, Progress.skill_sound]
+		Progress.reduce_motion, Progress.skill_sound, Progress.effects_enabled, Progress.music_enabled]
 	for i in titles.size():
 		var rect := _option_rect(i)
 		var y := rect.position.y
@@ -793,19 +824,11 @@ func _draw_options() -> void:
 		_text(titles[i], Vector2(55, y + 42), 29, PALE)
 		_text(hints[i], Vector2(55, y + 82), 22, MUTED)
 		_button(Rect2(665, y + 20, 143, 72), value, true, active[i], 27)
-	_frame(Rect2(28, 881, 808, 409), GOLD)
-	_text("A FIELD GUIDE FOR SMALL HEROES", Vector2(56, 929), 28, GOLD)
-	var guide := [
-		["01", "Lead the charge", "Heroes walk and attack automatically. Defeat the boss."],
-		["02", "Choose the right moment", "Targeting is automatic. Watch PREPARE, then respond at NOW."],
-		["03", "Keep your friends standing", "Right-side responses use charges. Recover revives allies."],
-		["04", "Earn your stars", "Clear, keep all four alive, and finish with at least 70% HP."]
-	]
-	for i in range(4):
-		var y := 977 + i * 77
-		_center(guide[i][0], Rect2(56, y - 13, 47, 45), 26, GOLD)
-		_text(guide[i][1], Vector2(124, y + 3), 24, PALE)
-		_text(guide[i][2], Vector2(124, y + 33), 20, MUTED)
+	_frame(Rect2(28, 1123, 808, 167), GOLD)
+	_text("A FIELD GUIDE FOR SMALL HEROES", Vector2(55, 1161), 25, GOLD)
+	_text("Heroes move, target and attack automatically. Defeat the boss.", Vector2(55, 1199), 21, PALE)
+	_text("Watch PREPARE, then respond at NOW. Recover revives allies.", Vector2(55, 1232), 21, PALE)
+	_text("For three stars, finish with all four alive and at least 70% HP.", Vector2(55, 1265), 21, PALE)
 	_center("Progress saves on this device" if Progress.last_save_error == OK else "Progress could not be saved", Rect2(30, 1308, 804, 34), 23, GREEN if Progress.last_save_error == OK else Color("#ff9c8f"))
 	_center("Small Heroes  •  Sunken Reach", Rect2(30, 1347, 804, 28), 20, MUTED)
 

@@ -139,9 +139,15 @@
       "suite": "sunken_reach_v30_check",
       "exit_code": 0,
       "passed": true,
-      "assertions": 128
+      "assertions": 141
+    },
+    {
+      "suite": "audio_v30_check",
+      "exit_code": 0,
+      "passed": true,
+      "assertions": 49
     }
   ],
-  "assertions": 14133,
+  "assertions": 14195,
   "passed": true
 }

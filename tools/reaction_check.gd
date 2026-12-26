@@ -111,5 +111,6 @@ func run() -> void:
  verify(menu.battle.campaign_mode and menu.battle.heroes[0].kind=="paladin","cave stages use response combat with the selected party")
  verify(p.party==original_party,"campaign never changes roster preference")
  menu.queue_free();b.queue_free()
+ await preload("res://tools/audio_test.gd").drain(self)
  print("REACTION TEST: ","FAIL" if failed else "PASS"," (",count," assertions)")
  quit(1 if failed else 0)

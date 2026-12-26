@@ -50,10 +50,20 @@ recharging charges. Frostfall heroes retain both of their authored MP/cooldown
 skills, including Sky Vault, Hex Burst, Valor Anthem and Frost Snare on the right.
 Mixed parties retain each hero's own skill behavior.
 
-The existing forty skills retain v29's 3D effects and spatial sound in campaign
-and practice. In **Options**, turn off **Skill sounds** to mute them or turn on
-**Reduce motion** to use simpler effects. These preferences are saved on this
-device. The earlier [v29 skill roster](previews/v29/skill_roster.jpg) and
+## Music and sound
+
+Camp, the road, Sunken Reach and boss fights each have a looping instrumental
+theme. The music changes at the boss entrance and ends with a short victory or
+defeat cue. A double ping marks **NOW** when a response is available. Listen
+for the chime after a perfect response.
+
+In [**Options**](previews/v30/audio_options.png), **Music**, **Sound effects**
+and **Skill sounds** can be switched on or off separately. All three choices
+are saved on this device. A save with Skill sounds muted starts with the new
+channels muted too. **Reduce motion** only changes the visuals.
+
+All 48 skills have spatial audio, including the eight Sunken Reach skills.
+The original forty retain v29's 3D effects. The [v29 skill roster](previews/v29/skill_roster.jpg) and
 [showcase tools](tools/skill_showcase/README.md) document that retained work.
 
 ## Saves and artwork
@@ -83,7 +93,8 @@ python3 tools/run_checks.py --godot /absolute/path/to/godot --output docs/qa/v30
 Open the project once to import assets before CLI checks on a fresh checkout.
 The runner uses isolated temporary save profiles and retains the earlier
 campaign, reaction, Boss/wolf, expansion, presentation and compatibility checks.
-The new suite covers Sunken Reach skills, saves, menus, practice and full routes.
+The new suites cover Sunken Reach skills, saves, menus, practice, full routes,
+music transitions and the mixed stereo output.
 See [VALIDATION.md](VALIDATION.md) for executed results and limitations.
 
 `tools/capture_sunken_reach_v30.gd` creates desktop Compatibility stills under
